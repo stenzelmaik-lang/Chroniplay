@@ -4,7 +4,7 @@
     "name": "Kompakte Polymerpistole",
     "category": "Waffe",
     "subcategory": "Pistolen",
-    "description": "Moderne Dienstpistole in Kompaktgröße mit Polymergriffstück. Zuverlässig, verbreitet und gut verdeckt zu tragen. Ohne Waffenbesitzkarte illegal; jede Patronenhülse am Tatort ist eine Spur.",
+    "description": "Moderne Dienstpistole in Kompaktgröße mit Polymergriffstück. Zuverlässig, verbreitet und gut verdeckt zu tragen. In der Spielwelt eingeschränkt erhältlich; jede Patronenhülse am Tatort ist eine Spur.",
     "unitWeightGrams": 620,
     "stackLimit": 1,
     "slotCost": 1,
@@ -12,7 +12,7 @@
       "currency": "EUR",
       "minorUnits": 65000,
       "status": "draft",
-      "basis": "Fachhandel mit Erlaubnis, Schwarzmarkt deutlich teurer"
+      "basis": "Fachhandel, Schwarzmarkt deutlich teurer"
     },
     "availability": "restricted",
     "assetId": "item.pistole-kompakt-9mm",
@@ -152,7 +152,7 @@
       "currency": "EUR",
       "minorUnits": 48000,
       "status": "draft",
-      "basis": "Kleinwaffe, Gebrauchtmarkt illegal"
+      "basis": "Kleinwaffe, Schwarzmarkt"
     },
     "availability": "restricted",
     "assetId": "item.pistole-taschen-380",
@@ -364,7 +364,7 @@
       "currency": "EUR",
       "minorUnits": 110000,
       "status": "draft",
-      "basis": "Sportschützenwaffe, Aufschlag für illegale Quelle"
+      "basis": "Sportschützenwaffe, Aufschlag für Schwarzmarktquelle"
     },
     "availability": "restricted",
     "assetId": "item.revolver-magnum",
@@ -424,7 +424,7 @@
     "name": "Repetier-Jagdgewehr mit Zielfernrohr",
     "category": "Waffe",
     "subcategory": "Langwaffen",
-    "description": "Kammerverschlussgewehr mit Holzschaft und vierfachem Zielfernrohr, wie es auf jedem Hochsitz zu finden ist. Präzise auf weite Distanz, im Innenraum unhandlich. Legal nur mit Jagdschein.",
+    "description": "Kammerverschlussgewehr mit Holzschaft und vierfachem Zielfernrohr, wie es auf jedem Hochsitz zu finden ist. Präzise auf weite Distanz, im Innenraum unhandlich. In der Stadt nur eingeschränkt zu bekommen.",
     "unitWeightGrams": 3900,
     "stackLimit": 1,
     "slotCost": 5,
@@ -432,7 +432,7 @@
       "currency": "EUR",
       "minorUnits": 160000,
       "status": "draft",
-      "basis": "Jagdfachhandel mit Erlaubnis"
+      "basis": "Jagdfachhandel"
     },
     "availability": "restricted",
     "assetId": "item.jagdgewehr-repetier",
@@ -554,7 +554,7 @@
     "name": "Abgesägte Doppelflinte",
     "category": "Waffe",
     "subcategory": "Langwaffen",
-    "description": "Alte Bockflinte mit gekürzten Läufen und Schaft – eindeutig illegal verändert. Zwei Schuss, dann ist Schluss. Unter einem Mantel tragbar, aber jeder, der sie sieht, weiß, was sie ist.",
+    "description": "Alte Bockflinte mit gekürzten Läufen und Schaft – grob und erkennbar gekürzt. Zwei Schuss, dann ist Schluss. Unter einem Mantel tragbar, aber jeder, der sie sieht, weiß, was sie ist.",
     "unitWeightGrams": 2100,
     "stackLimit": 1,
     "slotCost": 3,
@@ -562,7 +562,7 @@
       "currency": "EUR",
       "minorUnits": 40000,
       "status": "draft",
-      "basis": "Illegale Abänderung, Hehlerpreis"
+      "basis": "Abgeänderte Hehlerware"
     },
     "availability": "restricted",
     "assetId": "item.flinte-abgesaegt",
@@ -611,7 +611,7 @@
     "tags": [
       "abgesägt",
       "doppelflinte",
-      "illegal",
+      "schwarzmarkt",
       "schrot"
     ]
   },
@@ -628,7 +628,7 @@
       "currency": "EUR",
       "minorUnits": 150000,
       "status": "draft",
-      "basis": "Sportschützenbedarf mit Erlaubnis"
+      "basis": "Sportschützenbedarf"
     },
     "availability": "restricted",
     "assetId": "item.karabiner-halbautomat",
@@ -750,7 +750,7 @@
     "name": "Schreckschusspistole",
     "category": "Waffe",
     "subcategory": "Signal- & Schreckschusswaffen",
-    "description": "Sieht aus wie eine echte Pistole, verschießt aber nur Knallpatronen. Führen benötigt einen kleinen Waffenschein. Bei Dunkelheit ist sie von einer scharfen Waffe kaum zu unterscheiden – mit allen Folgen.",
+    "description": "Sieht aus wie eine echte Pistole, verschießt aber nur Knallpatronen. Wer sie offen trägt, wird schnell für bewaffnet gehalten. Bei Dunkelheit ist sie von einer scharfen Waffe kaum zu unterscheiden – mit allen Folgen.",
     "unitWeightGrams": 700,
     "stackLimit": 1,
     "slotCost": 1,
@@ -758,7 +758,7 @@
       "currency": "EUR",
       "minorUnits": 15000,
       "status": "draft",
-      "basis": "Fachhandel, PTB-geprüft"
+      "basis": "Fachhandel"
     },
     "availability": "specialist",
     "assetId": "item.schreckschusspistole",
@@ -793,7 +793,7 @@
     "tags": [
       "schreckschuss",
       "knall",
-      "kleiner waffenschein",
+      "knallpistole",
       "attrappe"
     ]
   },
@@ -1036,7 +1036,7 @@
     "name": "Schachtel Knallpatronen",
     "category": "Waffe",
     "subcategory": "Munition",
-    "description": "Fünfzig Platzpatronen für Schreckschusswaffen. Erzeugen Lärm und Rauch, keine Geschosse. Frei ab 18 erhältlich.",
+    "description": "Fünfzig Platzpatronen für Schreckschusswaffen. Erzeugen Lärm und Rauch, keine Geschosse. Im Fachhandel gut zu bekommen.",
     "unitWeightGrams": 150,
     "stackLimit": 10,
     "slotCost": 1,
@@ -1044,7 +1044,7 @@
       "currency": "EUR",
       "minorUnits": 900,
       "status": "draft",
-      "basis": "Fachhandel, freiverkäuflich ab 18"
+      "basis": "Fachhandel"
     },
     "availability": "specialist",
     "assetId": "item.munition-knall-schachtel",
@@ -1470,7 +1470,7 @@
     "name": "Abschließbarer Waffenkoffer",
     "category": "Waffe",
     "subcategory": "Waffenzubehör",
-    "description": "Hartschalenkoffer mit Schaumstoffeinsatz für eine Langwaffe, gesetzeskonform verschließbar. Transportiert eine Waffe legal, sieht aber genau nach dem aus, was er ist.",
+    "description": "Hartschalenkoffer mit Schaumstoffeinsatz für eine Langwaffe, mit zwei Schlössern verschließbar. Transportiert eine Waffe geordnet und verschlossen, sieht aber genau nach dem aus, was er ist.",
     "unitWeightGrams": 2800,
     "stackLimit": 1,
     "slotCost": 4,
@@ -1495,7 +1495,7 @@
         "id": "verschliessen",
         "label": "Waffe sicher verwahren",
         "kind": "narrative",
-        "note": "Erfüllt die Transportauflagen erzählerisch."
+        "note": "Hält die Waffe verschlossen und geordnet."
       }
     ],
     "container": {

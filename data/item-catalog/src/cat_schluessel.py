@@ -65,7 +65,7 @@ ITEMS = [
      "Nachbestellung Hausverwaltung", "transponder,rfid,tiefgarage,chip", "Kleiner tropfenförmiger blauer Kunststoffchip mit Metallring"),
     ("klinikausweis-zugang", "Klinik-Mitarbeiterkarte", "Zugangskarten & Transponder", 6, 1, 1, 0, "r", "ACCESSORY,P",
      "Zugangskarte eines Krankenhauses mit Etagenberechtigung für Labor und Blutdepot. Gehört einem echten Menschen, der sie bald vermissen wird.",
-     "Gestohlen, kein legaler Handelswert", "klinik,zugangskarte,labor,blutdepot", "Weiße Karte mit grünem Farbstreifen ohne Text an Clip"),
+     "Gestohlen, ohne regulären Marktwert", "klinik,zugangskarte,labor,blutdepot", "Weiße Karte mit grünem Farbstreifen ohne Text an Clip"),
     ("parkhaus-dauerkarte", "Parkhaus-Dauerkarte", "Zugangskarten & Transponder", 5, 1, 1, 9000, "c", "P",
      "Monatskarte für ein Innenstadtparkhaus mit Rund-um-die-Uhr-Zugang. Ein Ort zum Umparken, Warten und Wechseln von Fahrzeugen.",
      "Monatsgebühr Parkhaus", "parkhaus,dauerkarte,auto,innenstadt", "Graue Kunststoffkarte mit Magnetstreifen"),

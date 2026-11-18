@@ -12,7 +12,7 @@ export function ItemLogisticsFields({ draft, projection, busy, onDraft }: { draf
   return <fieldset className={styles.profileFields}>
     <legend>Gewicht und Tasche</legend>
     <div className={styles.fieldRow}>
-      <label className={styles.field}><span>Stückgewicht in Gramm</span><input aria-label="Stückgewicht in Gramm" type="number" min={0} max={100000000} step={1} required={!draft.id || !!draft.container || !!draft.parentContainerId} disabled={busy} value={draft.unitWeightGrams ?? ""} onChange={e => set({ unitWeightGrams: e.target.value === "" ? undefined : Number(e.target.value) })}/><small>Pro Stück; die Menge wird automatisch eingerechnet.</small></label>
+      <label className={styles.field}><span>Stückgewicht in Gramm</span><input aria-label="Stückgewicht in Gramm" type="number" min={0} max={100000000} step={1} required={!draft.id || current?.unitWeightGrams !== undefined || !!draft.container || !!draft.parentContainerId} disabled={busy} value={draft.unitWeightGrams ?? ""} onChange={e => set({ unitWeightGrams: e.target.value === "" ? undefined : Number(e.target.value) })}/><small>Pro Stück; die Menge wird automatisch eingerechnet.</small></label>
       <div className={styles.formHint}><strong>{draft.unitWeightGrams === undefined ? "Stückgewicht offen" : formatInventoryMass({ knownGrams: draft.unitWeightGrams * draft.quantity, unknownEntries: 0 })}</strong><small>{draft.container ? "Eigengewicht der Tasche ohne Inhalt." : "Gesamtgewicht dieses Eintrags."}</small></div>
     </div>
     {draft.weightKg !== undefined && <p className={styles.formHint}>Bisherige Gewichtsnotiz: {draft.weightKg} kg. Sie bleibt erhalten. Prüfe die Stückbasis, bevor du das neue Stückgewicht einträgst.</p>}

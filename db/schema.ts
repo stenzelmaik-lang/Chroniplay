@@ -743,3 +743,40 @@ export const favorCrises = sqliteTable("favor_crises", {
 }, t => [
   uniqueIndex("favor_one_open_crisis").on(t.campaignId, t.characterId, t.npcId).where(sql`${t.closedAt} IS NULL`),
 ]);
+
+export const commerceAccounts = sqliteTable('commerce_accounts', {
+  id:text('id').primaryKey(),campaignId:text('campaign_id').notNull(),characterId:text('character_id').notNull(),ownerId:text('owner_id').notNull().references(()=>members.id),
+  currency:text('currency').notNull().default('EUR'),balanceMinor:integer('balance_minor').notNull().default(0),version:integer('version').notNull().default(1),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[
+  uniqueIndex('commerce_account_character').on(t.campaignId,t.characterId),
+  foreignKey({columns:[t.campaignId,t.characterId],foreignColumns:[entities.campaignId,entities.id]}),
+  check('commerce_account_currency',sql`${t.currency}='EUR'`),
+  check('commerce_account_balance',sql`typeof(${t.balanceMinor})='integer' AND ${t.balanceMinor} BETWEEN 0 AND 9000000000000`),
+  check('commerce_account_version',sql`${t.version}>=1`),
+]);
+export const commerceMerchants = sqliteTable('commerce_merchants', {
+  id:text('id').primaryKey(),campaignId:text('campaign_id').notNull().references(()=>campaigns.id),ownerId:text('owner_id').notNull().references(()=>members.id),name:text('name').notNull(),role:text('role').notNull(),description:text('description').notNull(),gmNotes:text('gm_notes').notNull().default(''),
+  status:text('status').notNull().default('draft'),buybackBasisPoints:integer('buyback_basis_points').notNull().default(0),version:integer('version').notNull().default(1),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[
+  uniqueIndex('commerce_merchant_campaign').on(t.campaignId,t.id),
+  check('commerce_merchant_status',sql`${t.status} IN ('draft','active','archived')`),
+  check('commerce_merchant_buyback',sql`${t.buybackBasisPoints} BETWEEN 0 AND 10000`),
+  check('commerce_merchant_version',sql`${t.version}>=1`),
+]);
+export const commerceStock = sqliteTable('commerce_stock', {
+  id:text('id').primaryKey(),campaignId:text('campaign_id').notNull(),merchantId:text('merchant_id').notNull(),catalogItemId:text('catalog_item_id').notNull(),unitPriceMinor:integer('unit_price_minor'),quantity:integer('quantity').notNull().default(0),status:text('status').notNull().default('draft'),version:integer('version').notNull().default(1),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),
+},t=>[
+  uniqueIndex('commerce_stock_catalog_item').on(t.campaignId,t.merchantId,t.catalogItemId),
+  foreignKey({columns:[t.campaignId,t.merchantId],foreignColumns:[commerceMerchants.campaignId,commerceMerchants.id]}),
+  index('idx_commerce_stock_merchant').on(t.campaignId,t.merchantId,t.status),
+  check('commerce_stock_price',sql`${t.unitPriceMinor} IS NULL OR (typeof(${t.unitPriceMinor})='integer' AND ${t.unitPriceMinor} BETWEEN 1 AND 9000000000000)`),
+  check('commerce_stock_quantity',sql`typeof(${t.quantity})='integer' AND ${t.quantity} BETWEEN 0 AND 1000000`),
+  check('commerce_stock_status',sql`${t.status} IN ('draft','active','archived')`),
+  check('commerce_stock_version',sql`${t.version}>=1`),
+]);
+export const commerceReceipts = sqliteTable('commerce_receipts', {
+  id:text('id').primaryKey(),campaignId:text('campaign_id').notNull().references(()=>campaigns.id),actorId:text('actor_id').notNull().references(()=>members.id),clientRequestId:text('client_request_id').notNull(),requestHash:text('request_hash').notNull(),operationId:text('operation_id').notNull(),kind:text('kind').notNull(),body:text('body').notNull(),integrity:integer('integrity').notNull().default(1),createdAt:text('created_at').notNull(),
+},t=>[
+  uniqueIndex('commerce_request_once').on(t.campaignId,t.actorId,t.clientRequestId),index('idx_commerce_receipts_actor').on(t.campaignId,t.actorId,t.createdAt),
+  check('commerce_receipt_kind',sql`${t.kind} IN ('purchase','sale','adjustment','trade','merchant','stock')`),check('commerce_receipt_json',sql`json_valid(${t.body})`),check('commerce_receipt_integrity',sql`${t.integrity}=1`),
+]);

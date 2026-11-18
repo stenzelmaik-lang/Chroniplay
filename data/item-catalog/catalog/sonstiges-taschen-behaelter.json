@@ -42,7 +42,7 @@
     "container": {
       "maxContentWeightGrams": 8000,
       "capacityStatus": "draft",
-      "note": "Volumenschätzung 20 Liter. Die Inhaltsgewichtsgrenze ist ein Entwurf und ändert kein Trageprofil."
+      "note": "Etwa 20 Liter; physischer Stauraum als Entwurf, ändert keine bestätigten Slotprofile."
     },
     "tags": [
       "rucksack",
@@ -94,7 +94,7 @@
     "container": {
       "maxContentWeightGrams": 15000,
       "capacityStatus": "draft",
-      "note": "Volumenschätzung 45 Liter. Die Inhaltsgewichtsgrenze ist ein Entwurf und ändert kein Trageprofil."
+      "note": "Etwa 45 Liter; physischer Stauraum als Entwurf, ändert keine bestätigten Slotprofile."
     },
     "tags": [
       "rucksack",
@@ -146,7 +146,7 @@
     "container": {
       "maxContentWeightGrams": 25000,
       "capacityStatus": "draft",
-      "note": "Volumenschätzung 75 Liter. Die Inhaltsgewichtsgrenze ist ein Entwurf und ändert kein Trageprofil."
+      "note": "Etwa 75 Liter; physischer Stauraum als Entwurf, ändert keine bestätigten Slotprofile."
     },
     "tags": [
       "rucksack",

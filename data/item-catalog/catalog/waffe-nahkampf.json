@@ -4,7 +4,7 @@
     "name": "Einhand-Klappmesser",
     "category": "Waffe",
     "subcategory": "Klingen",
-    "description": "Robustes Taschenmesser mit Daumenpin und 8-cm-Klinge. Im Alltag zum Kartons öffnen und Schnüre kappen, im Notfall eine kurze, kaum Reichweite bietende Waffe. In vielen Innenstadtbereichen ist das Führen verboten.",
+    "description": "Robustes Taschenmesser mit Daumenpin und 8-cm-Klinge. Im Alltag zum Kartons öffnen und Schnüre kappen, im Notfall eine kurze, kaum Reichweite bietende Waffe. In belebten Innenstadtbereichen bringt es bei Kontrollen Ärger.",
     "unitWeightGrams": 110,
     "stackLimit": 1,
     "slotCost": 1,
@@ -68,7 +68,7 @@
     "name": "Altes Springmesser",
     "category": "Waffe",
     "subcategory": "Klingen",
-    "description": "Italienisches Stilett aus den Sechzigern mit Hirschhorn-Schalen. Der Mechanismus klemmt gelegentlich. Rechtlich verboten und daher vor allem ein Statussymbol in bestimmten Kreisen – wer es zeigt, sagt etwas über sich.",
+    "description": "Italienisches Stilett aus den Sechzigern mit Hirschhorn-Schalen. Der Mechanismus klemmt gelegentlich. In der Spielwelt verpönt und daher vor allem ein Statussymbol in bestimmten Kreisen – wer es zeigt, sagt etwas über sich.",
     "unitWeightGrams": 140,
     "stackLimit": 1,
     "slotCost": 1,
@@ -124,7 +124,7 @@
       "stilett",
       "springmesser",
       "sammlerstück",
-      "verboten"
+      "heikel"
     ]
   },
   {
@@ -621,7 +621,7 @@
     "name": "Teleskopschlagstock",
     "category": "Waffe",
     "subcategory": "Schlagwaffen",
-    "description": "Ausziehbarer Stahlstock, zusammengeschoben kaum 20 cm lang. Lässt sich mit einer Handbewegung ausfahren. Der Besitz ist in Deutschland legal, das Führen in der Öffentlichkeit nicht.",
+    "description": "Ausziehbarer Stahlstock, zusammengeschoben kaum 20 cm lang. Lässt sich mit einer Handbewegung ausfahren. Bei einer Kontrolle in der Öffentlichkeit gibt es damit Ärger.",
     "unitWeightGrams": 450,
     "stackLimit": 1,
     "slotCost": 1,
@@ -805,7 +805,7 @@
     "name": "Leder-Totschläger",
     "category": "Waffe",
     "subcategory": "Schlagwaffen",
-    "description": "Mit Blei beschwerter Lederschlauch alter Machart. Klein, leise und in Deutschland verboten. Ein Werkzeug von Türstehern und Schlägern der alten Schule.",
+    "description": "Mit Blei beschwerter Lederschlauch alter Machart. Klein, leise und bei Kontrollen eindeutig als Schlagwaffe erkennbar. Ein Werkzeug von Türstehern und Schlägern der alten Schule.",
     "unitWeightGrams": 300,
     "stackLimit": 1,
     "slotCost": 1,
@@ -813,7 +813,7 @@
       "currency": "EUR",
       "minorUnits": 7500,
       "status": "draft",
-      "basis": "Illegale Ware, Hehlerpreis"
+      "basis": "Hehlerware, Hehlerpreis"
     },
     "availability": "restricted",
     "assetId": "item.totschlaeger-leder",
@@ -928,7 +928,7 @@
     "name": "Stockdegen",
     "category": "Waffe",
     "subcategory": "Schlagwaffen",
-    "description": "Spazierstock mit verborgener Degenklinge. Wirkt wie ein Accessoire, enthält aber eine schmale Stoßklinge. Als verbotene Waffe eingestuft; ein Klassiker unter alten Vampiren.",
+    "description": "Spazierstock mit verborgener Degenklinge. Wirkt wie ein Accessoire, enthält aber eine schmale Stoßklinge. Bei Entdeckung eindeutig eine Waffe; ein Klassiker unter alten Vampiren.",
     "unitWeightGrams": 700,
     "stackLimit": 1,
     "slotCost": 3,
@@ -988,7 +988,7 @@
     "name": "Messing-Schlagring",
     "category": "Waffe",
     "subcategory": "Faustwaffen",
-    "description": "Klassischer Vier-Finger-Schlagring. Verstärkt Faustschläge, ist aber verboten und bei Kontrollen eindeutig. Unauffällig in der Hosentasche, eindeutig auf dem Röntgenband.",
+    "description": "Klassischer Vier-Finger-Schlagring. Verstärkt Faustschläge und ist bei Kontrollen eindeutig. Unauffällig in der Hosentasche, eindeutig auf dem Röntgenband.",
     "unitWeightGrams": 180,
     "stackLimit": 1,
     "slotCost": 1,
@@ -996,7 +996,7 @@
       "currency": "EUR",
       "minorUnits": 2500,
       "status": "draft",
-      "basis": "Illegale Ware, Kleinstpreis"
+      "basis": "Hehlerware, Kleinstpreis"
     },
     "availability": "restricted",
     "assetId": "item.schlagring-messing",
@@ -1050,7 +1050,7 @@
     "name": "Quarzsandhandschuhe",
     "category": "Waffe",
     "subcategory": "Faustwaffen",
-    "description": "Lederhandschuhe mit Sandeinlage über den Knöcheln. Sehen aus wie Motorradhandschuhe, sind bei Türstehern beliebt und gelten rechtlich als verbotene Waffe.",
+    "description": "Lederhandschuhe mit Sandeinlage über den Knöcheln. Sehen aus wie Motorradhandschuhe, sind bei Türstehern beliebt und bei genauer Prüfung als Schlagverstärker erkennbar.",
     "unitWeightGrams": 320,
     "stackLimit": 1,
     "slotCost": 1,
@@ -1104,7 +1104,7 @@
       "quarzsand",
       "handschuhe",
       "türsteher",
-      "verboten"
+      "heikel"
     ]
   },
   {
@@ -1842,7 +1842,7 @@
     "name": "Pistolenarmbrust",
     "category": "Waffe",
     "subcategory": "Pflöcke & Sonderanfertigungen",
-    "description": "Kompakte Armbrust mit Pistolengriff und Kunststoffbolzen, als Sportgerät verkauft. Langsames Spannen, geringe Durchschlagskraft. Mit Holzbolzen beliebt bei Leuten, die keine Schusswaffe führen dürfen.",
+    "description": "Kompakte Armbrust mit Pistolengriff und Kunststoffbolzen, als Sportgerät verkauft. Langsames Spannen, geringe Durchschlagskraft. Mit Holzbolzen beliebt bei Leuten, die an keine Schusswaffe kommen.",
     "unitWeightGrams": 900,
     "stackLimit": 1,
     "slotCost": 2,
@@ -1850,7 +1850,7 @@
       "currency": "EUR",
       "minorUnits": 7000,
       "status": "draft",
-      "basis": "Sportschützenbedarf, freiverkäuflich ab 18"
+      "basis": "Sportschützenbedarf"
     },
     "availability": "specialist",
     "assetId": "item.handarmbrust-pistolengriff",

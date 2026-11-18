@@ -816,7 +816,7 @@
       "currency": "EUR",
       "minorUnits": 0,
       "status": "draft",
-      "basis": "Gestohlen, kein legaler Handelswert"
+      "basis": "Gestohlen, ohne regulären Marktwert"
     },
     "availability": "restricted",
     "assetId": "item.klinikausweis-zugang",

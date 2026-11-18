@@ -110,8 +110,11 @@ def main():
         all_items.extend(items)
     (ROOT / "asset-manifest.json").write_text(json.dumps(manifest, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    enrichment, acquisition = importlib.import_module("enrichment").build(all_items)
+    (ROOT / "catalog-enrichment.json").write_text(json.dumps(enrichment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+
     merchants_mod = importlib.import_module("merchants")
-    merchants = merchants_mod.build(all_items)
+    merchants = merchants_mod.build(all_items, acquisition)
     (ROOT / "merchants.json").write_text(json.dumps(merchants, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
     stable, prio = update_stable_ids(all_items)
     queue = [{"assetId": a["assetId"], "itemId": a["itemId"], "name": next(i["name"] for i in all_items if i["id"] == a["itemId"]),

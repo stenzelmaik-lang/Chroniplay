@@ -12,18 +12,18 @@ MERCHANTS = [
                "Fahrzeug & Mobilität", "Zugang & Sicherheit", "Fahrzeugschlüssel", "Fortbewegung"],
          avail={"common", "specialist", "restricted"}, exclude=[], extra=["item.klappmesser-einhand", "item.machete-buschmesser", "item.teppichmesser-cutter", "item.springmesser-alt", "item.kuechenmesser-chef", "item.katana-deko", "item.feuerwehraxt", "item.flinte-abgesaegt", "item.schalldaempfer-attrappe"],
          buyback=3000,
-         notes="Bestehender Name; neue Ausgestaltung nur Entwurf. Fahrzeugschlüssel erscheinen hier als Ankauf/Vermittlung (Preis 0 = individuell verhandelt). Hehlerei-Folgen legt die SL fest."),
+         notes="Bestehender Name; neue Ausgestaltung nur Entwurf. Erzählerische Vorlagen (acquisition narrative-only) und Zahlungsmittel stehen nicht im Sortiment. Hehlerei-Folgen legt die SL fest."),
     dict(id="merchant.kurator", name="Der Kurator", role="Antiquar, Kunsthändler und Sammler des Okkulten",
          description="Führt ein Antiquariat mit Hinterzimmer: Wertsachen, Kunst, alte Schriften, historische Schlüssel und okkulte Objekte ohne garantierte Wirkung. Kauft Einzelstücke und Erinnerungsstücke an.",
          subs=["Wertsachen", "Okkulte & erzählerische Objekte", "Historische Schlüssel", "Bücher & Schriften", "Fotos & Erinnerungen", "Pflöcke & Sonderanfertigungen"],
          avail=ALL, exclude=[], extra=["item.saebel-kavallerie", "item.bajonett-antik", "item.arztkoffer-alt", "item.schrankkoffer-antik", "item.radiowecker-retro", "item.pistole-wehrmacht-alt", "item.urne-bronze", "item.kettenhemd-reenactment", "item.weihrauch-koerner", "item.sarg-schlicht"],
          buyback=5500,
-         notes="Bestehender Name; neue Ausgestaltung nur Entwurf. Unikate (unique) werden einzeln verhandelt; Preis 0 bedeutet nicht bewertet. Keine automatische Magie, keine neue Kampagnenhandlung."),
+         notes="Bestehender Name; neue Ausgestaltung nur Entwurf. Unikate (unique) werden einzeln verhandelt; erzählerische Vorlagen und Zahlungsmittel stehen nicht im Sortiment. Keine automatische Magie, keine neue Kampagnenhandlung."),
     dict(id="merchant.nachtapotheke", name="Nachtapotheke am Ring", role="Apotheke mit Nachtdienst",
-         description="Reguläre Apotheke mit Notdienstklappe. Erste Hilfe, Verbandsmaterial, rezeptfreie und rezeptpflichtige Medikamente gegen Rezept, Diagnostik und Pflegeprodukte.",
+         description="Reguläre Apotheke mit Notdienstklappe: Erste Hilfe, Verbandsmaterial, frei erhältliche und ärztlich verordnete Medikamente, Diagnostik und Pflegeprodukte.",
          subs=["Erste Hilfe", "Verbandsmaterial", "Medikamente", "Diagnostik", "Pflege & Hygiene", "Körperpflege & Kosmetik"],
          avail=LEGAL, exclude=[], extra=[], buyback=0,
-         notes="Kein Ankauf. Verschreibungspflichtiges nur mit Rezept (Regel offen). Keine Heilwerte im Katalog."),
+         notes="Kein Ankauf. Wer welche Medikamente bekommt, bleibt erzählerisch; keine Kauf- oder Zugangsregel. Keine Heilwerte im Katalog."),
     dict(id="merchant.doktor-hagen", name="Dr. Hagen", role="Entzogener Arzt mit Hinterhofpraxis",
          description="Behandelt ohne Fragen und ohne Akte. Verkauft eingeschränkte Medikamente, chirurgisches Material und Blutkonserven zweifelhafter Herkunft.",
          subs=["Chirurgie & Notfallmedizin", "Blut & Transfusion", "Medikamente"],
@@ -33,8 +33,8 @@ MERCHANTS = [
          description="Handyreparatur vorn, Überwachungs- und Gegenüberwachungstechnik hinten. Datenrettung und Geräteeinrichtung gegen Aufpreis.",
          subs=["Kommunikation", "Computer & Datenträger", "Überwachung & Gegenüberwachung", "Foto, Audio & Video", "Strom & Zubehör", "Unterhaltung & Alltag", "Messen & Prüfen"],
          avail={"common", "specialist", "restricted"}, exclude=["item.smartphone-gebraucht-gesperrt", "item.usb-stick-unbekannt", "item.festplatte-ausgebaut", "item.tonbandkassette-beschriftet"],
-         extra=["item.loetkolben-gas", "item.zugangskarte-buero", "item.hotelkarte"], buyback=2500,
-         notes="Neue Entwurfsfigur. Fundgeräte werden nur zur Auswertung angenommen, nicht verkauft. Zugangskarten erscheinen als Ankauf/Auswertung (Preis 0 = individuell)."),
+         extra=["item.loetkolben-gas"], buyback=2500,
+         notes="Neue Entwurfsfigur. Fundgeräte und Zugangskarten sind erzählerische Vorlagen und stehen nicht im Sortiment; Auswertung ist Spielhandlung."),
     dict(id="merchant.spaeti-kaya", name="Späti bei Kaya", role="Spätkauf und Kiosk",
          description="Rund um die Uhr geöffnet: Lebensmittel, Getränke, Tabak, Feuerzeuge, SIM-Karten, Tickets und Kleinkram. Kaya kennt jeden im Block.",
          subs=["Lebensmittel", "Getränke", "Genussmittel", "Feuer & Licht", "Bürokram & Kleinbedarf", "Tierbedarf", "Tickets & Belege"],
@@ -48,34 +48,37 @@ MERCHANTS = [
          extra=["item.trenchcoat-verstaerkt", "item.kontaktlinsen-farbig", "item.make-up-abdeckend", "item.rasiermesser-barbier"], buyback=2500,
          notes="Neue Entwurfsfigur. Verstärkter Trenchcoat nur als Maßanfertigung mit Wartezeit (draft)."),
     dict(id="merchant.waidwerk-kessler", name="Waidwerk Kessler", role="Büchsenmacher und Jagdausstatter",
-         description="Lizenzierter Waffen- und Jagdhandel mit Schießstand. Verkauft Schusswaffen und Munition nur gegen Erlaubnis, dazu Optik und Outdoor-Ausrüstung.",
+         description="Waffen- und Jagdausstatter mit Schießstand: Schusswaffen, Munition, Optik und Outdoor-Ausrüstung. Kessler kennt seine Kundschaft und fragt nach.",
          subs=["Pistolen", "Revolver", "Langwaffen", "Signal- & Schreckschusswaffen", "Munition", "Waffenzubehör", "Outdoor & Überleben", "Licht & Sicht"],
          avail={"common", "specialist", "restricted"}, exclude=["item.flinte-abgesaegt", "item.schalldaempfer-attrappe"],
          extra=["item.kampfmesser-feststehend", "item.gehoerschutz-elektronisch", "item.ballistische-sonnenbrille", "item.handarmbrust-pistolengriff", "item.wildkamera"],
-         buyback=4000, notes="Neue Entwurfsfigur. Erlaubnisprüfung ist eine offene Regel; illegale Abänderungen führt Kessler nicht (siehe Rost)."),
+         buyback=4000, notes="Neue Entwurfsfigur. Keine Kauf- oder Erlaubnisregel; wer was bekommt, entscheidet die SL. Abgeänderte Waffen führt Kessler nicht (siehe Rost)."),
     dict(id="merchant.arbeitsschutz-nord", name="Arbeitsschutz Nord", role="Arbeitsschutz- und Sicherheitsausstatter",
          description="Großhandel für Schutzkleidung, Helme, Atemschutz, Westen und Reinigungschemie; dazu Ausstattung für Unterschlüpfe.",
          subs=["Ballistischer Schutz", "Stich- & Schnittschutz", "Verstärkte Kleidung", "Helme & Kopfschutz", "Atem-, Augen- & Gehörschutz", "Arbeits- & Einsatzschutz", "Reinigung & Chemie", "Haushalt & Unterschlupf"],
          avail={"common", "specialist", "restricted"}, exclude=["item.kettenhemd-reenactment", "item.sarg-schlicht", "item.fluchtliste-laminiert"],
          extra=["item.blaumann", "item.warnweste"], buyback=1500,
-         notes="Neue Entwurfsfigur. Eingeschränkte Schutzausrüstung nur mit Nachweis (Regel offen). Rüstungswerte bleiben draft."),
+         notes="Neue Entwurfsfigur. Eingeschränkte Schutzausrüstung ist erzählerisch, keine Nachweisregel. Rüstungswerte bleiben draft."),
     dict(id="merchant.copyshop-behrens", name="Copyshop & Schlüsseldienst Behrens", role="Copyshop, Schlüsseldienst und Dokumentenservice",
          description="Kopien, Laminierung, Bürobedarf, Schlüsselkopien und Schlösser; unter der Theke Archivkopien, Pläne und gelegentlich Papiere, die besser niemand gesehen hätte.",
          subs=["Schreib- & Bürobedarf", "Karten & Pläne", "Akten & Unterlagen", "Finanzpapiere", "Ausweise & Legitimationen", "Gebäudeschlüssel", "Zugangskarten & Transponder", "Sicherheits- & Tresorschlüssel", "Ermittlung & Forensik"],
          avail={"common", "specialist", "restricted"}, exclude=["item.personalausweis-eigen", "item.fuehrerschein", "item.waffenbesitzkarte", "item.schluessel-wohnung-eigen", "item.inhaberschuldverschreibung", "item.reisepass-fremd"],
          extra=["item.vorhaengeschloss-schwer", "item.zahlenschloss-kabel", "item.dietrichset"], buyback=1000,
-         notes="Neue Entwurfsfigur. Eingeschränkte Papiere (Falschausweise, Aktenkopien) sind Spielanlass, keine Anleitung; Preis 0 = Vermittlung/individuell. Persönliche Ausweise werden nicht gehandelt."),
+         notes="Neue Entwurfsfigur. Eingeschränkte Papiere (Falschausweise) sind Spielanlass, keine Anleitung. Aktenkopien und persönliche Ausweise sind erzählerische Vorlagen, keine Ladenware."),
 ]
 
 
-def build(items):
+def build(items, acquisition):
+    """Nur acquisition == "tradable" kommt ins Sortiment (keine Erzählvorlagen, kein Zahlungsmittel)."""
     by_id = {i["id"]: i for i in items}
     out = []
     for m in MERCHANTS:
-        ids = [i["id"] for i in items if i["subcategory"] in m["subs"] and i["availability"] in m["avail"] and i["id"] not in m["exclude"]]
+        ids = [i["id"] for i in items if i["subcategory"] in m["subs"] and i["availability"] in m["avail"] and i["id"] not in m["exclude"] and acquisition[i["id"]] == "tradable"]
         for e in m["extra"]:
             if e not in by_id:
                 raise SystemExit(f"Händler {m['id']}: unbekannte Item-ID {e}")
+            if acquisition[e] != "tradable":
+                raise SystemExit(f"Händler {m['id']}: {e} ist nicht handelbar ({acquisition[e]})")
             if e not in ids:
                 ids.append(e)
         out.append({"id": m["id"], "name": m["name"], "role": m["role"], "description": m["description"],

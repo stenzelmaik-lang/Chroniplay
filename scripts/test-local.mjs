@@ -21,7 +21,8 @@ import {convertV4MiniflareOptions,Log,Miniflare} from 'miniflare';
 
 // Isolated local resources only. --weekend preserves synthetic acceptance
 // data across restarts; the full regression suite always uses a fresh store.
-const inventoryDemo=process.argv.includes('--inventory');
+const inventoryProjectDemo=process.argv.includes('--inventory-project');
+const inventoryDemo=process.argv.includes('--inventory')||inventoryProjectDemo;
 const stageReleaseTest=process.argv.includes('--spieltisch-release');
 const accessDemo=process.argv.includes('--access-alpha');
 const storyWork=process.argv.includes('--story-workspace');
@@ -52,7 +53,7 @@ const codexAll=process.argv.includes('--codex-all')||codexPlayers;
 const codexDemo=process.argv.includes('--codex')||codexAll;
 const interactive=mailDemo||stageDemo||stageReleaseTest||areaDemo||codexDemo||npcDemo||storyWork||commandDemo||process.argv.includes('--command-center')||process.argv.includes('--weekend')||accessDemo||inventoryDemo;
 const preserve=mailDemo||storyWork||commandDemo||stageDemo||process.argv.includes('--weekend')||accessDemo||inventoryDemo;
-const state=preserve?resolve(storyboardDemo?'.local-test/storyboard':mailDemo?'.local-test/nachrichten':storyWork?'.local-work/story-workspace':materialDemo?'.local-test/material-3':ge01Demo?'.local-test/ge-01':w10Demo?'.local-test/w10-hybrid':visionAssetsDemo?'.local-test/vision-assets':pagerDemo?'.local-test/ultio-pager':regieDemo?'.local-test/regie':vitalsDemo?'.local-test/zustandswerte':stageDemo?'.local-test/spieltisch-2':characterThree?'.local-test/charakter-3':commandDemo?'.local-test/command-center-2':inventoryDemo?'.local-test/inventory-2':accessDemo?'.local-test/closed-alpha-access':'.local-test/character-weekend'):join(tmpdir(),'cvk-phase-c-tests-'+randomUUID());
+const state=preserve?resolve(storyboardDemo?'.local-test/storyboard':mailDemo?'.local-test/nachrichten':storyWork?'.local-work/story-workspace':materialDemo?'.local-test/material-3':ge01Demo?'.local-test/ge-01':w10Demo?'.local-test/w10-hybrid':visionAssetsDemo?'.local-test/vision-assets':pagerDemo?'.local-test/ultio-pager':regieDemo?'.local-test/regie':vitalsDemo?'.local-test/zustandswerte':stageDemo?'.local-test/spieltisch-2':characterThree?'.local-test/charakter-3':commandDemo?'.local-test/command-center-2':inventoryProjectDemo?'.local-test/inventory-project':inventoryDemo?'.local-test/inventory-2':accessDemo?'.local-test/closed-alpha-access':'.local-test/character-weekend'):join(tmpdir(),'cvk-phase-c-tests-'+randomUUID());
 const purpose=storyWork?'persistent-local-authoring':'synthetic-local-weekend';
 const marker=join(state,'synthetic-weekend.json');
 const migrations=['drizzle/0000_aromatic_network.sql','drizzle/0001_purple_blockbuster.sql','drizzle/0002_thick_mister_fear.sql','drizzle/0003_careful_leech.sql','drizzle/0004_role_membership_foundation.sql','drizzle/0005_phase_c_editorial_revisions.sql','drizzle/0006_auth_platform.sql','drizzle/0007_auth_profiles_closed_alpha.sql'];

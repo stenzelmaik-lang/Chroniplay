@@ -14,7 +14,7 @@ export async function GET(req: Request) {
       gmOnly(a);
       result = await campaignExport(db, a);
     } else {
-      const [entities, grants, records, files, favors] = await Promise.all([
+      const [entities, grants, records, files, favors, commerceAccounts, commerceReceipts] = await Promise.all([
         loadEntities(db, a.campaignId),
         grantsFor(db, a),
         db
@@ -30,6 +30,8 @@ export async function GET(req: Request) {
           .bind(a.id, a.campaignId)
           .all(),
         favorsOverview(db, { actor: a, sl: false }),
+        db.prepare("SELECT * FROM commerce_accounts WHERE campaign_id=? AND owner_id=?").bind(a.campaignId,a.id).all(),
+        db.prepare("SELECT * FROM commerce_receipts WHERE campaign_id=? AND (actor_id=? OR EXISTS(SELECT 1 FROM commerce_accounts a WHERE a.campaign_id=commerce_receipts.campaign_id AND a.character_id=json_extract(commerce_receipts.body,'$.characterId') AND a.owner_id=?)) ORDER BY created_at,id").bind(a.campaignId,a.id,a.id).all(),
       ]);
       const index = new Map(entities.map((e) => [e.id, e]));
       result = {
@@ -49,6 +51,7 @@ export async function GET(req: Request) {
         }),
         files: files.results,
         favors: favors.obligations,
+        commerce: {accounts:commerceAccounts.results,receipts:commerceReceipts.results},
       };
     }
     return new Response(JSON.stringify(result, null, 2), {

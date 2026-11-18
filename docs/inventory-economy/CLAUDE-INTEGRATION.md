@@ -17,3 +17,10 @@ Die Bildsprache `urban-noir-plastic-single-v1` ist durch den Nutzer entschieden:
 Die vorhandene Rucksackreferenz passt zum Tagesrucksack `item.rucksack-tagesrucksack` (schwarzer Tagesrucksack mit Frontfach/Laptopfach). Materialdetails von Canvas, dunkelrotem Leder und Messing ergänzen die generische Beschreibung. Sie darf einmal diesem Item zugeordnet werden. Mehrere Auflösungen zählen als ein Motiv.
 
 Weitere Abnahme: Waffenreichweiten, Feuerrate, Magazinkapazität, Munitionszuordnung und sichere Anbindung an die Check-Engine ergänzen; neue Kampfentwürfe nicht automatisch auslösen. Preis null als unbewertet behandeln, nicht als Gratisangebot. Keine automatische Ressourcen-Einkommensregel oder Euro-Verrechnung von Gefallen ableiten.
+
+
+## Korrekturstand 63b06d6
+
+Katalogquelle und generierte Dateien aus eingefrorenem Git-Archiv übernommen, ohne fremden Arbeitsbaum zu ändern. Eigene bisherige Plastiktüten-/Rucksacknotiz-Fixes sind in Claudes Quelle enthalten. Der neue Sidecar-Vertrag wird zusätzlich im Produktserver validiert und in Katalogdetails angezeigt. Händler lesen `acquisition=tradable`; persönliche Dokumente und Zahlungsmittel sind selbst bei manuell manipuliertem Stock keine kaufbare Ware. `valuation=no-market` erscheint ausdrücklich ohne regulären Marktpreis. Waffenfelder sind gekennzeichnete Entwürfe und werden nicht als bestätigte Regeln kopiert.
+
+Beide Quellenvalidatoren fehlerfrei, eigene Laufzeit-Zod-Prüfung deckt alle 570 IDs exakt einmal ab; Negativtests erkennen fehlende IDs, unvollständige Feuerwaffen und Magazinwerte an Nahkampfwaffen. 527 Verwendungsarten ist eine dokumentierte redaktionelle Gruppierung, kein automatischer Beweis endgültiger Spielqualität.

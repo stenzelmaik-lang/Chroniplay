@@ -55,7 +55,7 @@
     "name": "Hochwertiger Falschausweis",
     "category": "Dokument",
     "subcategory": "Ausweise & Legitimationen",
-    "description": "Eine Ausweiskarte, die flüchtigen Kontrollen standhält und eine erfundene Identität stützt. Bei einer Datenbankabfrage fliegt sie auf. Besitz und Gebrauch sind schwere Straftaten.",
+    "description": "Eine Ausweiskarte, die flüchtigen Kontrollen standhält und eine erfundene Identität stützt. Bei einer Datenbankabfrage fliegt sie auf. In der Spielwelt eingeschränkt verfügbar; wer damit auffliegt, bekommt ernsthafte Probleme mit den Behörden.",
     "unitWeightGrams": 5,
     "stackLimit": 1,
     "slotCost": 1,
@@ -97,7 +97,7 @@
     "tags": [
       "falschausweis",
       "identität",
-      "illegal",
+      "schwarzmarkt",
       "tarnung"
     ]
   },
@@ -147,7 +147,7 @@
       "falschausweis",
       "billig",
       "türsteher",
-      "illegal"
+      "schwarzmarkt"
     ]
   },
   {
@@ -163,7 +163,7 @@
       "currency": "EUR",
       "minorUnits": 0,
       "status": "draft",
-      "basis": "Fundstück, kein legaler Handelswert"
+      "basis": "Fundstück, ohne regulären Marktwert"
     },
     "availability": "restricted",
     "assetId": "item.reisepass-fremd",
@@ -256,15 +256,15 @@
     "name": "Führerschein",
     "category": "Dokument",
     "subcategory": "Ausweise & Legitimationen",
-    "description": "Fahrerlaubnis-Karte. Ohne sie wird jede Verkehrskontrolle zum Risiko. Preis steht für den Aufwand der Fahrschule, nicht für das Kärtchen.",
+    "description": "Fahrerlaubnis-Karte der Figur. Ohne sie wird jede Verkehrskontrolle zum Risiko. Als persönliches Dokument ist sie keine Ladenware; der Wert ist nur die Gebühr für Ausstellung oder Ersatz, nicht die Fahrausbildung.",
     "unitWeightGrams": 5,
     "stackLimit": 1,
     "slotCost": 1,
     "price": {
       "currency": "EUR",
-      "minorUnits": 150000,
+      "minorUnits": 4000,
       "status": "draft",
-      "basis": "Fahrschulkosten pauschal"
+      "basis": "Gebühr Ausstellung/Ersatz, redaktionelle Annahme"
     },
     "availability": "common",
     "assetId": "item.fuehrerschein",
@@ -307,7 +307,7 @@
     "name": "Waffenbesitzkarte",
     "category": "Dokument",
     "subcategory": "Ausweise & Legitimationen",
-    "description": "Grünes Behördendokument, das den legalen Besitz bestimmter Waffen erlaubt. Einträge müssen zur Waffe passen.",
+    "description": "Grünes Behördendokument, das in der Spielwelt den offiziellen Besitz bestimmter Waffen belegt. Einträge müssen zur Waffe passen.",
     "unitWeightGrams": 30,
     "stackLimit": 1,
     "slotCost": 1,
@@ -701,7 +701,7 @@
     "name": "Kopierte Ermittlungsakte",
     "category": "Dokument",
     "subcategory": "Akten & Unterlagen",
-    "description": "Fotokopien einer Ermittlungsakte mit Vernehmungsprotokollen und Tatortfotos. Ihr Besitz ist strafbar; ihr Inhalt kann eine Spur völlig verändern.",
+    "description": "Fotokopien einer Ermittlungsakte mit Vernehmungsprotokollen und Tatortfotos. Wer sie besitzt, sollte sie besser nicht vorzeigen; ihr Inhalt kann eine Spur völlig verändern.",
     "unitWeightGrams": 600,
     "stackLimit": 1,
     "slotCost": 1,
@@ -709,7 +709,7 @@
       "currency": "EUR",
       "minorUnits": 0,
       "status": "draft",
-      "basis": "Kein legaler Handelswert"
+      "basis": "Ohne regulären Marktwert"
     },
     "availability": "restricted",
     "assetId": "item.polizeiakte-kopie",
@@ -749,7 +749,7 @@
     "name": "Krankenakte",
     "category": "Dokument",
     "subcategory": "Akten & Unterlagen",
-    "description": "Patientenakte mit Diagnosen, Blutwerten und Behandlungsverläufen. Unterliegt der Schweigepflicht; unerklärliche Werte darin könnten auf etwas Ungewöhnliches deuten.",
+    "description": "Patientenakte mit Diagnosen, Blutwerten und Behandlungsverläufen. Streng vertraulich; unerklärliche Werte darin könnten auf etwas Ungewöhnliches deuten.",
     "unitWeightGrams": 400,
     "stackLimit": 1,
     "slotCost": 1,
@@ -757,7 +757,7 @@
       "currency": "EUR",
       "minorUnits": 0,
       "status": "draft",
-      "basis": "Kein legaler Handelswert"
+      "basis": "Ohne regulären Marktwert"
     },
     "availability": "restricted",
     "assetId": "item.krankenakte",
@@ -1088,7 +1088,7 @@
     "name": "Alte Inhaberschuldverschreibung",
     "category": "Dokument",
     "subcategory": "Finanzpapiere",
-    "description": "Ein verziertes Wertpapier einer längst fusionierten Bank aus den Zwanzigern. Rechtlich vielleicht noch einlösbar, historisch auf jeden Fall wertvoll.",
+    "description": "Ein verziertes Wertpapier einer längst fusionierten Bank aus den Zwanzigern. Ob sie noch etwas einbringt, ist offen; historisch auf jeden Fall wertvoll.",
     "unitWeightGrams": 20,
     "stackLimit": 1,
     "slotCost": 1,
@@ -1096,7 +1096,7 @@
       "currency": "EUR",
       "minorUnits": 150000,
       "status": "draft",
-      "basis": "Schätzung Sammler/Rechtslage offen"
+      "basis": "Sammlerschätzung, Einlösbarkeit offen"
     },
     "availability": "unique",
     "assetId": "item.inhaberschuldverschreibung",
@@ -1139,7 +1139,7 @@
     "name": "Handschriftlicher Schuldschein",
     "category": "Dokument",
     "subcategory": "Finanzpapiere",
-    "description": "Ein Zettel, auf dem jemand eine größere Summe schuldet, unterschrieben und datiert. Rechtlich schwach, sozial ein Druckmittel.",
+    "description": "Ein Zettel, auf dem jemand eine größere Summe schuldet, unterschrieben und datiert. Als Beweis zweifelhaft, sozial ein Druckmittel.",
     "unitWeightGrams": 5,
     "stackLimit": 1,
     "slotCost": 1,

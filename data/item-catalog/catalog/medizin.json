@@ -550,7 +550,7 @@
     "name": "Schmerztabletten",
     "category": "Medizin",
     "subcategory": "Medikamente",
-    "description": "Packung rezeptfreier Schmerz- und Entzündungshemmer. Lindert Kopf- und Gliederschmerzen; die Wirkung bleibt erzählerisch, ohne Regelbonus.",
+    "description": "Packung frei erhältlicher Schmerz- und Entzündungshemmer. Lindert Kopf- und Gliederschmerzen; die Wirkung bleibt erzählerisch, ohne Regelbonus.",
     "unitWeightGrams": 20,
     "stackLimit": 10,
     "slotCost": 1,
@@ -558,7 +558,7 @@
       "currency": "EUR",
       "minorUnits": 550,
       "status": "draft",
-      "basis": "Apotheke, rezeptfrei"
+      "basis": "Apotheke, frei erhältlich"
     },
     "availability": "common",
     "assetId": "item.schmerztabletten-ibu",
@@ -596,7 +596,7 @@
     "name": "Starkes Schmerzmittel (BtM)",
     "category": "Medizin",
     "subcategory": "Medikamente",
-    "description": "Betäubungsmittelpflichtiges Opioid aus einer Klinikapotheke. Starke Wirkung, starkes Abhängigkeitsrisiko und streng dokumentiert. Fehlende Bestände lösen Ermittlungen aus.",
+    "description": "Starkes Opioid aus einer Klinikapotheke, in der Spielwelt nur schwer zu bekommen. Starke Wirkung, starkes Abhängigkeitsrisiko und streng dokumentiert. Fehlende Bestände lösen Ermittlungen aus.",
     "unitWeightGrams": 25,
     "stackLimit": 10,
     "slotCost": 1,
@@ -634,7 +634,7 @@
       "opioid",
       "btm",
       "schmerzmittel",
-      "illegal"
+      "schwarzmarkt"
     ]
   },
   {
@@ -642,7 +642,7 @@
     "name": "Beruhigungsmittel",
     "category": "Medizin",
     "subcategory": "Medikamente",
-    "description": "Verschreibungspflichtiges Benzodiazepin. Dämpft Angst und Schlaflosigkeit, beeinträchtigt Reaktion und Urteil. Missbrauchspotenzial; keine Anleitung zur Fremdanwendung.",
+    "description": "Ärztlich verordnetes Benzodiazepin. Dämpft Angst und Schlaflosigkeit, beeinträchtigt Reaktion und Urteil. Missbrauchspotenzial; keine Anleitung zur Fremdanwendung.",
     "unitWeightGrams": 20,
     "stackLimit": 10,
     "slotCost": 1,
@@ -650,7 +650,7 @@
       "currency": "EUR",
       "minorUnits": 2500,
       "status": "draft",
-      "basis": "Rezept oder Schwarzmarkt"
+      "basis": "Praxis oder Schwarzmarkt"
     },
     "availability": "restricted",
     "assetId": "item.beruhigungsmittel",
@@ -688,7 +688,7 @@
     "name": "Breitband-Antibiotikum",
     "category": "Medizin",
     "subcategory": "Medikamente",
-    "description": "Verschreibungspflichtige Tablettenkur gegen bakterielle Infektionen. Wirkt erst über Tage, nicht in einer Szene.",
+    "description": "Ärztlich verordnete Tablettenkur gegen bakterielle Infektionen. Wirkt erst über Tage, nicht in einer Szene.",
     "unitWeightGrams": 30,
     "stackLimit": 5,
     "slotCost": 1,
@@ -696,7 +696,7 @@
       "currency": "EUR",
       "minorUnits": 1800,
       "status": "draft",
-      "basis": "Apotheke mit Rezept"
+      "basis": "Apotheke, ärztlich verordnet"
     },
     "availability": "specialist",
     "assetId": "item.antibiotikum",
@@ -742,7 +742,7 @@
       "currency": "EUR",
       "minorUnits": 650,
       "status": "draft",
-      "basis": "Apotheke, rezeptfrei"
+      "basis": "Apotheke, frei erhältlich"
     },
     "availability": "common",
     "assetId": "item.antihistaminikum",
@@ -788,7 +788,7 @@
       "currency": "EUR",
       "minorUnits": 9000,
       "status": "draft",
-      "basis": "Apotheke mit Rezept"
+      "basis": "Apotheke, ärztlich verordnet"
     },
     "availability": "specialist",
     "assetId": "item.adrenalin-autoinjektor",
@@ -931,7 +931,7 @@
       "currency": "EUR",
       "minorUnits": 900,
       "status": "draft",
-      "basis": "Apotheke, rezeptfrei"
+      "basis": "Apotheke, frei erhältlich"
     },
     "availability": "common",
     "assetId": "item.eisenpraeparat",
@@ -1270,7 +1270,7 @@
     "name": "Tierblut aus der Schlachterei",
     "category": "Medizin",
     "subcategory": "Blut & Transfusion",
-    "description": "Ein Liter Schweineblut im Gefrierbeutel, offiziell für Blutwurst bestimmt. Billig, legal, unappetitlich. Ob es für gewisse Bedürfnisse taugt, entscheidet die SL.",
+    "description": "Ein Liter Schweineblut im Gefrierbeutel, offiziell für Blutwurst bestimmt. Billig, offen erhältlich, unappetitlich. Ob es für gewisse Bedürfnisse taugt, entscheidet die SL.",
     "unitWeightGrams": 1000,
     "stackLimit": 6,
     "slotCost": 1,
@@ -1785,7 +1785,7 @@
     "name": "Lokalanästhetikum-Ampullen",
     "category": "Medizin",
     "subcategory": "Chirurgie & Notfallmedizin",
-    "description": "Ampullen zur örtlichen Betäubung, verschreibungspflichtig. Erleichtert Eingriffe wie Nähen; ohne Kenntnis gefährlich.",
+    "description": "Ampullen zur örtlichen Betäubung aus dem Praxisbedarf. Erleichtert Eingriffe wie Nähen; ohne Kenntnis gefährlich.",
     "unitWeightGrams": 40,
     "stackLimit": 10,
     "slotCost": 1,
@@ -1793,7 +1793,7 @@
       "currency": "EUR",
       "minorUnits": 1800,
       "status": "draft",
-      "basis": "Praxisbedarf, rezeptpflichtig"
+      "basis": "Praxisbedarf, eingeschränkt erhältlich"
     },
     "availability": "restricted",
     "assetId": "item.lokalanaesthetikum",

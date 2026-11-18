@@ -89,7 +89,7 @@ ITEMS = [
      "Eine kleine Blechdose Menthol-Schnupftabak. Altmodisch und rauchfrei – ideal für Orte, an denen Rauchen auffällt.",
      "Tabakfachhandel", "schnupftabak,dose,menthol,altmodisch", "Kleine runde Blechdose geöffnet mit feinem braunem Pulver"),
     ("cannabis-beutel", "Tütchen Cannabis", "Genussmittel", 5, 10, 1, 1000, "c", "P",
-     "Ein paar Gramm Gras in einem Druckverschlussbeutel. In bestimmten Mengen legal, auf der Straße eine Währung für kleine Gefälligkeiten.",
+     "Ein paar Gramm Gras in einem Druckverschlussbeutel. Je nach Viertel geduldet oder Anlass für Ärger, auf der Straße eine Währung für kleine Gefälligkeiten.",
      "Straßenpreis pro Gramm", "cannabis,gras,beutel,szene", "Kleiner Druckverschlussbeutel mit grünem getrocknetem Pflanzenmaterial",
      {"a": [_USE, chk("tauschen", "Als Tauschmittel anbieten", "Manipulation", "Szenekenntnis", "Rechtliche Folgen beachten.")]}),
     ("sturmfeuerzeug", "Sturmfeuerzeug", "Feuer & Licht", 60, 1, 1, 3500, "c", "P",

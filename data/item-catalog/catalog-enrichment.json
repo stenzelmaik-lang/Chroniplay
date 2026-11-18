@@ -1,0 +1,5012 @@
+[
+  {
+    "itemId": "item.klappmesser-einhand",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "folding-knife",
+    "distinctUseNote": "Klappmesser; der Öffnungsmechanismus ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Geschlossen hosentaschentauglich. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.springmesser-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "folding-knife",
+    "distinctUseNote": "Klappmesser; der Öffnungsmechanismus ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Klein und geschlossen taschentauglich. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.kampfmesser-feststehend",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fixed-blade-knife",
+    "distinctUseNote": "Feststehendes Messer mit Scheide; Alter und Herkunft sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "17-cm-Klinge mit Scheide; unter Jacke verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.kuechenmesser-chef",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kuechenmesser-chef",
+    "distinctUseNote": "Kochmesser: eigenständige Objektart (Klingen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Ohne Scheide nur in Innentasche sinnvoll. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.machete-buschmesser",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "machete-buschmesser",
+    "distinctUseNote": "Machete: eigenständige Objektart (Klingen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "M",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Lange Klinge; nur unter Mantel verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.rasiermesser-barbier",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rasiermesser-barbier",
+    "distinctUseNote": "Barbier-Rasiermesser: eigenständige Objektart (Klingen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Geklappt sehr klein. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.teppichmesser-cutter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "teppichmesser-cutter",
+    "distinctUseNote": "Cuttermesser: eigenständige Objektart (Klingen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Werkzeuggröße, unauffällig. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.bajonett-antik",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fixed-blade-knife",
+    "distinctUseNote": "Feststehendes Messer mit Scheide; Alter und Herkunft sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Mit Blechscheide unter Jacke tragbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.katana-deko",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sword",
+    "distinctUseNote": "Langes Schwert; Bauform und Qualität sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Über einen Meter lang, nicht am Körper verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.saebel-kavallerie",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sword",
+    "distinctUseNote": "Langes Schwert; Bauform und Qualität sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Langes Schwert, nicht verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.teleskopschlagstock",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "teleskopschlagstock",
+    "distinctUseNote": "Teleskopschlagstock: eigenständige Objektart (Schlagwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Eingefahren etwa 20 cm; ausgefahren offen sichtbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.baseballschlaeger-alu",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "baseball-bat",
+    "distinctUseNote": "Material- und Zustandsvariante desselben Schlägers.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Nicht am Körper verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.baseballschlaeger-holz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "baseball-bat",
+    "distinctUseNote": "Material- und Zustandsvariante desselben Schlägers.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Nicht am Körper verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.totschlaeger-leder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "totschlaeger-leder",
+    "distinctUseNote": "Leder-Totschläger: eigenständige Objektart (Schlagwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Kurz und flach, taschentauglich. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.spazierstock-knauf",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spazierstock-knauf",
+    "distinctUseNote": "Spazierstock mit Silberknauf: eigenständige Objektart (Schlagwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Offen getragen, aber gesellschaftlich unauffällig; N meint nur 'nicht verbergbar'. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.stockdegen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stockdegen",
+    "distinctUseNote": "Stockdegen: eigenständige Objektart (Schlagwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Offen als Stock getragen, Klinge verborgen; Verdeckung der Klinge ist erzählerisch. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.schlagring-messing",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schlagring-messing",
+    "distinctUseNote": "Messing-Schlagring: eigenständige Objektart (Faustwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Taschengröße. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.handschuhe-quarzsand",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handschuhe-quarzsand",
+    "distinctUseNote": "Quarzsandhandschuhe: eigenständige Objektart (Faustwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Als Handschuhpaar in jeder Tasche; Tragen als Handschuh ist offene Produktfrage (Körperplatzregel). Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pfefferspray",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pfefferspray",
+    "distinctUseNote": "Pfefferspray: eigenständige Objektart (Abwehrmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "T",
+      "rangeMeters": 3,
+      "ratePerTurn": 1,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Sprühstoß auf wenige Meter; Wirkung erzählerisch, kein Schadensprofil.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.elektroschocker-taschen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "elektroschocker-taschen",
+    "distinctUseNote": "Taschen-Elektroschocker: eigenständige Objektart (Abwehrmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Nur Kontakt; keine Reichweite. Wirkung erzählerisch, kein Schadensprofil.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.schrillalarm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schrillalarm",
+    "distinctUseNote": "Taschenalarm: eigenständige Objektart (Abwehrmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.abwehrspray-gel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "abwehrspray-gel",
+    "distinctUseNote": "Abwehrgel-Spray mit UV-Marker: eigenständige Objektart (Abwehrmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "T",
+      "rangeMeters": 4,
+      "ratePerTurn": 1,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Gelstrahl, weniger windanfällig; Wirkung erzählerisch, kein Schadensprofil.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.brecheisen-kurz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "brecheisen-kurz",
+    "distinctUseNote": "Kurzes Brecheisen: eigenständige Objektart (Improvisierte Waffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "M",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "45 cm, unter Mantel tragbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.radmutternschluessel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "radmutternschluessel",
+    "distinctUseNote": "Radkreuz: eigenständige Objektart (Improvisierte Waffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Sperrige Kreuzform. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.billardqueue",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "billardqueue",
+    "distinctUseNote": "Billardqueue: eigenständige Objektart (Improvisierte Waffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Lang, nur zerlegt im Koffer verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flaschenhals",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "flaschenhals",
+    "distinctUseNote": "Abgeschlagene Flasche: eigenständige Objektart (Improvisierte Waffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Improvisiert, zerbricht nach Einsatz. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.kettenschloss-fahrrad",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kettenschloss-fahrrad",
+    "distinctUseNote": "Fahrrad-Kettenschloss: eigenständige Objektart (Improvisierte Waffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "M",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Aufgerollt unter Mantel möglich, sonst über der Schulter offen. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.eispickel-bar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "eispickel-bar",
+    "distinctUseNote": "Bar-Eispickel: eigenständige Objektart (Improvisierte Waffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Schmal und kurz. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.holzpflock-esche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "holzpflock-esche",
+    "distinctUseNote": "Eschenpflock, gedrechselt: eigenständige Objektart (Pflöcke & Sonderanfertigungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Innentaschentauglich. Keine Pfählungswirkung festgelegt. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.zeltheringe-holz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zeltheringe-holz",
+    "distinctUseNote": "Bündel Holzheringe: eigenständige Objektart (Pflöcke & Sonderanfertigungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.silberdolch-zeremoniell",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "silberdolch-zeremoniell",
+    "distinctUseNote": "Silberbeschlagener Zeremoniendolch: eigenständige Objektart (Pflöcke & Sonderanfertigungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Dolchgröße. Keine Silberwirkung festgelegt. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.handarmbrust-pistolengriff",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handarmbrust-pistolengriff",
+    "distinctUseNote": "Pistolenarmbrust: eigenständige Objektart (Pflöcke & Sonderanfertigungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "M",
+      "rangeMeters": 15,
+      "ratePerTurn": 1,
+      "capacity": 1,
+      "ammoGroup": "crossbow",
+      "note": "Annahme: ein Bolzen, Spannen kostet Zeit; Fertigkeitszuordnung offen.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.feuerwehraxt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feuerwehraxt",
+    "distinctUseNote": "Feuerwehraxt: eigenständige Objektart (Klingen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Groß und schwer, offen getragen. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.kubotan",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kubotan",
+    "distinctUseNote": "Kubotan-Schlüsselanhänger: eigenständige Objektart (Faustwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "T",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Schlüsselanhängergröße. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-kompakt-9mm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "service-pistol",
+    "distinctUseNote": "Dienstpistole mittlerer Größe; Epoche ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 25,
+      "ratePerTurn": 3,
+      "capacity": 15,
+      "ammoGroup": "handgun",
+      "note": "Annahme: kompakte Halbautomatik, ca. 15 Schuss, wirksam auf Raumdistanz bis ca. 25 m.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-gross-45",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pistole-gross-45",
+    "distinctUseNote": "Großkalibrige Stahlpistole: eigenständige Objektart (Pistolen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 25,
+      "ratePerTurn": 2,
+      "capacity": 8,
+      "ammoGroup": "handgun",
+      "note": "Annahme: einreihiges Magazin mit 8 Schuss, starker Rückstoß senkt die Schussfolge.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-taschen-380",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pistole-taschen-380",
+    "distinctUseNote": "Taschenpistole: eigenständige Objektart (Pistolen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "T",
+      "rangeMeters": 10,
+      "ratePerTurn": 2,
+      "capacity": 6,
+      "ammoGroup": "handgun",
+      "note": "Annahme: kurze Visierlinie, nur Nahdistanz sinnvoll, 6 Schuss.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-wehrmacht-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "service-pistol",
+    "distinctUseNote": "Dienstpistole mittlerer Größe; Epoche ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 25,
+      "ratePerTurn": 2,
+      "capacity": 8,
+      "ammoGroup": "handgun",
+      "note": "Annahme: historische Bauart mit 8 Schuss; Zuverlässigkeit erzählerisch.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.revolver-kurzlauf",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "revolver-kurzlauf",
+    "distinctUseNote": "Kurzlaufrevolver: eigenständige Objektart (Revolver), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 15,
+      "ratePerTurn": 2,
+      "capacity": 5,
+      "ammoGroup": "revolver",
+      "note": "Annahme: Fünfschüsser mit kurzem Lauf, Nahdistanz.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.revolver-magnum",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "revolver-magnum",
+    "distinctUseNote": "Schwerer Magnum-Revolver: eigenständige Objektart (Revolver), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 30,
+      "ratePerTurn": 1,
+      "capacity": 6,
+      "ammoGroup": "revolver",
+      "note": "Annahme: langer Lauf, sechs Schuss, Rückstoß begrenzt die Schussfolge.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.jagdgewehr-repetier",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "jagdgewehr-repetier",
+    "distinctUseNote": "Repetier-Jagdgewehr mit Zielfernrohr: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 200,
+      "ratePerTurn": 1,
+      "capacity": 4,
+      "ammoGroup": "rifle",
+      "note": "Annahme: Kammerverschluss mit kleinem Magazin; Optik für große Distanz.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flinte-pump",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "flinte-pump",
+    "distinctUseNote": "Vorderschaftrepetierflinte: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 30,
+      "ratePerTurn": 1,
+      "capacity": 5,
+      "ammoGroup": "shotgun",
+      "note": "Annahme: Röhrenmagazin mit 5 Patronen, wirksam auf kurze bis mittlere Distanz.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flinte-abgesaegt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "flinte-abgesaegt",
+    "distinctUseNote": "Abgesägte Doppelflinte: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 10,
+      "ratePerTurn": 2,
+      "capacity": 2,
+      "ammoGroup": "shotgun",
+      "note": "Annahme: zwei Läufe, gekürzt, sehr kurze wirksame Distanz.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.karabiner-halbautomat",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "karabiner-halbautomat",
+    "distinctUseNote": "Halbautomatischer Sportkarabiner: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 150,
+      "ratePerTurn": 3,
+      "capacity": 10,
+      "ammoGroup": "rifle",
+      "note": "Annahme: Sportmagazin mit 10 Schuss; Halbautomatik-Regel bleibt offen.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.kleinkaliber-gewehr",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kleinkaliber-gewehr",
+    "distinctUseNote": "Kleinkalibergewehr: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 50,
+      "ratePerTurn": 1,
+      "capacity": 1,
+      "ammoGroup": "rifle",
+      "note": "Annahme: Einzellader; ammoGroup rifle ist eine Grobzuordnung, Kaliber legt die SL fest.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.schreckschusspistole",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schreckschusspistole",
+    "distinctUseNote": "Schreckschusspistole: eigenständige Objektart (Signal- & Schreckschusswaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": 2,
+      "capacity": 7,
+      "ammoGroup": "blank",
+      "note": "Kein Geschoss, daher keine Reichweite; Knall- und Schreckwirkung erzählerisch.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.signalpistole-leuchtkugel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "signalpistole-leuchtkugel",
+    "distinctUseNote": "Signalpistole: eigenständige Objektart (Signal- & Schreckschusswaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "M",
+      "rangeMeters": 50,
+      "ratePerTurn": 1,
+      "capacity": 1,
+      "ammoGroup": "signal",
+      "note": "Annahme: gefährliche Nahdistanz und Brandgefahr; kein Schadensprofil.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.munition-pistole-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-handgun",
+    "distinctUseNote": "Munition der Waffengruppe 'handgun'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-revolver-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-revolver",
+    "distinctUseNote": "Munition der Waffengruppe 'revolver'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-buechse-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-rifle",
+    "distinctUseNote": "Munition der Waffengruppe 'rifle'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-schrot-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-shotgun",
+    "distinctUseNote": "Munition der Waffengruppe 'shotgun'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-knall-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-blank",
+    "distinctUseNote": "Munition der Waffengruppe 'blank'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-leuchtkugeln",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-signal",
+    "distinctUseNote": "Munition der Waffengruppe 'signal'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-armbrustbolzen-holz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-crossbow",
+    "distinctUseNote": "Munition der Waffengruppe 'crossbow'; Kaliberzuordnung legt die SL fest.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.holster-iwb",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "holster-iwb",
+    "distinctUseNote": "Innenbund-Holster: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.holster-schulter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "holster-schulter",
+    "distinctUseNote": "Schulterholster aus Leder: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ersatzmagazin",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ersatzmagazin",
+    "distinctUseNote": "Ersatzmagazin: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schnelllader-revolver",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schnelllader-revolver",
+    "distinctUseNote": "Revolver-Schnelllader: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waffenreinigungsset",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "waffenreinigungsset",
+    "distinctUseNote": "Waffenreinigungsset: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schalldaempfer-attrappe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schalldaempfer-attrappe",
+    "distinctUseNote": "Schalldämpfer-Attrappe: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waffenkoffer-abschliessbar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "waffenkoffer-abschliessbar",
+    "distinctUseNote": "Abschließbarer Waffenkoffer: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schutzweste-verdeckt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "soft-ballistic-vest",
+    "distinctUseNote": "Weiche Schutzweste; neu oder ausgemustert ist nur ein Zustandsunterschied.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schutzweste-ueberzieh",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schutzweste-ueberzieh",
+    "distinctUseNote": "Überziehweste mit Plattentaschen: eigenständige Objektart (Ballistischer Schutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.keramikplatte",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "keramikplatte",
+    "distinctUseNote": "Keramik-Schutzplatte: eigenständige Objektart (Ballistischer Schutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schutzweste-gebraucht-abgelaufen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "soft-ballistic-vest",
+    "distinctUseNote": "Weiche Schutzweste; neu oder ausgemustert ist nur ein Zustandsunterschied.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stichschutzweste",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stichschutzweste",
+    "distinctUseNote": "Stichschutzweste: eigenständige Objektart (Stich- & Schnittschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schnittschutz-shirt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schnittschutz-shirt",
+    "distinctUseNote": "Schnittschutz-Langarmshirt: eigenständige Objektart (Stich- & Schnittschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schnittschutz-handschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schnittschutz-handschuhe",
+    "distinctUseNote": "Schnittschutzhandschuhe: eigenständige Objektart (Stich- & Schnittschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.halsschutz-schnitt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "halsschutz-schnitt",
+    "distinctUseNote": "Schnittschutz-Halskrause: eigenständige Objektart (Stich- & Schnittschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.motorradjacke-leder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "motorradjacke-leder",
+    "distinctUseNote": "Motorrad-Lederjacke mit Protektoren: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.motorradhose-textil",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "motorradhose-textil",
+    "distinctUseNote": "Textil-Motorradhose: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.trenchcoat-verstaerkt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "trenchcoat-verstaerkt",
+    "distinctUseNote": "Verstärkter Trenchcoat: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.arbeitsjacke-canvas",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "arbeitsjacke-canvas",
+    "distinctUseNote": "Gefütterte Canvas-Arbeitsjacke: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.protektorenhemd-sport",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "protektorenhemd-sport",
+    "distinctUseNote": "Protektorenhemd: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.motorradhelm-integral",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "motorradhelm-integral",
+    "distinctUseNote": "Integralhelm: eigenständige Objektart (Helme & Kopfschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fahrradhelm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fahrradhelm",
+    "distinctUseNote": "Fahrradhelm: eigenständige Objektart (Helme & Kopfschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bauhelm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bauhelm",
+    "distinctUseNote": "Bauhelm: eigenständige Objektart (Helme & Kopfschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einsatzhelm-ballistisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "einsatzhelm-ballistisch",
+    "distinctUseNote": "Ballistischer Einsatzhelm: eigenständige Objektart (Helme & Kopfschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.staubmaske-ffp3",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "staubmaske-ffp3",
+    "distinctUseNote": "FFP3-Atemschutzmaske: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.halbmaske-filter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "halbmaske-filter",
+    "distinctUseNote": "Halbmaske mit Kombifiltern: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.vollmaske-gas",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "vollmaske-gas",
+    "distinctUseNote": "Gasmaske mit Filter: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schutzbrille-klar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schutzbrille-klar",
+    "distinctUseNote": "Klare Schutzbrille: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ballistische-sonnenbrille",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ballistische-sonnenbrille",
+    "distinctUseNote": "Ballistische Sonnenbrille: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gehoerschutz-elektronisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gehoerschutz-elektronisch",
+    "distinctUseNote": "Elektronischer Gehörschutz: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ohrstoepsel-schaum",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ohrstoepsel-schaum",
+    "distinctUseNote": "Schaumstoff-Ohrstöpsel: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feuerwehrhandschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feuerwehrhandschuhe",
+    "distinctUseNote": "Hitzeschutzhandschuhe: eigenständige Objektart (Arbeits- & Einsatzschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sicherheitsschuhe-s3",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sicherheitsschuhe-s3",
+    "distinctUseNote": "Sicherheitsschuhe S3: eigenständige Objektart (Arbeits- & Einsatzschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.knieschoner-arbeit",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "knieschoner-arbeit",
+    "distinctUseNote": "Knieschoner: eigenständige Objektart (Arbeits- & Einsatzschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.warnweste",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "warnweste",
+    "distinctUseNote": "Warnweste: eigenständige Objektart (Arbeits- & Einsatzschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einweg-schutzanzug",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "einweg-schutzanzug",
+    "distinctUseNote": "Einweg-Schutzoverall: eigenständige Objektart (Arbeits- & Einsatzschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kettenhemd-reenactment",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kettenhemd-reenactment",
+    "distinctUseNote": "Kettenhemd aus dem Reenactment: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stichschutz-unterarm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stichschutz-unterarm",
+    "distinctUseNote": "Unterarm-Schnittschutzstulpen: eigenständige Objektart (Stich- & Schnittschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.regenanzug-pvc",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "regenanzug-pvc",
+    "distinctUseNote": "Schwerer PVC-Regenanzug: eigenständige Objektart (Arbeits- & Einsatzschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.taktische-handschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "taktische-handschuhe",
+    "distinctUseNote": "Taktische Handschuhe mit Knöchelschutz: eigenständige Objektart (Verstärkte Kleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.visier-gesichtsschutz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "visier-gesichtsschutz",
+    "distinctUseNote": "Klappbares Gesichtsschutzvisier: eigenständige Objektart (Atem-, Augen- & Gehörschutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schraubendreher-satz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schraubendreher-satz",
+    "distinctUseNote": "Schraubendreher-Satz: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bitset-kompakt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bitset-kompakt",
+    "distinctUseNote": "Kompakter Bit-Satz mit Ratsche: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hammer-schlosser",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hammer-schlosser",
+    "distinctUseNote": "Schlosserhammer: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.vorschlaghammer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "vorschlaghammer",
+    "distinctUseNote": "Vorschlaghammer: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kombizange",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kombizange",
+    "distinctUseNote": "Kombizange: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.multitool",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "multitool",
+    "distinctUseNote": "Multitool: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rollgabelschluessel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rollgabelschluessel",
+    "distinctUseNote": "Rollgabelschlüssel: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bolzenschneider",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bolzenschneider",
+    "distinctUseNote": "Bolzenschneider: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.handsaege-japan",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handsaege-japan",
+    "distinctUseNote": "Japanische Zugsäge: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spachtel-maler",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spachtel-maler",
+    "distinctUseNote": "Malerspachtel-Satz: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kabelbinder-sortiment",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kabelbinder-sortiment",
+    "distinctUseNote": "Kabelbinder-Sortiment: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gaffa-tape",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gaffa-tape",
+    "distinctUseNote": "Gewebeband: eigenständige Objektart (Handwerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.akkuschrauber",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "akkuschrauber",
+    "distinctUseNote": "Akkuschrauber: eigenständige Objektart (Elektrowerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.winkelschleifer-akku",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "winkelschleifer-akku",
+    "distinctUseNote": "Akku-Winkelschleifer: eigenständige Objektart (Elektrowerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.loetkolben-gas",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "loetkolben-gas",
+    "distinctUseNote": "Gas-Lötkolben: eigenständige Objektart (Elektrowerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.heissluftfoen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "heissluftfoen",
+    "distinctUseNote": "Heißluftföhn: eigenständige Objektart (Elektrowerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.taschenlampe-taktisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "taschenlampe-taktisch",
+    "distinctUseNote": "Taktische Taschenlampe: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stirnlampe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stirnlampe",
+    "distinctUseNote": "Stirnlampe: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.uv-lampe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "uv-lampe",
+    "distinctUseNote": "UV-Taschenlampe: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.arbeitsleuchte-akku",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "arbeitsleuchte-akku",
+    "distinctUseNote": "Akku-Arbeitsleuchte: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.knicklichter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "knicklichter",
+    "distinctUseNote": "Knicklichter, Zehnerpack: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feldstecher",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feldstecher",
+    "distinctUseNote": "Fernglas 10x42: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.nachtsichtmonokular",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "nachtsichtmonokular",
+    "distinctUseNote": "Digitales Nachtsichtmonokular: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lupe-juwelier",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lupe-juwelier",
+    "distinctUseNote": "Juwelierlupe: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spurensicherungskoffer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spurensicherungskoffer",
+    "distinctUseNote": "Spurensicherungskoffer: eigenständige Objektart (Ermittlung & Forensik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.beweisbeutel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "beweisbeutel",
+    "distinctUseNote": "Beweismittelbeutel, Fünfzigerpack: eigenständige Objektart (Ermittlung & Forensik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.luminol-spray",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "luminol-spray",
+    "distinctUseNote": "Blutnachweis-Sprühset: eigenständige Objektart (Ermittlung & Forensik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.massband-laser",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "massband-laser",
+    "distinctUseNote": "Laser-Entfernungsmesser: eigenständige Objektart (Ermittlung & Forensik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fotomassstab-set",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fotomassstab-set",
+    "distinctUseNote": "Forensischer Fotomaßstab: eigenständige Objektart (Ermittlung & Forensik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einweghandschuhe-nitril",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "einweghandschuhe-nitril",
+    "distinctUseNote": "Nitrilhandschuhe, Hunderterbox: eigenständige Objektart (Ermittlung & Forensik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.dietrichset",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "dietrichset",
+    "distinctUseNote": "Schließwerkzeug-Etui: eigenständige Objektart (Zugang & Sicherheit), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tueroeffnungsset-auto",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tueroeffnungsset-auto",
+    "distinctUseNote": "Fahrzeugöffnungs-Keilset: eigenständige Objektart (Zugang & Sicherheit), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tresorstethoskop",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tresorstethoskop",
+    "distinctUseNote": "Elektronisches Stethoskop: eigenständige Objektart (Zugang & Sicherheit), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tuerkeil-alarm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tuerkeil-alarm",
+    "distinctUseNote": "Türstopper mit Alarm: eigenständige Objektart (Zugang & Sicherheit), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.vorhaengeschloss-schwer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "vorhaengeschloss-schwer",
+    "distinctUseNote": "Schweres Vorhängeschloss: eigenständige Objektart (Zugang & Sicherheit), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zahlenschloss-kabel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zahlenschloss-kabel",
+    "distinctUseNote": "Kabelschloss mit Zahlencode: eigenständige Objektart (Zugang & Sicherheit), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feuerstahl",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feuerstahl",
+    "distinctUseNote": "Feuerstahl: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.klappspaten",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "klappspaten",
+    "distinctUseNote": "Klappspaten: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.paracord-30m",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "paracord-30m",
+    "distinctUseNote": "Paracord, 30 Meter: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kletterseil-statik",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kletterseil-statik",
+    "distinctUseNote": "Statikseil 40 Meter: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rettungsdecke",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rettungsdecke",
+    "distinctUseNote": "Rettungsdecke: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wasserfilter-tragbar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wasserfilter-tragbar",
+    "distinctUseNote": "Tragbarer Wasserfilter: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kompass-peil",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kompass-peil",
+    "distinctUseNote": "Peilkompass: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tarp-plane",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tarp-plane",
+    "distinctUseNote": "Tarnplane 3x3 m: eigenständige Objektart (Outdoor & Überleben), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.starthilfekabel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "starthilfekabel",
+    "distinctUseNote": "Starthilfekabel: eigenständige Objektart (Fahrzeug & Mobilität), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.powerbank-starthilfe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "powerbank-starthilfe",
+    "distinctUseNote": "Starthilfe-Powerbank: eigenständige Objektart (Fahrzeug & Mobilität), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.reifenpannenset",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "reifenpannenset",
+    "distinctUseNote": "Reifenpannenset: eigenständige Objektart (Fahrzeug & Mobilität), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.abschleppseil",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "abschleppseil",
+    "distinctUseNote": "Abschleppseil: eigenständige Objektart (Fahrzeug & Mobilität), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.obd-diagnosegeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "obd-diagnosegeraet",
+    "distinctUseNote": "OBD-Diagnoseadapter: eigenständige Objektart (Fahrzeug & Mobilität), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.eiskratzer-handschuh",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "eiskratzer-handschuh",
+    "distinctUseNote": "Eiskratzer mit Handschuh: eigenständige Objektart (Fahrzeug & Mobilität), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.multimeter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "multimeter",
+    "distinctUseNote": "Digitalmultimeter: eigenständige Objektart (Messen & Prüfen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.geigerzaehler",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "geigerzaehler",
+    "distinctUseNote": "Dosimeter: eigenständige Objektart (Messen & Prüfen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feuchtemessgeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feuchtemessgeraet",
+    "distinctUseNote": "Feuchtigkeitsmessgerät: eigenständige Objektart (Messen & Prüfen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waermebildkamera-smartphone",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "waermebildkamera-smartphone",
+    "distinctUseNote": "Wärmebild-Aufsatz für Telefon: eigenständige Objektart (Messen & Prüfen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.leitungssucher",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "leitungssucher",
+    "distinctUseNote": "Leitungs- und Metallsucher: eigenständige Objektart (Messen & Prüfen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.notizbuch-wasserfest",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "notizbuch-wasserfest",
+    "distinctUseNote": "Wasserfestes Notizbuch: eigenständige Objektart (Schreib- & Bürobedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fuellfederhalter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fuellfederhalter",
+    "distinctUseNote": "Füllfederhalter mit Goldfeder: eigenständige Objektart (Schreib- & Bürobedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.etikettendrucker",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "etikettendrucker",
+    "distinctUseNote": "Etikettendrucker: eigenständige Objektart (Schreib- & Bürobedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.siegelwachs-set",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "siegelwachs-set",
+    "distinctUseNote": "Siegellack-Set: eigenständige Objektart (Schreib- & Bürobedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.aktenvernichter-mini",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "aktenvernichter-mini",
+    "distinctUseNote": "Mini-Aktenvernichter: eigenständige Objektart (Schreib- & Bürobedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kabeltrommel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kabeltrommel",
+    "distinctUseNote": "Kabeltrommel 25 m: eigenständige Objektart (Elektrowerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.teleskopspiegel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "teleskopspiegel",
+    "distinctUseNote": "Teleskop-Inspektionsspiegel: eigenständige Objektart (Licht & Sicht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gasbrenner-set",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gasbrenner-set",
+    "distinctUseNote": "Handgasbrenner mit Kartusche: eigenständige Objektart (Elektrowerkzeug), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.verbandskasten-kfz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "verbandskasten-kfz",
+    "distinctUseNote": "Kfz-Verbandskasten: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ifak-pouch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ifak-pouch",
+    "distinctUseNote": "Notfall-Trauma-Pouch: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.erste-hilfe-mini",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "erste-hilfe-mini",
+    "distinctUseNote": "Taschen-Erste-Hilfe-Set: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tourniquet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tourniquet",
+    "distinctUseNote": "Tourniquet: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.beatmungsmaske-taschen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "beatmungsmaske-taschen",
+    "distinctUseNote": "Taschen-Beatmungsmaske: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.defibrillator-aed",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "defibrillator-aed",
+    "distinctUseNote": "Automatisierter Defibrillator: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mullbinden",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mullbinden",
+    "distinctUseNote": "Mullbinden, Zehnerpack: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.druckverband-israeli",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "druckverband-israeli",
+    "distinctUseNote": "Notfall-Druckverband: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.haemostyptische-gaze",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "haemostyptische-gaze",
+    "distinctUseNote": "Blutstillende Gaze: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sterile-kompressen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sterile-kompressen",
+    "distinctUseNote": "Sterile Kompressen: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.klammerpflaster",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "klammerpflaster",
+    "distinctUseNote": "Wundnahtstreifen: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tape-kinesio",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tape-kinesio",
+    "distinctUseNote": "Sporttape: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schiene-sam",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schiene-sam",
+    "distinctUseNote": "Formbare Notfallschiene: eigenständige Objektart (Verbandsmaterial), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schmerztabletten-ibu",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schmerztabletten-ibu",
+    "distinctUseNote": "Schmerztabletten: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.opioid-rezeptpflichtig",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "opioid-rezeptpflichtig",
+    "distinctUseNote": "Starkes Schmerzmittel (BtM): eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.beruhigungsmittel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "beruhigungsmittel",
+    "distinctUseNote": "Beruhigungsmittel: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.antibiotikum",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "antibiotikum",
+    "distinctUseNote": "Breitband-Antibiotikum: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.antihistaminikum",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "antihistaminikum",
+    "distinctUseNote": "Antiallergikum: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.adrenalin-autoinjektor",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "adrenalin-autoinjektor",
+    "distinctUseNote": "Adrenalin-Autoinjektor: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.naloxon-nasenspray",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "naloxon-nasenspray",
+    "distinctUseNote": "Naloxon-Nasenspray: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.koffeintabletten",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "koffeintabletten",
+    "distinctUseNote": "Koffeintabletten: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.eisenpraeparat",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "eisenpraeparat",
+    "distinctUseNote": "Eisenpräparat: eigenständige Objektart (Medikamente), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blutdruckmessgeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blutdruckmessgeraet",
+    "distinctUseNote": "Blutdruckmessgerät: eigenständige Objektart (Diagnostik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stethoskop",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stethoskop",
+    "distinctUseNote": "Stethoskop: eigenständige Objektart (Diagnostik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pulsoximeter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pulsoximeter",
+    "distinctUseNote": "Pulsoximeter: eigenständige Objektart (Diagnostik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fieberthermometer-infrarot",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fieberthermometer-infrarot",
+    "distinctUseNote": "Infrarot-Fieberthermometer: eigenständige Objektart (Diagnostik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blutzuckermessgeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blutzuckermessgeraet",
+    "distinctUseNote": "Blutzuckermessgerät: eigenständige Objektart (Diagnostik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.drogenschnelltest",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "drogenschnelltest",
+    "distinctUseNote": "Drogen-Schnelltest: eigenständige Objektart (Diagnostik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blutkonserve-0neg",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blutkonserve-0neg",
+    "distinctUseNote": "Blutkonserve 0 negativ: eigenständige Objektart (Blut & Transfusion), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blutkonserve-tierisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blutkonserve-tierisch",
+    "distinctUseNote": "Tierblut aus der Schlachterei: eigenständige Objektart (Blut & Transfusion), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.transfusionsbesteck",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "transfusionsbesteck",
+    "distinctUseNote": "Transfusionsbesteck: eigenständige Objektart (Blut & Transfusion), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kuehlbox-medizinisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kuehlbox-medizinisch",
+    "distinctUseNote": "Medizinische Kühltransportbox: eigenständige Objektart (Blut & Transfusion), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blutentnahme-set",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blutentnahme-set",
+    "distinctUseNote": "Blutentnahme-Set: eigenständige Objektart (Blut & Transfusion), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.desinfektionsmittel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "desinfektionsmittel",
+    "distinctUseNote": "Hände-Desinfektionsmittel: eigenständige Objektart (Pflege & Hygiene), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kontaktlinsen-farbig",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kontaktlinsen-farbig",
+    "distinctUseNote": "Farbige Kontaktlinsen: eigenständige Objektart (Pflege & Hygiene), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.make-up-abdeckend",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "make-up-abdeckend",
+    "distinctUseNote": "Camouflage-Make-up: eigenständige Objektart (Pflege & Hygiene), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zahnpflege-set-reise",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zahnpflege-set-reise",
+    "distinctUseNote": "Reise-Zahnpflegeset: eigenständige Objektart (Pflege & Hygiene), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wundsalbe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wundsalbe",
+    "distinctUseNote": "Wund- und Heilsalbe: eigenständige Objektart (Pflege & Hygiene), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.chirurgisches-nahtset",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "chirurgisches-nahtset",
+    "distinctUseNote": "Chirurgisches Nahtset: eigenständige Objektart (Chirurgie & Notfallmedizin), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.skalpell-einweg",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "skalpell-einweg",
+    "distinctUseNote": "Einwegskalpelle: eigenständige Objektart (Chirurgie & Notfallmedizin), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.infusionsbeutel-nacl",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "infusionsbeutel-nacl",
+    "distinctUseNote": "Infusionsbeutel Kochsalzlösung: eigenständige Objektart (Chirurgie & Notfallmedizin), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lokalanaesthetikum",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lokalanaesthetikum",
+    "distinctUseNote": "Lokalanästhetikum-Ampullen: eigenständige Objektart (Chirurgie & Notfallmedizin), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.arztkoffer-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "arztkoffer-alt",
+    "distinctUseNote": "Alter Arztkoffer: eigenständige Objektart (Chirurgie & Notfallmedizin), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kaeltepack-sofort",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kaeltepack-sofort",
+    "distinctUseNote": "Sofort-Kältekompresse: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.halskrause-notfall",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "halskrause-notfall",
+    "distinctUseNote": "Notfall-Halskrause: eigenständige Objektart (Chirurgie & Notfallmedizin), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.augenspuelflasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "augenspuelflasche",
+    "distinctUseNote": "Augenspülflasche: eigenständige Objektart (Erste Hilfe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.smartphone-aktuell",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "smartphone",
+    "distinctUseNote": "Smartphone; das gesperrte Fundgerät ist dieselbe Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.prepaid-wegwerfhandy",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "prepaid-wegwerfhandy",
+    "distinctUseNote": "Prepaid-Wegwerfhandy: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.smartphone-gebraucht-gesperrt",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "smartphone",
+    "distinctUseNote": "Smartphone; das gesperrte Fundgerät ist dieselbe Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.satellitenmessenger",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "satellitenmessenger",
+    "distinctUseNote": "Satelliten-Messenger: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.funkgeraete-paar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "funkgeraete-paar",
+    "distinctUseNote": "PMR-Funkgeräte, Paar: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.headset-verdeckt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "headset-verdeckt",
+    "distinctUseNote": "Verdecktes Ohrhörer-Set: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.scanner-funk",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "scanner-funk",
+    "distinctUseNote": "Funkscanner: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.festnetztelefon-retro",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "festnetztelefon-retro",
+    "distinctUseNote": "Wählscheibentelefon: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.laptop-business",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "laptop-business",
+    "distinctUseNote": "Business-Laptop: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.laptop-gebraucht-robust",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "laptop-gebraucht-robust",
+    "distinctUseNote": "Robustes Feldnotebook: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tablet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tablet",
+    "distinctUseNote": "Tablet: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.usb-stick-verschluesselt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "usb-stick-verschluesselt",
+    "distinctUseNote": "Verschlüsselter USB-Stick: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.usb-stick-unbekannt",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "usb-stick-unbekannt",
+    "distinctUseNote": "Unbekannter USB-Stick: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.externe-festplatte",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "externe-festplatte",
+    "distinctUseNote": "Externe SSD: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.festplatte-ausgebaut",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "festplatte-ausgebaut",
+    "distinctUseNote": "Ausgebaute Festplatte: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mini-pc-einplatinen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mini-pc-einplatinen",
+    "distinctUseNote": "Einplatinencomputer im Gehäuse: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wlan-router-mobil",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wlan-router-mobil",
+    "distinctUseNote": "Mobiler LTE-Router: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kartenleser-rfid",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kartenleser-rfid",
+    "distinctUseNote": "RFID-Leser und -Schreiber: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gps-tracker-magnet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gps-tracker-magnet",
+    "distinctUseNote": "GPS-Tracker mit Magnetgehäuse: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wanzen-detektor",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wanzen-detektor",
+    "distinctUseNote": "Wanzen- und Kamerasucher: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.minikamera-rauchmelder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "minikamera-rauchmelder",
+    "distinctUseNote": "Kamera im Rauchmelder-Gehäuse: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bodycam",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bodycam",
+    "distinctUseNote": "Ansteckkamera: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.richtmikrofon",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "richtmikrofon",
+    "distinctUseNote": "Richtmikrofon: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stoersender-attrappe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stoersender-attrappe",
+    "distinctUseNote": "Handy-Abschirmtasche: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tuerkamera-akku",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tuerkamera-akku",
+    "distinctUseNote": "Akku-Türkamera: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wildkamera",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wildkamera",
+    "distinctUseNote": "Wildkamera: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spiegelreflexkamera",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spiegelreflexkamera",
+    "distinctUseNote": "Systemkamera mit Teleobjektiv: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sofortbildkamera",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sofortbildkamera",
+    "distinctUseNote": "Sofortbildkamera: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.diktiergeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "diktiergeraet",
+    "distinctUseNote": "Digitales Diktiergerät: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kassettenrekorder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kassettenrekorder",
+    "distinctUseNote": "Alter Kassettenrekorder: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tonbandkassette-beschriftet",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "tonbandkassette-beschriftet",
+    "distinctUseNote": "Kassette mit handschriftlichem Etikett: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.drohne-kamera",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "drohne-kamera",
+    "distinctUseNote": "Kameradrohne: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.actioncam",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "actioncam",
+    "distinctUseNote": "Actioncam: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kopfhoerer-noise",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kopfhoerer-noise",
+    "distinctUseNote": "Noise-Cancelling-Kopfhörer: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bluetooth-lautsprecher",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bluetooth-lautsprecher",
+    "distinctUseNote": "Bluetooth-Lautsprecher: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.e-reader",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "e-reader",
+    "distinctUseNote": "E-Book-Reader: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.smartwatch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "smartwatch",
+    "distinctUseNote": "Smartwatch: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.radiowecker-retro",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "radiowecker-retro",
+    "distinctUseNote": "Röhrenradio: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spielkonsole-tragbar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spielkonsole-tragbar",
+    "distinctUseNote": "Tragbare Spielkonsole: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.powerbank-gross",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "powerbank-gross",
+    "distinctUseNote": "Große Powerbank: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.solarpanel-faltbar",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "solarpanel-faltbar",
+    "distinctUseNote": "Faltbares Solarpanel: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ladekabel-set",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ladekabel-set",
+    "distinctUseNote": "Universal-Ladekabel-Set: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.notstromaggregat",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "notstromaggregat",
+    "distinctUseNote": "Tragbares Notstromaggregat: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.batterien-aa-pack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "batterien-aa-pack",
+    "distinctUseNote": "Batterien AA, Achterpack: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mehrfachsteckdose",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mehrfachsteckdose",
+    "distinctUseNote": "Mehrfachsteckdose mit Schalter: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spannungswandler-auto",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spannungswandler-auto",
+    "distinctUseNote": "Kfz-Spannungswandler: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.telefonanlage-voip",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "telefonanlage-voip",
+    "distinctUseNote": "VoIP-Adapter mit Weiterleitung: eigenständige Objektart (Kommunikation), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.laserpointer-gruen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "laserpointer-gruen",
+    "distinctUseNote": "Grüner Laserpointer: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.handscanner-dokumente",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handscanner-dokumente",
+    "distinctUseNote": "Mobiler Dokumentenscanner: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tastaturlogger-attrappe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tastaturlogger-attrappe",
+    "distinctUseNote": "Kabelgebundene Ersatztastatur: eigenständige Objektart (Computer & Datenträger), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.navigationsgeraet-auto",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "navigationsgeraet-auto",
+    "distinctUseNote": "Navigationsgerät: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.babyfon-video",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "babyfon-video",
+    "distinctUseNote": "Videobabyfon: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.temperaturlogger-funk",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "temperaturlogger-funk",
+    "distinctUseNote": "Funk-Temperaturlogger: eigenständige Objektart (Überwachung & Gegenüberwachung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mikrofon-usb",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mikrofon-usb",
+    "distinctUseNote": "USB-Studiomikrofon: eigenständige Objektart (Foto, Audio & Video), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ladeschale-funkgeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ladeschale-funkgeraet",
+    "distinctUseNote": "Ladeschale für Funkgeräte: eigenständige Objektart (Strom & Zubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mini-projektor",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mini-projektor",
+    "distinctUseNote": "Projektor im Taschenformat: eigenständige Objektart (Unterhaltung & Alltag), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.trenchcoat-klassisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "trenchcoat-klassisch",
+    "distinctUseNote": "Klassischer Trenchcoat: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wollmantel-lang",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wollmantel-lang",
+    "distinctUseNote": "Langer Wollmantel: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lederjacke-biker",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lederjacke-biker",
+    "distinctUseNote": "Schwarze Bikerjacke: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.parka-oliv",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "parka-oliv",
+    "distinctUseNote": "Gefütterter Parka: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.regenjacke-funktion",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "regenjacke-funktion",
+    "distinctUseNote": "Funktions-Regenjacke: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bomberjacke",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bomberjacke",
+    "distinctUseNote": "Bomberjacke: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.jeansjacke-patches",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "jeansjacke-patches",
+    "distinctUseNote": "Jeansjacke mit Aufnähern: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sakko-tweed",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sakko-tweed",
+    "distinctUseNote": "Tweed-Sakko: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.daunenweste",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "daunenweste",
+    "distinctUseNote": "Daunenweste: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hoodie-schwarz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hoodie-schwarz",
+    "distinctUseNote": "Schwarzer Kapuzenpullover: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hemd-weiss",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hemd-weiss",
+    "distinctUseNote": "Weißes Oberhemd: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rollkragen-kaschmir",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rollkragen-kaschmir",
+    "distinctUseNote": "Kaschmir-Rollkragenpullover: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bandshirt-vintage",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bandshirt-vintage",
+    "distinctUseNote": "Verwaschenes Konzertshirt: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.strickjacke-grob",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "strickjacke-grob",
+    "distinctUseNote": "Grobstrickjacke: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.funktionsunterwaesche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "funktionsunterwaesche",
+    "distinctUseNote": "Thermo-Unterwäsche: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.seidenbluse",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "seidenbluse",
+    "distinctUseNote": "Seidenbluse: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.jeans-dunkel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "jeans-dunkel",
+    "distinctUseNote": "Dunkle Jeans: eigenständige Objektart (Hosen & Röcke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.cargohose",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "cargohose",
+    "distinctUseNote": "Cargohose: eigenständige Objektart (Hosen & Röcke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.anzughose-wolle",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "anzughose-wolle",
+    "distinctUseNote": "Anzughose aus Schurwolle: eigenständige Objektart (Hosen & Röcke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bleistiftrock",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bleistiftrock",
+    "distinctUseNote": "Bleistiftrock: eigenständige Objektart (Hosen & Röcke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lederhose-schwarz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lederhose-schwarz",
+    "distinctUseNote": "Schwarze Lederhose: eigenständige Objektart (Hosen & Röcke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.jogginghose",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "jogginghose",
+    "distinctUseNote": "Graue Jogginghose: eigenständige Objektart (Hosen & Röcke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.chelsea-boots",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "chelsea-boots",
+    "distinctUseNote": "Chelsea-Boots: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kampfstiefel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kampfstiefel",
+    "distinctUseNote": "Schnürstiefel mit Stahlkappe: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sneaker-weiss",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sneaker-weiss",
+    "distinctUseNote": "Weiße Ledersneaker: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.laufschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "laufschuhe",
+    "distinctUseNote": "Laufschuhe: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.oxford-schuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "oxford-schuhe",
+    "distinctUseNote": "Oxford-Schuhe: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pumps-schwarz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pumps-schwarz",
+    "distinctUseNote": "Schwarze Pumps: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gummistiefel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gummistiefel",
+    "distinctUseNote": "Gummistiefel: eigenständige Objektart (Schuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fedora-filz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fedora-filz",
+    "distinctUseNote": "Filz-Fedora: eigenständige Objektart (Kopfbedeckungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.strickmuetze",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "strickmuetze",
+    "distinctUseNote": "Strickmütze: eigenständige Objektart (Kopfbedeckungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.baseballcap",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "baseballcap",
+    "distinctUseNote": "Baseballkappe: eigenständige Objektart (Kopfbedeckungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sturmhaube",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sturmhaube",
+    "distinctUseNote": "Sturmhaube: eigenständige Objektart (Kopfbedeckungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schiebermuetze",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schiebermuetze",
+    "distinctUseNote": "Schiebermütze: eigenständige Objektart (Kopfbedeckungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kopftuch-seide",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kopftuch-seide",
+    "distinctUseNote": "Seidenkopftuch: eigenständige Objektart (Kopfbedeckungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sonnenbrille-klassisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sonnenbrille-klassisch",
+    "distinctUseNote": "Dunkle Sonnenbrille: eigenständige Objektart (Brillen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lesebrille-horn",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lesebrille-horn",
+    "distinctUseNote": "Hornbrille: eigenständige Objektart (Brillen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blaulichtfilterbrille",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blaulichtfilterbrille",
+    "distinctUseNote": "Brille mit Blaulichtfilter: eigenständige Objektart (Brillen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lederhandschuhe-fein",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lederhandschuhe-fein",
+    "distinctUseNote": "Feine Lederhandschuhe: eigenständige Objektart (Handschuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.arbeitshandschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "arbeitshandschuhe",
+    "distinctUseNote": "Arbeitshandschuhe: eigenständige Objektart (Handschuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.touchscreen-handschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "touchscreen-handschuhe",
+    "distinctUseNote": "Touchscreen-Strickhandschuhe: eigenständige Objektart (Handschuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.operahandschuhe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "operahandschuhe",
+    "distinctUseNote": "Lange Abendhandschuhe: eigenständige Objektart (Handschuhe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.smoking",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "smoking",
+    "distinctUseNote": "Smoking: eigenständige Objektart (Abendgarderobe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.abendkleid-samt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "abendkleid-samt",
+    "distinctUseNote": "Samtabendkleid: eigenständige Objektart (Abendgarderobe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.anzug-dreiteilig",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "anzug-dreiteilig",
+    "distinctUseNote": "Dreiteiliger Anzug: eigenständige Objektart (Abendgarderobe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.cocktailkleid-schwarz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "cocktailkleid-schwarz",
+    "distinctUseNote": "Kleines Schwarzes: eigenständige Objektart (Abendgarderobe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.korsage-viktorianisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "korsage-viktorianisch",
+    "distinctUseNote": "Viktorianische Korsage: eigenständige Objektart (Abendgarderobe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.umhang-opern",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "umhang-opern",
+    "distinctUseNote": "Opernumhang: eigenständige Objektart (Abendgarderobe), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.blaumann",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "blaumann",
+    "distinctUseNote": "Arbeitsoverall: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kochjacke",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kochjacke",
+    "distinctUseNote": "Kochjacke: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kasack-pflege",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kasack-pflege",
+    "distinctUseNote": "Pflegekasack: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.security-shirt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "security-shirt",
+    "distinctUseNote": "Schwarzes Ordnerhemd: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kuriersachen-regen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kuriersachen-regen",
+    "distinctUseNote": "Kurier-Regenponcho: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.priesterkragen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "priesterkragen",
+    "distinctUseNote": "Kollarhemd: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schal-kaschmir",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schal-kaschmir",
+    "distinctUseNote": "Kaschmirschal: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.guertel-leder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "guertel-leder",
+    "distinctUseNote": "Ledergürtel: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.krawatte-seide",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "krawatte-seide",
+    "distinctUseNote": "Seidenkrawatte: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.manschettenknoepfe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "manschettenknoepfe",
+    "distinctUseNote": "Onyx-Manschettenknöpfe: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hosentraeger",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hosentraeger",
+    "distinctUseNote": "Hosenträger: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.halsband-samt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "halsband-samt",
+    "distinctUseNote": "Samthalsband: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.regenschirm-stock",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "regenschirm-stock",
+    "distinctUseNote": "Stockschirm: eigenständige Objektart (Accessoires), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pelzmantel-vintage",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pelzmantel-vintage",
+    "distinctUseNote": "Vintage-Pelzmantel: eigenständige Objektart (Mäntel & Jacken), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tarnjacke-flecktarn",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tarnjacke-flecktarn",
+    "distinctUseNote": "Flecktarn-Feldjacke: eigenständige Objektart (Berufs- & Tarnkleidung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bademantel-hotel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bademantel-hotel",
+    "distinctUseNote": "Hotelbademantel: eigenständige Objektart (Oberteile), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-wohnung-eigen",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "mechanical-door-key",
+    "distinctUseNote": "Einzelner Tür- oder Schlossschlüssel; welches Schloss er öffnet, ist Erzählung, nicht Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-sicherungskarte",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mechanical-door-key",
+    "distinctUseNote": "Einzelner Tür- oder Schlossschlüssel; welches Schloss er öffnet, ist Erzählung, nicht Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-hausmeister",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "schluessel-hausmeister",
+    "distinctUseNote": "Hausmeister-Schlüsselbund: eigenständige Objektart (Gebäudeschlüssel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.generalschluessel-hotel",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "generalschluessel-hotel",
+    "distinctUseNote": "Hotel-Generalschlüssel: eigenständige Objektart (Gebäudeschlüssel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-kellerabteil",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mechanical-door-key",
+    "distinctUseNote": "Einzelner Tür- oder Schlossschlüssel; welches Schloss er öffnet, ist Erzählung, nicht Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-gartenlaube",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "mechanical-door-key",
+    "distinctUseNote": "Einzelner Tür- oder Schlossschlüssel; welches Schloss er öffnet, ist Erzählung, nicht Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-ladenlokal",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "mechanical-door-key",
+    "distinctUseNote": "Einzelner Tür- oder Schlossschlüssel; welches Schloss er öffnet, ist Erzählung, nicht Objektart.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.autoschluessel-funk",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "vehicle-key",
+    "distinctUseNote": "Fahrzeugschlüssel; Fahrzeugtyp und Funkfunktion sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.autoschluessel-oldtimer",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "vehicle-key",
+    "distinctUseNote": "Fahrzeugschlüssel; Fahrzeugtyp und Funkfunktion sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.motorradschluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "vehicle-key",
+    "distinctUseNote": "Fahrzeugschlüssel; Fahrzeugtyp und Funkfunktion sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.transporter-schluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "vehicle-key",
+    "distinctUseNote": "Fahrzeugschlüssel; Fahrzeugtyp und Funkfunktion sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bootsschluessel-schwimmer",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "vehicle-key",
+    "distinctUseNote": "Fahrzeugschlüssel; Fahrzeugtyp und Funkfunktion sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zugangskarte-buero",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "access-card",
+    "distinctUseNote": "Kontaktlose Zugangskarte oder -chip; Ort und Berechtigung sind Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hotelkarte",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "access-card",
+    "distinctUseNote": "Kontaktlose Zugangskarte oder -chip; Ort und Berechtigung sind Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.transponder-chip",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "access-card",
+    "distinctUseNote": "Kontaktlose Zugangskarte oder -chip; Ort und Berechtigung sind Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.klinikausweis-zugang",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "access-card",
+    "distinctUseNote": "Kontaktlose Zugangskarte oder -chip; Ort und Berechtigung sind Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.parkhaus-dauerkarte",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "access-card",
+    "distinctUseNote": "Kontaktlose Zugangskarte oder -chip; Ort und Berechtigung sind Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bankschliessfach-schluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "locker-safe-key",
+    "distinctUseNote": "Schlüssel für Fach, Tresor oder Schrank; Ort ist Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tresorschluessel-buero",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "locker-safe-key",
+    "distinctUseNote": "Schlüssel für Fach, Tresor oder Schrank; Ort ist Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schliessfach-bahnhof",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "locker-safe-key",
+    "distinctUseNote": "Schlüssel für Fach, Tresor oder Schrank; Ort ist Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waffenschrank-schluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "locker-safe-key",
+    "distinctUseNote": "Schlüssel für Fach, Tresor oder Schrank; Ort ist Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.handschellenschluessel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handschellenschluessel",
+    "distinctUseNote": "Universeller Handschellenschlüssel: eigenständige Objektart (Sicherheits- & Tresorschlüssel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kirchenportal-schluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "antique-key",
+    "distinctUseNote": "Historischer Bartschlüssel; Ort und Größe sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-gruft",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "antique-key",
+    "distinctUseNote": "Historischer Bartschlüssel; Ort und Größe sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluessel-sekretaer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "antique-key",
+    "distinctUseNote": "Historischer Bartschlüssel; Ort und Größe sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluesselring-antik-sammlung",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schluesselring-antik-sammlung",
+    "distinctUseNote": "Ring alter Bartschlüssel: eigenständige Objektart (Historische Schlüssel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.uhrenschluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "uhrenschluessel",
+    "distinctUseNote": "Turmuhr-Aufzugsschlüssel: eigenständige Objektart (Historische Schlüssel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.garagentor-handsender",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "garagentor-handsender",
+    "distinctUseNote": "Garagentor-Handsender: eigenständige Objektart (Zugangskarten & Transponder), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.postfach-schluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "locker-safe-key",
+    "distinctUseNote": "Schlüssel für Fach, Tresor oder Schrank; Ort ist Erzählung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kryptengitter-schluessel",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "antique-key",
+    "distinctUseNote": "Historischer Bartschlüssel; Ort und Größe sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.personalausweis-eigen",
+    "acquisition": "narrative-only",
+    "valuation": "priced",
+    "distinctUseKey": "personalausweis-eigen",
+    "distinctUseNote": "Eigener Personalausweis: eigenständige Objektart (Ausweise & Legitimationen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ausweis-falsch-gut",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "forged-id",
+    "distinctUseNote": "Gefälschter Ausweis in zwei Qualitätsstufen.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ausweis-falsch-billig",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "forged-id",
+    "distinctUseNote": "Gefälschter Ausweis in zwei Qualitätsstufen.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.reisepass-fremd",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "reisepass-fremd",
+    "distinctUseNote": "Fremder Reisepass: eigenständige Objektart (Ausweise & Legitimationen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.presseausweis",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "presseausweis",
+    "distinctUseNote": "Presseausweis: eigenständige Objektart (Ausweise & Legitimationen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fuehrerschein",
+    "acquisition": "narrative-only",
+    "valuation": "priced",
+    "distinctUseKey": "fuehrerschein",
+    "distinctUseNote": "Führerschein: eigenständige Objektart (Ausweise & Legitimationen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waffenbesitzkarte",
+    "acquisition": "narrative-only",
+    "valuation": "priced",
+    "distinctUseKey": "waffenbesitzkarte",
+    "distinctUseNote": "Waffenbesitzkarte: eigenständige Objektart (Ausweise & Legitimationen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.dienstausweis-privatdetektiv",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "dienstausweis-privatdetektiv",
+    "distinctUseNote": "Detekteiausweis: eigenständige Objektart (Ausweise & Legitimationen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stadtplan-gefaltet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stadtplan-gefaltet",
+    "distinctUseNote": "Gefalteter Stadtplan: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kanalisationsplan",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "kanalisationsplan",
+    "distinctUseNote": "Kanalnetzplan: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.grundriss-villa",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "grundriss-villa",
+    "distinctUseNote": "Grundrisspläne einer Villa: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.u-bahn-netzplan-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "u-bahn-netzplan-alt",
+    "distinctUseNote": "Historischer U-Bahn-Plan: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.seekarte-hafen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "seekarte-hafen",
+    "distinctUseNote": "Hafenkarte: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.revierkarte-handgezeichnet",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "revierkarte-handgezeichnet",
+    "distinctUseNote": "Handgezeichnete Revierkarte: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.polizeiakte-kopie",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "polizeiakte-kopie",
+    "distinctUseNote": "Kopierte Ermittlungsakte: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.krankenakte",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "krankenakte",
+    "distinctUseNote": "Krankenakte: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mietvertrag",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "mietvertrag",
+    "distinctUseNote": "Mietvertrag: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gesellschaftsvertrag-briefkasten",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "gesellschaftsvertrag-briefkasten",
+    "distinctUseNote": "Gesellschaftsunterlagen einer Briefkastenfirma: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.testament-notariell",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "testament-notariell",
+    "distinctUseNote": "Notarielles Testament: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.dienstplan-krankenhaus",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "dienstplan-krankenhaus",
+    "distinctUseNote": "Dienstplan einer Klinikstation: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tagebuch-fremd",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "tagebuch-fremd",
+    "distinctUseNote": "Fremdes Tagebuch: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kontoauszuege",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "kontoauszuege",
+    "distinctUseNote": "Stapel Kontoauszüge: eigenständige Objektart (Finanzpapiere), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.inhaberschuldverschreibung",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "inhaberschuldverschreibung",
+    "distinctUseNote": "Alte Inhaberschuldverschreibung: eigenständige Objektart (Finanzpapiere), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schuldschein-privat",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "schuldschein-privat",
+    "distinctUseNote": "Handschriftlicher Schuldschein: eigenständige Objektart (Finanzpapiere), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.grundbuchauszug",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "grundbuchauszug",
+    "distinctUseNote": "Grundbuchauszug: eigenständige Objektart (Finanzpapiere), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kassenbuch-bar",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "kassenbuch-bar",
+    "distinctUseNote": "Kassenbuch einer Bar: eigenständige Objektart (Finanzpapiere), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rechnungsbeleg-lager",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "rechnungsbeleg-lager",
+    "distinctUseNote": "Rechnung eines Lagerraums: eigenständige Objektart (Tickets & Belege), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bahnfahrkarte",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bahnfahrkarte",
+    "distinctUseNote": "Fernzug-Fahrkarte: eigenständige Objektart (Tickets & Belege), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.konzertkarte",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "konzertkarte",
+    "distinctUseNote": "Konzertkarte: eigenständige Objektart (Tickets & Belege), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pfandschein-leihhaus",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "pfandschein-leihhaus",
+    "distinctUseNote": "Pfandschein eines Leihhauses: eigenständige Objektart (Tickets & Belege), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.parkticket",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "parkticket",
+    "distinctUseNote": "Zerknülltes Parkticket: eigenständige Objektart (Tickets & Belege), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.visitenkarte-anwalt",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "visitenkarte-anwalt",
+    "distinctUseNote": "Visitenkarte einer Kanzlei: eigenständige Objektart (Tickets & Belege), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.streichholzbriefchen-club",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "matches",
+    "distinctUseNote": "Streichhölzer; Sturmhölzer und Werbebriefchen sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bibel-familie",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bibel-familie",
+    "distinctUseNote": "Familienbibel mit Stammbaum: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.grimoire-faksimile",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "grimoire-faksimile",
+    "distinctUseNote": "Faksimile eines Zauberbuchs: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.manuskript-latein",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "manuskript-latein",
+    "distinctUseNote": "Lateinisches Manuskriptfragment: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.telefonbuch-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "telefonbuch-alt",
+    "distinctUseNote": "Altes Telefonbuch: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fachbuch-forensik",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fachbuch-forensik",
+    "distinctUseNote": "Lehrbuch Rechtsmedizin: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gedichtband-signiert",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gedichtband-signiert",
+    "distinctUseNote": "Signierter Gedichtband: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.stadtchronik",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "stadtchronik",
+    "distinctUseNote": "Stadtchronik: eigenständige Objektart (Bücher & Schriften), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.foto-polaroid-tatort",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "foto-polaroid-tatort",
+    "distinctUseNote": "Polaroid eines Hinterhofs: eigenständige Objektart (Fotos & Erinnerungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fotoalbum-familie",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "fotoalbum-familie",
+    "distinctUseNote": "Familienfotoalbum: eigenständige Objektart (Fotos & Erinnerungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.liebesbriefe-buendel",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "liebesbriefe-buendel",
+    "distinctUseNote": "Bündel alter Liebesbriefe: eigenständige Objektart (Fotos & Erinnerungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.negativstreifen",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "negativstreifen",
+    "distinctUseNote": "Filmnegative: eigenständige Objektart (Fotos & Erinnerungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.portraet-miniatur",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "portraet-miniatur",
+    "distinctUseNote": "Porträtminiatur im Medaillon: eigenständige Objektart (Fotos & Erinnerungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zeitungsausschnitte",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "zeitungsausschnitte",
+    "distinctUseNote": "Mappe mit Zeitungsausschnitten: eigenständige Objektart (Fotos & Erinnerungen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.satzung-loge",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "satzung-loge",
+    "distinctUseNote": "Satzung einer Freimaurerloge: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bauantrag-akte",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "bauantrag-akte",
+    "distinctUseNote": "Bauantragsunterlagen: eigenständige Objektart (Karten & Pläne), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fahrtenbuch-taxi",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "fahrtenbuch-taxi",
+    "distinctUseNote": "Fahrtenbuch eines Taxis: eigenständige Objektart (Akten & Unterlagen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.energieriegel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "energieriegel",
+    "distinctUseNote": "Energieriegel: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.dosensuppe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "dosensuppe",
+    "distinctUseNote": "Dosensuppe: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.notration-pack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "notration-pack",
+    "distinctUseNote": "Notverpflegungspaket: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.doener-eingepackt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "doener-eingepackt",
+    "distinctUseNote": "Eingewickelter Döner: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pralinen-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pralinen-schachtel",
+    "distinctUseNote": "Pralinenschachtel: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kaugummi",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kaugummi",
+    "distinctUseNote": "Kaugummi: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hundefutter-dose",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hundefutter-dose",
+    "distinctUseNote": "Hundefutter in Dosen: eigenständige Objektart (Tierbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.leckerli-beutel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "leckerli-beutel",
+    "distinctUseNote": "Hundeleckerli: eigenständige Objektart (Tierbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.katzenstreu",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "katzenstreu",
+    "distinctUseNote": "Katzenstreu: eigenständige Objektart (Tierbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.vogelfutter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "vogelfutter",
+    "distinctUseNote": "Vogelfutter: eigenständige Objektart (Tierbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wasserflasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wasserflasche",
+    "distinctUseNote": "Mineralwasser 1,5 l: eigenständige Objektart (Getränke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.energydrink",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "energydrink",
+    "distinctUseNote": "Energydrink: eigenständige Objektart (Getränke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.thermoskanne-kaffee",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "thermoskanne-kaffee",
+    "distinctUseNote": "Thermoskanne Kaffee: eigenständige Objektart (Getränke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rotwein-guter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rotwein-guter",
+    "distinctUseNote": "Flasche gereifter Rotwein: eigenständige Objektart (Getränke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.whisky-single-malt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spirits",
+    "distinctUseNote": "Spirituose in Flasche; Sorte und Preisklasse sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wodka-billig",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spirits",
+    "distinctUseNote": "Spirituose in Flasche; Sorte und Preisklasse sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.flachmann-gefuellt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "flachmann-gefuellt",
+    "distinctUseNote": "Gefüllter Flachmann: eigenständige Objektart (Getränke), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zigaretten",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "cigarettes",
+    "distinctUseNote": "Zigaretten fertig oder selbst gedreht.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zigarren-kubanisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zigarren-kubanisch",
+    "distinctUseNote": "Handgerollte Zigarren: eigenständige Objektart (Genussmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.drehtabak",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "cigarettes",
+    "distinctUseNote": "Zigaretten fertig oder selbst gedreht.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.e-zigarette",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "e-zigarette",
+    "distinctUseNote": "E-Zigarette: eigenständige Objektart (Genussmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schnupftabak",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schnupftabak",
+    "distinctUseNote": "Schnupftabak in Dose: eigenständige Objektart (Genussmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.cannabis-beutel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "cannabis-beutel",
+    "distinctUseNote": "Tütchen Cannabis: eigenständige Objektart (Genussmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sturmfeuerzeug",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lighter",
+    "distinctUseNote": "Feuerzeug; Bauart und erzählerische Gravur sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einwegfeuerzeug",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lighter",
+    "distinctUseNote": "Feuerzeug; Bauart und erzählerische Gravur sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.streichhoelzer-sturm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "matches",
+    "distinctUseNote": "Streichhölzer; Sturmhölzer und Werbebriefchen sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kerzen-stumpen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "candles",
+    "distinctUseNote": "Kerzenlicht in verschiedenen Formaten, gleiche Verwendung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.grablichter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "candles",
+    "distinctUseNote": "Kerzenlicht in verschiedenen Formaten, gleiche Verwendung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.grillanzuender",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "grillanzuender",
+    "distinctUseNote": "Grillanzünder-Würfel: eigenständige Objektart (Feuer & Licht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feuerzeuggas",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feuerzeuggas",
+    "distinctUseNote": "Feuerzeuggas-Kartusche: eigenständige Objektart (Feuer & Licht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lampenoel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lampenoel",
+    "distinctUseNote": "Lampenöl: eigenständige Objektart (Feuer & Licht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.chlorreiniger",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "chlorreiniger",
+    "distinctUseNote": "Chlorhaltiger Reiniger: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.enzymreiniger",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "enzymreiniger",
+    "distinctUseNote": "Enzymatischer Fleckenentferner: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.brennspiritus",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "brennspiritus",
+    "distinctUseNote": "Brennspiritus: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.abflussreiniger",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "abflussreiniger",
+    "distinctUseNote": "Rohrfrei-Granulat: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.muellsaecke-schwer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "muellsaecke-schwer",
+    "distinctUseNote": "Schwerlast-Müllsäcke: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.putztuecher-mikrofaser",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "putztuecher-mikrofaser",
+    "distinctUseNote": "Mikrofasertücher: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.wd40",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "wd40",
+    "distinctUseNote": "Kriechöl-Spray: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.salz-sack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "salz-sack",
+    "distinctUseNote": "Streusalz, Fünf-Kilo-Sack: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.haarfaerbemittel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "haarfaerbemittel",
+    "distinctUseNote": "Haarfärbemittel: eigenständige Objektart (Körperpflege & Kosmetik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.parfum-flakon",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "parfum-flakon",
+    "distinctUseNote": "Parfümflakon: eigenständige Objektart (Körperpflege & Kosmetik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.deodorant",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "deodorant",
+    "distinctUseNote": "Deo-Spray: eigenständige Objektart (Körperpflege & Kosmetik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lippenstift-rot",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lippenstift-rot",
+    "distinctUseNote": "Roter Lippenstift: eigenständige Objektart (Körperpflege & Kosmetik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.selbstbraeuner",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "selbstbraeuner",
+    "distinctUseNote": "Selbstbräunungslotion: eigenständige Objektart (Körperpflege & Kosmetik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rasierer-einweg",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rasierer-einweg",
+    "distinctUseNote": "Einwegrasierer: eigenständige Objektart (Körperpflege & Kosmetik), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.klebeetiketten-blanko",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "klebeetiketten-blanko",
+    "distinctUseNote": "Blanko-Klebeetiketten: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.briefumschlaege-gefuettert",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "briefumschlaege-gefuettert",
+    "distinctUseNote": "Gepolsterte Versandtaschen: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einwegkamera",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "einwegkamera",
+    "distinctUseNote": "Einwegkamera: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.prepaid-sim",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "prepaid-sim",
+    "distinctUseNote": "Prepaid-SIM-Karte: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kreide-strassen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kreide-strassen",
+    "distinctUseNote": "Straßenkreide: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.geschenkgutschein",
+    "acquisition": "currency",
+    "valuation": "priced",
+    "distinctUseKey": "geschenkgutschein",
+    "distinctUseNote": "Prepaid-Geschenkkarte: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.silberpolitur",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "silberpolitur",
+    "distinctUseNote": "Silberpolitur: eigenständige Objektart (Reinigung & Chemie), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.weihrauch-koerner",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "weihrauch-koerner",
+    "distinctUseNote": "Weihrauchharz: eigenständige Objektart (Feuer & Licht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.raeucherkohle",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "raeucherkohle",
+    "distinctUseNote": "Räucherkohle-Tabletten: eigenständige Objektart (Feuer & Licht), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.teelichter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "candles",
+    "distinctUseNote": "Kerzenlicht in verschiedenen Formaten, gleiche Verwendung.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kaffeepulver",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kaffeepulver",
+    "distinctUseNote": "Kaffeepulver: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tee-sortiment",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tee-sortiment",
+    "distinctUseNote": "Tee-Sortiment: eigenständige Objektart (Lebensmittel), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.handwaermer-einweg",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handwaermer-einweg",
+    "distinctUseNote": "Einweg-Handwärmer: eigenständige Objektart (Bürokram & Kleinbedarf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rucksack-tagesrucksack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "daypack",
+    "distinctUseNote": "Tagesrucksack um 20–25 l; Rolltop ist eine Verschlussvariante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rucksack-trekking",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "trekking-pack",
+    "distinctUseNote": "Tourenrucksack mit Hüftgurt; 45 l und 75 l sind Größenvarianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rucksack-expedition",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "trekking-pack",
+    "distinctUseNote": "Tourenrucksack mit Hüftgurt; 45 l und 75 l sind Größenvarianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kurierttasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "messenger-bag",
+    "distinctUseNote": "Umhängetasche mit Überschlag; Plane oder Leder als Materialvariante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.aktentasche-leder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "aktentasche-leder",
+    "distinctUseNote": "Lederaktentasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.aktenkoffer-alu",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "aluminium-case",
+    "distinctUseNote": "Alu-Aktenkoffer; die Handgelenkskette ist ein Zusatzmerkmal.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.handtasche-designer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "handtasche-designer",
+    "distinctUseNote": "Designer-Handtasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.clutch-abend",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "clutch-abend",
+    "distinctUseNote": "Abend-Clutch: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bauchtasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bauchtasche",
+    "distinctUseNote": "Bauchtasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sporttasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "duffel-bag",
+    "distinctUseNote": "Weiche Schultertasche ohne Fächer; Material- und Stilvariante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.seesack-canvas",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "duffel-bag",
+    "distinctUseNote": "Weiche Schultertasche ohne Fächer; Material- und Stilvariante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rollkoffer-handgepaeck",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rollkoffer-handgepaeck",
+    "distinctUseNote": "Handgepäck-Rollkoffer: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schrankkoffer-antik",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schrankkoffer-antik",
+    "distinctUseNote": "Antiker Schrankkoffer: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.werkzeugkiste-metall",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "werkzeugkiste-metall",
+    "distinctUseNote": "Metall-Werkzeugkiste: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munitionskiste-blech",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "munitionskiste-blech",
+    "distinctUseNote": "Blechkiste mit Gummidichtung: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kassette-geld",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kassette-geld",
+    "distinctUseNote": "Geldkassette: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tresor-moebel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tresor-moebel",
+    "distinctUseNote": "Möbeltresor: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.buchsafe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "diversion-safe",
+    "distinctUseNote": "Attrappe mit Geheimfach; Tarnform ist eine Variante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.dosensafe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "diversion-safe",
+    "distinctUseNote": "Attrappe mit Geheimfach; Tarnform ist eine Variante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.geldguertel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hidden-body-pouch",
+    "distinctUseNote": "Verborgenes Körperfach für Geld und Papiere.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.brustbeutel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hidden-body-pouch",
+    "distinctUseNote": "Verborgenes Körperfach für Geld und Papiere.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.geldboerse-leder",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "geldboerse-leder",
+    "distinctUseNote": "Lederportemonnaie: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kartenetui-rfid",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kartenetui-rfid",
+    "distinctUseNote": "Kartenetui mit RFID-Schutz: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schluesseletui",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schluesseletui",
+    "distinctUseNote": "Schlüsseletui: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.brotdose-blech",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "brotdose-blech",
+    "distinctUseNote": "Blechbrotdose: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einkaufstasche-stoff",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "einkaufstasche-stoff",
+    "distinctUseNote": "Stoffeinkaufstasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.plastiktuete-discounter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "plastiktuete-discounter",
+    "distinctUseNote": "Plastiktüte vom Discounter: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gitarrenkoffer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "instrument-case",
+    "distinctUseNote": "Instrumentenkoffer; Instrumentform ist eine Variante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fotokoffer-gepolstert",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fotokoffer-gepolstert",
+    "distinctUseNote": "Fotorucksack: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.notfallrucksack-leer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "notfallrucksack-leer",
+    "distinctUseNote": "Notfallrucksack: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kanister-wasser",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kanister-wasser",
+    "distinctUseNote": "Faltbarer Wasserkanister: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.benzinkanister",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "benzinkanister",
+    "distinctUseNote": "Benzinkanister: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.thermobox-picknick",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "thermobox-picknick",
+    "distinctUseNote": "Kühltasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.leichensack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "leichensack",
+    "distinctUseNote": "Leichentransporthülle: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pelicase",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pelicase",
+    "distinctUseNote": "Wasserdichter Schutzkoffer: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schmuckschatulle",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schmuckschatulle",
+    "distinctUseNote": "Schmuckschatulle: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.urne-bronze",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "urne-bronze",
+    "distinctUseNote": "Leere Bronzeurne: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rolltop-rucksack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "daypack",
+    "distinctUseNote": "Tagesrucksack um 20–25 l; Rolltop ist eine Verschlussvariante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sling-rucksack",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sling-rucksack",
+    "distinctUseNote": "Einschultriger Sling-Rucksack: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.weekender-reisetasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "weekender-reisetasche",
+    "distinctUseNote": "Weekender-Reisetasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.laptoptasche-nylon",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "laptoptasche-nylon",
+    "distinctUseNote": "Laptop-Umhängetasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.molle-guerteltasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "molle-guerteltasche",
+    "distinctUseNote": "Taktische Gürteltasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.planrolle-koecher",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "planrolle-koecher",
+    "distinctUseNote": "Teleskop-Planköcher: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.werkzeugtasche-elektriker",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "werkzeugtasche-elektriker",
+    "distinctUseNote": "Offene Elektriker-Werkzeugtasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lieferrucksack-thermo",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "lieferrucksack-thermo",
+    "distinctUseNote": "Thermo-Lieferrucksack: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waeschesack-gross",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "waeschesack-gross",
+    "distinctUseNote": "Großer Wäschesack: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.einkaufstrolley",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "einkaufstrolley",
+    "distinctUseNote": "Einkaufstrolley: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.golf-reisetasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "golf-reisetasche",
+    "distinctUseNote": "Golf-Reisetasche: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.geigenkasten",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "instrument-case",
+    "distinctUseNote": "Instrumentenkoffer; Instrumentform ist eine Variante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.hutschachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "hutschachtel",
+    "distinctUseNote": "Runde Hutschachtel: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zigarrenkiste-holz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zigarrenkiste-holz",
+    "distinctUseNote": "Zigarrenkiste aus Zedernholz: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kulturbeutel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kulturbeutel",
+    "distinctUseNote": "Lederner Kulturbeutel: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tiertransportbox",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tiertransportbox",
+    "distinctUseNote": "Tiertransportbox: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pilotenkoffer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pilotenkoffer",
+    "distinctUseNote": "Pilotenkoffer: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.packsack-wasserdicht",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "packsack-wasserdicht",
+    "distinctUseNote": "Wasserdichter Packsack 10 l: eigenständige Objektart (Taschen & Behälter), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.lederumhaengetasche",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "messenger-bag",
+    "distinctUseNote": "Umhängetasche mit Überschlag; Plane oder Leder als Materialvariante.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sicherheitskoffer-kette",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "aluminium-case",
+    "distinctUseNote": "Alu-Aktenkoffer; die Handgelenkskette ist ein Zusatzmerkmal.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bargeld-buendel",
+    "acquisition": "currency",
+    "valuation": "priced",
+    "distinctUseKey": "bargeld-buendel",
+    "distinctUseNote": "Bündel Bargeld: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.goldmuenze-unze",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "precious-metal-bullion",
+    "distinctUseNote": "Edelmetall als Wertanlage; Metall und Form sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.silberbarren-100g",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "precious-metal-bullion",
+    "distinctUseNote": "Edelmetall als Wertanlage; Metall und Form sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.diamant-lose",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "diamant-lose",
+    "distinctUseNote": "Loser Diamant: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.uhr-luxus-automatik",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "uhr-luxus-automatik",
+    "distinctUseNote": "Luxus-Automatikuhr: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.taschenuhr-gold",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "taschenuhr-gold",
+    "distinctUseNote": "Goldene Taschenuhr: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.siegelring-familie",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "siegelring-familie",
+    "distinctUseNote": "Familiensiegelring: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.perlenkette",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "perlenkette",
+    "distinctUseNote": "Perlenkette: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.krawattennadel-gold",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "krawattennadel-gold",
+    "distinctUseNote": "Goldene Krawattennadel: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.gemaelde-klein",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "gemaelde-klein",
+    "distinctUseNote": "Kleines Ölgemälde: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.briefmarkenalbum",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "briefmarkenalbum",
+    "distinctUseNote": "Briefmarkensammlung: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kunstfigur-jade",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kunstfigur-jade",
+    "distinctUseNote": "Jadefigur: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kryptowallet-hardware",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kryptowallet-hardware",
+    "distinctUseNote": "Hardware-Wallet: eigenständige Objektart (Wertsachen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.tarotdeck-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tarotdeck-alt",
+    "distinctUseNote": "Altes Tarotdeck: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.pendel-messing",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pendel-messing",
+    "distinctUseNote": "Messingpendel: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ouija-brett",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ouija-brett",
+    "distinctUseNote": "Hexenbrett: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rosenkranz-silber",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rosenkranz-silber",
+    "distinctUseNote": "Silberner Rosenkranz: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.weihwasser-flakon",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "weihwasser-flakon",
+    "distinctUseNote": "Fläschchen Weihwasser: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.knochenwuerfel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "knochenwuerfel",
+    "distinctUseNote": "Knochenwürfel: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.alraune-getrocknet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "alraune-getrocknet",
+    "distinctUseNote": "Getrocknete Alraune: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schaedel-anatomisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schaedel-anatomisch",
+    "distinctUseNote": "Anatomischer Schädel: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kristallkugel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kristallkugel",
+    "distinctUseNote": "Kristallkugel: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.taxidermie-rabe",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "taxidermie-rabe",
+    "distinctUseNote": "Ausgestopfter Rabe: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.amulett-unbekannt",
+    "acquisition": "narrative-only",
+    "valuation": "unpriced",
+    "distinctUseKey": "amulett-unbekannt",
+    "distinctUseNote": "Amulett mit unbekannten Zeichen: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spiegel-handspiegel-silber",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spiegel-handspiegel-silber",
+    "distinctUseNote": "Silberner Handspiegel: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.reliquiar-klein",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "reliquiar-klein",
+    "distinctUseNote": "Kleines Reliquiar: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kreide-ritual",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kreide-ritual",
+    "distinctUseNote": "Kerzen- und Kreideset für Rituale: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.puppe-porzellan",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "puppe-porzellan",
+    "distinctUseNote": "Porzellanpuppe: eigenständige Objektart (Okkulte & erzählerische Objekte), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.ehering",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ehering",
+    "distinctUseNote": "Ehering: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.medaillon-foto",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "medaillon-foto",
+    "distinctUseNote": "Medaillon mit Foto: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.teddybaer-alt",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "teddybaer-alt",
+    "distinctUseNote": "Abgeliebter Teddybär: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zigarettenetui-silber",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zigarettenetui-silber",
+    "distinctUseNote": "Silbernes Zigarettenetui: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.mundharmonika",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mundharmonika",
+    "distinctUseNote": "Mundharmonika: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schachspiel-reise",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schachspiel-reise",
+    "distinctUseNote": "Reiseschach: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feuerzeug-gravur-toter",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "lighter",
+    "distinctUseNote": "Feuerzeug; Bauart und erzählerische Gravur sind Varianten.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.spielkarten-gezinkt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "spielkarten-gezinkt",
+    "distinctUseNote": "Gezinktes Kartenspiel: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.notizbuch-moleskin",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "notizbuch-moleskin",
+    "distinctUseNote": "Ledernotizbuch mit Adressen: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kinderzeichnung",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "kinderzeichnung",
+    "distinctUseNote": "Kinderzeichnung: eigenständige Objektart (Persönliche Gegenstände), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fahrrad-stadt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "fahrrad-stadt",
+    "distinctUseNote": "Stadtfahrrad: eigenständige Objektart (Fortbewegung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.e-scooter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "e-scooter",
+    "distinctUseNote": "E-Scooter: eigenständige Objektart (Fortbewegung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.skateboard",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "skateboard",
+    "distinctUseNote": "Skateboard: eigenständige Objektart (Fortbewegung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.motorroller-50",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "motorroller-50",
+    "distinctUseNote": "Motorroller: eigenständige Objektart (Fortbewegung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.kinderwagen-alt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "kinderwagen-alt",
+    "distinctUseNote": "Gebrauchter Kinderwagen: eigenständige Objektart (Fortbewegung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sackkarre",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sackkarre",
+    "distinctUseNote": "Sackkarre: eigenständige Objektart (Fortbewegung), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schlafsack-winter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schlafsack-winter",
+    "distinctUseNote": "Winterschlafsack: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.verdunkelungsfolie",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "verdunkelungsfolie",
+    "distinctUseNote": "Verdunkelungsfolie: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.feldbett",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "feldbett",
+    "distinctUseNote": "Feldbett: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.campingkocher",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "campingkocher",
+    "distinctUseNote": "Gaskocher: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.isomatte-selbstaufblasend",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "isomatte-selbstaufblasend",
+    "distinctUseNote": "Isomatte, selbstaufblasend: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.bewegungsmelder-licht",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "bewegungsmelder-licht",
+    "distinctUseNote": "Akku-Bewegungsmelderleuchte: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.sarg-schlicht",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sarg-schlicht",
+    "distinctUseNote": "Schlichter Kiefernsarg: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.fluchtliste-laminiert",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "fluchtliste-laminiert",
+    "distinctUseNote": "Laminierte Fluchtliste: eigenständige Objektart (Haushalt & Unterschlupf), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  }
+]

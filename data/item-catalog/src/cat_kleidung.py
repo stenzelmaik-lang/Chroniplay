@@ -133,7 +133,7 @@ ITEMS = [
     ("sturmhaube", "Sturmhaube", "Kopfbedeckungen", 70, 1, 1, 1500, "c", "HEAD",
      "Gesichtsmaske mit Augenschlitz für Motorrad- und Skifahrer. In der Stadt getragen, ruft sie sofort die Polizei.",
      "Motorradzubehör", "sturmhaube,maske,vermummung,ski", "Schwarze Sturmhaube flach mit Augenöffnung",
-     {"a": [_WEAR, nar("vermummen", "Gesicht vollständig verbergen", "Macht unkenntlich, aber extrem verdächtig; Vermummungsverbote beachten.")]}),
+     {"a": [_WEAR, nar("vermummen", "Gesicht vollständig verbergen", "Macht unkenntlich, aber extrem verdächtig.")]}),
     ("schiebermuetze", "Schiebermütze", "Kopfbedeckungen", 110, 1, 1, 4500, "c", "HEAD",
      "Tweed-Flatcap im Stil alter Hafenarbeiter. Charakter, ohne dramatisch zu wirken.",
      "Hutmacher", "schiebermütze,flatcap,tweed,hafen", "Braune Tweed-Schiebermütze, seitlich"),

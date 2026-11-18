@@ -22,7 +22,6 @@
       "item.brecheisen-kurz",
       "item.radmutternschluessel",
       "item.billardqueue",
-      "item.flaschenhals",
       "item.kettenschloss-fahrrad",
       "item.eispickel-bar",
       "item.kubotan",
@@ -56,11 +55,6 @@
       "item.eiskratzer-handschuh",
       "item.kabeltrommel",
       "item.gasbrenner-set",
-      "item.autoschluessel-funk",
-      "item.autoschluessel-oldtimer",
-      "item.motorradschluessel",
-      "item.transporter-schluessel",
-      "item.bootsschluessel-schwimmer",
       "item.fahrrad-stadt",
       "item.e-scooter",
       "item.skateboard",
@@ -78,7 +72,7 @@
       "item.schalldaempfer-attrappe"
     ],
     "buybackBasisPoints": 3000,
-    "notes": "Bestehender Name; neue Ausgestaltung nur Entwurf. Fahrzeugschlüssel erscheinen hier als Ankauf/Vermittlung (Preis 0 = individuell verhandelt). Hehlerei-Folgen legt die SL fest."
+    "notes": "Bestehender Name; neue Ausgestaltung nur Entwurf. Erzählerische Vorlagen (acquisition narrative-only) und Zahlungsmittel stehen nicht im Sortiment. Hehlerei-Folgen legt die SL fest."
   },
   {
     "id": "merchant.kurator",
@@ -92,12 +86,8 @@
       "item.zeltheringe-holz",
       "item.silberdolch-zeremoniell",
       "item.handarmbrust-pistolengriff",
-      "item.kirchenportal-schluessel",
-      "item.schluessel-gruft",
       "item.schluessel-sekretaer",
       "item.schluesselring-antik-sammlung",
-      "item.uhrenschluessel",
-      "item.kryptengitter-schluessel",
       "item.bibel-familie",
       "item.grimoire-faksimile",
       "item.manuskript-latein",
@@ -105,13 +95,7 @@
       "item.fachbuch-forensik",
       "item.gedichtband-signiert",
       "item.stadtchronik",
-      "item.foto-polaroid-tatort",
-      "item.fotoalbum-familie",
-      "item.liebesbriefe-buendel",
-      "item.negativstreifen",
       "item.portraet-miniatur",
-      "item.zeitungsausschnitte",
-      "item.bargeld-buendel",
       "item.goldmuenze-unze",
       "item.silberbarren-100g",
       "item.diamant-lose",
@@ -134,7 +118,6 @@
       "item.schaedel-anatomisch",
       "item.kristallkugel",
       "item.taxidermie-rabe",
-      "item.amulett-unbekannt",
       "item.spiegel-handspiegel-silber",
       "item.reliquiar-klein",
       "item.kreide-ritual",
@@ -151,13 +134,13 @@
       "item.sarg-schlicht"
     ],
     "buybackBasisPoints": 5500,
-    "notes": "Bestehender Name; neue Ausgestaltung nur Entwurf. Unikate (unique) werden einzeln verhandelt; Preis 0 bedeutet nicht bewertet. Keine automatische Magie, keine neue Kampagnenhandlung."
+    "notes": "Bestehender Name; neue Ausgestaltung nur Entwurf. Unikate (unique) werden einzeln verhandelt; erzählerische Vorlagen und Zahlungsmittel stehen nicht im Sortiment. Keine automatische Magie, keine neue Kampagnenhandlung."
   },
   {
     "id": "merchant.nachtapotheke",
     "name": "Nachtapotheke am Ring",
     "role": "Apotheke mit Nachtdienst",
-    "description": "Reguläre Apotheke mit Notdienstklappe. Erste Hilfe, Verbandsmaterial, rezeptfreie und rezeptpflichtige Medikamente gegen Rezept, Diagnostik und Pflegeprodukte.",
+    "description": "Reguläre Apotheke mit Notdienstklappe: Erste Hilfe, Verbandsmaterial, frei erhältliche und ärztlich verordnete Medikamente, Diagnostik und Pflegeprodukte.",
     "status": "draft",
     "currency": "EUR",
     "catalogItemIds": [
@@ -202,7 +185,7 @@
       "item.rasierer-einweg"
     ],
     "buybackBasisPoints": 0,
-    "notes": "Kein Ankauf. Verschreibungspflichtiges nur mit Rezept (Regel offen). Keine Heilwerte im Katalog."
+    "notes": "Kein Ankauf. Wer welche Medikamente bekommt, bleibt erzählerisch; keine Kauf- oder Zugangsregel. Keine Heilwerte im Katalog."
   },
   {
     "id": "merchant.doktor-hagen",
@@ -299,12 +282,10 @@
       "item.mikrofon-usb",
       "item.ladeschale-funkgeraet",
       "item.mini-projektor",
-      "item.loetkolben-gas",
-      "item.zugangskarte-buero",
-      "item.hotelkarte"
+      "item.loetkolben-gas"
     ],
     "buybackBasisPoints": 2500,
-    "notes": "Neue Entwurfsfigur. Fundgeräte werden nur zur Auswertung angenommen, nicht verkauft. Zugangskarten erscheinen als Ankauf/Auswertung (Preis 0 = individuell)."
+    "notes": "Neue Entwurfsfigur. Fundgeräte und Zugangskarten sind erzählerische Vorlagen und stehen nicht im Sortiment; Auswertung ist Spielhandlung."
   },
   {
     "id": "merchant.spaeti-kaya",
@@ -352,7 +333,6 @@
       "item.einwegkamera",
       "item.prepaid-sim",
       "item.kreide-strassen",
-      "item.geschenkgutschein",
       "item.raeucherkohle",
       "item.teelichter",
       "item.kaffeepulver",
@@ -512,7 +492,7 @@
     "id": "merchant.waidwerk-kessler",
     "name": "Waidwerk Kessler",
     "role": "Büchsenmacher und Jagdausstatter",
-    "description": "Lizenzierter Waffen- und Jagdhandel mit Schießstand. Verkauft Schusswaffen und Munition nur gegen Erlaubnis, dazu Optik und Outdoor-Ausrüstung.",
+    "description": "Waffen- und Jagdausstatter mit Schießstand: Schusswaffen, Munition, Optik und Outdoor-Ausrüstung. Kessler kennt seine Kundschaft und fragt nach.",
     "status": "draft",
     "currency": "EUR",
     "catalogItemIds": [
@@ -564,7 +544,7 @@
       "item.wildkamera"
     ],
     "buybackBasisPoints": 4000,
-    "notes": "Neue Entwurfsfigur. Erlaubnisprüfung ist eine offene Regel; illegale Abänderungen führt Kessler nicht (siehe Rost)."
+    "notes": "Neue Entwurfsfigur. Keine Kauf- oder Erlaubnisregel; wer was bekommt, entscheidet die SL. Abgeänderte Waffen führt Kessler nicht (siehe Rost)."
   },
   {
     "id": "merchant.arbeitsschutz-nord",
@@ -625,7 +605,7 @@
       "item.blaumann"
     ],
     "buybackBasisPoints": 1500,
-    "notes": "Neue Entwurfsfigur. Eingeschränkte Schutzausrüstung nur mit Nachweis (Regel offen). Rüstungswerte bleiben draft."
+    "notes": "Neue Entwurfsfigur. Eingeschränkte Schutzausrüstung ist erzählerisch, keine Nachweisregel. Rüstungswerte bleiben draft."
   },
   {
     "id": "merchant.copyshop-behrens",
@@ -647,49 +627,23 @@
       "item.siegelwachs-set",
       "item.aktenvernichter-mini",
       "item.schluessel-sicherungskarte",
-      "item.schluessel-hausmeister",
-      "item.generalschluessel-hotel",
       "item.schluessel-kellerabteil",
-      "item.schluessel-gartenlaube",
-      "item.schluessel-ladenlokal",
-      "item.zugangskarte-buero",
-      "item.hotelkarte",
       "item.transponder-chip",
-      "item.klinikausweis-zugang",
       "item.parkhaus-dauerkarte",
-      "item.bankschliessfach-schluessel",
-      "item.tresorschluessel-buero",
-      "item.schliessfach-bahnhof",
-      "item.waffenschrank-schluessel",
       "item.handschellenschluessel",
-      "item.garagentor-handsender",
-      "item.postfach-schluessel",
       "item.ausweis-falsch-gut",
       "item.ausweis-falsch-billig",
       "item.presseausweis",
       "item.dienstausweis-privatdetektiv",
       "item.stadtplan-gefaltet",
-      "item.kanalisationsplan",
-      "item.grundriss-villa",
       "item.u-bahn-netzplan-alt",
       "item.seekarte-hafen",
-      "item.polizeiakte-kopie",
-      "item.krankenakte",
-      "item.mietvertrag",
-      "item.gesellschaftsvertrag-briefkasten",
-      "item.dienstplan-krankenhaus",
-      "item.kontoauszuege",
-      "item.schuldschein-privat",
       "item.grundbuchauszug",
-      "item.kassenbuch-bar",
-      "item.satzung-loge",
-      "item.bauantrag-akte",
-      "item.fahrtenbuch-taxi",
       "item.vorhaengeschloss-schwer",
       "item.zahlenschloss-kabel",
       "item.dietrichset"
     ],
     "buybackBasisPoints": 1000,
-    "notes": "Neue Entwurfsfigur. Eingeschränkte Papiere (Falschausweise, Aktenkopien) sind Spielanlass, keine Anleitung; Preis 0 = Vermittlung/individuell. Persönliche Ausweise werden nicht gehandelt."
+    "notes": "Neue Entwurfsfigur. Eingeschränkte Papiere (Falschausweise) sind Spielanlass, keine Anleitung. Aktenkopien und persönliche Ausweise sind erzählerische Vorlagen, keine Ladenware."
   }
 ]

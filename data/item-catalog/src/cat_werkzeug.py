@@ -122,7 +122,7 @@ ITEMS = [
      "Ledermäppchen mit Spannern und Pickeln, wie Schlüsseldienste es nutzen. Ohne jahrelange Übung kaum brauchbar; bei einer Kontrolle schwer zu erklären.",
      "Schlüsseldienstbedarf", "schließwerkzeug,etui,schlüsseldienst,zugang", "Geschlossenes dunkles Lederetui mit Reißverschluss"),
     ("tueroeffnungsset-auto", "Fahrzeugöffnungs-Keilset", "Zugang & Sicherheit", 700, 1, 2, 8500, "r", "",
-     "Luftkissen und Kunststoffkeile, mit denen Pannendienste ausgesperrte Fahrer retten. Rechtlich unproblematisch zu besitzen, praktisch verdächtig im falschen Kontext.",
+     "Luftkissen und Kunststoffkeile, mit denen Pannendienste ausgesperrte Fahrer retten. Im Pannendienst alltäglich, praktisch verdächtig im falschen Kontext.",
      "Pannendienstbedarf", "keilset,luftkissen,auto,pannendienst", "Schwarzes Luftkissen mit Pumpball und orangefarbene Kunststoffkeile"),
     ("tresorstethoskop", "Elektronisches Stethoskop", "Zugang & Sicherheit", 300, 1, 1, 9000, "s", "J",
      "Kontaktmikrofon mit Verstärker, eigentlich für Heizungs- und Motorendiagnose. Hört Mechanik, Wasser in Rohren und Gespräche hinter dünnen Wänden.",

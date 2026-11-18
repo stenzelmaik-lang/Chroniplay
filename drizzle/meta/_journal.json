@@ -134,6 +134,13 @@
       "when": 1794396968325,
       "tag": "0018_alpha2_favor_crisis_decisions",
       "breakpoints": true
+    },
+    {
+      "idx": 19,
+      "version": "6",
+      "when": 1795000000000,
+      "tag": "0019_inventory_commerce_foundation",
+      "breakpoints": true
     }
   ]
 }

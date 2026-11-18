@@ -1,3 +1,4 @@
+import {commerceIntegration} from "./commerce-integration.mjs";
 import {inventory2Integration} from "./inventory-integration.mjs";
 import {m1Integration} from './m1-integration.mjs';
 import {codexIntegration} from './codex-integration.mjs';
@@ -493,7 +494,7 @@ const sessionProjection=await sharedDetail('a');
 check(sessionProjection.d.companion.lastSession.summary==='PLAYER_SAFE_SESSION','COMP-S01 last player-safe session visible');
 check(!JSON.stringify(sessionProjection.d).includes('GM_SESSION_SECRET')&&!JSON.stringify(sessionProjection.d).includes('SESSION_SECRET'),'COMP-S02 GM internal session text hidden');
 // Inventory V1-A: first-class Character-owned items and safe server projection.
-const invPayload=(characterId,overrides={})=>({characterId,name:'INV Test Item',category:'Werkzeug',description:'Synthetic inventory fixture',quantity:1,status:'Mitgeführt',visibility:'private',tags:['TEST_DATA'],testData:true,...overrides});
+const invPayload=(characterId,overrides={})=>({characterId,name:'INV Test Item',category:'Werkzeug',description:'Synthetic inventory fixture',unitWeightGrams:100,quantity:1,status:'Mitgeführt',visibility:'private',tags:['TEST_DATA'],testData:true,...overrides});
 const inventory=(who,characterId,archived=false)=>req('/api/inventory?characterId='+encodeURIComponent(characterId)+(archived?'&includeArchived=1':'')+(who==='gm'?'&view=sl':''),who);
 const inventoryCreate=async(who,payload,expectedCarryRevision)=>{const revision=expectedCarryRevision??(await inventory(who,payload.characterId)).d.carry.revision;return req('/api/inventory',who,'POST',{...payload,action:'create',expectedCarryRevision:revision})};
 const inventoryPatch=async(who,item,payload,action='update',expectedCarryRevision)=>{const revision=expectedCarryRevision??(await inventory(who,payload.characterId,true)).d.carry.revision;return req('/api/inventory',who,'PATCH',{...payload,id:item.id,expectedRevision:item.revision,expectedCarryRevision:revision,action})};
@@ -642,6 +643,7 @@ check(duplicateRows.length===1,'INV-B-C01 concurrent saves retain exactly one Ca
 const createContractRegression=await inventoryCreate('a',invPayload(carryCharacterId,{name:'INV-B Create Contract Regression'}));
 check(createContractRegression.s===201&&(await carryInventory()).d.items.some(i=>i.id===createContractRegression.d.id),'INV-B-C09 Version 30 Create Item contract remains functional');
 await inventory2Integration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote,base,ids});
+await commerceIntegration({req,check,inventory,characterBody,localSql,sqlQuote});
 const imported=await req('/api/catalog','gm','POST',{});check(imported.s===200,'Legacy catalogue import works');
 check((await req('/api/catalog','gm','POST',{})).d.imported===0,'Legacy catalogue reimport is idempotent');
 const backup=(await req('/api/export?scope=campaign','gm')).d;

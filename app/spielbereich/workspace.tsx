@@ -52,6 +52,7 @@ import { FavorPanel } from "./modules/favors";
 import { MerchantPanel } from "./modules/merchant";
 import { personal, sections } from "./modules/navigation";
 import { RecordEditor } from "./modules/record-editor";
+import { CommerceManager } from "./modules/commerce-manager";
 import { CommandCenter } from "./modules/command-center";
 import { safeImage, visibilityNames } from "./modules/shared";
 import { PlayerCharacterManagement } from "./modules/player-character-management";
@@ -280,7 +281,7 @@ export default function Workspace({
     <Shell a={a} section={section} navigate={navigate} {...(surface === "sl" ? { preparationDirty } : {})}>
 
       {selectionError&&<p className="error-box" role="alert">Charakterwechsel nicht gespeichert: {selectionError}</p>}
-      {!worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "ortscms" && section !== "sitzung" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
+      {!worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "ortscms" && section !== "sitzung" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
         <div>
           <p className="eyebrow">
             {surface === "sl" && a.gm ? "DIE CHRONIK IN DEINER HAND" : "DEIN ORT IN DER NACHT"}
@@ -468,9 +469,9 @@ export default function Workspace({
       ) : section === "sitzung" ? (
         <CommandCenter preparation={surface === "sl"} entries={entries} a={a} onRefresh={reload} onPreparationDirty={setPreparationDirty} engagementAvailable={engagementAvailable} />
       ) : section === "wirtschaft" ? (
-        <EconomyPanel entries={entries} onRefresh={reload} />
+        <EconomyPanel entries={entries} onRefresh={reload} activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
       ) : section === "haendler" ? (
-        <MerchantPanel entries={entries} onRefresh={reload} />
+        surface === "sl" && a.gm ? <CommerceManager /> : <MerchantPanel entries={entries} onRefresh={reload} activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
       ) : section === "gefallen" ? (
         <FavorPanel key={dataScope} sl={surface === "sl"} />
       ) : (

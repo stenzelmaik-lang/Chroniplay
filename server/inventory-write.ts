@@ -1,22 +1,29 @@
 import type { D1Database } from "@cloudflare/workers-types";
+import { foreignPlacementIssue, foreignPlacementMessage, preserveInventoryOptionals } from "@/domain/inventory-boundaries";
 import type { Actor } from "@/domain/types";
 import { HttpError } from "./access";
-import { assertPlacement, inventoryWriteContext, itemBody, recordBody, validateImage, type InventoryInput, type InventoryRecord } from "./inventory";
+import { assertPlacement, inventoryInputSchema, inventoryWriteContext, itemBody, recordBody, validateImage, type InventoryInput, type InventoryRecord } from "./inventory";
 
 /** One character carry CAS guards every item/entity/ownership/audit write in the
  * same D1 transaction. A unique operation ID prevents a losing request from
  * borrowing the winner's incremented revision. No ownership transfer here. */
-export async function writeInventoryItem(db: D1Database, a: Actor, data: InventoryInput, expectedCarryRevision: number, old?: InventoryRecord, action: "update" | "archive" = "update") {
-  const context = await inventoryWriteContext(db, a, data.characterId);
-  if (context.character.owner_id !== a.id && data.visibility === "private") throw new HttpError(403, "Die Spielleitung darf fremde Gegenstände nicht privat an sich ziehen.");
+export async function writeInventoryItem(db: D1Database, a: Actor, incoming: InventoryInput, expectedCarryRevision: number, old?: InventoryRecord, action: "update" | "archive" | "restore" = "update") {
   const previous = old ? recordBody(old) : {};
+  const data = inventoryInputSchema.parse(preserveInventoryOptionals(incoming, previous));
+  if (previous.unitWeightGrams !== undefined && data.unitWeightGrams === undefined) throw new HttpError(400, "Ein erfasstes Stückgewicht darf nicht entfernt werden.");
+  const context = await inventoryWriteContext(db, a, data.characterId);
+  const foreign = context.character.owner_id !== a.id;
+  if (foreign) expectedCarryRevision = context.carry.revision;
+  if (context.character.owner_id !== a.id && data.visibility === "private") throw new HttpError(403, "Die Spielleitung darf fremde Gegenstände nicht privat an sich ziehen.");
   if (old && previous.characterId !== data.characterId) throw new HttpError(400, "Die Character-Zuordnung darf nicht geändert werden.");
   await validateImage(db, a, data.imageFileId, data.visibility, previous.imageFileId);
   if (context.carry.revision !== expectedCarryRevision) throw new HttpError(409, "Das Inventar wurde inzwischen geändert. Bitte den aktuellen Stand laden.");
   const id = old?.id ?? "item." + crypto.randomUUID(), owner = old?.owner_id ?? context.character.owner_id;
   const now = new Date().toISOString(), op = crypto.randomUUID(), carryId = "carry." + data.characterId;
-  const lifecycleStatus = action === "archive" ? "ARCHIVED" : "ACTIVE";
-  try { assertPlacement(context.carry, context.items, { ...data, id, imageFileId: data.imageFileId || undefined, location: data.status === "Gelagert" ? "STORED" : data.location ?? "BACKPACK", lifecycleStatus, revision: old?.version ?? 0, createdAt: now, updatedAt: now, canEdit: true }); } catch (e) { if (context.character.owner_id !== a.id && context.items.some(i => i.visibility === "private")) throw new HttpError(409, "Diese Platzierung ist im vollständigen Inventar nicht möglich. Bitte den Eigentümer Kapazität und Belegung prüfen lassen; private Gegenstände bleiben verborgen."); throw e; }
+  const lifecycleStatus: "ACTIVE" | "ARCHIVED" = action === "archive" ? "ARCHIVED" : action === "restore" ? "ACTIVE" : previous.lifecycleStatus === "ARCHIVED" ? "ARCHIVED" : "ACTIVE";
+  const candidate = { ...data, id, imageFileId: data.imageFileId || undefined, location: data.status === "Gelagert" ? "STORED" as const : data.location ?? "BACKPACK" as const, lifecycleStatus, revision: old?.version ?? 0, createdAt: now, updatedAt: now, canEdit: true };
+  if (foreign && foreignPlacementIssue(context.items.find(i=>i.id===id), candidate)) throw new HttpError(409, foreignPlacementMessage);
+  try { assertPlacement(context.carry, context.items, candidate); } catch (e) { if (foreign) throw new HttpError(409, foreignPlacementMessage); throw e; }
   const body = itemBody(data, lifecycleStatus, previous), nextRevision = (old?.version ?? 0) + 1;
   const guard = "EXISTS(SELECT 1 FROM records c WHERE c.id=? AND c.campaign_id=? AND c.owner_id=? AND c.kind='inventory_carry' AND json_extract(c.body,'$._inventoryMutation')=?)";
   const guardArgs = [carryId, a.campaignId, context.character.owner_id, op];

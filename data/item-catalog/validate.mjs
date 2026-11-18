@@ -117,7 +117,9 @@ for (const it of items) {
   if (it.container !== null) {
     const k = it.container;
     if (!k || !isInt(k.maxContentWeightGrams, 1, 100000000) || k.capacityStatus !== "draft" || !str(k.note, 5)) err(`${at}: container ungültig`);
-    else if (it.subcategory !== "Taschen & Behälter") warn(`${at}: Behälterwerte außerhalb 'Taschen & Behälter' (${it.category}/${it.subcategory})`);
+    // Behälter sind in allen Kategorien zulässig (Codex-Entscheidung 2026-11-18); befüllbar => nie stapelbar.
+    if (it.stackLimit !== 1) err(`${at}: befüllbarer Behälter braucht stackLimit 1 (ist ${it.stackLimit})`);
+    if (/Trageprofil/.test(k?.note ?? "") && !/ändert keine bestätigten Slotprofile/.test(k.note)) err(`${at}: Behälternotiz darf kein Trageprofil gleichsetzen`);
   }
   if (it.subcategory === "Taschen & Behälter" && it.category !== "Sonstiges") err(`${at}: Taschen müssen Kategorie Sonstiges haben`);
   if (!Array.isArray(it.tags) || it.tags.length < 1 || it.tags.length > 20 || it.tags.some((t) => !str(t, 2)) || new Set(it.tags).size !== it.tags.length) err(`${at}: tags ungültig`);
@@ -185,12 +187,17 @@ for (const m of merchants ?? []) {
 }
 for (const required of ["Rost", "Kurator"]) if (!merchants.some((m) => m.name.includes(required))) err(`merchants: bestehender Name ${required} fehlt`);
 const allSubs = new Set(items.map((i) => `${i.category}|${i.subcategory}`));
-for (const s of allSubs) if (!covered.has(s)) err(`merchants: Untergruppe ${s} von keinem Händler abgedeckt`);
+// Abdeckung nur für Untergruppen mit handelbaren Items; Erzählvorlagen und Zahlungsmittel sind keine Ladenware.
+const enrichment = new Map(json("catalog-enrichment.json").map((e) => [e.itemId, e]));
+const tradableSubs = new Set(items.filter((i) => enrichment.get(i.id)?.acquisition === "tradable").map((i) => `${i.category}|${i.subcategory}`));
+for (const s of tradableSubs) if (!covered.has(s)) err(`merchants: Untergruppe ${s} mit handelbaren Items von keinem Händler abgedeckt`);
+const narrativeOnlySubs = [...allSubs].filter((s) => !tradableSubs.has(s));
+for (const m of merchants) for (const id of m.catalogItemIds) if (enrichment.get(id)?.acquisition !== "tradable") err(`merchant:${m.id}: ${id} ist nicht handelbar (${enrichment.get(id)?.acquisition})`);
 
 // --- Bericht
 const count = (key) => items.reduce((acc, i) => ((acc[i[key]] = (acc[i[key]] ?? 0) + 1), acc), {});
 const summary = {
-  items: items.length, files: files.length, categories: count("category"), subcategories: allSubs.size,
+  items: items.length, files: files.length, categories: count("category"), subcategories: allSubs.size, subcategoriesWithoutTradableItems: narrativeOnlySubs,
   availability: count("availability"),
   combatDraftWeapons: items.filter((i) => i.combat?.attack).length,
   combatDraftArmor: items.filter((i) => i.combat?.armor).length,
