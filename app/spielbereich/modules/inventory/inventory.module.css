@@ -4,6 +4,47 @@
   color: var(--paper);
 }
 .root { display: grid; gap: 16px; min-width: 0; padding-bottom: 20px; }
+.loadReadout { display:flex; flex-wrap:wrap; gap:8px 24px; padding:4px 0; font-size:13px; color:var(--muted); }
+.loadReadout strong { color:var(--paper); font-weight:500; }
+.loadReadout small { flex-basis:100%; font-size:12px; }
+.bagWorkbench { padding:24px; border:1px solid var(--line); background:var(--ink); min-width:0; }
+.bagShelf { display:flex; gap:12px; overflow-x:auto; padding:4px 2px 16px; }
+.bagChoice { min-width:128px; max-width:176px; display:grid; gap:4px; justify-items:center; padding:12px; background:transparent; border:1px solid transparent; border-radius:8px 8px 0 0; color:var(--paper); flex:0 0 144px; }
+.bagChoice:hover { background:var(--panel); }
+.bagChoice[aria-pressed="true"] { border-color:var(--line); border-bottom-color:var(--brass); background:var(--panel); }
+.bagChoice .itemImage { width:88px; height:88px; background:transparent; }
+.bagChoice strong { font-size:13px; font-weight:500; text-align:center; overflow-wrap:anywhere; }
+.bagChoice small { color:var(--muted); font-size:11px; }
+.openBag { border-top:1px solid var(--line); }
+.bagIdentity { display:grid; grid-template-columns:152px minmax(0,1fr); align-items:center; gap:24px; padding:24px 0; }
+.bagPortrait { background:transparent; border:0; padding:0; }
+.bagPortrait .itemImage { width:152px; height:168px; background:transparent; }
+.bagIdentity h3 { font:400 25px/1.25 Georgia,serif; color:var(--paper); margin:0 0 10px; }
+.bagIdentity p { font-size:13px; line-height:1.65; color:var(--muted); max-width:65ch; margin:0 0 16px; }
+.bagMass { display:flex; flex-wrap:wrap; gap:12px 28px; margin:0 0 14px; }
+.bagMass dt { color:var(--muted); font-size:11px; margin-bottom:4px; }
+.bagMass dd { margin:0; font-size:14px; color:var(--paper); }
+.bagContents { border:1px solid var(--line); border-radius:12px; padding:20px; background:var(--panel); }
+.bagContents h4 { color:var(--paper); font:400 19px/1.35 Georgia,serif; margin:0 0 16px; }
+.pocketGrid { display:grid; grid-template-columns:repeat(auto-fill,minmax(140px,1fr)); gap:12px; }
+.pocketItem { min-width:0; display:grid; gap:8px; align-content:start; border:1px dashed var(--line); border-radius:8px; padding:8px; }
+.pocketItem .itemTile { width:100%; }
+.pocketItem .textButton { justify-content:center; min-height:36px; }
+.packControls { display:flex; flex-wrap:wrap; gap:12px; align-items:end; margin-top:20px; }
+.packControls .field { flex:1 1 240px; }
+.packingIssue { color:#ffc4bc; font-size:13px; flex-basis:100%; margin:0; }
+.containerCheckbox { display:flex; gap:10px; align-items:center; font-size:14px; color:var(--paper); padding:8px 0; }
+.containerCheckbox input { width:18px; height:18px; accent-color:var(--brass); }
+@media(max-width:600px) {
+  .bagWorkbench { padding:16px; }
+  .bagWorkbench .zoneHeader { align-items:start; flex-wrap:wrap; }
+  .bagIdentity { grid-template-columns:80px minmax(0,1fr); gap:16px; }
+  .bagPortrait .itemImage { width:80px; height:104px; }
+  .bagContents { padding:12px; }
+  .pocketGrid { grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+  .packControls > button { width:100%; }
+  .bagMass { gap:12px; }
+}
 .root[data-stage-inventory]{gap:14px;--panel:#152225;--line:#b69a6433;--navy:#111c1f;--muted:#aebbb4}
 .root[data-stage-inventory] .mainGrid{grid-template-columns:minmax(0,1fr)}
 .root[data-stage-inventory] .carryBar{grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;padding:16px;background:#19282a}

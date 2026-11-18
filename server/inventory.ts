@@ -1,13 +1,14 @@
 import { z } from "zod";
 import type { D1Database } from "@cloudflare/workers-types";
 import { bodySlots, carryProfiles, inventoryCategories, inventoryStatuses, type InventoryCharacter, type InventoryItem, type InventoryProjection } from "@/domain/inventory";
+import { inventoryLogistics } from "@/domain/inventory-logistics";
 import { deriveCarry, placementIssue, slotCategoryIssue } from "@/domain/inventory-rules";
 import type { Actor } from "@/domain/types";
 import { canRead, HttpError } from "./access";
 
 export const weaponProfileSchema = z.object({ damage: z.string().trim().max(120), range: z.string().trim().max(120), rate: z.string().trim().max(120), capacity: z.string().trim().max(120), concealability: z.string().trim().max(120), currentAmmo: z.number().int().min(0).max(100000).optional(), note: z.string().trim().max(2000).optional(), concealmentClass: z.enum(["T", "J", "M", "N"]).nullable().optional(), weaponType: z.enum(["FIREARM", "MELEE", "OTHER"]).optional(), rulesTemplateId: z.string().trim().max(160).optional() }).strict();
 const armorProfileSchema = z.object({ armorClass: z.number().int().min(1).max(5).optional(), armorValue: z.number().min(0).max(100).optional(), dexterityPenalty: z.number().int().min(-20).max(0).optional() }).strict();
-const inventoryInputBase = z.object({ characterId: z.string().min(1).max(160), name: z.string().trim().min(1, "Bitte einen Namen eingeben.").max(200), category: z.enum(inventoryCategories), description: z.string().trim().max(10000).default(""), quantity: z.number().int().min(1).max(100000), status: z.enum(inventoryStatuses), visibility: z.enum(["private", "sl", "group"]), imageFileId: z.string().min(1).max(160).optional().nullable(), tags: z.array(z.string().trim().min(1).max(60)).max(20).default([]), weaponProfile: weaponProfileSchema.optional(), armorProfile: armorProfileSchema.optional(), slotCost: z.number().int().min(1).max(20).default(1), weightKg: z.number().min(0).max(100000).optional(), location: z.enum(["STORED", "BACKPACK", "BODY"]).optional(), bodySlot: z.enum(bodySlots).optional(), testData: z.boolean().default(false) }).strict();
+const inventoryInputBase = z.object({ characterId: z.string().min(1).max(160), name: z.string().trim().min(1, "Bitte einen Namen eingeben.").max(200), category: z.enum(inventoryCategories), description: z.string().trim().max(10000).default(""), quantity: z.number().int().min(1).max(100000), status: z.enum(inventoryStatuses), visibility: z.enum(["private", "sl", "group"]), imageFileId: z.string().min(1).max(160).optional().nullable(), tags: z.array(z.string().trim().min(1).max(60)).max(20).default([]), weaponProfile: weaponProfileSchema.optional(), armorProfile: armorProfileSchema.optional(), slotCost: z.number().int().min(1).max(20).default(1), weightKg: z.number().finite().min(0).max(100000).optional(), unitWeightGrams: z.number().int().min(0).max(100000000).optional(), container: z.object({ maxContentWeightGrams: z.number().int().min(1).max(100000000) }).strict().optional(), parentContainerId: z.string().startsWith("item.").max(160).optional(), location: z.enum(["STORED", "BACKPACK", "BODY"]).optional(), bodySlot: z.enum(bodySlots).optional(), testData: z.boolean().default(false) }).strict();
 function validateCategory(d: z.infer<typeof inventoryInputBase>, c: z.RefinementCtx) {
   const issue = (path: string, message: string) => c.addIssue({ code: "custom", path: [path], message });
   if (d.category !== "Waffe" && d.weaponProfile) issue("weaponProfile", "Ein Waffenprofil ist nur für Waffen erlaubt.");
@@ -16,6 +17,8 @@ function validateCategory(d: z.infer<typeof inventoryInputBase>, c: z.Refinement
   if (d.location !== "BODY" && d.bodySlot) issue("bodySlot", "Ein Körperplatz ist nur am Körper erlaubt.");
   if (d.location === "BODY" && d.status === "Gelagert") issue("status", "Ein gelagerter Gegenstand kann nicht gleichzeitig am Körper liegen.");
   if (d.location === "STORED" && d.status !== "Gelagert") issue("status", "Gegenstände im Lager benötigen den Status Gelagert.");
+  if (d.container && d.quantity !== 1) issue("quantity", "Behälter müssen einzeln geführt werden.");
+  if (d.parentContainerId && (d.location === "BODY" || d.bodySlot)) issue("parentContainerId", "Ein Inhalt kann keinen eigenen Körperplatz belegen.");
   const slotIssue = d.location === "BODY" ? slotCategoryIssue(d.category, d.bodySlot) : null;
   if (slotIssue) issue("bodySlot", slotIssue);
 }
@@ -45,7 +48,7 @@ export async function selectCharacter(db: D1Database, a: Actor, requested: strin
 export function parseItem(row: InventoryRecord): InventoryItem | null {
   const b = recordBody(row), location = b.location === "BODY" || b.location === "BACKPACK" || b.location === "STORED" ? b.location : b.status === "Gelagert" ? "STORED" : "BACKPACK";
   // Read legacy statuses without silently normalizing their persisted values.
-  const parsed = inventoryInputBase.safeParse({ characterId: b.characterId, name: row.title, category: b.category, description: b.description, quantity: b.quantity, status: b.status, visibility: row.visibility, imageFileId: b.imageFileId, tags: b.tags, weaponProfile: b.weaponProfile, armorProfile: b.armorProfile, slotCost: b.slotCost ?? 1, weightKg: b.weightKg, location, bodySlot: b.bodySlot, testData: b.testData ?? false });
+  const parsed = inventoryInputBase.safeParse({ characterId: b.characterId, name: row.title, category: b.category, description: b.description, quantity: b.quantity, status: b.status, visibility: row.visibility, imageFileId: b.imageFileId, tags: b.tags, weaponProfile: b.weaponProfile, armorProfile: b.armorProfile, slotCost: b.slotCost ?? 1, weightKg: b.weightKg, unitWeightGrams: b.unitWeightGrams, container: b.container, parentContainerId: b.parentContainerId, location, bodySlot: b.bodySlot, testData: b.testData ?? false });
   if (!parsed.success) return null;
   return { id: row.id, ...parsed.data, location, imageFileId: parsed.data.imageFileId || undefined, lifecycleStatus: b.lifecycleStatus === "ARCHIVED" ? "ARCHIVED" : "ACTIVE", revision: row.version, createdAt: row.created_at, updatedAt: row.updated_at, canEdit: true };
 }
@@ -73,7 +76,7 @@ export async function validateImage(db: D1Database, a: Actor, fileId: string | u
 }
 export function itemBody(data: InventoryInput, lifecycleStatus: "ACTIVE" | "ARCHIVED" = "ACTIVE", previous: Record<string, unknown> = {}) {
   const tags = [...new Set(data.tags)], location = data.status === "Gelagert" ? "STORED" : data.location ?? "BACKPACK";
-  return JSON.stringify({ ...previous, characterId: data.characterId, category: data.category, description: data.description, quantity: data.quantity, status: data.status, imageFileId: data.imageFileId || undefined, tags, weaponProfile: data.category === "Waffe" ? data.weaponProfile : undefined, armorProfile: data.category === "Schutz / Rüstung" ? data.armorProfile : undefined, slotCost: data.slotCost, weightKg: data.weightKg, location, bodySlot: location === "BODY" ? data.bodySlot : undefined, lifecycleStatus, testData: data.testData || tags.includes("TEST_DATA") });
+  return JSON.stringify({ ...previous, characterId: data.characterId, category: data.category, description: data.description, quantity: data.quantity, status: data.status, imageFileId: data.imageFileId || undefined, tags, weaponProfile: data.category === "Waffe" ? data.weaponProfile : undefined, armorProfile: data.category === "Schutz / Rüstung" ? data.armorProfile : undefined, slotCost: data.slotCost, weightKg: data.weightKg, unitWeightGrams: data.unitWeightGrams, container: data.container, parentContainerId: data.parentContainerId, location, bodySlot: location === "BODY" ? data.bodySlot : undefined, lifecycleStatus, testData: data.testData || tags.includes("TEST_DATA") });
 }
 export const emptyCarry = deriveCarry("BODY_ONLY", 0, []);
 export async function carryState(db: D1Database, a: Actor, characterId: string, items: InventoryItem[], ownerId = a.id, complete = true) {
@@ -95,9 +98,13 @@ export async function inventoryProjection(db: D1Database, a: Actor, characterId:
   const character = await characterRecord(db, a, selected.id);
   const rows = await itemRows(db, a, selected.id);
   const all = rows.filter(r => canRead(a, r)).map(r => { const i = parseItem(r); return i ? { ...i, canEdit: itemCanEdit(a, r) } : null; }).filter((i): i is InventoryItem => !!i);
+  const visibleIds = new Set(all.map(i => i.id));
+  for (const item of all) if (item.parentContainerId && !visibleIds.has(item.parentContainerId)) { item.parentContainerId = undefined; item.canEdit = false; }
   const active = all.filter(i => i.lifecycleStatus === "ACTIVE");
+  const logistics = inventoryLogistics(all);
+  const summaryStatus = (i: InventoryItem) => !i.parentContainerId ? i.status : logistics.items[i.id]?.effectiveLocation === "STORED" ? "Gelagert" : "Mitgeführt";
   return { characters, selectedCharacter: selected, requiresCharacterSelection: false,
-    inventorySummary: { active: active.length, archived: all.length - active.length, equipped: active.filter(i => i.status === "Ausgerüstet").length, carried: active.filter(i => i.status === "Mitgeführt").length, stored: active.filter(i => i.status === "Gelagert").length },
+    inventorySummary: { active: active.length, archived: all.length - active.length, equipped: active.filter(i => summaryStatus(i) === "Ausgerüstet").length, carried: active.filter(i => summaryStatus(i) === "Mitgeführt").length, stored: active.filter(i => summaryStatus(i) === "Gelagert").length },
     items: includeArchived ? all : active, carry: await carryState(db, a, selected.id, all, character.owner_id, selected.own),
     permissions: { canCreate: true, canEdit: true, canChangeProfile: selected.own, allowedVisibilities: selected.own ? ["private", "sl", "group"] : ["sl", "group"] } };
 }
