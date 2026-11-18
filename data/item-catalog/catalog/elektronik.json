@@ -1,0 +1,2678 @@
+[
+  {
+    "id": "item.smartphone-aktuell",
+    "name": "Aktuelles Smartphone",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Leistungsstarkes Telefon mit guter Kamera und Gesichtsentsperrung. Unverzichtbar für Navigation, Kommunikation und Recherche – und gleichzeitig ein permanenter Standortsender.",
+    "unitWeightGrams": 200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 95000,
+      "status": "draft",
+      "basis": "Neupreis Oberklasse"
+    },
+    "availability": "common",
+    "assetId": "item.smartphone-aktuell",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "smartphone",
+      "handy",
+      "kamera",
+      "ortung"
+    ]
+  },
+  {
+    "id": "item.prepaid-wegwerfhandy",
+    "name": "Prepaid-Wegwerfhandy",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Billiges Tastenhandy mit vorab registrierter SIM. Kann telefonieren und SMS schreiben, sonst nichts. Wird nach einem Auftrag entsorgt.",
+    "unitWeightGrams": 90,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Discounter plus SIM"
+    },
+    "availability": "common",
+    "assetId": "item.prepaid-wegwerfhandy",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "prepaid",
+      "burner",
+      "tastenhandy",
+      "anonym"
+    ]
+  },
+  {
+    "id": "item.smartphone-gebraucht-gesperrt",
+    "name": "Gesperrtes Fundhandy",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Ein fremdes Smartphone mit Sprung im Display und Sperrbildschirm. Kein Handelswert, aber womöglich voller Hinweise – wenn man hineinkommt.",
+    "unitWeightGrams": 190,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück, kein legaler Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.smartphone-gebraucht-gesperrt",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "auswerten",
+        "label": "Hinweise ohne Entsperren finden",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Hülle, Sticker, Benachrichtigungen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fundhandy",
+      "gesperrt",
+      "hinweis",
+      "ermittlung"
+    ]
+  },
+  {
+    "id": "item.satellitenmessenger",
+    "name": "Satelliten-Messenger",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Kleiner Sender, der Kurznachrichten und Notrufe über Satellit verschickt, wo kein Netz ist. Benötigt Abo und freien Himmel – im Keller nutzlos.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 35000,
+      "status": "draft",
+      "basis": "Outdoorelektronik plus Abo"
+    },
+    "availability": "specialist",
+    "assetId": "item.satellitenmessenger",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "satellit",
+      "messenger",
+      "notruf",
+      "abseits"
+    ]
+  },
+  {
+    "id": "item.funkgeraete-paar",
+    "name": "PMR-Funkgeräte, Paar",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Zwei lizenzfreie Handfunkgeräte mit wenigen Kilometern Reichweite. Unabhängig vom Handynetz, aber von jedem mit gleichem Kanal abhörbar.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.funkgeraete-paar",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "funkgerät",
+      "pmr",
+      "walkie-talkie",
+      "team"
+    ]
+  },
+  {
+    "id": "item.headset-verdeckt",
+    "name": "Verdecktes Ohrhörer-Set",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Fast unsichtbarer Ohrhörer mit Schlaufe und Ansteckmikrofon fürs Funkgerät. Wie beim Personenschutz.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Sicherheitstechnik"
+    },
+    "availability": "specialist",
+    "assetId": "item.headset-verdeckt",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ohrhörer",
+      "verdeckt",
+      "funk",
+      "personenschutz"
+    ]
+  },
+  {
+    "id": "item.scanner-funk",
+    "name": "Funkscanner",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Empfänger für analoge Frequenzbänder: Taxifunk, Baustellen, Flugfunk. Moderne digitale Behördenfunknetze sind verschlüsselt und bleiben stumm.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Funkfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.scanner-funk",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "mithoeren",
+        "label": "Offene Funkkanäle verfolgen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Nur unverschlüsselter Funk; rechtliche Grenzen beachten."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "scanner",
+      "funk",
+      "frequenz",
+      "empfänger"
+    ]
+  },
+  {
+    "id": "item.festnetztelefon-retro",
+    "name": "Wählscheibentelefon",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Ein schweres Bakelittelefon mit Wählscheibe, auf Analoganschluss umgebaut. Funktioniert nur noch mit Adapter. In manchen Zufluchten das einzige Telefon, dem der Besitzer vertraut.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Retroladen"
+    },
+    "availability": "common",
+    "assetId": "item.festnetztelefon-retro",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "telefon",
+      "wählscheibe",
+      "bakelit",
+      "retro"
+    ]
+  },
+  {
+    "id": "item.laptop-business",
+    "name": "Business-Laptop",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Flaches 14-Zoll-Notebook mit Festplattenverschlüsselung und Fingerabdrucksensor. Die mobile Zentrale für Recherche, Mail und Buchhaltung.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 120000,
+      "status": "draft",
+      "basis": "Neupreis Fachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.laptop-business",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "laptop",
+      "notebook",
+      "verschlüsselung",
+      "büro"
+    ]
+  },
+  {
+    "id": "item.laptop-gebraucht-robust",
+    "name": "Robustes Feldnotebook",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Gebrauchtes Notebook in Magnesiumgehäuse, staub- und spritzwassergeschützt. Langsam, aber es übersteht Stürze und Regen.",
+    "unitWeightGrams": 3200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Gebrauchtmarkt Industrie"
+    },
+    "availability": "specialist",
+    "assetId": "item.laptop-gebraucht-robust",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feldnotebook",
+      "robust",
+      "outdoor",
+      "gebraucht"
+    ]
+  },
+  {
+    "id": "item.tablet",
+    "name": "Tablet",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Zehn-Zoll-Tablet für Karten, Dokumente und Videos. Leichter als ein Laptop, schlechter zum Schreiben.",
+    "unitWeightGrams": 480,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 55000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.tablet",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tablet",
+      "karten",
+      "dokumente",
+      "mobil"
+    ]
+  },
+  {
+    "id": "item.usb-stick-verschluesselt",
+    "name": "Verschlüsselter USB-Stick",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Stick mit Ziffernblock, der sich nach zehn falschen PIN-Eingaben selbst löscht. Für Dokumente, die nicht in falsche Hände geraten sollen.",
+    "unitWeightGrams": 40,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "IT-Sicherheitsfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.usb-stick-verschluesselt",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "usb",
+      "verschlüsselt",
+      "pin",
+      "daten"
+    ]
+  },
+  {
+    "id": "item.usb-stick-unbekannt",
+    "name": "Unbekannter USB-Stick",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Ein namenloser Stick, gefunden in einer Manteltasche. Kann harmlos sein, Beweise enthalten oder Schadsoftware. Ihn einfach einzustecken, ist ein Risiko.",
+    "unitWeightGrams": 10,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück"
+    },
+    "availability": "common",
+    "assetId": "item.usb-stick-unbekannt",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "isolieren",
+        "label": "Auf isoliertem Rechner prüfen",
+        "kind": "narrative",
+        "note": "Senkt Risiko; SL entscheidet über Inhalt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "usb",
+      "fund",
+      "unbekannt",
+      "hinweis"
+    ]
+  },
+  {
+    "id": "item.externe-festplatte",
+    "name": "Externe SSD",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Kompakte 2-TB-SSD für Backups, Videomaterial und Kopien fremder Daten. Schnell, robust, unscheinbar.",
+    "unitWeightGrams": 60,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.externe-festplatte",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ssd",
+      "festplatte",
+      "backup",
+      "daten"
+    ]
+  },
+  {
+    "id": "item.festplatte-ausgebaut",
+    "name": "Ausgebaute Festplatte",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Eine 3,5-Zoll-Festplatte, aus einem Bürorechner gerissen, mit Dellen. Ob die Daten noch lesbar sind, entscheidet ein Spezialist.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Beweisstück, kein Marktwert"
+    },
+    "availability": "common",
+    "assetId": "item.festplatte-ausgebaut",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "retten",
+        "label": "Daten retten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Erfordert Werkzeug und Zeit; Erfolg nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "festplatte",
+      "ausgebaut",
+      "beweis",
+      "daten"
+    ]
+  },
+  {
+    "id": "item.mini-pc-einplatinen",
+    "name": "Einplatinencomputer im Gehäuse",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Scheckkartengroßer Rechner mit Gehäuse, Netzteil und Speicherkarte. Bastler betreiben damit Mediencenter, Kameras oder kleine Server.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "specialist",
+    "assetId": "item.mini-pc-einplatinen",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "einplatinen",
+      "bastler",
+      "server",
+      "mini-pc"
+    ]
+  },
+  {
+    "id": "item.wlan-router-mobil",
+    "name": "Mobiler LTE-Router",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Taschenrouter mit eigener SIM, der mehrere Geräte online bringt. Unabhängig vom Hotel-WLAN, aber ebenso ortbar wie ein Handy.",
+    "unitWeightGrams": 130,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.wlan-router-mobil",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "router",
+      "lte",
+      "hotspot",
+      "mobil"
+    ]
+  },
+  {
+    "id": "item.kartenleser-rfid",
+    "name": "RFID-Leser und -Schreiber",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Desktop-Leser für kontaktlose Karten. Liest Zugangskarten aus und beschreibt leere Karten – technisch einfach, rechtlich heikel.",
+    "unitWeightGrams": 150,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "specialist",
+    "assetId": "item.kartenleser-rfid",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "karte-kopieren",
+        "label": "Zugangskarte analysieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Erzählerisch; moderne Karten widerstehen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rfid",
+      "kartenleser",
+      "zugangskarte",
+      "nfc"
+    ]
+  },
+  {
+    "id": "item.gps-tracker-magnet",
+    "name": "GPS-Tracker mit Magnetgehäuse",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Wasserdichter Sender, der sich unter ein Fahrzeug heftet und seine Position per Mobilfunk meldet. Akkulaufzeit etwa zwei Wochen. Unbefugte Ortung ist strafbar.",
+    "unitWeightGrams": 120,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7500,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "specialist",
+    "assetId": "item.gps-tracker-magnet",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gps",
+      "tracker",
+      "ortung",
+      "magnet"
+    ]
+  },
+  {
+    "id": "item.wanzen-detektor",
+    "name": "Wanzen- und Kamerasucher",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Handgerät, das Funksignale und Linsenreflexe von Kameras aufspürt. Ein Ritual vor jedem vertraulichen Gespräch in fremden Räumen.",
+    "unitWeightGrams": 160,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Sicherheitstechnik"
+    },
+    "availability": "specialist",
+    "assetId": "item.wanzen-detektor",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wanzen",
+      "detektor",
+      "gegenüberwachung",
+      "kamera"
+    ]
+  },
+  {
+    "id": "item.minikamera-rauchmelder",
+    "name": "Kamera im Rauchmelder-Gehäuse",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Funktionsloser Rauchmelder mit eingebauter WLAN-Kamera. Sieht aus wie Pflicht-Ausstattung und filmt den ganzen Raum. Heimliches Filmen anderer ist strafbar.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "specialist",
+    "assetId": "item.minikamera-rauchmelder",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "versteckte kamera",
+      "rauchmelder",
+      "überwachung",
+      "wlan"
+    ]
+  },
+  {
+    "id": "item.bodycam",
+    "name": "Ansteckkamera",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Robuste Kamera zum Anklippen an Jacke oder Weste. Dokumentiert Begegnungen und schreckt manche Gegenüber ab – andere provoziert sie.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Sicherheitstechnik"
+    },
+    "availability": "specialist",
+    "assetId": "item.bodycam",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "JACKET_OUTER_LEFT",
+      "JACKET_OUTER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bodycam",
+      "kamera",
+      "dokumentation",
+      "clip"
+    ]
+  },
+  {
+    "id": "item.richtmikrofon",
+    "name": "Richtmikrofon",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Schrotflinten-Mikrofon mit Kopfhörern, für Tierstimmen und Filmton gedacht. Fängt Gespräche auf gewisse Distanz ein, wenn der Wind mitspielt.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Tonstudiobedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.richtmikrofon",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "lauschen",
+        "label": "Gespräch auf Distanz verfolgen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Stark von Umgebung abhängig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "richtmikrofon",
+      "abhören",
+      "ton",
+      "distanz"
+    ]
+  },
+  {
+    "id": "item.stoersender-attrappe",
+    "name": "Handy-Abschirmtasche",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Faraday-Beutel, der Telefone und Schlüsselkarten vom Netz trennt. Wer sein Handy hineinsteckt, ist für Ortung vorübergehend unsichtbar.",
+    "unitWeightGrams": 90,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "common",
+    "assetId": "item.stoersender-attrappe",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "abschirmen",
+        "label": "Gerät abschirmen",
+        "kind": "narrative",
+        "note": "Unterbricht Funk, solange verschlossen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "faraday",
+      "abschirmung",
+      "handy",
+      "ortung"
+    ]
+  },
+  {
+    "id": "item.tuerkamera-akku",
+    "name": "Akku-Türkamera",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Klingel mit Kamera und Bewegungsmelder, die Besucher aufs Handy meldet. Schützt den Unterschlupf am Tag, speichert Aufnahmen aber in einer Cloud.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9900,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.tuerkamera-akku",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "türkamera",
+      "klingel",
+      "bewegungsmelder",
+      "unterschlupf"
+    ]
+  },
+  {
+    "id": "item.wildkamera",
+    "name": "Wildkamera",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Tarnfarbene Kamera mit Infrarot-Blitz und Bewegungsauslöser. Monatelang autark, speichert auf Karte. Beliebt zur Überwachung von Hintereingängen und Waldwegen.",
+    "unitWeightGrams": 380,
+    "stackLimit": 2,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8000,
+      "status": "draft",
+      "basis": "Jagdbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.wildkamera",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wildkamera",
+      "infrarot",
+      "bewegung",
+      "überwachung"
+    ]
+  },
+  {
+    "id": "item.spiegelreflexkamera",
+    "name": "Systemkamera mit Teleobjektiv",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Hochauflösende Kamera mit 70-300-mm-Objektiv. Liefert Beweisfotos aus großer Entfernung, auch bei schwachem Licht.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 160000,
+      "status": "draft",
+      "basis": "Fotofachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.spiegelreflexkamera",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "auswerten",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Findet Details in Bild oder Ton."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kamera",
+      "teleobjektiv",
+      "beweisfoto",
+      "observation"
+    ]
+  },
+  {
+    "id": "item.sofortbildkamera",
+    "name": "Sofortbildkamera",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Kamera, die Bilder sofort ausdruckt. Kein digitaler Speicher, keine Cloud – nur ein einziger Abzug. Manche Bewohner der Nacht schätzen das.",
+    "unitWeightGrams": 500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Fotofachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.sofortbildkamera",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "auswerten",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Findet Details in Bild oder Ton."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sofortbild",
+      "kamera",
+      "analog",
+      "abzug"
+    ]
+  },
+  {
+    "id": "item.diktiergeraet",
+    "name": "Digitales Diktiergerät",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Stiftgroßer Rekorder mit Sprachaktivierung und vierzig Stunden Speicher. Hält Zeugenaussagen fest – und manchmal Dinge, die gar nicht gesagt werden sollten.",
+    "unitWeightGrams": 70,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.diktiergeraet",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "auswerten",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Findet Details in Bild oder Ton."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "diktiergerät",
+      "aufnahme",
+      "audio",
+      "zeugen"
+    ]
+  },
+  {
+    "id": "item.kassettenrekorder",
+    "name": "Alter Kassettenrekorder",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Tragbarer Rekorder aus den Achtzigern, der alte Tonbandkassetten abspielt. Manche Hinweise existieren nur noch in diesem Format.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Flohmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.kassettenrekorder",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "auswerten",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Findet Details in Bild oder Ton."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kassette",
+      "rekorder",
+      "retro",
+      "tonband"
+    ]
+  },
+  {
+    "id": "item.tonbandkassette-beschriftet",
+    "name": "Kassette mit handschriftlichem Etikett",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Eine Audiokassette, Etikett in verwaschener Tinte, Inhalt unbekannt. Auf ihr könnte eine alte Aussage, Musik oder etwas völlig anderes sein.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück"
+    },
+    "availability": "common",
+    "assetId": "item.tonbandkassette-beschriftet",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "anhoeren",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt Abspielgerät."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kassette",
+      "aufnahme",
+      "hinweis",
+      "etikett"
+    ]
+  },
+  {
+    "id": "item.drohne-kamera",
+    "name": "Kameradrohne",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Faltbare Quadrocopter-Drohne mit stabilisierter Kamera und dreißig Minuten Flugzeit. Unerlaubte Flüge über Wohngebieten sind verboten und hörbar.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 85000,
+      "status": "draft",
+      "basis": "Elektronikfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.drohne-kamera",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "fliegen",
+        "label": "Drohne steuern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Technologie",
+        "note": "Wind, Regen und Hindernisse erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "drohne",
+      "quadrocopter",
+      "luftbild",
+      "observation"
+    ]
+  },
+  {
+    "id": "item.actioncam",
+    "name": "Actioncam",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Kleine wasserdichte Kamera mit Weitwinkel, montierbar an Helm, Brust oder Lenker. Filmt alles, was vor einem passiert.",
+    "unitWeightGrams": 150,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 35000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.actioncam",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "JACKET_OUTER_LEFT",
+      "JACKET_OUTER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "auswerten",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Findet Details in Bild oder Ton."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "actioncam",
+      "weitwinkel",
+      "helmkamera",
+      "video"
+    ]
+  },
+  {
+    "id": "item.kopfhoerer-noise",
+    "name": "Noise-Cancelling-Kopfhörer",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Over-Ear-Kopfhörer mit aktiver Geräuschunterdrückung. Abschalten im Bahnhofslärm – und dabei überhören, wer sich nähert.",
+    "unitWeightGrams": 260,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 32000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.kopfhoerer-noise",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kopfhörer",
+      "noise cancelling",
+      "musik",
+      "ruhe"
+    ]
+  },
+  {
+    "id": "item.bluetooth-lautsprecher",
+    "name": "Bluetooth-Lautsprecher",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Wasserdichte Box mit kräftigem Bass. Füllt einen Raum mit Musik und übertönt Gespräche nebenan.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.bluetooth-lautsprecher",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lautsprecher",
+      "bluetooth",
+      "musik",
+      "wasserdicht"
+    ]
+  },
+  {
+    "id": "item.e-reader",
+    "name": "E-Book-Reader",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Lesegerät mit beleuchtetem E-Ink-Display und Tausenden Büchern. Für lange Wartezeiten bei Observationen.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 13000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.e-reader",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "e-reader",
+      "ebook",
+      "lesen",
+      "observation"
+    ]
+  },
+  {
+    "id": "item.smartwatch",
+    "name": "Smartwatch",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Uhr mit Benachrichtigungen, Pulsmessung und GPS. Zeigt beim Kainiten-Träger keinen Puls und sorgt so für Rückfragen der App.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 35000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.smartwatch",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "smartwatch",
+      "uhr",
+      "puls",
+      "gps"
+    ]
+  },
+  {
+    "id": "item.radiowecker-retro",
+    "name": "Röhrenradio",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Restauriertes Röhrenradio aus den Fünfzigern mit Holzgehäuse und magischem Auge. Empfängt UKW und Mittelwelle, wärmt den Raum.",
+    "unitWeightGrams": 5500,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Restaurator"
+    },
+    "availability": "specialist",
+    "assetId": "item.radiowecker-retro",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "röhrenradio",
+      "retro",
+      "antik",
+      "holz"
+    ]
+  },
+  {
+    "id": "item.spielkonsole-tragbar",
+    "name": "Tragbare Spielkonsole",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Handheld-Konsole für unterwegs. Zeitvertreib in Wartezimmern, Unterschlüpfen und auf Rücksitzen.",
+    "unitWeightGrams": 420,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 33000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.spielkonsole-tragbar",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "konsole",
+      "handheld",
+      "spiel",
+      "zeitvertreib"
+    ]
+  },
+  {
+    "id": "item.powerbank-gross",
+    "name": "Große Powerbank",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Akku mit 26.800 mAh und Schnellladung. Lädt ein Telefon mehrmals oder einen Laptop einmal.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.powerbank-gross",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "powerbank",
+      "akku",
+      "laden",
+      "usb-c"
+    ]
+  },
+  {
+    "id": "item.solarpanel-faltbar",
+    "name": "Faltbares Solarpanel",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "21-Watt-Panel mit USB-Ausgang zum Aufladen tagsüber. Für Sterbliche im Feld ein Segen, für Wesen der Nacht eher ein schlechter Witz.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.solarpanel-faltbar",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "solar",
+      "panel",
+      "laden",
+      "outdoor"
+    ]
+  },
+  {
+    "id": "item.ladekabel-set",
+    "name": "Universal-Ladekabel-Set",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Kabel mit allen gängigen Steckern und Adaptern. Wer das richtige Kabel hat, bekommt fremde Geräte zum Laufen.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.ladekabel-set",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ladekabel",
+      "adapter",
+      "usb",
+      "stecker"
+    ]
+  },
+  {
+    "id": "item.notstromaggregat",
+    "name": "Tragbares Notstromaggregat",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Benzin-Inverter mit 2 kW, leise genug für Baustellen. Versorgt einen Unterschlupf bei Stromausfall – stinkt aber und braucht Belüftung.",
+    "unitWeightGrams": 22000,
+    "stackLimit": 1,
+    "slotCost": 8,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 55000,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.notstromaggregat",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "notstrom",
+      "aggregat",
+      "benzin",
+      "stromausfall"
+    ]
+  },
+  {
+    "id": "item.batterien-aa-pack",
+    "name": "Batterien AA, Achterpack",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Alkaline-Mignonzellen für Taschenlampen, Funkgeräte und Fernbedienungen. Wer nachts mit leerer Lampe im Keller steht, weiß, warum man immer einen Vorrat dabeihat.",
+    "unitWeightGrams": 190,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 700,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.batterien-aa-pack",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Ersatzteil ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "batterien",
+      "aa",
+      "mignon",
+      "ersatz"
+    ]
+  },
+  {
+    "id": "item.mehrfachsteckdose",
+    "name": "Mehrfachsteckdose mit Schalter",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Sechsfach-Steckdosenleiste mit Überspannungsschutz. Banal und doch unverzichtbar, um ein Observationsquartier einzurichten.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.mehrfachsteckdose",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "steckdose",
+      "mehrfach",
+      "strom",
+      "leiste"
+    ]
+  },
+  {
+    "id": "item.spannungswandler-auto",
+    "name": "Kfz-Spannungswandler",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Wandelt die Zwölf-Volt-Buchse im Auto in eine Haushaltssteckdose. Betreibt Laptop und Ladegeräte während langer Nachtfahrten.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.spannungswandler-auto",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wandler",
+      "auto",
+      "steckdose",
+      "12v"
+    ]
+  },
+  {
+    "id": "item.telefonanlage-voip",
+    "name": "VoIP-Adapter mit Weiterleitung",
+    "category": "Elektronik",
+    "subcategory": "Kommunikation",
+    "description": "Kleiner Adapter, der Anrufe über das Internet an beliebige Nummern weiterleitet. Verschleiert, wo ein Telefon wirklich steht – bis jemand die Anbieterdaten anfordert.",
+    "unitWeightGrams": 200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "IT-Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.telefonanlage-voip",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kontakt",
+        "label": "Kontakt aufnehmen",
+        "kind": "narrative",
+        "note": "Verbindung hängt von Netz, Akku und Gegenstelle ab."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "voip",
+      "weiterleitung",
+      "telefon",
+      "verschleierung"
+    ]
+  },
+  {
+    "id": "item.laserpointer-gruen",
+    "name": "Grüner Laserpointer",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Präsentationslaser mit hellem grünem Punkt. Zeigt auf Details in Vorträgen und Sternbilder; auf Augen gerichtet gefährlich und strafbar.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Bürobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.laserpointer-gruen",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "laserpointer",
+      "präsentation",
+      "grün",
+      "zeigen"
+    ]
+  },
+  {
+    "id": "item.handscanner-dokumente",
+    "name": "Mobiler Dokumentenscanner",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Stabscanner, der Seiten beim Darüberziehen digitalisiert. Kopiert Akten in Archiven, ohne Kopierer und ohne Spuren im Gerätelog.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Bürotechnik"
+    },
+    "availability": "common",
+    "assetId": "item.handscanner-dokumente",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "kopieren",
+        "label": "Dokumente schnell digitalisieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt unauffällig nur bei Ruhe und etwas Zeit."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "scanner",
+      "dokumente",
+      "mobil",
+      "archiv"
+    ]
+  },
+  {
+    "id": "item.tastaturlogger-attrappe",
+    "name": "Kabelgebundene Ersatztastatur",
+    "category": "Elektronik",
+    "subcategory": "Computer & Datenträger",
+    "description": "Neutrale Büro-Tastatur aus dem Ersatzteillager. Für Reparaturen und improvisierte Arbeitsplätze in Unterschlüpfen.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Bürotechnik"
+    },
+    "availability": "common",
+    "assetId": "item.tastaturlogger-attrappe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedienen",
+        "label": "Daten durchsuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Zugriffsschutz und Zeitaufwand legt die SL fest; keine Hacking-Anleitung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tastatur",
+      "ersatz",
+      "büro",
+      "usb"
+    ]
+  },
+  {
+    "id": "item.navigationsgeraet-auto",
+    "name": "Navigationsgerät",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Eigenständiges Navi mit Saugnapfhalter, das ohne Handynetz funktioniert. Speichert die letzten Ziele – ein Fund für Ermittler.",
+    "unitWeightGrams": 220,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.navigationsgeraet-auto",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "navigieren",
+        "label": "Route finden",
+        "kind": "narrative",
+        "note": "Führt ohne Mobilnetz zum Ziel."
+      },
+      {
+        "id": "verlauf",
+        "label": "Letzte Ziele auslesen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Nur wenn nicht gelöscht."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "navigation",
+      "navi",
+      "auto",
+      "routen"
+    ]
+  },
+  {
+    "id": "item.babyfon-video",
+    "name": "Videobabyfon",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Kamera mit Nachtsicht und Empfängerbildschirm, eigentlich fürs Kinderzimmer. Unauffällig, wenn man einen Raum im Haus überwachen will.",
+    "unitWeightGrams": 500,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.babyfon-video",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "babyfon",
+      "kamera",
+      "nachtsicht",
+      "raum"
+    ]
+  },
+  {
+    "id": "item.temperaturlogger-funk",
+    "name": "Funk-Temperaturlogger",
+    "category": "Elektronik",
+    "subcategory": "Überwachung & Gegenüberwachung",
+    "description": "Kleiner Sensor, der Temperatur und Luftfeuchte aufzeichnet und aufs Telefon funkt. Überwacht Kühlräume, Weinkeller oder Orte, die kalt bleiben müssen.",
+    "unitWeightGrams": 80,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.temperaturlogger-funk",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "aufspueren",
+        "label": "Überwachung aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Findet viele, aber nicht alle Geräte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "logger",
+      "temperatur",
+      "kühlraum",
+      "sensor"
+    ]
+  },
+  {
+    "id": "item.mikrofon-usb",
+    "name": "USB-Studiomikrofon",
+    "category": "Elektronik",
+    "subcategory": "Foto, Audio & Video",
+    "description": "Kondensatormikrofon mit Tischstativ für Podcasts und Sprachaufnahmen. Für anonyme Botschaften, Interviews oder eine Radiosendung aus dem Unterschlupf.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.mikrofon-usb",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "ueberwachen",
+        "label": "Beobachten und aufzeichnen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Rechtliche Folgen beachten; Ergebnisqualität nach SL."
+      },
+      {
+        "id": "auswerten",
+        "label": "Aufnahme auswerten",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Findet Details in Bild oder Ton."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "mikrofon",
+      "usb",
+      "podcast",
+      "aufnahme"
+    ]
+  },
+  {
+    "id": "item.ladeschale-funkgeraet",
+    "name": "Ladeschale für Funkgeräte",
+    "category": "Elektronik",
+    "subcategory": "Strom & Zubehör",
+    "description": "Doppel-Ladeschale für Handfunkgeräte mit Netzteil. Ohne sie sind Funkgeräte nach einer Nacht nutzlos.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Funkfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.ladeschale-funkgeraet",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Geräte mit Strom versorgen",
+        "kind": "narrative",
+        "note": "Laufzeit erzählerisch; keine Ladezustandsverwaltung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ladeschale",
+      "funkgerät",
+      "laden",
+      "netzteil"
+    ]
+  },
+  {
+    "id": "item.mini-projektor",
+    "name": "Projektor im Taschenformat",
+    "category": "Elektronik",
+    "subcategory": "Unterhaltung & Alltag",
+    "description": "Akkubetriebener Mini-Beamer, der Fotos und Pläne an eine Wand wirft. Für Lagebesprechungen im Unterschlupf ohne Bildschirm.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.mini-projektor",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Elektronisches Gerät ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "nutzen",
+        "label": "Benutzen",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      },
+      {
+        "id": "technik",
+        "label": "Gerät einrichten oder reparieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Einfache Einrichtung und Fehlersuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "beamer",
+      "projektor",
+      "mini",
+      "lagebesprechung"
+    ]
+  }
+]

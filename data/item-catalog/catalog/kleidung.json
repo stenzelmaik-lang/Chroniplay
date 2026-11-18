@@ -1,0 +1,2980 @@
+[
+  {
+    "id": "item.trenchcoat-klassisch",
+    "name": "Klassischer Trenchcoat",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Zweireihiger Gabardine-Mantel mit Gürtel und Schulterklappen. Das Kleidungsstück der Detektive, regenfest und mit tiefen Taschen.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Herrenausstatter, Mittelklasse"
+    },
+    "availability": "common",
+    "assetId": "item.trenchcoat-klassisch",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "trenchcoat",
+      "mantel",
+      "gabardine",
+      "regen"
+    ]
+  },
+  {
+    "id": "item.wollmantel-lang",
+    "name": "Langer Wollmantel",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Knöchellanger, schwarzer Mantel aus schwerer Wolle mit Innentaschen. Verbirgt viel und verleiht eine ernste, dunkle Silhouette.",
+    "unitWeightGrams": 2200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Konfektion gehoben"
+    },
+    "availability": "common",
+    "assetId": "item.wollmantel-lang",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Unter dem Mantel verbergen",
+        "kind": "narrative",
+        "note": "Bietet Platz für Gegenstände der Klasse M."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wollmantel",
+      "lang",
+      "schwarz",
+      "innentaschen"
+    ]
+  },
+  {
+    "id": "item.lederjacke-biker",
+    "name": "Schwarze Bikerjacke",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Kurze Lederjacke mit Asymmetrie-Reißverschluss und Nieten. Rock, Punk, Straße – sie öffnet Türen in Bars und schließt sie in Hotels.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 29000,
+      "status": "draft",
+      "basis": "Lederwarenhandel"
+    },
+    "availability": "common",
+    "assetId": "item.lederjacke-biker",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "szene",
+        "label": "In der Szene dazugehören",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Szenekenntnis",
+        "note": "Wirkt nur im passenden Milieu."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lederjacke",
+      "biker",
+      "nieten",
+      "rock"
+    ]
+  },
+  {
+    "id": "item.parka-oliv",
+    "name": "Gefütterter Parka",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Olivgrüner Parka mit Fellkapuze und vielen Taschen. Warm in Winternächten, unauffällig in jeder Großstadt.",
+    "unitWeightGrams": 1700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Outdoor- und Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.parka-oliv",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "parka",
+      "kapuze",
+      "winter",
+      "oliv"
+    ]
+  },
+  {
+    "id": "item.regenjacke-funktion",
+    "name": "Funktions-Regenjacke",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Leichte Membranjacke, wasserdicht und atmungsaktiv. Faltet sich in die eigene Tasche. Für Regennächte ohne Schirm.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.regenjacke-funktion",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "regenjacke",
+      "membran",
+      "wasserdicht",
+      "leicht"
+    ]
+  },
+  {
+    "id": "item.bomberjacke",
+    "name": "Bomberjacke",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Nylon-Fliegerjacke mit orangefarbenem Futter. Je nach Viertel Mode-Statement, Szenecode oder Warnsignal.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.bomberjacke",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "szene",
+        "label": "In der Szene dazugehören",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Szenekenntnis",
+        "note": "Wirkt nur im passenden Milieu."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bomberjacke",
+      "nylon",
+      "szene",
+      "flieger"
+    ]
+  },
+  {
+    "id": "item.jeansjacke-patches",
+    "name": "Jeansjacke mit Aufnähern",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Verwaschene Jeansjacke mit selbstgenähten Band- und Symbol-Patches ohne lesbare Schrift. Erzählt eine Geschichte über ihren Besitzer.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Secondhand"
+    },
+    "availability": "common",
+    "assetId": "item.jeansjacke-patches",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "jeansjacke",
+      "patches",
+      "secondhand",
+      "punk"
+    ]
+  },
+  {
+    "id": "item.sakko-tweed",
+    "name": "Tweed-Sakko",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Braunes Fischgrät-Sakko mit Ellbogen-Flicken. Für Professoren, Antiquare und Leute, die so wirken wollen.",
+    "unitWeightGrams": 1000,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 24000,
+      "status": "draft",
+      "basis": "Herrenausstatter"
+    },
+    "availability": "common",
+    "assetId": "item.sakko-tweed",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "gelehrt",
+        "label": "Gelehrt wirken",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Akademisches Wissen",
+        "note": "Nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sakko",
+      "tweed",
+      "professor",
+      "fischgrät"
+    ]
+  },
+  {
+    "id": "item.daunenweste",
+    "name": "Daunenweste",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Leichte gesteppte Weste, die den Oberkörper warm hält und die Arme frei lässt. Unter einem Mantel getragen, verlängert sie Observationen in kalten Nächten erheblich.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.daunenweste",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "weste",
+      "daunen",
+      "leicht",
+      "steppung"
+    ]
+  },
+  {
+    "id": "item.hoodie-schwarz",
+    "name": "Schwarzer Kapuzenpullover",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Schlichter Hoodie ohne Aufdruck. Die Kapuze verbirgt das Gesicht vor Kameras; gleichzeitig macht sie jeden Ladendetektiv aufmerksam.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5000,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.hoodie-schwarz",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verbergen",
+        "label": "Gesicht unter Kapuze verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Kameras sehen trotzdem Statur und Kleidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hoodie",
+      "kapuze",
+      "schwarz",
+      "anonym"
+    ]
+  },
+  {
+    "id": "item.hemd-weiss",
+    "name": "Weißes Oberhemd",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Gebügeltes Baumwollhemd mit Kentkragen. Passt zu Büro, Beerdigung und Behördengang – und zeigt jeden Fleck.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Herrenausstatter"
+    },
+    "availability": "common",
+    "assetId": "item.hemd-weiss",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hemd",
+      "weiß",
+      "büro",
+      "baumwolle"
+    ]
+  },
+  {
+    "id": "item.rollkragen-kaschmir",
+    "name": "Kaschmir-Rollkragenpullover",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Feiner dunkelgrauer Rollkragen aus Kaschmir. Elegant, warm und bedeckt den Hals.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Strickwarenfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.rollkragen-kaschmir",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rollkragen",
+      "kaschmir",
+      "elegant",
+      "hals"
+    ]
+  },
+  {
+    "id": "item.bandshirt-vintage",
+    "name": "Verwaschenes Konzertshirt",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Ausgeblichenes schwarzes T-Shirt einer längst aufgelösten Band, Motiv ohne lesbare Schrift. Ein Gesprächsöffner in Kellerclubs.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Secondhand"
+    },
+    "availability": "common",
+    "assetId": "item.bandshirt-vintage",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "szene",
+        "label": "In der Szene dazugehören",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Szenekenntnis",
+        "note": "Wirkt nur im passenden Milieu."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "t-shirt",
+      "band",
+      "vintage",
+      "konzert"
+    ]
+  },
+  {
+    "id": "item.strickjacke-grob",
+    "name": "Grobstrickjacke",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Dicke Wolljacke mit Holzknöpfen. Gemütlich, unauffällig, ideal für Nachbarschaftsgespräche.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.strickjacke-grob",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "strickjacke",
+      "wolle",
+      "gemütlich",
+      "holzknöpfe"
+    ]
+  },
+  {
+    "id": "item.funktionsunterwaesche",
+    "name": "Thermo-Unterwäsche",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Merino-Langarmshirt, das unter allem getragen werden kann. Hält Sterbliche bei langen Observationen warm.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.funktionsunterwaesche",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "thermo",
+      "merino",
+      "unterwäsche",
+      "wärme"
+    ]
+  },
+  {
+    "id": "item.seidenbluse",
+    "name": "Seidenbluse",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Fließende Bluse aus schwerer Seide in Bordeaux. Edel für Galerien und Empfänge; Flecken sind ein Desaster.",
+    "unitWeightGrams": 150,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Boutique"
+    },
+    "availability": "specialist",
+    "assetId": "item.seidenbluse",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bluse",
+      "seide",
+      "bordeaux",
+      "elegant"
+    ]
+  },
+  {
+    "id": "item.jeans-dunkel",
+    "name": "Dunkle Jeans",
+    "category": "Kleidung",
+    "subcategory": "Hosen & Röcke",
+    "description": "Robuste Raw-Denim-Jeans, die zu fast allem passt und Kletterpartien über Zäune übersteht. In jedem Viertel unauffällig, nur bei Galaempfängen fehl am Platz.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8000,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.jeans-dunkel",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "jeans",
+      "denim",
+      "dunkel",
+      "robust"
+    ]
+  },
+  {
+    "id": "item.cargohose",
+    "name": "Cargohose",
+    "category": "Kleidung",
+    "subcategory": "Hosen & Röcke",
+    "description": "Weite Hose mit Seitentaschen für Werkzeug, Lampe und Notizbuch. Praktisch, aber auf Partys ein Statement.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Workwear-Handel"
+    },
+    "availability": "common",
+    "assetId": "item.cargohose",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "cargohose",
+      "taschen",
+      "praktisch",
+      "workwear"
+    ]
+  },
+  {
+    "id": "item.anzughose-wolle",
+    "name": "Anzughose aus Schurwolle",
+    "category": "Kleidung",
+    "subcategory": "Hosen & Röcke",
+    "description": "Anthrazitfarbene Hose mit Bügelfalte, Teil eines Anzugs. Seriös und sofort zerknittert nach einer Nacht im Auto.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Herrenausstatter"
+    },
+    "availability": "common",
+    "assetId": "item.anzughose-wolle",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "anzughose",
+      "wolle",
+      "anthrazit",
+      "seriös"
+    ]
+  },
+  {
+    "id": "item.bleistiftrock",
+    "name": "Bleistiftrock",
+    "category": "Kleidung",
+    "subcategory": "Hosen & Röcke",
+    "description": "Schmal geschnittener schwarzer Rock mit Gehschlitz. Büro, Abend oder Pressekonferenz – aber kein Sprint.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.bleistiftrock",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rock",
+      "bleistiftrock",
+      "schwarz",
+      "büro"
+    ]
+  },
+  {
+    "id": "item.lederhose-schwarz",
+    "name": "Schwarze Lederhose",
+    "category": "Kleidung",
+    "subcategory": "Hosen & Röcke",
+    "description": "Eng geschnittene Hose aus weichem Lammleder. Clubkleidung mit Haltung; quietscht beim Hinsetzen.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 26000,
+      "status": "draft",
+      "basis": "Lederwarenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.lederhose-schwarz",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "szene",
+        "label": "In der Szene dazugehören",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Szenekenntnis",
+        "note": "Wirkt nur im passenden Milieu."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lederhose",
+      "schwarz",
+      "club",
+      "lamm"
+    ]
+  },
+  {
+    "id": "item.jogginghose",
+    "name": "Graue Jogginghose",
+    "category": "Kleidung",
+    "subcategory": "Hosen & Röcke",
+    "description": "Bequeme Baumwoll-Jogginghose. Unschlagbar im Unterschlupf, unpassend fast überall sonst.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.jogginghose",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "jogginghose",
+      "bequem",
+      "grau",
+      "sport"
+    ]
+  },
+  {
+    "id": "item.chelsea-boots",
+    "name": "Chelsea-Boots",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Schwarze Lederstiefeletten mit Gummizug. Elegant genug für Bars, robust genug für Hinterhöfe.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Schuhfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.chelsea-boots",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "chelsea boots",
+      "leder",
+      "stiefelette",
+      "schwarz"
+    ]
+  },
+  {
+    "id": "item.kampfstiefel",
+    "name": "Schnürstiefel mit Stahlkappe",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Hohe Schnürstiefel im Militärstil. Gut für Ruinen, schlecht für Schleichen auf Parkett.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Army-Shop"
+    },
+    "availability": "common",
+    "assetId": "item.kampfstiefel",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "szene",
+        "label": "In der Szene dazugehören",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Szenekenntnis",
+        "note": "Wirkt nur im passenden Milieu."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stiefel",
+      "schnürstiefel",
+      "militär",
+      "stahlkappe"
+    ]
+  },
+  {
+    "id": "item.sneaker-weiss",
+    "name": "Weiße Ledersneaker",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Minimalistische weiße Sneaker. Bequem und überall akzeptiert – solange sie sauber bleiben.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 11000,
+      "status": "draft",
+      "basis": "Schuhfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.sneaker-weiss",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sneaker",
+      "weiß",
+      "leder",
+      "minimal"
+    ]
+  },
+  {
+    "id": "item.laufschuhe",
+    "name": "Laufschuhe",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Leichte Laufschuhe mit gedämpfter Sohle. Für Verfolgungen und Fluchten die beste Wahl.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 14000,
+      "status": "draft",
+      "basis": "Sportfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.laufschuhe",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rennen",
+        "label": "Rennen und verfolgen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Kein Würfelbonus; nur erzählerischer Vorteil nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "laufschuhe",
+      "sport",
+      "flucht",
+      "leicht"
+    ]
+  },
+  {
+    "id": "item.oxford-schuhe",
+    "name": "Oxford-Schuhe",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Rahmengenähte schwarze Oxfords aus poliertem Kalbsleder. Sie klacken auf Marmor, signalisieren Geld und Stil – und sind für jede Verfolgungsjagd denkbar ungeeignet.",
+    "unitWeightGrams": 1000,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 32000,
+      "status": "draft",
+      "basis": "Schuhmacher"
+    },
+    "availability": "specialist",
+    "assetId": "item.oxford-schuhe",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "oxford",
+      "lederschuh",
+      "elegant",
+      "rahmengenäht"
+    ]
+  },
+  {
+    "id": "item.pumps-schwarz",
+    "name": "Schwarze Pumps",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Klassische Pumps mit acht Zentimetern Absatz. Unverzichtbar für Galas, mörderisch auf Kopfsteinpflaster.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Schuhfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.pumps-schwarz",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pumps",
+      "absatz",
+      "abend",
+      "elegant"
+    ]
+  },
+  {
+    "id": "item.gummistiefel",
+    "name": "Gummistiefel",
+    "category": "Kleidung",
+    "subcategory": "Schuhe",
+    "description": "Kniehohe schwarze Gummistiefel. Für Kanalisation, Hafenbecken und Gärten mit frischen Löchern.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.gummistiefel",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "untertauchen",
+        "label": "In der Menge untertauchen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Funktioniert nur in passender Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gummistiefel",
+      "kanal",
+      "wasser",
+      "schlamm"
+    ]
+  },
+  {
+    "id": "item.fedora-filz",
+    "name": "Filz-Fedora",
+    "category": "Kleidung",
+    "subcategory": "Kopfbedeckungen",
+    "description": "Dunkelgrauer Hut aus Haarfilz mit Ripsband. Ein bewusster Anachronismus, der Schatten auf das Gesicht wirft.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Hutmacher"
+    },
+    "availability": "specialist",
+    "assetId": "item.fedora-filz",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verbergen",
+        "label": "Gesicht teilweise verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Erschwert flüchtiges Wiedererkennen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fedora",
+      "hut",
+      "filz",
+      "noir"
+    ]
+  },
+  {
+    "id": "item.strickmuetze",
+    "name": "Strickmütze",
+    "category": "Kleidung",
+    "subcategory": "Kopfbedeckungen",
+    "description": "Schwarze Wollmütze, die Haar und Stirn bedeckt. Hält warm, verändert die Silhouette und lässt sich im Notfall in jede Jackentasche stopfen.",
+    "unitWeightGrams": 80,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2000,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.strickmuetze",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verbergen",
+        "label": "Gesicht teilweise verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Erschwert flüchtiges Wiedererkennen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "mütze",
+      "strick",
+      "beanie",
+      "schwarz"
+    ]
+  },
+  {
+    "id": "item.baseballcap",
+    "name": "Baseballkappe",
+    "category": "Kleidung",
+    "subcategory": "Kopfbedeckungen",
+    "description": "Neutrale dunkelblaue Kappe ohne Logo. Der Schirm verdeckt das Gesicht vor Deckenkameras.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.baseballcap",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verbergen",
+        "label": "Gesicht teilweise verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Erschwert flüchtiges Wiedererkennen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kappe",
+      "cap",
+      "schirm",
+      "kamera"
+    ]
+  },
+  {
+    "id": "item.sturmhaube",
+    "name": "Sturmhaube",
+    "category": "Kleidung",
+    "subcategory": "Kopfbedeckungen",
+    "description": "Gesichtsmaske mit Augenschlitz für Motorrad- und Skifahrer. In der Stadt getragen, ruft sie sofort die Polizei.",
+    "unitWeightGrams": 70,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Motorradzubehör"
+    },
+    "availability": "common",
+    "assetId": "item.sturmhaube",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "vermummen",
+        "label": "Gesicht vollständig verbergen",
+        "kind": "narrative",
+        "note": "Macht unkenntlich, aber extrem verdächtig; Vermummungsverbote beachten."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sturmhaube",
+      "maske",
+      "vermummung",
+      "ski"
+    ]
+  },
+  {
+    "id": "item.schiebermuetze",
+    "name": "Schiebermütze",
+    "category": "Kleidung",
+    "subcategory": "Kopfbedeckungen",
+    "description": "Tweed-Flatcap im Stil alter Hafenarbeiter. Charakter, ohne dramatisch zu wirken.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Hutmacher"
+    },
+    "availability": "common",
+    "assetId": "item.schiebermuetze",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verbergen",
+        "label": "Gesicht teilweise verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Erschwert flüchtiges Wiedererkennen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schiebermütze",
+      "flatcap",
+      "tweed",
+      "hafen"
+    ]
+  },
+  {
+    "id": "item.kopftuch-seide",
+    "name": "Seidenkopftuch",
+    "category": "Kleidung",
+    "subcategory": "Kopfbedeckungen",
+    "description": "Großes gemustertes Seidentuch, als Kopftuch, Halstuch oder Schal tragbar. Klassisch elegant.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Boutique"
+    },
+    "availability": "specialist",
+    "assetId": "item.kopftuch-seide",
+    "equipmentSlots": [
+      "HEAD",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verbergen",
+        "label": "Gesicht teilweise verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Erschwert flüchtiges Wiedererkennen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "seidentuch",
+      "kopftuch",
+      "elegant",
+      "muster"
+    ]
+  },
+  {
+    "id": "item.sonnenbrille-klassisch",
+    "name": "Dunkle Sonnenbrille",
+    "category": "Kleidung",
+    "subcategory": "Brillen",
+    "description": "Schwere Acetat-Sonnenbrille mit sehr dunklen Gläsern. Verbirgt die Augen auch nachts, was eigentlich niemand tun sollte.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Optiker"
+    },
+    "availability": "common",
+    "assetId": "item.sonnenbrille-klassisch",
+    "equipmentSlots": [
+      "EYES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "augen",
+        "label": "Augen verbergen",
+        "kind": "narrative",
+        "note": "Nachts selbst auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sonnenbrille",
+      "dunkel",
+      "augen",
+      "acetat"
+    ]
+  },
+  {
+    "id": "item.lesebrille-horn",
+    "name": "Hornbrille",
+    "category": "Kleidung",
+    "subcategory": "Brillen",
+    "description": "Brille mit dickem Hornrahmen und Fensterglas oder Sehstärke. Verändert das Gesicht mehr, als man denkt.",
+    "unitWeightGrams": 25,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Optiker"
+    },
+    "availability": "common",
+    "assetId": "item.lesebrille-horn",
+    "equipmentSlots": [
+      "EYES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "verkleiden",
+        "label": "Gesicht verändern",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Erschwert flüchtiges Wiedererkennen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hornbrille",
+      "brille",
+      "verkleidung",
+      "intellektuell"
+    ]
+  },
+  {
+    "id": "item.blaulichtfilterbrille",
+    "name": "Brille mit Blaulichtfilter",
+    "category": "Kleidung",
+    "subcategory": "Brillen",
+    "description": "Leichte Bildschirmbrille mit gelblichem Schimmer. Für lange Nächte vor Monitoren.",
+    "unitWeightGrams": 22,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7000,
+      "status": "draft",
+      "basis": "Optiker"
+    },
+    "availability": "common",
+    "assetId": "item.blaulichtfilterbrille",
+    "equipmentSlots": [
+      "EYES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "brille",
+      "blaulicht",
+      "bildschirm",
+      "computer"
+    ]
+  },
+  {
+    "id": "item.lederhandschuhe-fein",
+    "name": "Feine Lederhandschuhe",
+    "category": "Kleidung",
+    "subcategory": "Handschuhe",
+    "description": "Gefütterte Nappahandschuhe, eng anliegend. Elegant, warm und man hinterlässt keine Abdrücke.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Lederwaren"
+    },
+    "availability": "common",
+    "assetId": "item.lederhandschuhe-fein",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "spuren",
+        "label": "Fingerabdrücke vermeiden",
+        "kind": "narrative",
+        "note": "Hinterlässt dafür Faser- oder Textilspuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lederhandschuhe",
+      "nappa",
+      "elegant",
+      "fingerabdrücke"
+    ]
+  },
+  {
+    "id": "item.arbeitshandschuhe",
+    "name": "Arbeitshandschuhe",
+    "category": "Kleidung",
+    "subcategory": "Handschuhe",
+    "description": "Leder-Textil-Handschuhe vom Bau, die vor Splittern, Glas und Blasen schützen. Für Umzüge, Schutträumen und Arbeiten, bei denen man nichts direkt anfassen will.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.arbeitshandschuhe",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "spuren",
+        "label": "Fingerabdrücke vermeiden",
+        "kind": "narrative",
+        "note": "Hinterlässt dafür Faser- oder Textilspuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "arbeitshandschuhe",
+      "leder",
+      "bau",
+      "schutz"
+    ]
+  },
+  {
+    "id": "item.touchscreen-handschuhe",
+    "name": "Touchscreen-Strickhandschuhe",
+    "category": "Kleidung",
+    "subcategory": "Handschuhe",
+    "description": "Dünne Strickhandschuhe mit leitfähigen Fingerkuppen, um das Telefon im Winter zu bedienen.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.touchscreen-handschuhe",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "spuren",
+        "label": "Fingerabdrücke vermeiden",
+        "kind": "narrative",
+        "note": "Hinterlässt dafür Faser- oder Textilspuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "handschuhe",
+      "touchscreen",
+      "strick",
+      "winter"
+    ]
+  },
+  {
+    "id": "item.operahandschuhe",
+    "name": "Lange Abendhandschuhe",
+    "category": "Kleidung",
+    "subcategory": "Handschuhe",
+    "description": "Ellenbogenlange Satinhandschuhe für Gala und Oper. Verbergen kalte Hände stilvoll.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Boutique"
+    },
+    "availability": "specialist",
+    "assetId": "item.operahandschuhe",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "spuren",
+        "label": "Fingerabdrücke vermeiden",
+        "kind": "narrative",
+        "note": "Hinterlässt dafür Faser- oder Textilspuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "abendhandschuhe",
+      "satin",
+      "oper",
+      "gala"
+    ]
+  },
+  {
+    "id": "item.smoking",
+    "name": "Smoking",
+    "category": "Kleidung",
+    "subcategory": "Abendgarderobe",
+    "description": "Maßgeschneiderter Smoking mit Seidenrevers. Eintrittskarte zu Gala, Oper und Elysiumsempfang.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 85000,
+      "status": "draft",
+      "basis": "Maßschneiderei"
+    },
+    "availability": "specialist",
+    "assetId": "item.smoking",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "smoking",
+      "gala",
+      "maß",
+      "abend"
+    ]
+  },
+  {
+    "id": "item.abendkleid-samt",
+    "name": "Samtabendkleid",
+    "category": "Kleidung",
+    "subcategory": "Abendgarderobe",
+    "description": "Bodenlanges Kleid aus nachtblauem Samt. Absorbiert Licht und Blicke gleichermaßen.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 65000,
+      "status": "draft",
+      "basis": "Designerboutique"
+    },
+    "availability": "specialist",
+    "assetId": "item.abendkleid-samt",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "abendkleid",
+      "samt",
+      "nachtblau",
+      "gala"
+    ]
+  },
+  {
+    "id": "item.anzug-dreiteilig",
+    "name": "Dreiteiliger Anzug",
+    "category": "Kleidung",
+    "subcategory": "Abendgarderobe",
+    "description": "Anthrazit-Anzug mit Weste aus Super-120-Wolle. Für Vorstandsetagen und Verhandlungen mit Leuten, die einen Dresscode erkennen.",
+    "unitWeightGrams": 2000,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 72000,
+      "status": "draft",
+      "basis": "Herrenausstatter gehoben"
+    },
+    "availability": "specialist",
+    "assetId": "item.anzug-dreiteilig",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "anzug",
+      "dreiteilig",
+      "weste",
+      "business"
+    ]
+  },
+  {
+    "id": "item.cocktailkleid-schwarz",
+    "name": "Kleines Schwarzes",
+    "category": "Kleidung",
+    "subcategory": "Abendgarderobe",
+    "description": "Knielanges schwarzes Etuikleid. Funktioniert vom Vernissage-Empfang bis zur Trauerfeier.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 28000,
+      "status": "draft",
+      "basis": "Modehaus"
+    },
+    "availability": "common",
+    "assetId": "item.cocktailkleid-schwarz",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "cocktailkleid",
+      "schwarz",
+      "etui",
+      "klassisch"
+    ]
+  },
+  {
+    "id": "item.korsage-viktorianisch",
+    "name": "Viktorianische Korsage",
+    "category": "Kleidung",
+    "subcategory": "Abendgarderobe",
+    "description": "Geschnürte Brokatkorsage mit Stahlstäben. In Gothic-Clubs Standard, in Elysien ein Nicken zu älteren Zeiten.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 24000,
+      "status": "draft",
+      "basis": "Szeneschneiderei"
+    },
+    "availability": "specialist",
+    "assetId": "item.korsage-viktorianisch",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "szene",
+        "label": "In der Szene dazugehören",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Szenekenntnis",
+        "note": "Wirkt nur im passenden Milieu."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "korsage",
+      "viktorianisch",
+      "gothic",
+      "brokat"
+    ]
+  },
+  {
+    "id": "item.umhang-opern",
+    "name": "Opernumhang",
+    "category": "Kleidung",
+    "subcategory": "Abendgarderobe",
+    "description": "Knöchellanger schwarzer Wollumhang mit Seidenfutter und Silberschließe. Ein Kostüm für die meisten, Alltagskleidung für sehr alte Besitzer.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Theaterfundus/Maßanfertigung"
+    },
+    "availability": "specialist",
+    "assetId": "item.umhang-opern",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "umhang",
+      "oper",
+      "cape",
+      "anachronismus"
+    ]
+  },
+  {
+    "id": "item.blaumann",
+    "name": "Arbeitsoverall",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Dunkelblauer Overall ohne Firmenlogo. Wer ihn trägt und eine Werkzeugkiste dabei hat, wird selten gefragt, was er im Heizungskeller macht.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Workwear-Handel"
+    },
+    "availability": "common",
+    "assetId": "item.blaumann",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rolle",
+        "label": "In eine Rolle schlüpfen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand; keine Behördenuniformen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "overall",
+      "arbeit",
+      "blaumann",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.kochjacke",
+    "name": "Kochjacke",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Weiße zweireihige Kochjacke. Öffnet Hintertüren von Restaurants und Hotelküchen.",
+    "unitWeightGrams": 500,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Gastrobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kochjacke",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rolle",
+        "label": "In eine Rolle schlüpfen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand; keine Behördenuniformen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kochjacke",
+      "küche",
+      "gastro",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.kasack-pflege",
+    "name": "Pflegekasack",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Kasack und Hose in Krankenhausgrün. In Kliniken fast unsichtbar, solange niemand nach dem Dienstplan fragt.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Praxisbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kasack-pflege",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rolle",
+        "label": "In eine Rolle schlüpfen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand; keine Behördenuniformen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kasack",
+      "pflege",
+      "klinik",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.security-shirt",
+    "name": "Schwarzes Ordnerhemd",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Schwarzes Poloshirt im Stil von Veranstaltungsordnern, ohne Aufdruck. Mit selbstbewusstem Auftreten ein halber Backstagepass.",
+    "unitWeightGrams": 280,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3000,
+      "status": "draft",
+      "basis": "Berufsbekleidung"
+    },
+    "availability": "common",
+    "assetId": "item.security-shirt",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rolle",
+        "label": "In eine Rolle schlüpfen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand; keine Behördenuniformen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ordner",
+      "security",
+      "polo",
+      "backstage"
+    ]
+  },
+  {
+    "id": "item.kuriersachen-regen",
+    "name": "Kurier-Regenponcho",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Neonfarbener Poncho, wie ihn Fahrradkuriere tragen. Unauffällig in der Innenstadt, sichtbar im Verkehr.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2800,
+      "status": "draft",
+      "basis": "Fahrradbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kuriersachen-regen",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rolle",
+        "label": "In eine Rolle schlüpfen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand; keine Behördenuniformen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "poncho",
+      "kurier",
+      "regen",
+      "neon"
+    ]
+  },
+  {
+    "id": "item.priesterkragen",
+    "name": "Kollarhemd",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Schwarzes Hemd mit weißem Steckkragen. Geistliche tragen es; wer es zur Tarnung trägt, betritt ethisch dünnes Eis.",
+    "unitWeightGrams": 260,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Klerikalbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.priesterkragen",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "rolle",
+        "label": "In eine Rolle schlüpfen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand; keine Behördenuniformen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kollar",
+      "priester",
+      "hemd",
+      "geistlich"
+    ]
+  },
+  {
+    "id": "item.schal-kaschmir",
+    "name": "Kaschmirschal",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Langer, weicher Schal in Anthrazit. Wärmt, kaschiert den Hals und verleiht Eleganz.",
+    "unitWeightGrams": 200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Strickwarenfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.schal-kaschmir",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schal",
+      "kaschmir",
+      "hals",
+      "elegant"
+    ]
+  },
+  {
+    "id": "item.guertel-leder",
+    "name": "Ledergürtel",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Robuster Rindsledergürtel mit schlichter Schnalle. Trägt Holster, Messer und Taschen sicher.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Lederwaren"
+    },
+    "availability": "common",
+    "assetId": "item.guertel-leder",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gürtel",
+      "leder",
+      "schnalle",
+      "holster"
+    ]
+  },
+  {
+    "id": "item.krawatte-seide",
+    "name": "Seidenkrawatte",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Dunkelrote Krawatte mit feinem Muster. Rundet den Anzug ab; im Handgemenge ein Nachteil.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Herrenausstatter"
+    },
+    "availability": "common",
+    "assetId": "item.krawatte-seide",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "krawatte",
+      "seide",
+      "rot",
+      "anzug"
+    ]
+  },
+  {
+    "id": "item.manschettenknoepfe",
+    "name": "Onyx-Manschettenknöpfe",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Silberne Manschettenknöpfe mit Onyxeinlage. Kleine Details, die von Geld und Geschmack sprechen.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Juwelier"
+    },
+    "availability": "specialist",
+    "assetId": "item.manschettenknoepfe",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "manschettenknöpfe",
+      "onyx",
+      "silber",
+      "detail"
+    ]
+  },
+  {
+    "id": "item.hosentraeger",
+    "name": "Hosenträger",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Klassische Lederhosenträger mit Knopfbefestigung. Altmodisch charmant, unter einem Sakko fast unsichtbar und ein Detail, das ältere Gesprächspartner wohlwollend registrieren.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Herrenausstatter"
+    },
+    "availability": "common",
+    "assetId": "item.hosentraeger",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hosenträger",
+      "leder",
+      "klassisch",
+      "retro"
+    ]
+  },
+  {
+    "id": "item.halsband-samt",
+    "name": "Samthalsband",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Schmales schwarzes Samtband mit kleinem Anhänger. Mode – oder sehr bewusst gewählte Abdeckung für die Halsseite.",
+    "unitWeightGrams": 15,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Boutique"
+    },
+    "availability": "common",
+    "assetId": "item.halsband-samt",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "halsband",
+      "samt",
+      "choker",
+      "hals"
+    ]
+  },
+  {
+    "id": "item.regenschirm-stock",
+    "name": "Stockschirm",
+    "category": "Kleidung",
+    "subcategory": "Accessoires",
+    "description": "Großer schwarzer Stockschirm mit Holzgriff. Schützt vor Regen und, aufgespannt, vor neugierigen Blicken.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7500,
+      "status": "draft",
+      "basis": "Schirmfachgeschäft"
+    },
+    "availability": "common",
+    "assetId": "item.regenschirm-stock",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "schirmen",
+        "label": "Vor Regen schützen",
+        "kind": "narrative",
+        "note": "Hält trocken; verdeckt aufgespannt das Gesicht von oben."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "regenschirm",
+      "stockschirm",
+      "regen",
+      "holzgriff"
+    ]
+  },
+  {
+    "id": "item.pelzmantel-vintage",
+    "name": "Vintage-Pelzmantel",
+    "category": "Kleidung",
+    "subcategory": "Mäntel & Jacken",
+    "description": "Bodenlanger Nerzmantel aus den Sechzigern, geerbt und kontrovers. In manchen Kreisen Symbol alten Reichtums, in anderen ein Affront.",
+    "unitWeightGrams": 3500,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 90000,
+      "status": "draft",
+      "basis": "Nachlass, Pelzhändler-Schätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.pelzmantel-vintage",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "eindruck",
+        "label": "Eindruck machen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur wenn Kleidung zur Umgebung passt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pelz",
+      "nerz",
+      "vintage",
+      "reichtum"
+    ]
+  },
+  {
+    "id": "item.tarnjacke-flecktarn",
+    "name": "Flecktarn-Feldjacke",
+    "category": "Kleidung",
+    "subcategory": "Berufs- & Tarnkleidung",
+    "description": "Ausgemusterte Bundeswehr-Feldjacke aus dem Army-Shop, Abzeichen entfernt. Im Wald unauffällig, in der Stadt ein Stil.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4000,
+      "status": "draft",
+      "basis": "Army-Shop, Restposten"
+    },
+    "availability": "common",
+    "assetId": "item.tarnjacke-flecktarn",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      },
+      {
+        "id": "wald",
+        "label": "Im Gelände tarnen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur in Wald und Gebüsch hilfreich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feldjacke",
+      "flecktarn",
+      "army",
+      "wald"
+    ]
+  },
+  {
+    "id": "item.bademantel-hotel",
+    "name": "Hotelbademantel",
+    "category": "Kleidung",
+    "subcategory": "Oberteile",
+    "description": "Dicker weißer Frotteemantel aus einem Grandhotel, offensichtlich mitgenommen. Für Unterschlupf und unerwartete Gäste.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Hotelsouvenir"
+    },
+    "availability": "common",
+    "assetId": "item.bademantel-hotel",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Kleidung ohne Schutzwert; Wirkung rein sozial und erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Tragen",
+        "kind": "narrative",
+        "note": "Prägt den ersten Eindruck; soziale Wirkung entscheidet die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bademantel",
+      "hotel",
+      "frottee",
+      "weiß"
+    ]
+  }
+]

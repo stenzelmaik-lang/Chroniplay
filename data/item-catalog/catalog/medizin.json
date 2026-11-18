@@ -1,0 +1,2014 @@
+[
+  {
+    "id": "item.verbandskasten-kfz",
+    "name": "Kfz-Verbandskasten",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Genormter Verbandskasten aus dem Kofferraum mit Mullbinden, Dreieckstuch, Schere und Rettungsdecke. Reicht für Schürfwunden und erste Maßnahmen bis zum Rettungsdienst.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Tankstelle/Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.verbandskasten-kfz",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "verbandskasten",
+      "kfz",
+      "erste hilfe",
+      "norm"
+    ]
+  },
+  {
+    "id": "item.ifak-pouch",
+    "name": "Notfall-Trauma-Pouch",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Kompakte Abreißtasche mit Tourniquet, Druckverband, Hämostyptikum-Gaze und Schere. Für schwere Blutungen gedacht; ohne Ausbildung nur begrenzt wirksam.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Taktischer Sanitätsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.ifak-pouch",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "trauma",
+      "ifak",
+      "blutung",
+      "tourniquet"
+    ]
+  },
+  {
+    "id": "item.erste-hilfe-mini",
+    "name": "Taschen-Erste-Hilfe-Set",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Etui mit Pflastern, Desinfektionstüchern und einer Mini-Kompresse. Für kleine Schnitte und Blasen, nicht für Ernstfälle.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.erste-hilfe-mini",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "erste hilfe",
+      "pflaster",
+      "mini",
+      "unterwegs"
+    ]
+  },
+  {
+    "id": "item.tourniquet",
+    "name": "Tourniquet",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Abbindesystem mit Knebel für lebensbedrohliche Blutungen an Armen und Beinen. Schmerzhaft, zeitkritisch und nur bei richtiger Anwendung hilfreich.",
+    "unitWeightGrams": 80,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3200,
+      "status": "draft",
+      "basis": "Sanitätsfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.tourniquet",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tourniquet",
+      "abbinden",
+      "blutung",
+      "notfall"
+    ]
+  },
+  {
+    "id": "item.beatmungsmaske-taschen",
+    "name": "Taschen-Beatmungsmaske",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Faltbare Maske mit Einwegventil für die Mund-zu-Mund-Beatmung. Schützt den Helfer vor direktem Kontakt.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1400,
+      "status": "draft",
+      "basis": "Sanitätsbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.beatmungsmaske-taschen",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "reanimieren",
+        "label": "Wiederbeleben versuchen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Medizin",
+        "note": "Nur bei Sterblichen sinnvoll; Ergebnis legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "beatmung",
+      "maske",
+      "reanimation",
+      "ventil"
+    ]
+  },
+  {
+    "id": "item.defibrillator-aed",
+    "name": "Automatisierter Defibrillator",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Tragbarer AED mit Sprachführung, wie er in Bahnhöfen hängt. Analysiert selbständig den Herzrhythmus – bei einem kalten Körper ohne Herzschlag meldet er nüchtern, dass kein Schock empfohlen wird.",
+    "unitWeightGrams": 2100,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 140000,
+      "status": "draft",
+      "basis": "Medizinproduktehandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.defibrillator-aed",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "anwenden",
+        "label": "Defibrillator anwenden",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Gerät führt per Sprache; Erfolg nach SL."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "defibrillator",
+      "aed",
+      "herz",
+      "notfall"
+    ]
+  },
+  {
+    "id": "item.mullbinden",
+    "name": "Mullbinden, Zehnerpack",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Elastische Fixierbinden in verschiedenen Breiten. Halten Kompressen an Ort und Stelle.",
+    "unitWeightGrams": 250,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.mullbinden",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "mullbinde",
+      "verband",
+      "elastisch",
+      "fixierung"
+    ]
+  },
+  {
+    "id": "item.druckverband-israeli",
+    "name": "Notfall-Druckverband",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Verband mit integrierter Druckvorrichtung, der stark blutende Wunden ohne zweiten Helfer komprimiert. Vakuumverpackt und flach.",
+    "unitWeightGrams": 110,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Sanitätsfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.druckverband-israeli",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "druckverband",
+      "blutung",
+      "kompression",
+      "trauma"
+    ]
+  },
+  {
+    "id": "item.haemostyptische-gaze",
+    "name": "Blutstillende Gaze",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Mit Gerinnungsmittel getränkte Gaze zum Austamponieren tiefer Wunden. Teuer, effektiv in geübten Händen, nutzlos ohne Druck.",
+    "unitWeightGrams": 60,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Rettungsdienstbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.haemostyptische-gaze",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gaze",
+      "gerinnung",
+      "tamponade",
+      "blutung"
+    ]
+  },
+  {
+    "id": "item.sterile-kompressen",
+    "name": "Sterile Kompressen",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Zwanzig einzeln verpackte Vliesstoff-Kompressen. Decken Wunden ab und saugen Flüssigkeit auf.",
+    "unitWeightGrams": 120,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.sterile-kompressen",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kompressen",
+      "steril",
+      "vlies",
+      "wunde"
+    ]
+  },
+  {
+    "id": "item.klammerpflaster",
+    "name": "Wundnahtstreifen",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Schmale Klebestreifen, die klaffende Schnitte ohne Nadel zusammenhalten. Ersetzen keine Naht bei tiefen Wunden.",
+    "unitWeightGrams": 15,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 700,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.klammerpflaster",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "klammerpflaster",
+      "wundnaht",
+      "schnitt",
+      "kleben"
+    ]
+  },
+  {
+    "id": "item.tape-kinesio",
+    "name": "Sporttape",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Starre Sporttape-Rolle zum Stabilisieren von Gelenken nach Verstauchungen. Ersetzt keine Schiene.",
+    "unitWeightGrams": 90,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Sportbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.tape-kinesio",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tape",
+      "sport",
+      "gelenk",
+      "stabilisieren"
+    ]
+  },
+  {
+    "id": "item.schiene-sam",
+    "name": "Formbare Notfallschiene",
+    "category": "Medizin",
+    "subcategory": "Verbandsmaterial",
+    "description": "Gepolsterte Aluminiumschiene, die sich um Arme und Beine formen lässt. Gerollt passt sie in jede Tasche.",
+    "unitWeightGrams": 130,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Rettungsdienstbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.schiene-sam",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schiene",
+      "fraktur",
+      "aluminium",
+      "notfall"
+    ]
+  },
+  {
+    "id": "item.schmerztabletten-ibu",
+    "name": "Schmerztabletten",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Packung rezeptfreier Schmerz- und Entzündungshemmer. Lindert Kopf- und Gliederschmerzen; die Wirkung bleibt erzählerisch, ohne Regelbonus.",
+    "unitWeightGrams": 20,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 550,
+      "status": "draft",
+      "basis": "Apotheke, rezeptfrei"
+    },
+    "availability": "common",
+    "assetId": "item.schmerztabletten-ibu",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schmerztabletten",
+      "rezeptfrei",
+      "kopfschmerz",
+      "apotheke"
+    ]
+  },
+  {
+    "id": "item.opioid-rezeptpflichtig",
+    "name": "Starkes Schmerzmittel (BtM)",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Betäubungsmittelpflichtiges Opioid aus einer Klinikapotheke. Starke Wirkung, starkes Abhängigkeitsrisiko und streng dokumentiert. Fehlende Bestände lösen Ermittlungen aus.",
+    "unitWeightGrams": 25,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4000,
+      "status": "draft",
+      "basis": "Schwarzmarkt, Klinikabzweigung"
+    },
+    "availability": "restricted",
+    "assetId": "item.opioid-rezeptpflichtig",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "opioid",
+      "btm",
+      "schmerzmittel",
+      "illegal"
+    ]
+  },
+  {
+    "id": "item.beruhigungsmittel",
+    "name": "Beruhigungsmittel",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Verschreibungspflichtiges Benzodiazepin. Dämpft Angst und Schlaflosigkeit, beeinträchtigt Reaktion und Urteil. Missbrauchspotenzial; keine Anleitung zur Fremdanwendung.",
+    "unitWeightGrams": 20,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Rezept oder Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.beruhigungsmittel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "beruhigungsmittel",
+      "rezept",
+      "angst",
+      "schlaf"
+    ]
+  },
+  {
+    "id": "item.antibiotikum",
+    "name": "Breitband-Antibiotikum",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Verschreibungspflichtige Tablettenkur gegen bakterielle Infektionen. Wirkt erst über Tage, nicht in einer Szene.",
+    "unitWeightGrams": 30,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Apotheke mit Rezept"
+    },
+    "availability": "specialist",
+    "assetId": "item.antibiotikum",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "antibiotikum",
+      "infektion",
+      "rezept",
+      "kur"
+    ]
+  },
+  {
+    "id": "item.antihistaminikum",
+    "name": "Antiallergikum",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Tabletten gegen Heuschnupfen und Insektenstiche. Macht manche Menschen müde – ein unterschätzter Nebeneffekt bei Nachtschichten.",
+    "unitWeightGrams": 15,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Apotheke, rezeptfrei"
+    },
+    "availability": "common",
+    "assetId": "item.antihistaminikum",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "allergie",
+      "antihistaminikum",
+      "heuschnupfen",
+      "müde"
+    ]
+  },
+  {
+    "id": "item.adrenalin-autoinjektor",
+    "name": "Adrenalin-Autoinjektor",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Notfallspritze für Allergiker mit anaphylaktischem Schock. Einmalige Dosis, schnelle Anwendung, ärztliche Nachsorge nötig.",
+    "unitWeightGrams": 50,
+    "stackLimit": 2,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Apotheke mit Rezept"
+    },
+    "availability": "specialist",
+    "assetId": "item.adrenalin-autoinjektor",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "adrenalin",
+      "autoinjektor",
+      "allergie",
+      "schock"
+    ]
+  },
+  {
+    "id": "item.naloxon-nasenspray",
+    "name": "Naloxon-Nasenspray",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Gegenmittel bei Opioid-Überdosierung, das Streetworker und Rettungskräfte bei sich tragen. Kann ein Leben retten, wenn rechtzeitig angewendet.",
+    "unitWeightGrams": 30,
+    "stackLimit": 2,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Suchthilfe/Apotheke"
+    },
+    "availability": "specialist",
+    "assetId": "item.naloxon-nasenspray",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "naloxon",
+      "überdosis",
+      "nasenspray",
+      "streetwork"
+    ]
+  },
+  {
+    "id": "item.koffeintabletten",
+    "name": "Koffeintabletten",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Hochdosierte Wachmacher für Schichtarbeiter und Prüfungsnächte. Hilft Sterblichen über die zweite Nachthälfte, bringt Herzklopfen mit sich.",
+    "unitWeightGrams": 15,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.koffeintabletten",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "koffein",
+      "wach",
+      "nachtschicht",
+      "tabletten"
+    ]
+  },
+  {
+    "id": "item.eisenpraeparat",
+    "name": "Eisenpräparat",
+    "category": "Medizin",
+    "subcategory": "Medikamente",
+    "description": "Dragees gegen Eisenmangel. Ghulen und regelmäßige Blutspender greifen gern danach; eine Regelwirkung ist nicht vorgesehen.",
+    "unitWeightGrams": 60,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Apotheke, rezeptfrei"
+    },
+    "availability": "common",
+    "assetId": "item.eisenpraeparat",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "einnehmen",
+        "label": "Verabreichen",
+        "kind": "narrative",
+        "note": "Wirkung nur erzählerisch und nach SL; keine Regelboni oder Heilwerte."
+      },
+      {
+        "id": "erkennen",
+        "label": "Medikament bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Benennt Wirkstoffgruppe und Risiken grob."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "eisen",
+      "blutarmut",
+      "dragees",
+      "ghul"
+    ]
+  },
+  {
+    "id": "item.blutdruckmessgeraet",
+    "name": "Blutdruckmessgerät",
+    "category": "Medizin",
+    "subcategory": "Diagnostik",
+    "description": "Oberarm-Manschette mit Digitalanzeige. Misst Puls und Blutdruck – bei manchen Probanden mit sehr seltsamen Ergebnissen.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Apotheke/Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.blutdruckmessgeraet",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "blutdruck",
+      "puls",
+      "messgerät",
+      "manschette"
+    ]
+  },
+  {
+    "id": "item.stethoskop",
+    "name": "Stethoskop",
+    "category": "Medizin",
+    "subcategory": "Diagnostik",
+    "description": "Klassisches Doppelkopf-Stethoskop. Hört Herz, Lunge und Darm ab. Um den Hals getragen ist es auch eine Uniform.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Praxisbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.stethoskop",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      },
+      {
+        "id": "arzt-auftreten",
+        "label": "Als medizinisches Personal auftreten",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Prüfung stand."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stethoskop",
+      "abhören",
+      "herz",
+      "arzt"
+    ]
+  },
+  {
+    "id": "item.pulsoximeter",
+    "name": "Pulsoximeter",
+    "category": "Medizin",
+    "subcategory": "Diagnostik",
+    "description": "Fingerclip, der Sauerstoffsättigung und Puls anzeigt. Schnelle Einschätzung, ob jemand gerade kippt.",
+    "unitWeightGrams": 45,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.pulsoximeter",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pulsoximeter",
+      "sauerstoff",
+      "puls",
+      "finger"
+    ]
+  },
+  {
+    "id": "item.fieberthermometer-infrarot",
+    "name": "Infrarot-Fieberthermometer",
+    "category": "Medizin",
+    "subcategory": "Diagnostik",
+    "description": "Kontaktloses Stirnthermometer. Misst Körpertemperatur in einer Sekunde und zeigt bei kaltem Fleisch Werte, die nicht stimmen können.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3200,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.fieberthermometer-infrarot",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "thermometer",
+      "infrarot",
+      "fieber",
+      "kontaktlos"
+    ]
+  },
+  {
+    "id": "item.blutzuckermessgeraet",
+    "name": "Blutzuckermessgerät",
+    "category": "Medizin",
+    "subcategory": "Diagnostik",
+    "description": "Set mit Messgerät, Stechhilfe und Teststreifen. Für Diabetiker lebenswichtig, für Ermittler ein Hinweis auf Krankengeschichte.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2900,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.blutzuckermessgeraet",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "blutzucker",
+      "diabetes",
+      "teststreifen",
+      "stechhilfe"
+    ]
+  },
+  {
+    "id": "item.drogenschnelltest",
+    "name": "Drogen-Schnelltest",
+    "category": "Medizin",
+    "subcategory": "Diagnostik",
+    "description": "Urin-Teststreifen für mehrere gängige Substanzen. Grobes Ergebnis in Minuten, gerichtsfest nur mit Labor.",
+    "unitWeightGrams": 25,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.drogenschnelltest",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "drogentest",
+      "schnelltest",
+      "urin",
+      "screening"
+    ]
+  },
+  {
+    "id": "item.blutkonserve-0neg",
+    "name": "Blutkonserve 0 negativ",
+    "category": "Medizin",
+    "subcategory": "Blut & Transfusion",
+    "description": "Ein Beutel Erythrozytenkonzentrat aus einer Blutbank, gekühlt haltbar wenige Wochen. Medizinisch für Notfälle gedacht. Wie Kainiten damit umgehen, regelt dieser Katalog bewusst nicht – Herkunft ist eine Spur.",
+    "unitWeightGrams": 500,
+    "stackLimit": 6,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 25000,
+      "status": "draft",
+      "basis": "Abgezweigt, Schwarzmarktpreis"
+    },
+    "availability": "restricted",
+    "assetId": "item.blutkonserve-0neg",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "lagern",
+        "label": "Kühl lagern",
+        "kind": "narrative",
+        "note": "Haltbarkeit und Verwendbarkeit entscheidet die SL; keine automatische Blutpunkt-Regel."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "blutkonserve",
+      "blutbank",
+      "transfusion",
+      "kühlung"
+    ]
+  },
+  {
+    "id": "item.blutkonserve-tierisch",
+    "name": "Tierblut aus der Schlachterei",
+    "category": "Medizin",
+    "subcategory": "Blut & Transfusion",
+    "description": "Ein Liter Schweineblut im Gefrierbeutel, offiziell für Blutwurst bestimmt. Billig, legal, unappetitlich. Ob es für gewisse Bedürfnisse taugt, entscheidet die SL.",
+    "unitWeightGrams": 1000,
+    "stackLimit": 6,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Metzgerpreis"
+    },
+    "availability": "common",
+    "assetId": "item.blutkonserve-tierisch",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "lagern",
+        "label": "Kühl lagern",
+        "kind": "narrative",
+        "note": "Haltbarkeit und Verwendbarkeit entscheidet die SL; keine automatische Blutpunkt-Regel."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tierblut",
+      "schlachterei",
+      "blutwurst",
+      "gefrierbeutel"
+    ]
+  },
+  {
+    "id": "item.transfusionsbesteck",
+    "name": "Transfusionsbesteck",
+    "category": "Medizin",
+    "subcategory": "Blut & Transfusion",
+    "description": "Steriles Schlauchsystem mit Filterkammer und Rollklemme. Nur mit medizinischer Ausbildung sachgerecht einsetzbar.",
+    "unitWeightGrams": 80,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Klinikbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.transfusionsbesteck",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "lagern",
+        "label": "Kühl lagern",
+        "kind": "narrative",
+        "note": "Haltbarkeit und Verwendbarkeit entscheidet die SL; keine automatische Blutpunkt-Regel."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "transfusion",
+      "schlauch",
+      "steril",
+      "infusion"
+    ]
+  },
+  {
+    "id": "item.kuehlbox-medizinisch",
+    "name": "Medizinische Kühltransportbox",
+    "category": "Medizin",
+    "subcategory": "Blut & Transfusion",
+    "description": "Isolierbox mit Kühlakkus und Temperaturlogger. Hält Proben und Konserven bis zu 48 Stunden im zulässigen Bereich. Der Logger zeichnet jede Öffnung auf.",
+    "unitWeightGrams": 2200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Labortransportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.kuehlbox-medizinisch",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "lagern",
+        "label": "Kühl transportieren",
+        "kind": "narrative",
+        "note": "Kühlt etwa zwei Nächte; danach Akkus tauschen."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 4000,
+      "capacityStatus": "draft",
+      "note": "Für Konserven oder Proben; Kühlwirkung zeitlich begrenzt."
+    },
+    "tags": [
+      "kühlbox",
+      "transport",
+      "temperatur",
+      "konserven"
+    ]
+  },
+  {
+    "id": "item.blutentnahme-set",
+    "name": "Blutentnahme-Set",
+    "category": "Medizin",
+    "subcategory": "Blut & Transfusion",
+    "description": "Butterfly-Kanülen, Stauschlauch, Röhrchen und Tupfer. Für Laboranalysen gedacht; ohne Erfahrung schmerzhaft und unsicher.",
+    "unitWeightGrams": 150,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1600,
+      "status": "draft",
+      "basis": "Praxisbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.blutentnahme-set",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "abnehmen",
+        "label": "Blut abnehmen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Nur mit Einwilligung und Fachkenntnis; SL entscheidet Risiken."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "blutentnahme",
+      "kanüle",
+      "röhrchen",
+      "labor"
+    ]
+  },
+  {
+    "id": "item.desinfektionsmittel",
+    "name": "Hände-Desinfektionsmittel",
+    "category": "Medizin",
+    "subcategory": "Pflege & Hygiene",
+    "description": "Halbliterflasche alkoholisches Desinfektionsmittel. Tötet Keime, brennt in Wunden und ist leicht entzündlich.",
+    "unitWeightGrams": 550,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.desinfektionsmittel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "anwenden",
+        "label": "Anwenden",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "desinfektion",
+      "alkohol",
+      "hygiene",
+      "hände"
+    ]
+  },
+  {
+    "id": "item.kontaktlinsen-farbig",
+    "name": "Farbige Kontaktlinsen",
+    "category": "Medizin",
+    "subcategory": "Pflege & Hygiene",
+    "description": "Monatslinsen mit deckender Irisfarbe. Verändern die Augenfarbe für Verkleidungen oder kaschieren auffällige Augen.",
+    "unitWeightGrams": 10,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Optiker"
+    },
+    "availability": "common",
+    "assetId": "item.kontaktlinsen-farbig",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "tarnen",
+        "label": "Augen unauffällig wirken lassen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Ausflüchte",
+        "note": "Hält nur oberflächlicher Betrachtung stand."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kontaktlinsen",
+      "farbig",
+      "verkleidung",
+      "augen"
+    ]
+  },
+  {
+    "id": "item.make-up-abdeckend",
+    "name": "Camouflage-Make-up",
+    "category": "Medizin",
+    "subcategory": "Pflege & Hygiene",
+    "description": "Hochdeckende Creme für Tattoos, Narben und Muttermale. Lässt blasse Haut lebendiger wirken, wenn man weiß, wie.",
+    "unitWeightGrams": 40,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2800,
+      "status": "draft",
+      "basis": "Kosmetikfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.make-up-abdeckend",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "schminken",
+        "label": "Aussehen anpassen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Verdeckt Merkmale erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "make-up",
+      "camouflage",
+      "abdecken",
+      "blässe"
+    ]
+  },
+  {
+    "id": "item.zahnpflege-set-reise",
+    "name": "Reise-Zahnpflegeset",
+    "category": "Medizin",
+    "subcategory": "Pflege & Hygiene",
+    "description": "Faltzahnbürste, Mini-Zahnpasta und Zahnseide im Etui. Für Unterschlupf-Nächte und lange Schichten.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.zahnpflege-set-reise",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "anwenden",
+        "label": "Anwenden",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zahnbürste",
+      "reise",
+      "hygiene",
+      "etui"
+    ]
+  },
+  {
+    "id": "item.wundsalbe",
+    "name": "Wund- und Heilsalbe",
+    "category": "Medizin",
+    "subcategory": "Pflege & Hygiene",
+    "description": "Desinfizierende Salbe für Schürfwunden und Verbrennungen ersten Grades. Lindert, heilt aber nur über Tage.",
+    "unitWeightGrams": 40,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 750,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.wundsalbe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "anwenden",
+        "label": "Anwenden",
+        "kind": "narrative",
+        "note": "Alltagsnutzen ohne Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "salbe",
+      "wunde",
+      "verbrennung",
+      "pflege"
+    ]
+  },
+  {
+    "id": "item.chirurgisches-nahtset",
+    "name": "Chirurgisches Nahtset",
+    "category": "Medizin",
+    "subcategory": "Chirurgie & Notfallmedizin",
+    "description": "Nadelhalter, Pinzette, Schere und vorgefertigte Nähte steril verpackt. Für ausgebildete Hände. Eine schlechte Naht kann schlimmer sein als keine.",
+    "unitWeightGrams": 160,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2800,
+      "status": "draft",
+      "basis": "Veterinär- und Praxisbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.chirurgisches-nahtset",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "eingriff",
+        "label": "Eingriff durchführen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Nur mit Fachkenntnis; Ergebnis und Risiko legt die SL fest."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "nahtset",
+      "chirurgie",
+      "nadelhalter",
+      "steril"
+    ]
+  },
+  {
+    "id": "item.skalpell-einweg",
+    "name": "Einwegskalpelle",
+    "category": "Medizin",
+    "subcategory": "Chirurgie & Notfallmedizin",
+    "description": "Zehn sterile Skalpelle mit Kunststoffgriff. Präzise Schnitte für Eingriffe – als Waffe ungeeignet und gefährlich für den Benutzer.",
+    "unitWeightGrams": 60,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Praxisbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.skalpell-einweg",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "eingriff",
+        "label": "Eingriff durchführen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Nur mit Fachkenntnis; Ergebnis und Risiko legt die SL fest."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "skalpell",
+      "einweg",
+      "steril",
+      "chirurgie"
+    ]
+  },
+  {
+    "id": "item.infusionsbeutel-nacl",
+    "name": "Infusionsbeutel Kochsalzlösung",
+    "category": "Medizin",
+    "subcategory": "Chirurgie & Notfallmedizin",
+    "description": "500 ml isotonische Kochsalzlösung. Gleicht Flüssigkeitsverlust aus und spült Wunden. Benötigt Zugang und Besteck.",
+    "unitWeightGrams": 550,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Klinikbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.infusionsbeutel-nacl",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "eingriff",
+        "label": "Eingriff durchführen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Nur mit Fachkenntnis; Ergebnis und Risiko legt die SL fest."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "infusion",
+      "kochsalz",
+      "flüssigkeit",
+      "klinik"
+    ]
+  },
+  {
+    "id": "item.lokalanaesthetikum",
+    "name": "Lokalanästhetikum-Ampullen",
+    "category": "Medizin",
+    "subcategory": "Chirurgie & Notfallmedizin",
+    "description": "Ampullen zur örtlichen Betäubung, verschreibungspflichtig. Erleichtert Eingriffe wie Nähen; ohne Kenntnis gefährlich.",
+    "unitWeightGrams": 40,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Praxisbedarf, rezeptpflichtig"
+    },
+    "availability": "restricted",
+    "assetId": "item.lokalanaesthetikum",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "eingriff",
+        "label": "Eingriff durchführen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Nur mit Fachkenntnis; Ergebnis und Risiko legt die SL fest."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "anästhesie",
+      "lokal",
+      "ampullen",
+      "betäubung"
+    ]
+  },
+  {
+    "id": "item.arztkoffer-alt",
+    "name": "Alter Arztkoffer",
+    "category": "Medizin",
+    "subcategory": "Chirurgie & Notfallmedizin",
+    "description": "Lederner Bügelkoffer eines Landarztes aus den Fünfzigern, mit originalem Instrumentarium, darunter Glasspritzen und Aderlassbesteck. Sammlerstück und Werkzeug zugleich; die Instrumente sind nicht mehr steril.",
+    "unitWeightGrams": 3200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel, Nachlass"
+    },
+    "availability": "unique",
+    "assetId": "item.arztkoffer-alt",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "eingriff",
+        "label": "Mit alten Instrumenten arbeiten",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Erhöhtes Infektionsrisiko nach SL."
+      },
+      {
+        "id": "datieren",
+        "label": "Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Kann zu einem früheren Besitzer führen."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 3000,
+      "capacityStatus": "draft",
+      "note": "Instrumentenfächer; nur für medizinisches Kleinmaterial."
+    },
+    "tags": [
+      "arztkoffer",
+      "antik",
+      "instrumente",
+      "nachlass"
+    ]
+  },
+  {
+    "id": "item.kaeltepack-sofort",
+    "name": "Sofort-Kältekompresse",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Einwegbeutel, der nach dem Knicken eiskalt wird. Kühlt Prellungen und Verstauchungen zwanzig Minuten lang, ohne Kühlschrank.",
+    "unitWeightGrams": 120,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 250,
+      "status": "draft",
+      "basis": "Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.kaeltepack-sofort",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kältekompresse",
+      "prellung",
+      "kühlen",
+      "einweg"
+    ]
+  },
+  {
+    "id": "item.halskrause-notfall",
+    "name": "Notfall-Halskrause",
+    "category": "Medizin",
+    "subcategory": "Chirurgie & Notfallmedizin",
+    "description": "Verstellbare Zervikalstütze, die die Halswirbelsäule nach Stürzen und Unfällen ruhigstellt. Nur sinnvoll mit Grundkenntnissen der Rettungsmedizin.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2200,
+      "status": "draft",
+      "basis": "Rettungsdienstbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.halskrause-notfall",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "eingriff",
+        "label": "Eingriff durchführen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Medizin",
+        "note": "Nur mit Fachkenntnis; Ergebnis und Risiko legt die SL fest."
+      },
+      {
+        "id": "diagnose",
+        "label": "Zustand einschätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Medizin",
+        "note": "Liefert Befunde, keine Heilung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "halskrause",
+      "wirbelsäule",
+      "unfall",
+      "stütze"
+    ]
+  },
+  {
+    "id": "item.augenspuelflasche",
+    "name": "Augenspülflasche",
+    "category": "Medizin",
+    "subcategory": "Erste Hilfe",
+    "description": "Flasche mit steriler Spüllösung und Augenschale. Spült Reizgas, Staub und Chemikalien aus den Augen – erst danach sieht man wieder klar.",
+    "unitWeightGrams": 300,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Arbeitsschutz/Apotheke"
+    },
+    "availability": "common",
+    "assetId": "item.augenspuelflasche",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Medizinischer Bedarf; keine Kampfanwendung vorgesehen."
+    },
+    "actions": [
+      {
+        "id": "versorgen",
+        "label": "Wunde versorgen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Keine automatische Heilung; Erfolg und Wirkung legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "augenspülung",
+      "reizgas",
+      "chemie",
+      "steril"
+    ]
+  }
+]

@@ -49,3 +49,5 @@ next-env.d.ts
 *.tsbuildinfo
 
 /.local-work/
+
+/data/item-catalog/src/__pycache__/

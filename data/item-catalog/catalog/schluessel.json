@@ -1,0 +1,1584 @@
+[
+  {
+    "id": "item.schluessel-wohnung-eigen",
+    "name": "Wohnungsschlüsselbund",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Drei Schlüssel an einem Ring: Haustür, Wohnung, Briefkasten. Unscheinbar, aber wer ihn findet, steht vor der Tür des Besitzers.",
+    "unitWeightGrams": 70,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Persönlicher Gegenstand, kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.schluessel-wohnung-eigen",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schlüsselbund",
+      "wohnung",
+      "haustür",
+      "briefkasten"
+    ]
+  },
+  {
+    "id": "item.schluessel-sicherungskarte",
+    "name": "Sicherheitsschlüssel mit Sicherungskarte",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Wendeschlüssel einer Schließanlage. Kopien gibt es nur gegen Vorlage der Karte – ein Hindernis für Unbefugte, ein Hinweis auf Ordnung.",
+    "unitWeightGrams": 25,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Schlüsseldienst, Nachbestellung"
+    },
+    "availability": "common",
+    "assetId": "item.schluessel-sicherungskarte",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sicherheitsschlüssel",
+      "wendeschlüssel",
+      "schließanlage",
+      "karte"
+    ]
+  },
+  {
+    "id": "item.schluessel-hausmeister",
+    "name": "Hausmeister-Schlüsselbund",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Ein schwerer Ring mit zwanzig nummerierten Schlüsseln für Keller, Heizraum, Dach und Müllraum eines Wohnblocks. Sein Verschwinden fällt schnell auf.",
+    "unitWeightGrams": 420,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Marktwert, situativ wertvoll"
+    },
+    "availability": "specialist",
+    "assetId": "item.schluessel-hausmeister",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hausmeister",
+      "schlüsselbund",
+      "keller",
+      "dach"
+    ]
+  },
+  {
+    "id": "item.generalschluessel-hotel",
+    "name": "Hotel-Generalschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Mechanischer Hauptschlüssel eines älteren Hotels, das noch keine Karten nutzt. Öffnet alle Gästezimmer einer Etage – bis das Schloss getauscht wird.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unbezahlbar oder Hehlerware"
+    },
+    "availability": "restricted",
+    "assetId": "item.generalschluessel-hotel",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "generalschlüssel",
+      "hotel",
+      "hauptschlüssel",
+      "zimmer"
+    ]
+  },
+  {
+    "id": "item.schluessel-kellerabteil",
+    "name": "Kellerabteil-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Kleiner Schlüssel für das Vorhängeschloss eines Kellerverschlags. Was dort lagert, ist eine andere Frage.",
+    "unitWeightGrams": 15,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 500,
+      "status": "draft",
+      "basis": "Ersatzschlüssel"
+    },
+    "availability": "common",
+    "assetId": "item.schluessel-kellerabteil",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "keller",
+      "vorhängeschloss",
+      "abteil",
+      "lager"
+    ]
+  },
+  {
+    "id": "item.schluessel-gartenlaube",
+    "name": "Schlüssel zur Gartenlaube",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Rostiger Buntbartschlüssel mit Pappanhänger, der zu einer Laube in einer Kleingartenkolonie gehört. Ein ruhiger Ort, nachts ganz verlassen.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Persönlicher Gegenstand"
+    },
+    "availability": "common",
+    "assetId": "item.schluessel-gartenlaube",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gartenlaube",
+      "kleingarten",
+      "buntbart",
+      "unterschlupf"
+    ]
+  },
+  {
+    "id": "item.schluessel-ladenlokal",
+    "name": "Rolltor-Schlüssel eines Ladenlokals",
+    "category": "Schlüssel",
+    "subcategory": "Gebäudeschlüssel",
+    "description": "Lang geschäfteter Schlüssel für ein Rollgitter-Schloss. Gehört zu einem Laden, der nachts geschlossen ist – theoretisch.",
+    "unitWeightGrams": 45,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.schluessel-ladenlokal",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "kopie",
+        "label": "Kopie anfertigen lassen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Benötigt passenden Kontakt; Sicherungskarten erschweren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rolltor",
+      "laden",
+      "gitter",
+      "schlüssel"
+    ]
+  },
+  {
+    "id": "item.autoschluessel-funk",
+    "name": "Funkschlüssel eines Mittelklassewagens",
+    "category": "Schlüssel",
+    "subcategory": "Fahrzeugschlüssel",
+    "description": "Klappschlüssel mit drei Tasten. Öffnet und startet ein bestimmtes Auto; per Knopfdruck blinkt es auf dem Parkplatz und verrät sich.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Ersatz beim Händler teuer, Fund ohne Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.autoschluessel-funk",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "finden",
+        "label": "Fahrzeug orten",
+        "kind": "narrative",
+        "note": "Auf Knopfdruck blinkt das Auto in Funkreichweite."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "autoschlüssel",
+      "funk",
+      "klappschlüssel",
+      "parkplatz"
+    ]
+  },
+  {
+    "id": "item.autoschluessel-oldtimer",
+    "name": "Oldtimer-Zündschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Fahrzeugschlüssel",
+    "description": "Einfacher Metallschlüssel mit Lederanhänger für ein Auto der Siebziger. Ohne Wegfahrsperre und ohne Ortung – manchmal ein Vorteil.",
+    "unitWeightGrams": 25,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Persönlich, kein Handelswert"
+    },
+    "availability": "specialist",
+    "assetId": "item.autoschluessel-oldtimer",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "oldtimer",
+      "zündschlüssel",
+      "leder",
+      "klassik"
+    ]
+  },
+  {
+    "id": "item.motorradschluessel",
+    "name": "Motorradschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Fahrzeugschlüssel",
+    "description": "Kombinierter Zünd- und Lenkschlossschlüssel mit Kunststoffkopf. Gehört zu einer Maschine, die irgendwo am Straßenrand wartet.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.motorradschluessel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "motorrad",
+      "zündschlüssel",
+      "lenkschloss",
+      "zweirad"
+    ]
+  },
+  {
+    "id": "item.transporter-schluessel",
+    "name": "Schlüssel eines Lieferwagens",
+    "category": "Schlüssel",
+    "subcategory": "Fahrzeugschlüssel",
+    "description": "Schlüsselbund mit Fahrzeugschlüssel und separatem Laderaum-Schlüssel eines Kastenwagens. Platz für viel Fracht und wenig Fenster.",
+    "unitWeightGrams": 80,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.transporter-schluessel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "transporter",
+      "lieferwagen",
+      "laderaum",
+      "fahrzeug"
+    ]
+  },
+  {
+    "id": "item.bootsschluessel-schwimmer",
+    "name": "Bootsschlüssel mit Schwimmer",
+    "category": "Schlüssel",
+    "subcategory": "Fahrzeugschlüssel",
+    "description": "Zündschlüssel eines Motorboots an einem orangefarbenen Schaumstoff-Schwimmer. Der Hafen ist nachts ruhig, das Wasser verschwiegen.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "specialist",
+    "assetId": "item.bootsschluessel-schwimmer",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "boot",
+      "schwimmer",
+      "hafen",
+      "zündschlüssel"
+    ]
+  },
+  {
+    "id": "item.zugangskarte-buero",
+    "name": "Bürozugangskarte",
+    "category": "Schlüssel",
+    "subcategory": "Zugangskarten & Transponder",
+    "description": "Weiße Plastikkarte an Jojo-Clip, die Drehkreuze und Etagen eines Bürogebäudes öffnet. Wird gesperrt, sobald der Verlust gemeldet ist.",
+    "unitWeightGrams": 6,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert, zeitkritisch"
+    },
+    "availability": "common",
+    "assetId": "item.zugangskarte-buero",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zugangskarte",
+      "büro",
+      "drehkreuz",
+      "jojo"
+    ]
+  },
+  {
+    "id": "item.hotelkarte",
+    "name": "Hotelzimmer-Schlüsselkarte",
+    "category": "Schlüssel",
+    "subcategory": "Zugangskarten & Transponder",
+    "description": "Magnetkarte eines Kettenhotels. Öffnet ein Zimmer für die gebuchte Zeit und speichert jede Öffnung im System.",
+    "unitWeightGrams": 5,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.hotelkarte",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hotelkarte",
+      "magnetkarte",
+      "zimmer",
+      "protokoll"
+    ]
+  },
+  {
+    "id": "item.transponder-chip",
+    "name": "Transponder-Schlüsselanhänger",
+    "category": "Schlüssel",
+    "subcategory": "Zugangskarten & Transponder",
+    "description": "Tropfenförmiger RFID-Chip für Haustür und Tiefgarage eines Neubaus. Unscheinbar, aber das System protokolliert jede Nutzung.",
+    "unitWeightGrams": 8,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Nachbestellung Hausverwaltung"
+    },
+    "availability": "common",
+    "assetId": "item.transponder-chip",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "transponder",
+      "rfid",
+      "tiefgarage",
+      "chip"
+    ]
+  },
+  {
+    "id": "item.klinikausweis-zugang",
+    "name": "Klinik-Mitarbeiterkarte",
+    "category": "Schlüssel",
+    "subcategory": "Zugangskarten & Transponder",
+    "description": "Zugangskarte eines Krankenhauses mit Etagenberechtigung für Labor und Blutdepot. Gehört einem echten Menschen, der sie bald vermissen wird.",
+    "unitWeightGrams": 6,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Gestohlen, kein legaler Handelswert"
+    },
+    "availability": "restricted",
+    "assetId": "item.klinikausweis-zugang",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "klinik",
+      "zugangskarte",
+      "labor",
+      "blutdepot"
+    ]
+  },
+  {
+    "id": "item.parkhaus-dauerkarte",
+    "name": "Parkhaus-Dauerkarte",
+    "category": "Schlüssel",
+    "subcategory": "Zugangskarten & Transponder",
+    "description": "Monatskarte für ein Innenstadtparkhaus mit Rund-um-die-Uhr-Zugang. Ein Ort zum Umparken, Warten und Wechseln von Fahrzeugen.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Monatsgebühr Parkhaus"
+    },
+    "availability": "common",
+    "assetId": "item.parkhaus-dauerkarte",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "parkhaus",
+      "dauerkarte",
+      "auto",
+      "innenstadt"
+    ]
+  },
+  {
+    "id": "item.bankschliessfach-schluessel",
+    "name": "Bankschließfachschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Sicherheits- & Tresorschlüssel",
+    "description": "Langer Doppelbart-Schlüssel mit eingeprägter Nummer. Öffnet ein Schließfach nur zusammen mit dem Schlüssel der Bank und einem Ausweis.",
+    "unitWeightGrams": 35,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Ohne Handelswert, Inhalt unbekannt"
+    },
+    "availability": "specialist",
+    "assetId": "item.bankschliessfach-schluessel",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schließfach",
+      "bank",
+      "doppelbart",
+      "tresor"
+    ]
+  },
+  {
+    "id": "item.tresorschluessel-buero",
+    "name": "Bürotresor-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Sicherheits- & Tresorschlüssel",
+    "description": "Schwerer Schlüssel für einen Möbeltresor. Wer ihn hat, braucht oft noch die Zahlenkombination.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "specialist",
+    "assetId": "item.tresorschluessel-buero",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tresor",
+      "büro",
+      "doppelbart",
+      "kombination"
+    ]
+  },
+  {
+    "id": "item.schliessfach-bahnhof",
+    "name": "Bahnhofsschließfach-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Sicherheits- & Tresorschlüssel",
+    "description": "Flacher Schlüssel mit Kunststoffkopf eines Gepäckschließfachs. Nach Ablauf der Mietzeit räumt der Betreiber das Fach.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Pfand"
+    },
+    "availability": "common",
+    "assetId": "item.schliessfach-bahnhof",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schließfach",
+      "bahnhof",
+      "gepäck",
+      "übergabe"
+    ]
+  },
+  {
+    "id": "item.waffenschrank-schluessel",
+    "name": "Waffenschrank-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Sicherheits- & Tresorschlüssel",
+    "description": "Schlüssel für einen zertifizierten Waffenschrank. Wer ihn verliert, hat ein Problem mit der Behörde; wer ihn findet, vielleicht Zugang zu mehr.",
+    "unitWeightGrams": 45,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "restricted",
+    "assetId": "item.waffenschrank-schluessel",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "waffenschrank",
+      "sicherheit",
+      "tresor",
+      "schlüssel"
+    ]
+  },
+  {
+    "id": "item.handschellenschluessel",
+    "name": "Universeller Handschellenschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Sicherheits- & Tresorschlüssel",
+    "description": "Kleiner Standardschlüssel, der auf die meisten handelsüblichen Handschellen passt. Leicht zu verstecken.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 500,
+      "status": "draft",
+      "basis": "Sicherheitsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.handschellenschluessel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "handschellen",
+      "schlüssel",
+      "klein",
+      "versteckt"
+    ]
+  },
+  {
+    "id": "item.kirchenportal-schluessel",
+    "name": "Kirchenportal-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Historische Schlüssel",
+    "description": "Zwanzig Zentimeter langer geschmiedeter Schlüssel einer alten Kirche, dessen Schloss noch existiert. Öffnet ein Portal, das für Besucher seit Jahren verschlossen ist.",
+    "unitWeightGrams": 380,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Einzelstück, unverkäuflich"
+    },
+    "availability": "unique",
+    "assetId": "item.kirchenportal-schluessel",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "datieren",
+        "label": "Alter und Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Ergibt Epoche und möglichen Bautyp."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kirche",
+      "portal",
+      "geschmiedet",
+      "antik"
+    ]
+  },
+  {
+    "id": "item.schluessel-gruft",
+    "name": "Grufttor-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Historische Schlüssel",
+    "description": "Massiver Bronzeschlüssel mit kleeblattförmiger Reide, gefunden in einem Familiennachlass. Gehört zu einer Gruft auf einem alten Stadtfriedhof.",
+    "unitWeightGrams": 210,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat aus Nachlass"
+    },
+    "availability": "unique",
+    "assetId": "item.schluessel-gruft",
+    "equipmentSlots": [
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "datieren",
+        "label": "Alter und Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Ergibt Epoche und möglichen Bautyp."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gruft",
+      "friedhof",
+      "bronze",
+      "nachlass"
+    ]
+  },
+  {
+    "id": "item.schluessel-sekretaer",
+    "name": "Sekretär-Schlüsselchen",
+    "category": "Schlüssel",
+    "subcategory": "Historische Schlüssel",
+    "description": "Zierlicher Messingschlüssel mit Quaste für einen Biedermeier-Sekretär. Antiquare zahlen für passende Originalschlüssel.",
+    "unitWeightGrams": 12,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Antiquariatspreis"
+    },
+    "availability": "specialist",
+    "assetId": "item.schluessel-sekretaer",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "datieren",
+        "label": "Alter und Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Ergibt Epoche und möglichen Bautyp."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sekretär",
+      "möbel",
+      "biedermeier",
+      "quaste"
+    ]
+  },
+  {
+    "id": "item.schluesselring-antik-sammlung",
+    "name": "Ring alter Bartschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Historische Schlüssel",
+    "description": "Ein Eisenring mit einem Dutzend verschiedener Bartschlüssel vom Flohmarkt. Keiner davon ist zugeordnet – oder vielleicht doch einer.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Flohmarktpreis"
+    },
+    "availability": "common",
+    "assetId": "item.schluesselring-antik-sammlung",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "datieren",
+        "label": "Alter und Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Ergibt Epoche und möglichen Bautyp."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bartschlüssel",
+      "sammlung",
+      "flohmarkt",
+      "eisen"
+    ]
+  },
+  {
+    "id": "item.uhrenschluessel",
+    "name": "Turmuhr-Aufzugsschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Historische Schlüssel",
+    "description": "Kurbelartiger Vierkantschlüssel, mit dem die Turmuhr eines Rathauses aufgezogen wird. Zugang zu einem Ort über der Stadt.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat, unverkäuflich"
+    },
+    "availability": "unique",
+    "assetId": "item.uhrenschluessel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "datieren",
+        "label": "Alter und Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Ergibt Epoche und möglichen Bautyp."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "turmuhr",
+      "aufzug",
+      "rathaus",
+      "kurbel"
+    ]
+  },
+  {
+    "id": "item.garagentor-handsender",
+    "name": "Garagentor-Handsender",
+    "category": "Schlüssel",
+    "subcategory": "Zugangskarten & Transponder",
+    "description": "Kleiner Funksender mit zwei Tasten, der ein Tiefgaragen- oder Garagentor öffnet. Wer ihn im Handschuhfach findet, kennt noch nicht die Adresse – aber den Weg hinein.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.garagentor-handsender",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "handsender",
+      "garage",
+      "funk",
+      "tor"
+    ]
+  },
+  {
+    "id": "item.postfach-schluessel",
+    "name": "Postfachschlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Sicherheits- & Tresorschlüssel",
+    "description": "Kleiner Flachschlüssel eines Postfachs in einer Filiale. Wer ihn besitzt, sieht, welche Briefe jemand lieber nicht nach Hause geschickt bekommt.",
+    "unitWeightGrams": 10,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.postfach-schluessel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "postfach",
+      "briefe",
+      "filiale",
+      "schlüssel"
+    ]
+  },
+  {
+    "id": "item.kryptengitter-schluessel",
+    "name": "Kryptengitter-Schlüssel",
+    "category": "Schlüssel",
+    "subcategory": "Historische Schlüssel",
+    "description": "Eiserner Schlüssel mit herzförmiger Reide, an einem verrosteten Ring mit Bleiplombe. Gehört zu einem Gittertor vor einer vermauerten Krypta.",
+    "unitWeightGrams": 160,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat"
+    },
+    "availability": "unique",
+    "assetId": "item.kryptengitter-schluessel",
+    "equipmentSlots": [
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schlüssel oder Zugangsmittel ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Aufschließen",
+        "kind": "narrative",
+        "note": "Öffnet nur den zugehörigen Verschluss; welcher das ist, legt die SL fest."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Zugehöriges Schloss ermitteln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Hinweise wie Prägung, Anhänger oder Bauart liefern Spuren."
+      },
+      {
+        "id": "datieren",
+        "label": "Alter und Herkunft bestimmen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Ergibt Epoche und möglichen Bautyp."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "krypta",
+      "gitter",
+      "eisen",
+      "plombe"
+    ]
+  }
+]

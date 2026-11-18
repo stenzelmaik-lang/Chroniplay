@@ -1,0 +1,4059 @@
+{
+  "policy": "Stabile Item-IDs. Einträge werden nur angehängt; eine ID wird nie umbenannt oder entfernt. assetId == id.",
+  "artStyle": "urban-noir-plastic-single-v1",
+  "imagePriority": {
+    "subcategory": "Taschen & Behälter",
+    "ids": [
+      "item.rucksack-tagesrucksack",
+      "item.rucksack-trekking",
+      "item.rucksack-expedition",
+      "item.kurierttasche",
+      "item.aktentasche-leder",
+      "item.aktenkoffer-alu",
+      "item.handtasche-designer",
+      "item.clutch-abend",
+      "item.bauchtasche",
+      "item.sporttasche",
+      "item.seesack-canvas",
+      "item.rollkoffer-handgepaeck",
+      "item.schrankkoffer-antik",
+      "item.werkzeugkiste-metall",
+      "item.munitionskiste-blech",
+      "item.kassette-geld",
+      "item.tresor-moebel",
+      "item.buchsafe",
+      "item.dosensafe",
+      "item.geldguertel",
+      "item.brustbeutel",
+      "item.geldboerse-leder",
+      "item.kartenetui-rfid",
+      "item.schluesseletui",
+      "item.brotdose-blech",
+      "item.einkaufstasche-stoff",
+      "item.plastiktuete-discounter",
+      "item.gitarrenkoffer",
+      "item.fotokoffer-gepolstert",
+      "item.notfallrucksack-leer",
+      "item.kanister-wasser",
+      "item.benzinkanister",
+      "item.thermobox-picknick",
+      "item.leichensack",
+      "item.pelicase",
+      "item.schmuckschatulle",
+      "item.urne-bronze",
+      "item.rolltop-rucksack",
+      "item.sling-rucksack",
+      "item.weekender-reisetasche",
+      "item.laptoptasche-nylon",
+      "item.molle-guerteltasche",
+      "item.planrolle-koecher",
+      "item.werkzeugtasche-elektriker",
+      "item.lieferrucksack-thermo",
+      "item.waeschesack-gross",
+      "item.einkaufstrolley",
+      "item.golf-reisetasche",
+      "item.geigenkasten",
+      "item.hutschachtel",
+      "item.zigarrenkiste-holz",
+      "item.kulturbeutel",
+      "item.tiertransportbox",
+      "item.pilotenkoffer",
+      "item.packsack-wasserdicht",
+      "item.lederumhaengetasche",
+      "item.sicherheitskoffer-kette"
+    ]
+  },
+  "count": 570,
+  "ids": [
+    {
+      "id": "item.klappmesser-einhand",
+      "assetId": "item.klappmesser-einhand",
+      "name": "Einhand-Klappmesser",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.springmesser-alt",
+      "assetId": "item.springmesser-alt",
+      "name": "Altes Springmesser",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.kampfmesser-feststehend",
+      "assetId": "item.kampfmesser-feststehend",
+      "name": "Feststehendes Kampfmesser",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.kuechenmesser-chef",
+      "assetId": "item.kuechenmesser-chef",
+      "name": "Kochmesser",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.machete-buschmesser",
+      "assetId": "item.machete-buschmesser",
+      "name": "Machete",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.rasiermesser-barbier",
+      "assetId": "item.rasiermesser-barbier",
+      "name": "Barbier-Rasiermesser",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.teppichmesser-cutter",
+      "assetId": "item.teppichmesser-cutter",
+      "name": "Cuttermesser",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.bajonett-antik",
+      "assetId": "item.bajonett-antik",
+      "name": "Altes Bajonett",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.katana-deko",
+      "assetId": "item.katana-deko",
+      "name": "Dekorations-Katana",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.saebel-kavallerie",
+      "assetId": "item.saebel-kavallerie",
+      "name": "Kavalleriesäbel",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.teleskopschlagstock",
+      "assetId": "item.teleskopschlagstock",
+      "name": "Teleskopschlagstock",
+      "category": "Waffe",
+      "subcategory": "Schlagwaffen"
+    },
+    {
+      "id": "item.baseballschlaeger-alu",
+      "assetId": "item.baseballschlaeger-alu",
+      "name": "Aluminium-Baseballschläger",
+      "category": "Waffe",
+      "subcategory": "Schlagwaffen"
+    },
+    {
+      "id": "item.baseballschlaeger-holz",
+      "assetId": "item.baseballschlaeger-holz",
+      "name": "Holz-Baseballschläger mit Kerben",
+      "category": "Waffe",
+      "subcategory": "Schlagwaffen"
+    },
+    {
+      "id": "item.totschlaeger-leder",
+      "assetId": "item.totschlaeger-leder",
+      "name": "Leder-Totschläger",
+      "category": "Waffe",
+      "subcategory": "Schlagwaffen"
+    },
+    {
+      "id": "item.spazierstock-knauf",
+      "assetId": "item.spazierstock-knauf",
+      "name": "Spazierstock mit Silberknauf",
+      "category": "Waffe",
+      "subcategory": "Schlagwaffen"
+    },
+    {
+      "id": "item.stockdegen",
+      "assetId": "item.stockdegen",
+      "name": "Stockdegen",
+      "category": "Waffe",
+      "subcategory": "Schlagwaffen"
+    },
+    {
+      "id": "item.schlagring-messing",
+      "assetId": "item.schlagring-messing",
+      "name": "Messing-Schlagring",
+      "category": "Waffe",
+      "subcategory": "Faustwaffen"
+    },
+    {
+      "id": "item.handschuhe-quarzsand",
+      "assetId": "item.handschuhe-quarzsand",
+      "name": "Quarzsandhandschuhe",
+      "category": "Waffe",
+      "subcategory": "Faustwaffen"
+    },
+    {
+      "id": "item.pfefferspray",
+      "assetId": "item.pfefferspray",
+      "name": "Pfefferspray",
+      "category": "Waffe",
+      "subcategory": "Abwehrmittel"
+    },
+    {
+      "id": "item.elektroschocker-taschen",
+      "assetId": "item.elektroschocker-taschen",
+      "name": "Taschen-Elektroschocker",
+      "category": "Waffe",
+      "subcategory": "Abwehrmittel"
+    },
+    {
+      "id": "item.schrillalarm",
+      "assetId": "item.schrillalarm",
+      "name": "Taschenalarm",
+      "category": "Waffe",
+      "subcategory": "Abwehrmittel"
+    },
+    {
+      "id": "item.abwehrspray-gel",
+      "assetId": "item.abwehrspray-gel",
+      "name": "Abwehrgel-Spray mit UV-Marker",
+      "category": "Waffe",
+      "subcategory": "Abwehrmittel"
+    },
+    {
+      "id": "item.brecheisen-kurz",
+      "assetId": "item.brecheisen-kurz",
+      "name": "Kurzes Brecheisen",
+      "category": "Waffe",
+      "subcategory": "Improvisierte Waffen"
+    },
+    {
+      "id": "item.radmutternschluessel",
+      "assetId": "item.radmutternschluessel",
+      "name": "Radkreuz",
+      "category": "Waffe",
+      "subcategory": "Improvisierte Waffen"
+    },
+    {
+      "id": "item.billardqueue",
+      "assetId": "item.billardqueue",
+      "name": "Billardqueue",
+      "category": "Waffe",
+      "subcategory": "Improvisierte Waffen"
+    },
+    {
+      "id": "item.flaschenhals",
+      "assetId": "item.flaschenhals",
+      "name": "Abgeschlagene Flasche",
+      "category": "Waffe",
+      "subcategory": "Improvisierte Waffen"
+    },
+    {
+      "id": "item.kettenschloss-fahrrad",
+      "assetId": "item.kettenschloss-fahrrad",
+      "name": "Fahrrad-Kettenschloss",
+      "category": "Waffe",
+      "subcategory": "Improvisierte Waffen"
+    },
+    {
+      "id": "item.eispickel-bar",
+      "assetId": "item.eispickel-bar",
+      "name": "Bar-Eispickel",
+      "category": "Waffe",
+      "subcategory": "Improvisierte Waffen"
+    },
+    {
+      "id": "item.holzpflock-esche",
+      "assetId": "item.holzpflock-esche",
+      "name": "Eschenpflock, gedrechselt",
+      "category": "Waffe",
+      "subcategory": "Pflöcke & Sonderanfertigungen"
+    },
+    {
+      "id": "item.zeltheringe-holz",
+      "assetId": "item.zeltheringe-holz",
+      "name": "Bündel Holzheringe",
+      "category": "Waffe",
+      "subcategory": "Pflöcke & Sonderanfertigungen"
+    },
+    {
+      "id": "item.silberdolch-zeremoniell",
+      "assetId": "item.silberdolch-zeremoniell",
+      "name": "Silberbeschlagener Zeremoniendolch",
+      "category": "Waffe",
+      "subcategory": "Pflöcke & Sonderanfertigungen"
+    },
+    {
+      "id": "item.handarmbrust-pistolengriff",
+      "assetId": "item.handarmbrust-pistolengriff",
+      "name": "Pistolenarmbrust",
+      "category": "Waffe",
+      "subcategory": "Pflöcke & Sonderanfertigungen"
+    },
+    {
+      "id": "item.feuerwehraxt",
+      "assetId": "item.feuerwehraxt",
+      "name": "Feuerwehraxt",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.kubotan",
+      "assetId": "item.kubotan",
+      "name": "Kubotan-Schlüsselanhänger",
+      "category": "Waffe",
+      "subcategory": "Faustwaffen"
+    },
+    {
+      "id": "item.pistole-kompakt-9mm",
+      "assetId": "item.pistole-kompakt-9mm",
+      "name": "Kompakte Polymerpistole",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.pistole-gross-45",
+      "assetId": "item.pistole-gross-45",
+      "name": "Großkalibrige Stahlpistole",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.pistole-taschen-380",
+      "assetId": "item.pistole-taschen-380",
+      "name": "Taschenpistole",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.pistole-wehrmacht-alt",
+      "assetId": "item.pistole-wehrmacht-alt",
+      "name": "Alte Armeepistole mit Kriegsgeschichte",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.revolver-kurzlauf",
+      "assetId": "item.revolver-kurzlauf",
+      "name": "Kurzlaufrevolver",
+      "category": "Waffe",
+      "subcategory": "Revolver"
+    },
+    {
+      "id": "item.revolver-magnum",
+      "assetId": "item.revolver-magnum",
+      "name": "Schwerer Magnum-Revolver",
+      "category": "Waffe",
+      "subcategory": "Revolver"
+    },
+    {
+      "id": "item.jagdgewehr-repetier",
+      "assetId": "item.jagdgewehr-repetier",
+      "name": "Repetier-Jagdgewehr mit Zielfernrohr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.flinte-pump",
+      "assetId": "item.flinte-pump",
+      "name": "Vorderschaftrepetierflinte",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.flinte-abgesaegt",
+      "assetId": "item.flinte-abgesaegt",
+      "name": "Abgesägte Doppelflinte",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.karabiner-halbautomat",
+      "assetId": "item.karabiner-halbautomat",
+      "name": "Halbautomatischer Sportkarabiner",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.kleinkaliber-gewehr",
+      "assetId": "item.kleinkaliber-gewehr",
+      "name": "Kleinkalibergewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.schreckschusspistole",
+      "assetId": "item.schreckschusspistole",
+      "name": "Schreckschusspistole",
+      "category": "Waffe",
+      "subcategory": "Signal- & Schreckschusswaffen"
+    },
+    {
+      "id": "item.signalpistole-leuchtkugel",
+      "assetId": "item.signalpistole-leuchtkugel",
+      "name": "Signalpistole",
+      "category": "Waffe",
+      "subcategory": "Signal- & Schreckschusswaffen"
+    },
+    {
+      "id": "item.munition-pistole-schachtel",
+      "assetId": "item.munition-pistole-schachtel",
+      "name": "Schachtel Pistolenpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-revolver-schachtel",
+      "assetId": "item.munition-revolver-schachtel",
+      "name": "Schachtel Revolverpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-buechse-schachtel",
+      "assetId": "item.munition-buechse-schachtel",
+      "name": "Schachtel Büchsenpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-schrot-schachtel",
+      "assetId": "item.munition-schrot-schachtel",
+      "name": "Schachtel Schrotpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-knall-schachtel",
+      "assetId": "item.munition-knall-schachtel",
+      "name": "Schachtel Knallpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-leuchtkugeln",
+      "assetId": "item.munition-leuchtkugeln",
+      "name": "Satz Signalkugeln",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-armbrustbolzen-holz",
+      "assetId": "item.munition-armbrustbolzen-holz",
+      "name": "Holzbolzen für Pistolenarmbrust",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.holster-iwb",
+      "assetId": "item.holster-iwb",
+      "name": "Innenbund-Holster",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.holster-schulter",
+      "assetId": "item.holster-schulter",
+      "name": "Schulterholster aus Leder",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.ersatzmagazin",
+      "assetId": "item.ersatzmagazin",
+      "name": "Ersatzmagazin",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.schnelllader-revolver",
+      "assetId": "item.schnelllader-revolver",
+      "name": "Revolver-Schnelllader",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.waffenreinigungsset",
+      "assetId": "item.waffenreinigungsset",
+      "name": "Waffenreinigungsset",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.schalldaempfer-attrappe",
+      "assetId": "item.schalldaempfer-attrappe",
+      "name": "Schalldämpfer-Attrappe",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.waffenkoffer-abschliessbar",
+      "assetId": "item.waffenkoffer-abschliessbar",
+      "name": "Abschließbarer Waffenkoffer",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.schutzweste-verdeckt",
+      "assetId": "item.schutzweste-verdeckt",
+      "name": "Unterziehschutzweste",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Ballistischer Schutz"
+    },
+    {
+      "id": "item.schutzweste-ueberzieh",
+      "assetId": "item.schutzweste-ueberzieh",
+      "name": "Überziehweste mit Plattentaschen",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Ballistischer Schutz"
+    },
+    {
+      "id": "item.keramikplatte",
+      "assetId": "item.keramikplatte",
+      "name": "Keramik-Schutzplatte",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Ballistischer Schutz"
+    },
+    {
+      "id": "item.schutzweste-gebraucht-abgelaufen",
+      "assetId": "item.schutzweste-gebraucht-abgelaufen",
+      "name": "Abgelaufene Polizeischutzweste",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Ballistischer Schutz"
+    },
+    {
+      "id": "item.stichschutzweste",
+      "assetId": "item.stichschutzweste",
+      "name": "Stichschutzweste",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Stich- & Schnittschutz"
+    },
+    {
+      "id": "item.schnittschutz-shirt",
+      "assetId": "item.schnittschutz-shirt",
+      "name": "Schnittschutz-Langarmshirt",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Stich- & Schnittschutz"
+    },
+    {
+      "id": "item.schnittschutz-handschuhe",
+      "assetId": "item.schnittschutz-handschuhe",
+      "name": "Schnittschutzhandschuhe",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Stich- & Schnittschutz"
+    },
+    {
+      "id": "item.halsschutz-schnitt",
+      "assetId": "item.halsschutz-schnitt",
+      "name": "Schnittschutz-Halskrause",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Stich- & Schnittschutz"
+    },
+    {
+      "id": "item.motorradjacke-leder",
+      "assetId": "item.motorradjacke-leder",
+      "name": "Motorrad-Lederjacke mit Protektoren",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.motorradhose-textil",
+      "assetId": "item.motorradhose-textil",
+      "name": "Textil-Motorradhose",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.trenchcoat-verstaerkt",
+      "assetId": "item.trenchcoat-verstaerkt",
+      "name": "Verstärkter Trenchcoat",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.arbeitsjacke-canvas",
+      "assetId": "item.arbeitsjacke-canvas",
+      "name": "Gefütterte Canvas-Arbeitsjacke",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.protektorenhemd-sport",
+      "assetId": "item.protektorenhemd-sport",
+      "name": "Protektorenhemd",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.motorradhelm-integral",
+      "assetId": "item.motorradhelm-integral",
+      "name": "Integralhelm",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Helme & Kopfschutz"
+    },
+    {
+      "id": "item.fahrradhelm",
+      "assetId": "item.fahrradhelm",
+      "name": "Fahrradhelm",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Helme & Kopfschutz"
+    },
+    {
+      "id": "item.bauhelm",
+      "assetId": "item.bauhelm",
+      "name": "Bauhelm",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Helme & Kopfschutz"
+    },
+    {
+      "id": "item.einsatzhelm-ballistisch",
+      "assetId": "item.einsatzhelm-ballistisch",
+      "name": "Ballistischer Einsatzhelm",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Helme & Kopfschutz"
+    },
+    {
+      "id": "item.staubmaske-ffp3",
+      "assetId": "item.staubmaske-ffp3",
+      "name": "FFP3-Atemschutzmaske",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.halbmaske-filter",
+      "assetId": "item.halbmaske-filter",
+      "name": "Halbmaske mit Kombifiltern",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.vollmaske-gas",
+      "assetId": "item.vollmaske-gas",
+      "name": "Gasmaske mit Filter",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.schutzbrille-klar",
+      "assetId": "item.schutzbrille-klar",
+      "name": "Klare Schutzbrille",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.ballistische-sonnenbrille",
+      "assetId": "item.ballistische-sonnenbrille",
+      "name": "Ballistische Sonnenbrille",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.gehoerschutz-elektronisch",
+      "assetId": "item.gehoerschutz-elektronisch",
+      "name": "Elektronischer Gehörschutz",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.ohrstoepsel-schaum",
+      "assetId": "item.ohrstoepsel-schaum",
+      "name": "Schaumstoff-Ohrstöpsel",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.feuerwehrhandschuhe",
+      "assetId": "item.feuerwehrhandschuhe",
+      "name": "Hitzeschutzhandschuhe",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Arbeits- & Einsatzschutz"
+    },
+    {
+      "id": "item.sicherheitsschuhe-s3",
+      "assetId": "item.sicherheitsschuhe-s3",
+      "name": "Sicherheitsschuhe S3",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Arbeits- & Einsatzschutz"
+    },
+    {
+      "id": "item.knieschoner-arbeit",
+      "assetId": "item.knieschoner-arbeit",
+      "name": "Knieschoner",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Arbeits- & Einsatzschutz"
+    },
+    {
+      "id": "item.warnweste",
+      "assetId": "item.warnweste",
+      "name": "Warnweste",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Arbeits- & Einsatzschutz"
+    },
+    {
+      "id": "item.einweg-schutzanzug",
+      "assetId": "item.einweg-schutzanzug",
+      "name": "Einweg-Schutzoverall",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Arbeits- & Einsatzschutz"
+    },
+    {
+      "id": "item.kettenhemd-reenactment",
+      "assetId": "item.kettenhemd-reenactment",
+      "name": "Kettenhemd aus dem Reenactment",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.stichschutz-unterarm",
+      "assetId": "item.stichschutz-unterarm",
+      "name": "Unterarm-Schnittschutzstulpen",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Stich- & Schnittschutz"
+    },
+    {
+      "id": "item.regenanzug-pvc",
+      "assetId": "item.regenanzug-pvc",
+      "name": "Schwerer PVC-Regenanzug",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Arbeits- & Einsatzschutz"
+    },
+    {
+      "id": "item.taktische-handschuhe",
+      "assetId": "item.taktische-handschuhe",
+      "name": "Taktische Handschuhe mit Knöchelschutz",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Verstärkte Kleidung"
+    },
+    {
+      "id": "item.visier-gesichtsschutz",
+      "assetId": "item.visier-gesichtsschutz",
+      "name": "Klappbares Gesichtsschutzvisier",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Atem-, Augen- & Gehörschutz"
+    },
+    {
+      "id": "item.schraubendreher-satz",
+      "assetId": "item.schraubendreher-satz",
+      "name": "Schraubendreher-Satz",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.bitset-kompakt",
+      "assetId": "item.bitset-kompakt",
+      "name": "Kompakter Bit-Satz mit Ratsche",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.hammer-schlosser",
+      "assetId": "item.hammer-schlosser",
+      "name": "Schlosserhammer",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.vorschlaghammer",
+      "assetId": "item.vorschlaghammer",
+      "name": "Vorschlaghammer",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.kombizange",
+      "assetId": "item.kombizange",
+      "name": "Kombizange",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.multitool",
+      "assetId": "item.multitool",
+      "name": "Multitool",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.rollgabelschluessel",
+      "assetId": "item.rollgabelschluessel",
+      "name": "Rollgabelschlüssel",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.bolzenschneider",
+      "assetId": "item.bolzenschneider",
+      "name": "Bolzenschneider",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.handsaege-japan",
+      "assetId": "item.handsaege-japan",
+      "name": "Japanische Zugsäge",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.spachtel-maler",
+      "assetId": "item.spachtel-maler",
+      "name": "Malerspachtel-Satz",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.kabelbinder-sortiment",
+      "assetId": "item.kabelbinder-sortiment",
+      "name": "Kabelbinder-Sortiment",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.gaffa-tape",
+      "assetId": "item.gaffa-tape",
+      "name": "Gewebeband",
+      "category": "Werkzeug",
+      "subcategory": "Handwerkzeug"
+    },
+    {
+      "id": "item.akkuschrauber",
+      "assetId": "item.akkuschrauber",
+      "name": "Akkuschrauber",
+      "category": "Werkzeug",
+      "subcategory": "Elektrowerkzeug"
+    },
+    {
+      "id": "item.winkelschleifer-akku",
+      "assetId": "item.winkelschleifer-akku",
+      "name": "Akku-Winkelschleifer",
+      "category": "Werkzeug",
+      "subcategory": "Elektrowerkzeug"
+    },
+    {
+      "id": "item.loetkolben-gas",
+      "assetId": "item.loetkolben-gas",
+      "name": "Gas-Lötkolben",
+      "category": "Werkzeug",
+      "subcategory": "Elektrowerkzeug"
+    },
+    {
+      "id": "item.heissluftfoen",
+      "assetId": "item.heissluftfoen",
+      "name": "Heißluftföhn",
+      "category": "Werkzeug",
+      "subcategory": "Elektrowerkzeug"
+    },
+    {
+      "id": "item.taschenlampe-taktisch",
+      "assetId": "item.taschenlampe-taktisch",
+      "name": "Taktische Taschenlampe",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.stirnlampe",
+      "assetId": "item.stirnlampe",
+      "name": "Stirnlampe",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.uv-lampe",
+      "assetId": "item.uv-lampe",
+      "name": "UV-Taschenlampe",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.arbeitsleuchte-akku",
+      "assetId": "item.arbeitsleuchte-akku",
+      "name": "Akku-Arbeitsleuchte",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.knicklichter",
+      "assetId": "item.knicklichter",
+      "name": "Knicklichter, Zehnerpack",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.feldstecher",
+      "assetId": "item.feldstecher",
+      "name": "Fernglas 10x42",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.nachtsichtmonokular",
+      "assetId": "item.nachtsichtmonokular",
+      "name": "Digitales Nachtsichtmonokular",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.lupe-juwelier",
+      "assetId": "item.lupe-juwelier",
+      "name": "Juwelierlupe",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.spurensicherungskoffer",
+      "assetId": "item.spurensicherungskoffer",
+      "name": "Spurensicherungskoffer",
+      "category": "Werkzeug",
+      "subcategory": "Ermittlung & Forensik"
+    },
+    {
+      "id": "item.beweisbeutel",
+      "assetId": "item.beweisbeutel",
+      "name": "Beweismittelbeutel, Fünfzigerpack",
+      "category": "Werkzeug",
+      "subcategory": "Ermittlung & Forensik"
+    },
+    {
+      "id": "item.luminol-spray",
+      "assetId": "item.luminol-spray",
+      "name": "Blutnachweis-Sprühset",
+      "category": "Werkzeug",
+      "subcategory": "Ermittlung & Forensik"
+    },
+    {
+      "id": "item.massband-laser",
+      "assetId": "item.massband-laser",
+      "name": "Laser-Entfernungsmesser",
+      "category": "Werkzeug",
+      "subcategory": "Ermittlung & Forensik"
+    },
+    {
+      "id": "item.fotomassstab-set",
+      "assetId": "item.fotomassstab-set",
+      "name": "Forensischer Fotomaßstab",
+      "category": "Werkzeug",
+      "subcategory": "Ermittlung & Forensik"
+    },
+    {
+      "id": "item.einweghandschuhe-nitril",
+      "assetId": "item.einweghandschuhe-nitril",
+      "name": "Nitrilhandschuhe, Hunderterbox",
+      "category": "Werkzeug",
+      "subcategory": "Ermittlung & Forensik"
+    },
+    {
+      "id": "item.dietrichset",
+      "assetId": "item.dietrichset",
+      "name": "Schließwerkzeug-Etui",
+      "category": "Werkzeug",
+      "subcategory": "Zugang & Sicherheit"
+    },
+    {
+      "id": "item.tueroeffnungsset-auto",
+      "assetId": "item.tueroeffnungsset-auto",
+      "name": "Fahrzeugöffnungs-Keilset",
+      "category": "Werkzeug",
+      "subcategory": "Zugang & Sicherheit"
+    },
+    {
+      "id": "item.tresorstethoskop",
+      "assetId": "item.tresorstethoskop",
+      "name": "Elektronisches Stethoskop",
+      "category": "Werkzeug",
+      "subcategory": "Zugang & Sicherheit"
+    },
+    {
+      "id": "item.tuerkeil-alarm",
+      "assetId": "item.tuerkeil-alarm",
+      "name": "Türstopper mit Alarm",
+      "category": "Werkzeug",
+      "subcategory": "Zugang & Sicherheit"
+    },
+    {
+      "id": "item.vorhaengeschloss-schwer",
+      "assetId": "item.vorhaengeschloss-schwer",
+      "name": "Schweres Vorhängeschloss",
+      "category": "Werkzeug",
+      "subcategory": "Zugang & Sicherheit"
+    },
+    {
+      "id": "item.zahlenschloss-kabel",
+      "assetId": "item.zahlenschloss-kabel",
+      "name": "Kabelschloss mit Zahlencode",
+      "category": "Werkzeug",
+      "subcategory": "Zugang & Sicherheit"
+    },
+    {
+      "id": "item.feuerstahl",
+      "assetId": "item.feuerstahl",
+      "name": "Feuerstahl",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.klappspaten",
+      "assetId": "item.klappspaten",
+      "name": "Klappspaten",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.paracord-30m",
+      "assetId": "item.paracord-30m",
+      "name": "Paracord, 30 Meter",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.kletterseil-statik",
+      "assetId": "item.kletterseil-statik",
+      "name": "Statikseil 40 Meter",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.rettungsdecke",
+      "assetId": "item.rettungsdecke",
+      "name": "Rettungsdecke",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.wasserfilter-tragbar",
+      "assetId": "item.wasserfilter-tragbar",
+      "name": "Tragbarer Wasserfilter",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.kompass-peil",
+      "assetId": "item.kompass-peil",
+      "name": "Peilkompass",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.tarp-plane",
+      "assetId": "item.tarp-plane",
+      "name": "Tarnplane 3x3 m",
+      "category": "Werkzeug",
+      "subcategory": "Outdoor & Überleben"
+    },
+    {
+      "id": "item.starthilfekabel",
+      "assetId": "item.starthilfekabel",
+      "name": "Starthilfekabel",
+      "category": "Werkzeug",
+      "subcategory": "Fahrzeug & Mobilität"
+    },
+    {
+      "id": "item.powerbank-starthilfe",
+      "assetId": "item.powerbank-starthilfe",
+      "name": "Starthilfe-Powerbank",
+      "category": "Werkzeug",
+      "subcategory": "Fahrzeug & Mobilität"
+    },
+    {
+      "id": "item.reifenpannenset",
+      "assetId": "item.reifenpannenset",
+      "name": "Reifenpannenset",
+      "category": "Werkzeug",
+      "subcategory": "Fahrzeug & Mobilität"
+    },
+    {
+      "id": "item.abschleppseil",
+      "assetId": "item.abschleppseil",
+      "name": "Abschleppseil",
+      "category": "Werkzeug",
+      "subcategory": "Fahrzeug & Mobilität"
+    },
+    {
+      "id": "item.obd-diagnosegeraet",
+      "assetId": "item.obd-diagnosegeraet",
+      "name": "OBD-Diagnoseadapter",
+      "category": "Werkzeug",
+      "subcategory": "Fahrzeug & Mobilität"
+    },
+    {
+      "id": "item.eiskratzer-handschuh",
+      "assetId": "item.eiskratzer-handschuh",
+      "name": "Eiskratzer mit Handschuh",
+      "category": "Werkzeug",
+      "subcategory": "Fahrzeug & Mobilität"
+    },
+    {
+      "id": "item.multimeter",
+      "assetId": "item.multimeter",
+      "name": "Digitalmultimeter",
+      "category": "Werkzeug",
+      "subcategory": "Messen & Prüfen"
+    },
+    {
+      "id": "item.geigerzaehler",
+      "assetId": "item.geigerzaehler",
+      "name": "Dosimeter",
+      "category": "Werkzeug",
+      "subcategory": "Messen & Prüfen"
+    },
+    {
+      "id": "item.feuchtemessgeraet",
+      "assetId": "item.feuchtemessgeraet",
+      "name": "Feuchtigkeitsmessgerät",
+      "category": "Werkzeug",
+      "subcategory": "Messen & Prüfen"
+    },
+    {
+      "id": "item.waermebildkamera-smartphone",
+      "assetId": "item.waermebildkamera-smartphone",
+      "name": "Wärmebild-Aufsatz für Telefon",
+      "category": "Werkzeug",
+      "subcategory": "Messen & Prüfen"
+    },
+    {
+      "id": "item.leitungssucher",
+      "assetId": "item.leitungssucher",
+      "name": "Leitungs- und Metallsucher",
+      "category": "Werkzeug",
+      "subcategory": "Messen & Prüfen"
+    },
+    {
+      "id": "item.notizbuch-wasserfest",
+      "assetId": "item.notizbuch-wasserfest",
+      "name": "Wasserfestes Notizbuch",
+      "category": "Werkzeug",
+      "subcategory": "Schreib- & Bürobedarf"
+    },
+    {
+      "id": "item.fuellfederhalter",
+      "assetId": "item.fuellfederhalter",
+      "name": "Füllfederhalter mit Goldfeder",
+      "category": "Werkzeug",
+      "subcategory": "Schreib- & Bürobedarf"
+    },
+    {
+      "id": "item.etikettendrucker",
+      "assetId": "item.etikettendrucker",
+      "name": "Etikettendrucker",
+      "category": "Werkzeug",
+      "subcategory": "Schreib- & Bürobedarf"
+    },
+    {
+      "id": "item.siegelwachs-set",
+      "assetId": "item.siegelwachs-set",
+      "name": "Siegellack-Set",
+      "category": "Werkzeug",
+      "subcategory": "Schreib- & Bürobedarf"
+    },
+    {
+      "id": "item.aktenvernichter-mini",
+      "assetId": "item.aktenvernichter-mini",
+      "name": "Mini-Aktenvernichter",
+      "category": "Werkzeug",
+      "subcategory": "Schreib- & Bürobedarf"
+    },
+    {
+      "id": "item.kabeltrommel",
+      "assetId": "item.kabeltrommel",
+      "name": "Kabeltrommel 25 m",
+      "category": "Werkzeug",
+      "subcategory": "Elektrowerkzeug"
+    },
+    {
+      "id": "item.teleskopspiegel",
+      "assetId": "item.teleskopspiegel",
+      "name": "Teleskop-Inspektionsspiegel",
+      "category": "Werkzeug",
+      "subcategory": "Licht & Sicht"
+    },
+    {
+      "id": "item.gasbrenner-set",
+      "assetId": "item.gasbrenner-set",
+      "name": "Handgasbrenner mit Kartusche",
+      "category": "Werkzeug",
+      "subcategory": "Elektrowerkzeug"
+    },
+    {
+      "id": "item.verbandskasten-kfz",
+      "assetId": "item.verbandskasten-kfz",
+      "name": "Kfz-Verbandskasten",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.ifak-pouch",
+      "assetId": "item.ifak-pouch",
+      "name": "Notfall-Trauma-Pouch",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.erste-hilfe-mini",
+      "assetId": "item.erste-hilfe-mini",
+      "name": "Taschen-Erste-Hilfe-Set",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.tourniquet",
+      "assetId": "item.tourniquet",
+      "name": "Tourniquet",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.beatmungsmaske-taschen",
+      "assetId": "item.beatmungsmaske-taschen",
+      "name": "Taschen-Beatmungsmaske",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.defibrillator-aed",
+      "assetId": "item.defibrillator-aed",
+      "name": "Automatisierter Defibrillator",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.mullbinden",
+      "assetId": "item.mullbinden",
+      "name": "Mullbinden, Zehnerpack",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.druckverband-israeli",
+      "assetId": "item.druckverband-israeli",
+      "name": "Notfall-Druckverband",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.haemostyptische-gaze",
+      "assetId": "item.haemostyptische-gaze",
+      "name": "Blutstillende Gaze",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.sterile-kompressen",
+      "assetId": "item.sterile-kompressen",
+      "name": "Sterile Kompressen",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.klammerpflaster",
+      "assetId": "item.klammerpflaster",
+      "name": "Wundnahtstreifen",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.tape-kinesio",
+      "assetId": "item.tape-kinesio",
+      "name": "Sporttape",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.schiene-sam",
+      "assetId": "item.schiene-sam",
+      "name": "Formbare Notfallschiene",
+      "category": "Medizin",
+      "subcategory": "Verbandsmaterial"
+    },
+    {
+      "id": "item.schmerztabletten-ibu",
+      "assetId": "item.schmerztabletten-ibu",
+      "name": "Schmerztabletten",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.opioid-rezeptpflichtig",
+      "assetId": "item.opioid-rezeptpflichtig",
+      "name": "Starkes Schmerzmittel (BtM)",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.beruhigungsmittel",
+      "assetId": "item.beruhigungsmittel",
+      "name": "Beruhigungsmittel",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.antibiotikum",
+      "assetId": "item.antibiotikum",
+      "name": "Breitband-Antibiotikum",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.antihistaminikum",
+      "assetId": "item.antihistaminikum",
+      "name": "Antiallergikum",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.adrenalin-autoinjektor",
+      "assetId": "item.adrenalin-autoinjektor",
+      "name": "Adrenalin-Autoinjektor",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.naloxon-nasenspray",
+      "assetId": "item.naloxon-nasenspray",
+      "name": "Naloxon-Nasenspray",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.koffeintabletten",
+      "assetId": "item.koffeintabletten",
+      "name": "Koffeintabletten",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.eisenpraeparat",
+      "assetId": "item.eisenpraeparat",
+      "name": "Eisenpräparat",
+      "category": "Medizin",
+      "subcategory": "Medikamente"
+    },
+    {
+      "id": "item.blutdruckmessgeraet",
+      "assetId": "item.blutdruckmessgeraet",
+      "name": "Blutdruckmessgerät",
+      "category": "Medizin",
+      "subcategory": "Diagnostik"
+    },
+    {
+      "id": "item.stethoskop",
+      "assetId": "item.stethoskop",
+      "name": "Stethoskop",
+      "category": "Medizin",
+      "subcategory": "Diagnostik"
+    },
+    {
+      "id": "item.pulsoximeter",
+      "assetId": "item.pulsoximeter",
+      "name": "Pulsoximeter",
+      "category": "Medizin",
+      "subcategory": "Diagnostik"
+    },
+    {
+      "id": "item.fieberthermometer-infrarot",
+      "assetId": "item.fieberthermometer-infrarot",
+      "name": "Infrarot-Fieberthermometer",
+      "category": "Medizin",
+      "subcategory": "Diagnostik"
+    },
+    {
+      "id": "item.blutzuckermessgeraet",
+      "assetId": "item.blutzuckermessgeraet",
+      "name": "Blutzuckermessgerät",
+      "category": "Medizin",
+      "subcategory": "Diagnostik"
+    },
+    {
+      "id": "item.drogenschnelltest",
+      "assetId": "item.drogenschnelltest",
+      "name": "Drogen-Schnelltest",
+      "category": "Medizin",
+      "subcategory": "Diagnostik"
+    },
+    {
+      "id": "item.blutkonserve-0neg",
+      "assetId": "item.blutkonserve-0neg",
+      "name": "Blutkonserve 0 negativ",
+      "category": "Medizin",
+      "subcategory": "Blut & Transfusion"
+    },
+    {
+      "id": "item.blutkonserve-tierisch",
+      "assetId": "item.blutkonserve-tierisch",
+      "name": "Tierblut aus der Schlachterei",
+      "category": "Medizin",
+      "subcategory": "Blut & Transfusion"
+    },
+    {
+      "id": "item.transfusionsbesteck",
+      "assetId": "item.transfusionsbesteck",
+      "name": "Transfusionsbesteck",
+      "category": "Medizin",
+      "subcategory": "Blut & Transfusion"
+    },
+    {
+      "id": "item.kuehlbox-medizinisch",
+      "assetId": "item.kuehlbox-medizinisch",
+      "name": "Medizinische Kühltransportbox",
+      "category": "Medizin",
+      "subcategory": "Blut & Transfusion"
+    },
+    {
+      "id": "item.blutentnahme-set",
+      "assetId": "item.blutentnahme-set",
+      "name": "Blutentnahme-Set",
+      "category": "Medizin",
+      "subcategory": "Blut & Transfusion"
+    },
+    {
+      "id": "item.desinfektionsmittel",
+      "assetId": "item.desinfektionsmittel",
+      "name": "Hände-Desinfektionsmittel",
+      "category": "Medizin",
+      "subcategory": "Pflege & Hygiene"
+    },
+    {
+      "id": "item.kontaktlinsen-farbig",
+      "assetId": "item.kontaktlinsen-farbig",
+      "name": "Farbige Kontaktlinsen",
+      "category": "Medizin",
+      "subcategory": "Pflege & Hygiene"
+    },
+    {
+      "id": "item.make-up-abdeckend",
+      "assetId": "item.make-up-abdeckend",
+      "name": "Camouflage-Make-up",
+      "category": "Medizin",
+      "subcategory": "Pflege & Hygiene"
+    },
+    {
+      "id": "item.zahnpflege-set-reise",
+      "assetId": "item.zahnpflege-set-reise",
+      "name": "Reise-Zahnpflegeset",
+      "category": "Medizin",
+      "subcategory": "Pflege & Hygiene"
+    },
+    {
+      "id": "item.wundsalbe",
+      "assetId": "item.wundsalbe",
+      "name": "Wund- und Heilsalbe",
+      "category": "Medizin",
+      "subcategory": "Pflege & Hygiene"
+    },
+    {
+      "id": "item.chirurgisches-nahtset",
+      "assetId": "item.chirurgisches-nahtset",
+      "name": "Chirurgisches Nahtset",
+      "category": "Medizin",
+      "subcategory": "Chirurgie & Notfallmedizin"
+    },
+    {
+      "id": "item.skalpell-einweg",
+      "assetId": "item.skalpell-einweg",
+      "name": "Einwegskalpelle",
+      "category": "Medizin",
+      "subcategory": "Chirurgie & Notfallmedizin"
+    },
+    {
+      "id": "item.infusionsbeutel-nacl",
+      "assetId": "item.infusionsbeutel-nacl",
+      "name": "Infusionsbeutel Kochsalzlösung",
+      "category": "Medizin",
+      "subcategory": "Chirurgie & Notfallmedizin"
+    },
+    {
+      "id": "item.lokalanaesthetikum",
+      "assetId": "item.lokalanaesthetikum",
+      "name": "Lokalanästhetikum-Ampullen",
+      "category": "Medizin",
+      "subcategory": "Chirurgie & Notfallmedizin"
+    },
+    {
+      "id": "item.arztkoffer-alt",
+      "assetId": "item.arztkoffer-alt",
+      "name": "Alter Arztkoffer",
+      "category": "Medizin",
+      "subcategory": "Chirurgie & Notfallmedizin"
+    },
+    {
+      "id": "item.kaeltepack-sofort",
+      "assetId": "item.kaeltepack-sofort",
+      "name": "Sofort-Kältekompresse",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.halskrause-notfall",
+      "assetId": "item.halskrause-notfall",
+      "name": "Notfall-Halskrause",
+      "category": "Medizin",
+      "subcategory": "Chirurgie & Notfallmedizin"
+    },
+    {
+      "id": "item.augenspuelflasche",
+      "assetId": "item.augenspuelflasche",
+      "name": "Augenspülflasche",
+      "category": "Medizin",
+      "subcategory": "Erste Hilfe"
+    },
+    {
+      "id": "item.smartphone-aktuell",
+      "assetId": "item.smartphone-aktuell",
+      "name": "Aktuelles Smartphone",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.prepaid-wegwerfhandy",
+      "assetId": "item.prepaid-wegwerfhandy",
+      "name": "Prepaid-Wegwerfhandy",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.smartphone-gebraucht-gesperrt",
+      "assetId": "item.smartphone-gebraucht-gesperrt",
+      "name": "Gesperrtes Fundhandy",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.satellitenmessenger",
+      "assetId": "item.satellitenmessenger",
+      "name": "Satelliten-Messenger",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.funkgeraete-paar",
+      "assetId": "item.funkgeraete-paar",
+      "name": "PMR-Funkgeräte, Paar",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.headset-verdeckt",
+      "assetId": "item.headset-verdeckt",
+      "name": "Verdecktes Ohrhörer-Set",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.scanner-funk",
+      "assetId": "item.scanner-funk",
+      "name": "Funkscanner",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.festnetztelefon-retro",
+      "assetId": "item.festnetztelefon-retro",
+      "name": "Wählscheibentelefon",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.laptop-business",
+      "assetId": "item.laptop-business",
+      "name": "Business-Laptop",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.laptop-gebraucht-robust",
+      "assetId": "item.laptop-gebraucht-robust",
+      "name": "Robustes Feldnotebook",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.tablet",
+      "assetId": "item.tablet",
+      "name": "Tablet",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.usb-stick-verschluesselt",
+      "assetId": "item.usb-stick-verschluesselt",
+      "name": "Verschlüsselter USB-Stick",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.usb-stick-unbekannt",
+      "assetId": "item.usb-stick-unbekannt",
+      "name": "Unbekannter USB-Stick",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.externe-festplatte",
+      "assetId": "item.externe-festplatte",
+      "name": "Externe SSD",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.festplatte-ausgebaut",
+      "assetId": "item.festplatte-ausgebaut",
+      "name": "Ausgebaute Festplatte",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.mini-pc-einplatinen",
+      "assetId": "item.mini-pc-einplatinen",
+      "name": "Einplatinencomputer im Gehäuse",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.wlan-router-mobil",
+      "assetId": "item.wlan-router-mobil",
+      "name": "Mobiler LTE-Router",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.kartenleser-rfid",
+      "assetId": "item.kartenleser-rfid",
+      "name": "RFID-Leser und -Schreiber",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.gps-tracker-magnet",
+      "assetId": "item.gps-tracker-magnet",
+      "name": "GPS-Tracker mit Magnetgehäuse",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.wanzen-detektor",
+      "assetId": "item.wanzen-detektor",
+      "name": "Wanzen- und Kamerasucher",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.minikamera-rauchmelder",
+      "assetId": "item.minikamera-rauchmelder",
+      "name": "Kamera im Rauchmelder-Gehäuse",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.bodycam",
+      "assetId": "item.bodycam",
+      "name": "Ansteckkamera",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.richtmikrofon",
+      "assetId": "item.richtmikrofon",
+      "name": "Richtmikrofon",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.stoersender-attrappe",
+      "assetId": "item.stoersender-attrappe",
+      "name": "Handy-Abschirmtasche",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.tuerkamera-akku",
+      "assetId": "item.tuerkamera-akku",
+      "name": "Akku-Türkamera",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.wildkamera",
+      "assetId": "item.wildkamera",
+      "name": "Wildkamera",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.spiegelreflexkamera",
+      "assetId": "item.spiegelreflexkamera",
+      "name": "Systemkamera mit Teleobjektiv",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.sofortbildkamera",
+      "assetId": "item.sofortbildkamera",
+      "name": "Sofortbildkamera",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.diktiergeraet",
+      "assetId": "item.diktiergeraet",
+      "name": "Digitales Diktiergerät",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.kassettenrekorder",
+      "assetId": "item.kassettenrekorder",
+      "name": "Alter Kassettenrekorder",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.tonbandkassette-beschriftet",
+      "assetId": "item.tonbandkassette-beschriftet",
+      "name": "Kassette mit handschriftlichem Etikett",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.drohne-kamera",
+      "assetId": "item.drohne-kamera",
+      "name": "Kameradrohne",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.actioncam",
+      "assetId": "item.actioncam",
+      "name": "Actioncam",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.kopfhoerer-noise",
+      "assetId": "item.kopfhoerer-noise",
+      "name": "Noise-Cancelling-Kopfhörer",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.bluetooth-lautsprecher",
+      "assetId": "item.bluetooth-lautsprecher",
+      "name": "Bluetooth-Lautsprecher",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.e-reader",
+      "assetId": "item.e-reader",
+      "name": "E-Book-Reader",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.smartwatch",
+      "assetId": "item.smartwatch",
+      "name": "Smartwatch",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.radiowecker-retro",
+      "assetId": "item.radiowecker-retro",
+      "name": "Röhrenradio",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.spielkonsole-tragbar",
+      "assetId": "item.spielkonsole-tragbar",
+      "name": "Tragbare Spielkonsole",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.powerbank-gross",
+      "assetId": "item.powerbank-gross",
+      "name": "Große Powerbank",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.solarpanel-faltbar",
+      "assetId": "item.solarpanel-faltbar",
+      "name": "Faltbares Solarpanel",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.ladekabel-set",
+      "assetId": "item.ladekabel-set",
+      "name": "Universal-Ladekabel-Set",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.notstromaggregat",
+      "assetId": "item.notstromaggregat",
+      "name": "Tragbares Notstromaggregat",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.batterien-aa-pack",
+      "assetId": "item.batterien-aa-pack",
+      "name": "Batterien AA, Achterpack",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.mehrfachsteckdose",
+      "assetId": "item.mehrfachsteckdose",
+      "name": "Mehrfachsteckdose mit Schalter",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.spannungswandler-auto",
+      "assetId": "item.spannungswandler-auto",
+      "name": "Kfz-Spannungswandler",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.telefonanlage-voip",
+      "assetId": "item.telefonanlage-voip",
+      "name": "VoIP-Adapter mit Weiterleitung",
+      "category": "Elektronik",
+      "subcategory": "Kommunikation"
+    },
+    {
+      "id": "item.laserpointer-gruen",
+      "assetId": "item.laserpointer-gruen",
+      "name": "Grüner Laserpointer",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.handscanner-dokumente",
+      "assetId": "item.handscanner-dokumente",
+      "name": "Mobiler Dokumentenscanner",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.tastaturlogger-attrappe",
+      "assetId": "item.tastaturlogger-attrappe",
+      "name": "Kabelgebundene Ersatztastatur",
+      "category": "Elektronik",
+      "subcategory": "Computer & Datenträger"
+    },
+    {
+      "id": "item.navigationsgeraet-auto",
+      "assetId": "item.navigationsgeraet-auto",
+      "name": "Navigationsgerät",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.babyfon-video",
+      "assetId": "item.babyfon-video",
+      "name": "Videobabyfon",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.temperaturlogger-funk",
+      "assetId": "item.temperaturlogger-funk",
+      "name": "Funk-Temperaturlogger",
+      "category": "Elektronik",
+      "subcategory": "Überwachung & Gegenüberwachung"
+    },
+    {
+      "id": "item.mikrofon-usb",
+      "assetId": "item.mikrofon-usb",
+      "name": "USB-Studiomikrofon",
+      "category": "Elektronik",
+      "subcategory": "Foto, Audio & Video"
+    },
+    {
+      "id": "item.ladeschale-funkgeraet",
+      "assetId": "item.ladeschale-funkgeraet",
+      "name": "Ladeschale für Funkgeräte",
+      "category": "Elektronik",
+      "subcategory": "Strom & Zubehör"
+    },
+    {
+      "id": "item.mini-projektor",
+      "assetId": "item.mini-projektor",
+      "name": "Projektor im Taschenformat",
+      "category": "Elektronik",
+      "subcategory": "Unterhaltung & Alltag"
+    },
+    {
+      "id": "item.trenchcoat-klassisch",
+      "assetId": "item.trenchcoat-klassisch",
+      "name": "Klassischer Trenchcoat",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.wollmantel-lang",
+      "assetId": "item.wollmantel-lang",
+      "name": "Langer Wollmantel",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.lederjacke-biker",
+      "assetId": "item.lederjacke-biker",
+      "name": "Schwarze Bikerjacke",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.parka-oliv",
+      "assetId": "item.parka-oliv",
+      "name": "Gefütterter Parka",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.regenjacke-funktion",
+      "assetId": "item.regenjacke-funktion",
+      "name": "Funktions-Regenjacke",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.bomberjacke",
+      "assetId": "item.bomberjacke",
+      "name": "Bomberjacke",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.jeansjacke-patches",
+      "assetId": "item.jeansjacke-patches",
+      "name": "Jeansjacke mit Aufnähern",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.sakko-tweed",
+      "assetId": "item.sakko-tweed",
+      "name": "Tweed-Sakko",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.daunenweste",
+      "assetId": "item.daunenweste",
+      "name": "Daunenweste",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.hoodie-schwarz",
+      "assetId": "item.hoodie-schwarz",
+      "name": "Schwarzer Kapuzenpullover",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.hemd-weiss",
+      "assetId": "item.hemd-weiss",
+      "name": "Weißes Oberhemd",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.rollkragen-kaschmir",
+      "assetId": "item.rollkragen-kaschmir",
+      "name": "Kaschmir-Rollkragenpullover",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.bandshirt-vintage",
+      "assetId": "item.bandshirt-vintage",
+      "name": "Verwaschenes Konzertshirt",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.strickjacke-grob",
+      "assetId": "item.strickjacke-grob",
+      "name": "Grobstrickjacke",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.funktionsunterwaesche",
+      "assetId": "item.funktionsunterwaesche",
+      "name": "Thermo-Unterwäsche",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.seidenbluse",
+      "assetId": "item.seidenbluse",
+      "name": "Seidenbluse",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.jeans-dunkel",
+      "assetId": "item.jeans-dunkel",
+      "name": "Dunkle Jeans",
+      "category": "Kleidung",
+      "subcategory": "Hosen & Röcke"
+    },
+    {
+      "id": "item.cargohose",
+      "assetId": "item.cargohose",
+      "name": "Cargohose",
+      "category": "Kleidung",
+      "subcategory": "Hosen & Röcke"
+    },
+    {
+      "id": "item.anzughose-wolle",
+      "assetId": "item.anzughose-wolle",
+      "name": "Anzughose aus Schurwolle",
+      "category": "Kleidung",
+      "subcategory": "Hosen & Röcke"
+    },
+    {
+      "id": "item.bleistiftrock",
+      "assetId": "item.bleistiftrock",
+      "name": "Bleistiftrock",
+      "category": "Kleidung",
+      "subcategory": "Hosen & Röcke"
+    },
+    {
+      "id": "item.lederhose-schwarz",
+      "assetId": "item.lederhose-schwarz",
+      "name": "Schwarze Lederhose",
+      "category": "Kleidung",
+      "subcategory": "Hosen & Röcke"
+    },
+    {
+      "id": "item.jogginghose",
+      "assetId": "item.jogginghose",
+      "name": "Graue Jogginghose",
+      "category": "Kleidung",
+      "subcategory": "Hosen & Röcke"
+    },
+    {
+      "id": "item.chelsea-boots",
+      "assetId": "item.chelsea-boots",
+      "name": "Chelsea-Boots",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.kampfstiefel",
+      "assetId": "item.kampfstiefel",
+      "name": "Schnürstiefel mit Stahlkappe",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.sneaker-weiss",
+      "assetId": "item.sneaker-weiss",
+      "name": "Weiße Ledersneaker",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.laufschuhe",
+      "assetId": "item.laufschuhe",
+      "name": "Laufschuhe",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.oxford-schuhe",
+      "assetId": "item.oxford-schuhe",
+      "name": "Oxford-Schuhe",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.pumps-schwarz",
+      "assetId": "item.pumps-schwarz",
+      "name": "Schwarze Pumps",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.gummistiefel",
+      "assetId": "item.gummistiefel",
+      "name": "Gummistiefel",
+      "category": "Kleidung",
+      "subcategory": "Schuhe"
+    },
+    {
+      "id": "item.fedora-filz",
+      "assetId": "item.fedora-filz",
+      "name": "Filz-Fedora",
+      "category": "Kleidung",
+      "subcategory": "Kopfbedeckungen"
+    },
+    {
+      "id": "item.strickmuetze",
+      "assetId": "item.strickmuetze",
+      "name": "Strickmütze",
+      "category": "Kleidung",
+      "subcategory": "Kopfbedeckungen"
+    },
+    {
+      "id": "item.baseballcap",
+      "assetId": "item.baseballcap",
+      "name": "Baseballkappe",
+      "category": "Kleidung",
+      "subcategory": "Kopfbedeckungen"
+    },
+    {
+      "id": "item.sturmhaube",
+      "assetId": "item.sturmhaube",
+      "name": "Sturmhaube",
+      "category": "Kleidung",
+      "subcategory": "Kopfbedeckungen"
+    },
+    {
+      "id": "item.schiebermuetze",
+      "assetId": "item.schiebermuetze",
+      "name": "Schiebermütze",
+      "category": "Kleidung",
+      "subcategory": "Kopfbedeckungen"
+    },
+    {
+      "id": "item.kopftuch-seide",
+      "assetId": "item.kopftuch-seide",
+      "name": "Seidenkopftuch",
+      "category": "Kleidung",
+      "subcategory": "Kopfbedeckungen"
+    },
+    {
+      "id": "item.sonnenbrille-klassisch",
+      "assetId": "item.sonnenbrille-klassisch",
+      "name": "Dunkle Sonnenbrille",
+      "category": "Kleidung",
+      "subcategory": "Brillen"
+    },
+    {
+      "id": "item.lesebrille-horn",
+      "assetId": "item.lesebrille-horn",
+      "name": "Hornbrille",
+      "category": "Kleidung",
+      "subcategory": "Brillen"
+    },
+    {
+      "id": "item.blaulichtfilterbrille",
+      "assetId": "item.blaulichtfilterbrille",
+      "name": "Brille mit Blaulichtfilter",
+      "category": "Kleidung",
+      "subcategory": "Brillen"
+    },
+    {
+      "id": "item.lederhandschuhe-fein",
+      "assetId": "item.lederhandschuhe-fein",
+      "name": "Feine Lederhandschuhe",
+      "category": "Kleidung",
+      "subcategory": "Handschuhe"
+    },
+    {
+      "id": "item.arbeitshandschuhe",
+      "assetId": "item.arbeitshandschuhe",
+      "name": "Arbeitshandschuhe",
+      "category": "Kleidung",
+      "subcategory": "Handschuhe"
+    },
+    {
+      "id": "item.touchscreen-handschuhe",
+      "assetId": "item.touchscreen-handschuhe",
+      "name": "Touchscreen-Strickhandschuhe",
+      "category": "Kleidung",
+      "subcategory": "Handschuhe"
+    },
+    {
+      "id": "item.operahandschuhe",
+      "assetId": "item.operahandschuhe",
+      "name": "Lange Abendhandschuhe",
+      "category": "Kleidung",
+      "subcategory": "Handschuhe"
+    },
+    {
+      "id": "item.smoking",
+      "assetId": "item.smoking",
+      "name": "Smoking",
+      "category": "Kleidung",
+      "subcategory": "Abendgarderobe"
+    },
+    {
+      "id": "item.abendkleid-samt",
+      "assetId": "item.abendkleid-samt",
+      "name": "Samtabendkleid",
+      "category": "Kleidung",
+      "subcategory": "Abendgarderobe"
+    },
+    {
+      "id": "item.anzug-dreiteilig",
+      "assetId": "item.anzug-dreiteilig",
+      "name": "Dreiteiliger Anzug",
+      "category": "Kleidung",
+      "subcategory": "Abendgarderobe"
+    },
+    {
+      "id": "item.cocktailkleid-schwarz",
+      "assetId": "item.cocktailkleid-schwarz",
+      "name": "Kleines Schwarzes",
+      "category": "Kleidung",
+      "subcategory": "Abendgarderobe"
+    },
+    {
+      "id": "item.korsage-viktorianisch",
+      "assetId": "item.korsage-viktorianisch",
+      "name": "Viktorianische Korsage",
+      "category": "Kleidung",
+      "subcategory": "Abendgarderobe"
+    },
+    {
+      "id": "item.umhang-opern",
+      "assetId": "item.umhang-opern",
+      "name": "Opernumhang",
+      "category": "Kleidung",
+      "subcategory": "Abendgarderobe"
+    },
+    {
+      "id": "item.blaumann",
+      "assetId": "item.blaumann",
+      "name": "Arbeitsoverall",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.kochjacke",
+      "assetId": "item.kochjacke",
+      "name": "Kochjacke",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.kasack-pflege",
+      "assetId": "item.kasack-pflege",
+      "name": "Pflegekasack",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.security-shirt",
+      "assetId": "item.security-shirt",
+      "name": "Schwarzes Ordnerhemd",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.kuriersachen-regen",
+      "assetId": "item.kuriersachen-regen",
+      "name": "Kurier-Regenponcho",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.priesterkragen",
+      "assetId": "item.priesterkragen",
+      "name": "Kollarhemd",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.schal-kaschmir",
+      "assetId": "item.schal-kaschmir",
+      "name": "Kaschmirschal",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.guertel-leder",
+      "assetId": "item.guertel-leder",
+      "name": "Ledergürtel",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.krawatte-seide",
+      "assetId": "item.krawatte-seide",
+      "name": "Seidenkrawatte",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.manschettenknoepfe",
+      "assetId": "item.manschettenknoepfe",
+      "name": "Onyx-Manschettenknöpfe",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.hosentraeger",
+      "assetId": "item.hosentraeger",
+      "name": "Hosenträger",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.halsband-samt",
+      "assetId": "item.halsband-samt",
+      "name": "Samthalsband",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.regenschirm-stock",
+      "assetId": "item.regenschirm-stock",
+      "name": "Stockschirm",
+      "category": "Kleidung",
+      "subcategory": "Accessoires"
+    },
+    {
+      "id": "item.pelzmantel-vintage",
+      "assetId": "item.pelzmantel-vintage",
+      "name": "Vintage-Pelzmantel",
+      "category": "Kleidung",
+      "subcategory": "Mäntel & Jacken"
+    },
+    {
+      "id": "item.tarnjacke-flecktarn",
+      "assetId": "item.tarnjacke-flecktarn",
+      "name": "Flecktarn-Feldjacke",
+      "category": "Kleidung",
+      "subcategory": "Berufs- & Tarnkleidung"
+    },
+    {
+      "id": "item.bademantel-hotel",
+      "assetId": "item.bademantel-hotel",
+      "name": "Hotelbademantel",
+      "category": "Kleidung",
+      "subcategory": "Oberteile"
+    },
+    {
+      "id": "item.schluessel-wohnung-eigen",
+      "assetId": "item.schluessel-wohnung-eigen",
+      "name": "Wohnungsschlüsselbund",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.schluessel-sicherungskarte",
+      "assetId": "item.schluessel-sicherungskarte",
+      "name": "Sicherheitsschlüssel mit Sicherungskarte",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.schluessel-hausmeister",
+      "assetId": "item.schluessel-hausmeister",
+      "name": "Hausmeister-Schlüsselbund",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.generalschluessel-hotel",
+      "assetId": "item.generalschluessel-hotel",
+      "name": "Hotel-Generalschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.schluessel-kellerabteil",
+      "assetId": "item.schluessel-kellerabteil",
+      "name": "Kellerabteil-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.schluessel-gartenlaube",
+      "assetId": "item.schluessel-gartenlaube",
+      "name": "Schlüssel zur Gartenlaube",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.schluessel-ladenlokal",
+      "assetId": "item.schluessel-ladenlokal",
+      "name": "Rolltor-Schlüssel eines Ladenlokals",
+      "category": "Schlüssel",
+      "subcategory": "Gebäudeschlüssel"
+    },
+    {
+      "id": "item.autoschluessel-funk",
+      "assetId": "item.autoschluessel-funk",
+      "name": "Funkschlüssel eines Mittelklassewagens",
+      "category": "Schlüssel",
+      "subcategory": "Fahrzeugschlüssel"
+    },
+    {
+      "id": "item.autoschluessel-oldtimer",
+      "assetId": "item.autoschluessel-oldtimer",
+      "name": "Oldtimer-Zündschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Fahrzeugschlüssel"
+    },
+    {
+      "id": "item.motorradschluessel",
+      "assetId": "item.motorradschluessel",
+      "name": "Motorradschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Fahrzeugschlüssel"
+    },
+    {
+      "id": "item.transporter-schluessel",
+      "assetId": "item.transporter-schluessel",
+      "name": "Schlüssel eines Lieferwagens",
+      "category": "Schlüssel",
+      "subcategory": "Fahrzeugschlüssel"
+    },
+    {
+      "id": "item.bootsschluessel-schwimmer",
+      "assetId": "item.bootsschluessel-schwimmer",
+      "name": "Bootsschlüssel mit Schwimmer",
+      "category": "Schlüssel",
+      "subcategory": "Fahrzeugschlüssel"
+    },
+    {
+      "id": "item.zugangskarte-buero",
+      "assetId": "item.zugangskarte-buero",
+      "name": "Bürozugangskarte",
+      "category": "Schlüssel",
+      "subcategory": "Zugangskarten & Transponder"
+    },
+    {
+      "id": "item.hotelkarte",
+      "assetId": "item.hotelkarte",
+      "name": "Hotelzimmer-Schlüsselkarte",
+      "category": "Schlüssel",
+      "subcategory": "Zugangskarten & Transponder"
+    },
+    {
+      "id": "item.transponder-chip",
+      "assetId": "item.transponder-chip",
+      "name": "Transponder-Schlüsselanhänger",
+      "category": "Schlüssel",
+      "subcategory": "Zugangskarten & Transponder"
+    },
+    {
+      "id": "item.klinikausweis-zugang",
+      "assetId": "item.klinikausweis-zugang",
+      "name": "Klinik-Mitarbeiterkarte",
+      "category": "Schlüssel",
+      "subcategory": "Zugangskarten & Transponder"
+    },
+    {
+      "id": "item.parkhaus-dauerkarte",
+      "assetId": "item.parkhaus-dauerkarte",
+      "name": "Parkhaus-Dauerkarte",
+      "category": "Schlüssel",
+      "subcategory": "Zugangskarten & Transponder"
+    },
+    {
+      "id": "item.bankschliessfach-schluessel",
+      "assetId": "item.bankschliessfach-schluessel",
+      "name": "Bankschließfachschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Sicherheits- & Tresorschlüssel"
+    },
+    {
+      "id": "item.tresorschluessel-buero",
+      "assetId": "item.tresorschluessel-buero",
+      "name": "Bürotresor-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Sicherheits- & Tresorschlüssel"
+    },
+    {
+      "id": "item.schliessfach-bahnhof",
+      "assetId": "item.schliessfach-bahnhof",
+      "name": "Bahnhofsschließfach-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Sicherheits- & Tresorschlüssel"
+    },
+    {
+      "id": "item.waffenschrank-schluessel",
+      "assetId": "item.waffenschrank-schluessel",
+      "name": "Waffenschrank-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Sicherheits- & Tresorschlüssel"
+    },
+    {
+      "id": "item.handschellenschluessel",
+      "assetId": "item.handschellenschluessel",
+      "name": "Universeller Handschellenschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Sicherheits- & Tresorschlüssel"
+    },
+    {
+      "id": "item.kirchenportal-schluessel",
+      "assetId": "item.kirchenportal-schluessel",
+      "name": "Kirchenportal-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Historische Schlüssel"
+    },
+    {
+      "id": "item.schluessel-gruft",
+      "assetId": "item.schluessel-gruft",
+      "name": "Grufttor-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Historische Schlüssel"
+    },
+    {
+      "id": "item.schluessel-sekretaer",
+      "assetId": "item.schluessel-sekretaer",
+      "name": "Sekretär-Schlüsselchen",
+      "category": "Schlüssel",
+      "subcategory": "Historische Schlüssel"
+    },
+    {
+      "id": "item.schluesselring-antik-sammlung",
+      "assetId": "item.schluesselring-antik-sammlung",
+      "name": "Ring alter Bartschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Historische Schlüssel"
+    },
+    {
+      "id": "item.uhrenschluessel",
+      "assetId": "item.uhrenschluessel",
+      "name": "Turmuhr-Aufzugsschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Historische Schlüssel"
+    },
+    {
+      "id": "item.garagentor-handsender",
+      "assetId": "item.garagentor-handsender",
+      "name": "Garagentor-Handsender",
+      "category": "Schlüssel",
+      "subcategory": "Zugangskarten & Transponder"
+    },
+    {
+      "id": "item.postfach-schluessel",
+      "assetId": "item.postfach-schluessel",
+      "name": "Postfachschlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Sicherheits- & Tresorschlüssel"
+    },
+    {
+      "id": "item.kryptengitter-schluessel",
+      "assetId": "item.kryptengitter-schluessel",
+      "name": "Kryptengitter-Schlüssel",
+      "category": "Schlüssel",
+      "subcategory": "Historische Schlüssel"
+    },
+    {
+      "id": "item.personalausweis-eigen",
+      "assetId": "item.personalausweis-eigen",
+      "name": "Eigener Personalausweis",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.ausweis-falsch-gut",
+      "assetId": "item.ausweis-falsch-gut",
+      "name": "Hochwertiger Falschausweis",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.ausweis-falsch-billig",
+      "assetId": "item.ausweis-falsch-billig",
+      "name": "Billiger Falschausweis",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.reisepass-fremd",
+      "assetId": "item.reisepass-fremd",
+      "name": "Fremder Reisepass",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.presseausweis",
+      "assetId": "item.presseausweis",
+      "name": "Presseausweis",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.fuehrerschein",
+      "assetId": "item.fuehrerschein",
+      "name": "Führerschein",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.waffenbesitzkarte",
+      "assetId": "item.waffenbesitzkarte",
+      "name": "Waffenbesitzkarte",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.dienstausweis-privatdetektiv",
+      "assetId": "item.dienstausweis-privatdetektiv",
+      "name": "Detekteiausweis",
+      "category": "Dokument",
+      "subcategory": "Ausweise & Legitimationen"
+    },
+    {
+      "id": "item.stadtplan-gefaltet",
+      "assetId": "item.stadtplan-gefaltet",
+      "name": "Gefalteter Stadtplan",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.kanalisationsplan",
+      "assetId": "item.kanalisationsplan",
+      "name": "Kanalnetzplan",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.grundriss-villa",
+      "assetId": "item.grundriss-villa",
+      "name": "Grundrisspläne einer Villa",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.u-bahn-netzplan-alt",
+      "assetId": "item.u-bahn-netzplan-alt",
+      "name": "Historischer U-Bahn-Plan",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.seekarte-hafen",
+      "assetId": "item.seekarte-hafen",
+      "name": "Hafenkarte",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.revierkarte-handgezeichnet",
+      "assetId": "item.revierkarte-handgezeichnet",
+      "name": "Handgezeichnete Revierkarte",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.polizeiakte-kopie",
+      "assetId": "item.polizeiakte-kopie",
+      "name": "Kopierte Ermittlungsakte",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.krankenakte",
+      "assetId": "item.krankenakte",
+      "name": "Krankenakte",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.mietvertrag",
+      "assetId": "item.mietvertrag",
+      "name": "Mietvertrag",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.gesellschaftsvertrag-briefkasten",
+      "assetId": "item.gesellschaftsvertrag-briefkasten",
+      "name": "Gesellschaftsunterlagen einer Briefkastenfirma",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.testament-notariell",
+      "assetId": "item.testament-notariell",
+      "name": "Notarielles Testament",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.dienstplan-krankenhaus",
+      "assetId": "item.dienstplan-krankenhaus",
+      "name": "Dienstplan einer Klinikstation",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.tagebuch-fremd",
+      "assetId": "item.tagebuch-fremd",
+      "name": "Fremdes Tagebuch",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.kontoauszuege",
+      "assetId": "item.kontoauszuege",
+      "name": "Stapel Kontoauszüge",
+      "category": "Dokument",
+      "subcategory": "Finanzpapiere"
+    },
+    {
+      "id": "item.inhaberschuldverschreibung",
+      "assetId": "item.inhaberschuldverschreibung",
+      "name": "Alte Inhaberschuldverschreibung",
+      "category": "Dokument",
+      "subcategory": "Finanzpapiere"
+    },
+    {
+      "id": "item.schuldschein-privat",
+      "assetId": "item.schuldschein-privat",
+      "name": "Handschriftlicher Schuldschein",
+      "category": "Dokument",
+      "subcategory": "Finanzpapiere"
+    },
+    {
+      "id": "item.grundbuchauszug",
+      "assetId": "item.grundbuchauszug",
+      "name": "Grundbuchauszug",
+      "category": "Dokument",
+      "subcategory": "Finanzpapiere"
+    },
+    {
+      "id": "item.kassenbuch-bar",
+      "assetId": "item.kassenbuch-bar",
+      "name": "Kassenbuch einer Bar",
+      "category": "Dokument",
+      "subcategory": "Finanzpapiere"
+    },
+    {
+      "id": "item.rechnungsbeleg-lager",
+      "assetId": "item.rechnungsbeleg-lager",
+      "name": "Rechnung eines Lagerraums",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.bahnfahrkarte",
+      "assetId": "item.bahnfahrkarte",
+      "name": "Fernzug-Fahrkarte",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.konzertkarte",
+      "assetId": "item.konzertkarte",
+      "name": "Konzertkarte",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.pfandschein-leihhaus",
+      "assetId": "item.pfandschein-leihhaus",
+      "name": "Pfandschein eines Leihhauses",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.parkticket",
+      "assetId": "item.parkticket",
+      "name": "Zerknülltes Parkticket",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.visitenkarte-anwalt",
+      "assetId": "item.visitenkarte-anwalt",
+      "name": "Visitenkarte einer Kanzlei",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.streichholzbriefchen-club",
+      "assetId": "item.streichholzbriefchen-club",
+      "name": "Streichholzbriefchen eines Clubs",
+      "category": "Dokument",
+      "subcategory": "Tickets & Belege"
+    },
+    {
+      "id": "item.bibel-familie",
+      "assetId": "item.bibel-familie",
+      "name": "Familienbibel mit Stammbaum",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.grimoire-faksimile",
+      "assetId": "item.grimoire-faksimile",
+      "name": "Faksimile eines Zauberbuchs",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.manuskript-latein",
+      "assetId": "item.manuskript-latein",
+      "name": "Lateinisches Manuskriptfragment",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.telefonbuch-alt",
+      "assetId": "item.telefonbuch-alt",
+      "name": "Altes Telefonbuch",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.fachbuch-forensik",
+      "assetId": "item.fachbuch-forensik",
+      "name": "Lehrbuch Rechtsmedizin",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.gedichtband-signiert",
+      "assetId": "item.gedichtband-signiert",
+      "name": "Signierter Gedichtband",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.stadtchronik",
+      "assetId": "item.stadtchronik",
+      "name": "Stadtchronik",
+      "category": "Dokument",
+      "subcategory": "Bücher & Schriften"
+    },
+    {
+      "id": "item.foto-polaroid-tatort",
+      "assetId": "item.foto-polaroid-tatort",
+      "name": "Polaroid eines Hinterhofs",
+      "category": "Dokument",
+      "subcategory": "Fotos & Erinnerungen"
+    },
+    {
+      "id": "item.fotoalbum-familie",
+      "assetId": "item.fotoalbum-familie",
+      "name": "Familienfotoalbum",
+      "category": "Dokument",
+      "subcategory": "Fotos & Erinnerungen"
+    },
+    {
+      "id": "item.liebesbriefe-buendel",
+      "assetId": "item.liebesbriefe-buendel",
+      "name": "Bündel alter Liebesbriefe",
+      "category": "Dokument",
+      "subcategory": "Fotos & Erinnerungen"
+    },
+    {
+      "id": "item.negativstreifen",
+      "assetId": "item.negativstreifen",
+      "name": "Filmnegative",
+      "category": "Dokument",
+      "subcategory": "Fotos & Erinnerungen"
+    },
+    {
+      "id": "item.portraet-miniatur",
+      "assetId": "item.portraet-miniatur",
+      "name": "Porträtminiatur im Medaillon",
+      "category": "Dokument",
+      "subcategory": "Fotos & Erinnerungen"
+    },
+    {
+      "id": "item.zeitungsausschnitte",
+      "assetId": "item.zeitungsausschnitte",
+      "name": "Mappe mit Zeitungsausschnitten",
+      "category": "Dokument",
+      "subcategory": "Fotos & Erinnerungen"
+    },
+    {
+      "id": "item.satzung-loge",
+      "assetId": "item.satzung-loge",
+      "name": "Satzung einer Freimaurerloge",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.bauantrag-akte",
+      "assetId": "item.bauantrag-akte",
+      "name": "Bauantragsunterlagen",
+      "category": "Dokument",
+      "subcategory": "Karten & Pläne"
+    },
+    {
+      "id": "item.fahrtenbuch-taxi",
+      "assetId": "item.fahrtenbuch-taxi",
+      "name": "Fahrtenbuch eines Taxis",
+      "category": "Dokument",
+      "subcategory": "Akten & Unterlagen"
+    },
+    {
+      "id": "item.energieriegel",
+      "assetId": "item.energieriegel",
+      "name": "Energieriegel",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.dosensuppe",
+      "assetId": "item.dosensuppe",
+      "name": "Dosensuppe",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.notration-pack",
+      "assetId": "item.notration-pack",
+      "name": "Notverpflegungspaket",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.doener-eingepackt",
+      "assetId": "item.doener-eingepackt",
+      "name": "Eingewickelter Döner",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.pralinen-schachtel",
+      "assetId": "item.pralinen-schachtel",
+      "name": "Pralinenschachtel",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.kaugummi",
+      "assetId": "item.kaugummi",
+      "name": "Kaugummi",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.hundefutter-dose",
+      "assetId": "item.hundefutter-dose",
+      "name": "Hundefutter in Dosen",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Tierbedarf"
+    },
+    {
+      "id": "item.leckerli-beutel",
+      "assetId": "item.leckerli-beutel",
+      "name": "Hundeleckerli",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Tierbedarf"
+    },
+    {
+      "id": "item.katzenstreu",
+      "assetId": "item.katzenstreu",
+      "name": "Katzenstreu",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Tierbedarf"
+    },
+    {
+      "id": "item.vogelfutter",
+      "assetId": "item.vogelfutter",
+      "name": "Vogelfutter",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Tierbedarf"
+    },
+    {
+      "id": "item.wasserflasche",
+      "assetId": "item.wasserflasche",
+      "name": "Mineralwasser 1,5 l",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.energydrink",
+      "assetId": "item.energydrink",
+      "name": "Energydrink",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.thermoskanne-kaffee",
+      "assetId": "item.thermoskanne-kaffee",
+      "name": "Thermoskanne Kaffee",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.rotwein-guter",
+      "assetId": "item.rotwein-guter",
+      "name": "Flasche gereifter Rotwein",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.whisky-single-malt",
+      "assetId": "item.whisky-single-malt",
+      "name": "Single Malt Whisky",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.wodka-billig",
+      "assetId": "item.wodka-billig",
+      "name": "Billigwodka",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.flachmann-gefuellt",
+      "assetId": "item.flachmann-gefuellt",
+      "name": "Gefüllter Flachmann",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Getränke"
+    },
+    {
+      "id": "item.zigaretten",
+      "assetId": "item.zigaretten",
+      "name": "Schachtel Zigaretten",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Genussmittel"
+    },
+    {
+      "id": "item.zigarren-kubanisch",
+      "assetId": "item.zigarren-kubanisch",
+      "name": "Handgerollte Zigarren",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Genussmittel"
+    },
+    {
+      "id": "item.drehtabak",
+      "assetId": "item.drehtabak",
+      "name": "Drehtabak mit Papers",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Genussmittel"
+    },
+    {
+      "id": "item.e-zigarette",
+      "assetId": "item.e-zigarette",
+      "name": "E-Zigarette",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Genussmittel"
+    },
+    {
+      "id": "item.schnupftabak",
+      "assetId": "item.schnupftabak",
+      "name": "Schnupftabak in Dose",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Genussmittel"
+    },
+    {
+      "id": "item.cannabis-beutel",
+      "assetId": "item.cannabis-beutel",
+      "name": "Tütchen Cannabis",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Genussmittel"
+    },
+    {
+      "id": "item.sturmfeuerzeug",
+      "assetId": "item.sturmfeuerzeug",
+      "name": "Sturmfeuerzeug",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.einwegfeuerzeug",
+      "assetId": "item.einwegfeuerzeug",
+      "name": "Einwegfeuerzeug",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.streichhoelzer-sturm",
+      "assetId": "item.streichhoelzer-sturm",
+      "name": "Sturmstreichhölzer",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.kerzen-stumpen",
+      "assetId": "item.kerzen-stumpen",
+      "name": "Stumpenkerzen, Viererpack",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.grablichter",
+      "assetId": "item.grablichter",
+      "name": "Grablichter",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.grillanzuender",
+      "assetId": "item.grillanzuender",
+      "name": "Grillanzünder-Würfel",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.feuerzeuggas",
+      "assetId": "item.feuerzeuggas",
+      "name": "Feuerzeuggas-Kartusche",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.lampenoel",
+      "assetId": "item.lampenoel",
+      "name": "Lampenöl",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.chlorreiniger",
+      "assetId": "item.chlorreiniger",
+      "name": "Chlorhaltiger Reiniger",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.enzymreiniger",
+      "assetId": "item.enzymreiniger",
+      "name": "Enzymatischer Fleckenentferner",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.brennspiritus",
+      "assetId": "item.brennspiritus",
+      "name": "Brennspiritus",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.abflussreiniger",
+      "assetId": "item.abflussreiniger",
+      "name": "Rohrfrei-Granulat",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.muellsaecke-schwer",
+      "assetId": "item.muellsaecke-schwer",
+      "name": "Schwerlast-Müllsäcke",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.putztuecher-mikrofaser",
+      "assetId": "item.putztuecher-mikrofaser",
+      "name": "Mikrofasertücher",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.wd40",
+      "assetId": "item.wd40",
+      "name": "Kriechöl-Spray",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.salz-sack",
+      "assetId": "item.salz-sack",
+      "name": "Streusalz, Fünf-Kilo-Sack",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.haarfaerbemittel",
+      "assetId": "item.haarfaerbemittel",
+      "name": "Haarfärbemittel",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Körperpflege & Kosmetik"
+    },
+    {
+      "id": "item.parfum-flakon",
+      "assetId": "item.parfum-flakon",
+      "name": "Parfümflakon",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Körperpflege & Kosmetik"
+    },
+    {
+      "id": "item.deodorant",
+      "assetId": "item.deodorant",
+      "name": "Deo-Spray",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Körperpflege & Kosmetik"
+    },
+    {
+      "id": "item.lippenstift-rot",
+      "assetId": "item.lippenstift-rot",
+      "name": "Roter Lippenstift",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Körperpflege & Kosmetik"
+    },
+    {
+      "id": "item.selbstbraeuner",
+      "assetId": "item.selbstbraeuner",
+      "name": "Selbstbräunungslotion",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Körperpflege & Kosmetik"
+    },
+    {
+      "id": "item.rasierer-einweg",
+      "assetId": "item.rasierer-einweg",
+      "name": "Einwegrasierer",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Körperpflege & Kosmetik"
+    },
+    {
+      "id": "item.klebeetiketten-blanko",
+      "assetId": "item.klebeetiketten-blanko",
+      "name": "Blanko-Klebeetiketten",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.briefumschlaege-gefuettert",
+      "assetId": "item.briefumschlaege-gefuettert",
+      "name": "Gepolsterte Versandtaschen",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.einwegkamera",
+      "assetId": "item.einwegkamera",
+      "name": "Einwegkamera",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.prepaid-sim",
+      "assetId": "item.prepaid-sim",
+      "name": "Prepaid-SIM-Karte",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.kreide-strassen",
+      "assetId": "item.kreide-strassen",
+      "name": "Straßenkreide",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.geschenkgutschein",
+      "assetId": "item.geschenkgutschein",
+      "name": "Prepaid-Geschenkkarte",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.silberpolitur",
+      "assetId": "item.silberpolitur",
+      "name": "Silberpolitur",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Reinigung & Chemie"
+    },
+    {
+      "id": "item.weihrauch-koerner",
+      "assetId": "item.weihrauch-koerner",
+      "name": "Weihrauchharz",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.raeucherkohle",
+      "assetId": "item.raeucherkohle",
+      "name": "Räucherkohle-Tabletten",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.teelichter",
+      "assetId": "item.teelichter",
+      "name": "Teelichter, Fünfzigerpack",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Feuer & Licht"
+    },
+    {
+      "id": "item.kaffeepulver",
+      "assetId": "item.kaffeepulver",
+      "name": "Kaffeepulver",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.tee-sortiment",
+      "assetId": "item.tee-sortiment",
+      "name": "Tee-Sortiment",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Lebensmittel"
+    },
+    {
+      "id": "item.handwaermer-einweg",
+      "assetId": "item.handwaermer-einweg",
+      "name": "Einweg-Handwärmer",
+      "category": "Verbrauchsgegenstand",
+      "subcategory": "Bürokram & Kleinbedarf"
+    },
+    {
+      "id": "item.rucksack-tagesrucksack",
+      "assetId": "item.rucksack-tagesrucksack",
+      "name": "Tagesrucksack 20 l",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.rucksack-trekking",
+      "assetId": "item.rucksack-trekking",
+      "name": "Trekkingrucksack 45 l",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.rucksack-expedition",
+      "assetId": "item.rucksack-expedition",
+      "name": "Expeditionsrucksack 75 l",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.kurierttasche",
+      "assetId": "item.kurierttasche",
+      "name": "Kuriertasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.aktentasche-leder",
+      "assetId": "item.aktentasche-leder",
+      "name": "Lederaktentasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.aktenkoffer-alu",
+      "assetId": "item.aktenkoffer-alu",
+      "name": "Alu-Aktenkoffer",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.handtasche-designer",
+      "assetId": "item.handtasche-designer",
+      "name": "Designer-Handtasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.clutch-abend",
+      "assetId": "item.clutch-abend",
+      "name": "Abend-Clutch",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.bauchtasche",
+      "assetId": "item.bauchtasche",
+      "name": "Bauchtasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.sporttasche",
+      "assetId": "item.sporttasche",
+      "name": "Sporttasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.seesack-canvas",
+      "assetId": "item.seesack-canvas",
+      "name": "Canvas-Seesack",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.rollkoffer-handgepaeck",
+      "assetId": "item.rollkoffer-handgepaeck",
+      "name": "Handgepäck-Rollkoffer",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.schrankkoffer-antik",
+      "assetId": "item.schrankkoffer-antik",
+      "name": "Antiker Schrankkoffer",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.werkzeugkiste-metall",
+      "assetId": "item.werkzeugkiste-metall",
+      "name": "Metall-Werkzeugkiste",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.munitionskiste-blech",
+      "assetId": "item.munitionskiste-blech",
+      "name": "Blechkiste mit Gummidichtung",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.kassette-geld",
+      "assetId": "item.kassette-geld",
+      "name": "Geldkassette",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.tresor-moebel",
+      "assetId": "item.tresor-moebel",
+      "name": "Möbeltresor",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.buchsafe",
+      "assetId": "item.buchsafe",
+      "name": "Buchattrappe mit Geheimfach",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.dosensafe",
+      "assetId": "item.dosensafe",
+      "name": "Getränkedose mit Geheimfach",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.geldguertel",
+      "assetId": "item.geldguertel",
+      "name": "Geldgürtel",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.brustbeutel",
+      "assetId": "item.brustbeutel",
+      "name": "Brustbeutel",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.geldboerse-leder",
+      "assetId": "item.geldboerse-leder",
+      "name": "Lederportemonnaie",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.kartenetui-rfid",
+      "assetId": "item.kartenetui-rfid",
+      "name": "Kartenetui mit RFID-Schutz",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.schluesseletui",
+      "assetId": "item.schluesseletui",
+      "name": "Schlüsseletui",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.brotdose-blech",
+      "assetId": "item.brotdose-blech",
+      "name": "Blechbrotdose",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.einkaufstasche-stoff",
+      "assetId": "item.einkaufstasche-stoff",
+      "name": "Stoffeinkaufstasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.plastiktuete-discounter",
+      "assetId": "item.plastiktuete-discounter",
+      "name": "Plastiktüte vom Discounter",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.gitarrenkoffer",
+      "assetId": "item.gitarrenkoffer",
+      "name": "Gitarrenkoffer",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.fotokoffer-gepolstert",
+      "assetId": "item.fotokoffer-gepolstert",
+      "name": "Fotorucksack",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.notfallrucksack-leer",
+      "assetId": "item.notfallrucksack-leer",
+      "name": "Notfallrucksack",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.kanister-wasser",
+      "assetId": "item.kanister-wasser",
+      "name": "Faltbarer Wasserkanister",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.benzinkanister",
+      "assetId": "item.benzinkanister",
+      "name": "Benzinkanister",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.thermobox-picknick",
+      "assetId": "item.thermobox-picknick",
+      "name": "Kühltasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.leichensack",
+      "assetId": "item.leichensack",
+      "name": "Leichentransporthülle",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.pelicase",
+      "assetId": "item.pelicase",
+      "name": "Wasserdichter Schutzkoffer",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.schmuckschatulle",
+      "assetId": "item.schmuckschatulle",
+      "name": "Schmuckschatulle",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.urne-bronze",
+      "assetId": "item.urne-bronze",
+      "name": "Leere Bronzeurne",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.rolltop-rucksack",
+      "assetId": "item.rolltop-rucksack",
+      "name": "Rolltop-Rucksack 25 l",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.sling-rucksack",
+      "assetId": "item.sling-rucksack",
+      "name": "Einschultriger Sling-Rucksack",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.weekender-reisetasche",
+      "assetId": "item.weekender-reisetasche",
+      "name": "Weekender-Reisetasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.laptoptasche-nylon",
+      "assetId": "item.laptoptasche-nylon",
+      "name": "Laptop-Umhängetasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.molle-guerteltasche",
+      "assetId": "item.molle-guerteltasche",
+      "name": "Taktische Gürteltasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.planrolle-koecher",
+      "assetId": "item.planrolle-koecher",
+      "name": "Teleskop-Planköcher",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.werkzeugtasche-elektriker",
+      "assetId": "item.werkzeugtasche-elektriker",
+      "name": "Offene Elektriker-Werkzeugtasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.lieferrucksack-thermo",
+      "assetId": "item.lieferrucksack-thermo",
+      "name": "Thermo-Lieferrucksack",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.waeschesack-gross",
+      "assetId": "item.waeschesack-gross",
+      "name": "Großer Wäschesack",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.einkaufstrolley",
+      "assetId": "item.einkaufstrolley",
+      "name": "Einkaufstrolley",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.golf-reisetasche",
+      "assetId": "item.golf-reisetasche",
+      "name": "Golf-Reisetasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.geigenkasten",
+      "assetId": "item.geigenkasten",
+      "name": "Geigenkasten",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.hutschachtel",
+      "assetId": "item.hutschachtel",
+      "name": "Runde Hutschachtel",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.zigarrenkiste-holz",
+      "assetId": "item.zigarrenkiste-holz",
+      "name": "Zigarrenkiste aus Zedernholz",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.kulturbeutel",
+      "assetId": "item.kulturbeutel",
+      "name": "Lederner Kulturbeutel",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.tiertransportbox",
+      "assetId": "item.tiertransportbox",
+      "name": "Tiertransportbox",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.pilotenkoffer",
+      "assetId": "item.pilotenkoffer",
+      "name": "Pilotenkoffer",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.packsack-wasserdicht",
+      "assetId": "item.packsack-wasserdicht",
+      "name": "Wasserdichter Packsack 10 l",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.lederumhaengetasche",
+      "assetId": "item.lederumhaengetasche",
+      "name": "Leder-Messengertasche",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.sicherheitskoffer-kette",
+      "assetId": "item.sicherheitskoffer-kette",
+      "name": "Sicherheitsaktenkoffer mit Handgelenkskette",
+      "category": "Sonstiges",
+      "subcategory": "Taschen & Behälter"
+    },
+    {
+      "id": "item.bargeld-buendel",
+      "assetId": "item.bargeld-buendel",
+      "name": "Bündel Bargeld",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.goldmuenze-unze",
+      "assetId": "item.goldmuenze-unze",
+      "name": "Goldmünze, eine Unze",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.silberbarren-100g",
+      "assetId": "item.silberbarren-100g",
+      "name": "Silberbarren 100 g",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.diamant-lose",
+      "assetId": "item.diamant-lose",
+      "name": "Loser Diamant",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.uhr-luxus-automatik",
+      "assetId": "item.uhr-luxus-automatik",
+      "name": "Luxus-Automatikuhr",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.taschenuhr-gold",
+      "assetId": "item.taschenuhr-gold",
+      "name": "Goldene Taschenuhr",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.siegelring-familie",
+      "assetId": "item.siegelring-familie",
+      "name": "Familiensiegelring",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.perlenkette",
+      "assetId": "item.perlenkette",
+      "name": "Perlenkette",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.krawattennadel-gold",
+      "assetId": "item.krawattennadel-gold",
+      "name": "Goldene Krawattennadel",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.gemaelde-klein",
+      "assetId": "item.gemaelde-klein",
+      "name": "Kleines Ölgemälde",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.briefmarkenalbum",
+      "assetId": "item.briefmarkenalbum",
+      "name": "Briefmarkensammlung",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.kunstfigur-jade",
+      "assetId": "item.kunstfigur-jade",
+      "name": "Jadefigur",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.kryptowallet-hardware",
+      "assetId": "item.kryptowallet-hardware",
+      "name": "Hardware-Wallet",
+      "category": "Sonstiges",
+      "subcategory": "Wertsachen"
+    },
+    {
+      "id": "item.tarotdeck-alt",
+      "assetId": "item.tarotdeck-alt",
+      "name": "Altes Tarotdeck",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.pendel-messing",
+      "assetId": "item.pendel-messing",
+      "name": "Messingpendel",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.ouija-brett",
+      "assetId": "item.ouija-brett",
+      "name": "Hexenbrett",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.rosenkranz-silber",
+      "assetId": "item.rosenkranz-silber",
+      "name": "Silberner Rosenkranz",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.weihwasser-flakon",
+      "assetId": "item.weihwasser-flakon",
+      "name": "Fläschchen Weihwasser",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.knochenwuerfel",
+      "assetId": "item.knochenwuerfel",
+      "name": "Knochenwürfel",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.alraune-getrocknet",
+      "assetId": "item.alraune-getrocknet",
+      "name": "Getrocknete Alraune",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.schaedel-anatomisch",
+      "assetId": "item.schaedel-anatomisch",
+      "name": "Anatomischer Schädel",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.kristallkugel",
+      "assetId": "item.kristallkugel",
+      "name": "Kristallkugel",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.taxidermie-rabe",
+      "assetId": "item.taxidermie-rabe",
+      "name": "Ausgestopfter Rabe",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.amulett-unbekannt",
+      "assetId": "item.amulett-unbekannt",
+      "name": "Amulett mit unbekannten Zeichen",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.spiegel-handspiegel-silber",
+      "assetId": "item.spiegel-handspiegel-silber",
+      "name": "Silberner Handspiegel",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.reliquiar-klein",
+      "assetId": "item.reliquiar-klein",
+      "name": "Kleines Reliquiar",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.kreide-ritual",
+      "assetId": "item.kreide-ritual",
+      "name": "Kerzen- und Kreideset für Rituale",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.puppe-porzellan",
+      "assetId": "item.puppe-porzellan",
+      "name": "Porzellanpuppe",
+      "category": "Sonstiges",
+      "subcategory": "Okkulte & erzählerische Objekte"
+    },
+    {
+      "id": "item.ehering",
+      "assetId": "item.ehering",
+      "name": "Ehering",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.medaillon-foto",
+      "assetId": "item.medaillon-foto",
+      "name": "Medaillon mit Foto",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.teddybaer-alt",
+      "assetId": "item.teddybaer-alt",
+      "name": "Abgeliebter Teddybär",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.zigarettenetui-silber",
+      "assetId": "item.zigarettenetui-silber",
+      "name": "Silbernes Zigarettenetui",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.mundharmonika",
+      "assetId": "item.mundharmonika",
+      "name": "Mundharmonika",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.schachspiel-reise",
+      "assetId": "item.schachspiel-reise",
+      "name": "Reiseschach",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.feuerzeug-gravur-toter",
+      "assetId": "item.feuerzeug-gravur-toter",
+      "name": "Graviertes Feuerzeug eines Toten",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.spielkarten-gezinkt",
+      "assetId": "item.spielkarten-gezinkt",
+      "name": "Gezinktes Kartenspiel",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.notizbuch-moleskin",
+      "assetId": "item.notizbuch-moleskin",
+      "name": "Ledernotizbuch mit Adressen",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.kinderzeichnung",
+      "assetId": "item.kinderzeichnung",
+      "name": "Kinderzeichnung",
+      "category": "Sonstiges",
+      "subcategory": "Persönliche Gegenstände"
+    },
+    {
+      "id": "item.fahrrad-stadt",
+      "assetId": "item.fahrrad-stadt",
+      "name": "Stadtfahrrad",
+      "category": "Sonstiges",
+      "subcategory": "Fortbewegung"
+    },
+    {
+      "id": "item.e-scooter",
+      "assetId": "item.e-scooter",
+      "name": "E-Scooter",
+      "category": "Sonstiges",
+      "subcategory": "Fortbewegung"
+    },
+    {
+      "id": "item.skateboard",
+      "assetId": "item.skateboard",
+      "name": "Skateboard",
+      "category": "Sonstiges",
+      "subcategory": "Fortbewegung"
+    },
+    {
+      "id": "item.motorroller-50",
+      "assetId": "item.motorroller-50",
+      "name": "Motorroller",
+      "category": "Sonstiges",
+      "subcategory": "Fortbewegung"
+    },
+    {
+      "id": "item.kinderwagen-alt",
+      "assetId": "item.kinderwagen-alt",
+      "name": "Gebrauchter Kinderwagen",
+      "category": "Sonstiges",
+      "subcategory": "Fortbewegung"
+    },
+    {
+      "id": "item.sackkarre",
+      "assetId": "item.sackkarre",
+      "name": "Sackkarre",
+      "category": "Sonstiges",
+      "subcategory": "Fortbewegung"
+    },
+    {
+      "id": "item.schlafsack-winter",
+      "assetId": "item.schlafsack-winter",
+      "name": "Winterschlafsack",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.verdunkelungsfolie",
+      "assetId": "item.verdunkelungsfolie",
+      "name": "Verdunkelungsfolie",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.feldbett",
+      "assetId": "item.feldbett",
+      "name": "Feldbett",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.campingkocher",
+      "assetId": "item.campingkocher",
+      "name": "Gaskocher",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.isomatte-selbstaufblasend",
+      "assetId": "item.isomatte-selbstaufblasend",
+      "name": "Isomatte, selbstaufblasend",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.bewegungsmelder-licht",
+      "assetId": "item.bewegungsmelder-licht",
+      "name": "Akku-Bewegungsmelderleuchte",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.sarg-schlicht",
+      "assetId": "item.sarg-schlicht",
+      "name": "Schlichter Kiefernsarg",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.fluchtliste-laminiert",
+      "assetId": "item.fluchtliste-laminiert",
+      "name": "Laminierte Fluchtliste",
+      "category": "Sonstiges",
+      "subcategory": "Haushalt & Unterschlupf"
+    }
+  ]
+}

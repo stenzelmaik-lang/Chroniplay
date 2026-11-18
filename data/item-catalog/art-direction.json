@@ -1,0 +1,30 @@
+{
+  "styleId": "urban-noir-plastic-single-v1",
+  "status": "confirmed-by-user",
+  "decidedAt": "2026-11-18",
+  "decision": "Die endgültigen Itembilder sind plastische, freigestellte Einzelbilder wie der bereits erzeugte Urban-Noir-Rucksack. Eine Icon-Sammlung ist kein Ersatz.",
+  "reference": {
+    "file": "stadtrucksack.webp",
+    "location": "Codex-Checkout: public/inventory-art/stadtrucksack.webp",
+    "openedByClaude": false,
+    "note": "Referenz liegt außerhalb dieses Arbeitsordners und wurde von Claude nicht geöffnet; Abgleich erfolgt in der Bildproduktion."
+  },
+  "required": [
+    "genau ein Gegenstand pro Bild, passend zu genau einem Item (assetId == itemId)",
+    "plastisch und realistisch modelliert: Volumen, Materialstruktur, weiche Eigenschatten",
+    "freigestellt, transparenter Hintergrund, 512x512, PNG oder WebP",
+    "ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt formatfüllend",
+    "innerhalb einer Untergruppe gleiche Perspektive, gleiches Licht, stimmiger Maßstab"
+  ],
+  "forbidden": [
+    "Icon-Sammlung oder flache Piktogramme als Ersatz",
+    "Sprite-Sheets oder mehrere Gegenstände in einem Bild",
+    "Texte, Marken, Logos, Hoheitszeichen",
+    "Hände, Personen, Blut-Splatter, Gewaltinszenierung"
+  ],
+  "pipeline": {
+    "manifest": "asset-manifest.json (status planned, source/license/path null bis Abnahme)",
+    "stableIds": "stable-item-ids.json, imagePriority = Taschen & Behälter zuerst",
+    "acceptance": "Quelle und Lizenz je Bild dokumentieren, dann path setzen und status ändern; prüft Codex/Bildproduktion"
+  }
+}

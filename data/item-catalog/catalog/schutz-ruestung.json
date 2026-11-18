@@ -1,0 +1,1697 @@
+[
+  {
+    "id": "item.schutzweste-verdeckt",
+    "name": "Unterziehschutzweste",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Ballistischer Schutz",
+    "description": "Dünne Weste mit weichen Aramidpaneelen, die unter einem Hemd getragen werden kann. Hält typische Pistolengeschosse auf, nicht aber Gewehre oder Klingenstiche. Unter einem engen Hemd zeichnet sie sich ab.",
+    "unitWeightGrams": 2400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 65000,
+      "status": "draft",
+      "basis": "Behördenzulieferer, Privatkauf mit Aufschlag"
+    },
+    "availability": "specialist",
+    "assetId": "item.schutzweste-verdeckt",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 3,
+        "dexterityPenalty": -1
+      },
+      "note": "Entwurf nach V20-Klasse 3; keine Stichschutzwirkung."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schutzweste",
+      "unterzieh",
+      "kevlar",
+      "ballistisch"
+    ]
+  },
+  {
+    "id": "item.schutzweste-ueberzieh",
+    "name": "Überziehweste mit Plattentaschen",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Ballistischer Schutz",
+    "description": "Schwere Weste mit Taschen für Keramikplatten, Molle-Gurtbändern und Schulterpolstern. Offen getragen wirkt man wie ein Einsatzbeamter oder ein Söldner. Platten sind nicht enthalten.",
+    "unitWeightGrams": 5200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 120000,
+      "status": "draft",
+      "basis": "Sicherheitsfachhandel, eingeschränkter Verkauf"
+    },
+    "availability": "restricted",
+    "assetId": "item.schutzweste-ueberzieh",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 4,
+        "dexterityPenalty": -2
+      },
+      "note": "Entwurf nach V20-Klasse 4; Platten verändern Wert nach SL."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "plattenträger",
+      "weste",
+      "molle",
+      "taktisch"
+    ]
+  },
+  {
+    "id": "item.keramikplatte",
+    "name": "Keramik-Schutzplatte",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Ballistischer Schutz",
+    "description": "Einzelne Keramikplatte für die Plattentasche einer Überziehweste. Hält auch Gewehrgeschossen stand, zerbricht dabei aber. Ohne passende Weste nutzlos.",
+    "unitWeightGrams": 2600,
+    "stackLimit": 2,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Militärzulieferer"
+    },
+    "availability": "restricted",
+    "assetId": "item.keramikplatte",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Einschub ohne eigenen Wert; Wirkung nur in passender Weste, SL entscheidet Zuschlag."
+    },
+    "actions": [
+      {
+        "id": "einschieben",
+        "label": "In Weste einschieben",
+        "kind": "narrative",
+        "note": "Benötigt Überziehweste mit Plattentasche."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "keramikplatte",
+      "schutzplatte",
+      "ballistik",
+      "einsatz"
+    ]
+  },
+  {
+    "id": "item.schutzweste-gebraucht-abgelaufen",
+    "name": "Abgelaufene Polizeischutzweste",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Ballistischer Schutz",
+    "description": "Ausgemusterte Weste mit überschrittenem Haltbarkeitsdatum und verblichenem Bezug. Bietet noch Schutz, aber niemand garantiert, wie viel. Hoheitsabzeichen wurden entfernt.",
+    "unitWeightGrams": 3000,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Restposten, Flohmarkt"
+    },
+    "availability": "specialist",
+    "assetId": "item.schutzweste-gebraucht-abgelaufen",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 2,
+        "dexterityPenalty": -1
+      },
+      "note": "Entwurf: reduzierter Wert wegen Alterung."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schutzweste",
+      "abgelaufen",
+      "gebraucht",
+      "restposten"
+    ]
+  },
+  {
+    "id": "item.stichschutzweste",
+    "name": "Stichschutzweste",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Stich- & Schnittschutz",
+    "description": "Weste mit Kettengewebe-Laminat gegen Klingen und Dornen. Gängig bei Justizvollzug und Rettungsdienst. Gegen Schüsse bietet sie keinen verlässlichen Schutz.",
+    "unitWeightGrams": 2100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.stichschutzweste",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 2,
+        "dexterityPenalty": -1
+      },
+      "note": "Entwurf: nur gegen Klingen; Abgrenzung zu Schusswaffen offen."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stichschutz",
+      "weste",
+      "klinge",
+      "justiz"
+    ]
+  },
+  {
+    "id": "item.schnittschutz-shirt",
+    "name": "Schnittschutz-Langarmshirt",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Stich- & Schnittschutz",
+    "description": "Eng anliegendes Funktionsshirt mit Hochleistungsfasern an Unterarmen und Hals. Fühlt sich an wie normale Sportkleidung und verhindert oberflächliche Schnitte.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Sicherheitsbekleidung"
+    },
+    "availability": "specialist",
+    "assetId": "item.schnittschutz-shirt",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 1,
+        "dexterityPenalty": 0
+      },
+      "note": "Entwurf: Klasse 1 gegen Schnitte."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schnittschutz",
+      "shirt",
+      "funktionswäsche",
+      "unterarm"
+    ]
+  },
+  {
+    "id": "item.schnittschutz-handschuhe",
+    "name": "Schnittschutzhandschuhe",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Stich- & Schnittschutz",
+    "description": "Graue Strickhandschuhe der höchsten Schnittschutzklasse, wie sie in Metallverarbeitung und Glaserei üblich sind. Schützen beim Hantieren mit Scherben und Klingen.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2800,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "common",
+    "assetId": "item.schnittschutz-handschuhe",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schützt Hände vor Schnitten bei Arbeit; kein allgemeiner Rüstungswert."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schnittschutz",
+      "handschuhe",
+      "glas",
+      "arbeit"
+    ]
+  },
+  {
+    "id": "item.halsschutz-schnitt",
+    "name": "Schnittschutz-Halskrause",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Stich- & Schnittschutz",
+    "description": "Schlauchschal aus schnitthemmendem Gewebe. Sieht aus wie ein schlichter Rollkragen, schützt aber Hals und Halsschlagader vor Klingen – und vor gewissen Zähnen nur bedingt.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Sicherheitsbekleidung"
+    },
+    "availability": "specialist",
+    "assetId": "item.halsschutz-schnitt",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Teilschutz am Hals; Wirkung gegen Bisse oder gezielte Angriffe entscheidet die SL."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "halsschutz",
+      "schnittschutz",
+      "schal",
+      "rollkragen"
+    ]
+  },
+  {
+    "id": "item.motorradjacke-leder",
+    "name": "Motorrad-Lederjacke mit Protektoren",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Schwere Rindslederjacke mit Schulter-, Ellbogen- und Rückenprotektoren. Auf der Straße alltäglich, im Club etwas schwer. Schützt vor Abschürfungen und Schlägen.",
+    "unitWeightGrams": 2300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 42000,
+      "status": "draft",
+      "basis": "Motorradfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.motorradjacke-leder",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 1,
+        "dexterityPenalty": 0
+      },
+      "note": "Entwurf nach V20-Klasse 1."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "motorradjacke",
+      "leder",
+      "protektoren",
+      "biker"
+    ]
+  },
+  {
+    "id": "item.motorradhose-textil",
+    "name": "Textil-Motorradhose",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Wasserdichte Überhose mit Knieprotektoren. Praktisch auf dem Zweirad, im Abendlokal ein Stilbruch.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Motorradfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.motorradhose-textil",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 1,
+        "dexterityPenalty": 0
+      },
+      "note": "Entwurf: nur Beine, Verrechnung offen."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "motorradhose",
+      "textil",
+      "knieprotektor",
+      "regen"
+    ]
+  },
+  {
+    "id": "item.trenchcoat-verstaerkt",
+    "name": "Verstärkter Trenchcoat",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Maßgeschneiderter Trenchcoat mit eingenähten Aramidlagen im Rücken- und Brustbereich. Sieht aus wie ein eleganter Mantel, wiegt aber deutlich mehr. Eine Spezialanfertigung mit Wartezeit.",
+    "unitWeightGrams": 2900,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 98000,
+      "status": "draft",
+      "basis": "Maßschneiderei mit Spezialstoff"
+    },
+    "availability": "specialist",
+    "assetId": "item.trenchcoat-verstaerkt",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 2,
+        "dexterityPenalty": -1
+      },
+      "note": "Entwurf nach V20-Klasse 2."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "trenchcoat",
+      "verstärkt",
+      "maßanfertigung",
+      "aramid"
+    ]
+  },
+  {
+    "id": "item.arbeitsjacke-canvas",
+    "name": "Gefütterte Canvas-Arbeitsjacke",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Dicker Baumwollcanvas mit Steppfutter und Doppelnähten. Hält Wind, Funkenflug und dornige Hecken ab. Keine echte Rüstung, aber besser als Stoff.",
+    "unitWeightGrams": 1700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 11000,
+      "status": "draft",
+      "basis": "Arbeitskleidungshandel"
+    },
+    "availability": "common",
+    "assetId": "item.arbeitsjacke-canvas",
+    "equipmentSlots": [
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Robuste Arbeitskleidung; Rüstungswert bewusst nicht vergeben."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "arbeitsjacke",
+      "canvas",
+      "robust",
+      "winter"
+    ]
+  },
+  {
+    "id": "item.protektorenhemd-sport",
+    "name": "Protektorenhemd",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Netzshirt mit Hartschalen für Brust, Rücken und Arme, gedacht für Mountainbiker. Unter einem weiten Pullover kaum sichtbar.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Sportfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.protektorenhemd-sport",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 1,
+        "dexterityPenalty": -1
+      },
+      "note": "Entwurf: Klasse 1, leichte Einschränkung."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "protektoren",
+      "mountainbike",
+      "rücken",
+      "sport"
+    ]
+  },
+  {
+    "id": "item.motorradhelm-integral",
+    "name": "Integralhelm",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Helme & Kopfschutz",
+    "description": "Geschlossener Motorradhelm mit getöntem Visier. Schützt Kopf und Gesicht und macht den Träger fast unkenntlich – was manchen Türsteher misstrauisch werden lässt.",
+    "unitWeightGrams": 1450,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 25000,
+      "status": "draft",
+      "basis": "Motorradfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.motorradhelm-integral",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 1,
+        "dexterityPenalty": 0
+      },
+      "note": "Entwurf: Kopftreffer-Regel offen; Wahrnehmungseinschränkung nach SL."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "abnehmen",
+        "label": "Absetzen und verstauen",
+        "kind": "narrative",
+        "note": "Schränkt Sicht und Gehör nach SL-Ermessen ein, solange getragen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "helm",
+      "integralhelm",
+      "motorrad",
+      "visier"
+    ]
+  },
+  {
+    "id": "item.fahrradhelm",
+    "name": "Fahrradhelm",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Helme & Kopfschutz",
+    "description": "Leichter Schaumhelm mit Belüftung. Für Stürze gedacht, nicht für Schläge. Alltagstauglich und völlig unverdächtig.",
+    "unitWeightGrams": 280,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Fahrradfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.fahrradhelm",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "abnehmen",
+        "label": "Absetzen und verstauen",
+        "kind": "narrative",
+        "note": "Schränkt Sicht und Gehör nach SL-Ermessen ein, solange getragen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fahrradhelm",
+      "helm",
+      "fahrrad",
+      "leicht"
+    ]
+  },
+  {
+    "id": "item.bauhelm",
+    "name": "Bauhelm",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Helme & Kopfschutz",
+    "description": "Weißer Schutzhelm mit Ratschenverstellung. Schützt vor herabfallenden Teilen und ist auf jeder Baustelle eine passable Tarnung.",
+    "unitWeightGrams": 380,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "common",
+    "assetId": "item.bauhelm",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "abnehmen",
+        "label": "Absetzen und verstauen",
+        "kind": "narrative",
+        "note": "Schränkt Sicht und Gehör nach SL-Ermessen ein, solange getragen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bauhelm",
+      "baustelle",
+      "tarnung",
+      "arbeit"
+    ]
+  },
+  {
+    "id": "item.einsatzhelm-ballistisch",
+    "name": "Ballistischer Einsatzhelm",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Helme & Kopfschutz",
+    "description": "Aramidhelm mit Schienen für Lampen und Nachtsichtgeräte. Eindeutig militärisch oder polizeilich – niemand trägt so etwas zufällig.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 85000,
+      "status": "draft",
+      "basis": "Militärzulieferer, eingeschränkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.einsatzhelm-ballistisch",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 2,
+        "dexterityPenalty": 0
+      },
+      "note": "Entwurf: Kopfschutz, Verrechnung offen."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "abnehmen",
+        "label": "Absetzen und verstauen",
+        "kind": "narrative",
+        "note": "Schränkt Sicht und Gehör nach SL-Ermessen ein, solange getragen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "einsatzhelm",
+      "ballistisch",
+      "militär",
+      "helm"
+    ]
+  },
+  {
+    "id": "item.staubmaske-ffp3",
+    "name": "FFP3-Atemschutzmaske",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Einweg-Feinstaubmaske mit Ausatemventil. Schützt vor Staub, Schimmelsporen und Asbestfasern, nicht vor Gasen. Verbirgt das halbe Gesicht unauffällig.",
+    "unitWeightGrams": 20,
+    "stackLimit": 20,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Baumarkt, Einzelpreis"
+    },
+    "availability": "common",
+    "assetId": "item.staubmaske-ffp3",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "atemschutz",
+      "ffp3",
+      "maske",
+      "staub"
+    ]
+  },
+  {
+    "id": "item.halbmaske-filter",
+    "name": "Halbmaske mit Kombifiltern",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Silikon-Halbmaske mit zwei austauschbaren Filtern gegen Dämpfe und Partikel. Für Lackierarbeiten gedacht – und für Kellerräume, in denen Dinge vor sich hin modern.",
+    "unitWeightGrams": 380,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.halbmaske-filter",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "halbmaske",
+      "filter",
+      "dämpfe",
+      "lackieren"
+    ]
+  },
+  {
+    "id": "item.vollmaske-gas",
+    "name": "Gasmaske mit Filter",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Moderne Vollmaske mit Panoramascheibe und Schraubfilter. Schützt Augen und Atemwege vor Rauch und Reizgasen. Wer sie auf der Straße trägt, sorgt für Panik oder Polizeibesuch.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 14000,
+      "status": "draft",
+      "basis": "Katastrophenschutzbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.vollmaske-gas",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gasmaske",
+      "vollmaske",
+      "rauch",
+      "reizgas"
+    ]
+  },
+  {
+    "id": "item.schutzbrille-klar",
+    "name": "Klare Schutzbrille",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Splitterfeste Arbeitsbrille mit Seitenschutz. Schützt beim Sägen, Schleifen und bei Spritzern – alltäglich in jeder Werkstatt.",
+    "unitWeightGrams": 45,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.schutzbrille-klar",
+    "equipmentSlots": [
+      "EYES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schutzbrille",
+      "splitter",
+      "werkstatt",
+      "augen"
+    ]
+  },
+  {
+    "id": "item.ballistische-sonnenbrille",
+    "name": "Ballistische Sonnenbrille",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Getönte Schießbrille mit splitterhemmenden Gläsern und Wechselscheiben. Sieht nach Sportbrille aus und schützt vor Querschlägern und grellem Licht.",
+    "unitWeightGrams": 35,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Schießsportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.ballistische-sonnenbrille",
+    "equipmentSlots": [
+      "EYES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sonnenbrille",
+      "ballistisch",
+      "schießbrille",
+      "getönt"
+    ]
+  },
+  {
+    "id": "item.gehoerschutz-elektronisch",
+    "name": "Elektronischer Gehörschutz",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Kapselgehörschutz, der Schüsse und Lärm dämpft, leise Geräusche aber verstärkt. Auf dem Schießstand üblich; nebenbei hört man geflüsterte Gespräche besser.",
+    "unitWeightGrams": 320,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Schießsportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.gehoerschutz-elektronisch",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Dämpft Lärm; Wirkung auf Wahrnehmung legt SL fest."
+      },
+      {
+        "id": "lauschen",
+        "label": "Leise Geräusche verstärkt hören",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Nur in ruhiger Umgebung sinnvoll."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gehörschutz",
+      "elektronisch",
+      "kapsel",
+      "schießstand"
+    ]
+  },
+  {
+    "id": "item.ohrstoepsel-schaum",
+    "name": "Schaumstoff-Ohrstöpsel",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Ein Paar weiche Einweg-Ohrstöpsel. Für laute Clubs, Baustellen oder schlaflose Tage hinter dünnen Wänden.",
+    "unitWeightGrams": 2,
+    "stackLimit": 50,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 50,
+      "status": "draft",
+      "basis": "Drogerie, Paarpreis"
+    },
+    "availability": "common",
+    "assetId": "item.ohrstoepsel-schaum",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ohrstöpsel",
+      "schaum",
+      "lärm",
+      "schlaf"
+    ]
+  },
+  {
+    "id": "item.feuerwehrhandschuhe",
+    "name": "Hitzeschutzhandschuhe",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Arbeits- & Einsatzschutz",
+    "description": "Lange Aramidhandschuhe, die kurzzeitig glühendes Metall und Flammen abhalten. Kein Schutz für Dauerbelastung – und keine Garantie gegen echtes Feuer.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4800,
+      "status": "draft",
+      "basis": "Feuerwehr- und Schmiedebedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.feuerwehrhandschuhe",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen die genannte Alltagsgefahr; kein Kampfwert."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hitzeschutz",
+      "handschuhe",
+      "feuer",
+      "aramid"
+    ]
+  },
+  {
+    "id": "item.sicherheitsschuhe-s3",
+    "name": "Sicherheitsschuhe S3",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Arbeits- & Einsatzschutz",
+    "description": "Knöchelhohe Arbeitsschuhe mit Stahlkappe und durchtrittsicherer Sohle. Unverwüstlich auf Baustellen, schwer beim Rennen.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8900,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "common",
+    "assetId": "item.sicherheitsschuhe-s3",
+    "equipmentSlots": [
+      "FEET"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen die genannte Alltagsgefahr; kein Kampfwert."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sicherheitsschuhe",
+      "stahlkappe",
+      "s3",
+      "arbeit"
+    ]
+  },
+  {
+    "id": "item.knieschoner-arbeit",
+    "name": "Knieschoner",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Arbeits- & Einsatzschutz",
+    "description": "Gelgepolsterte Knieschoner mit Klettbändern. Für Fliesenleger, Tatortermittler und alle, die lange auf kaltem Beton knien müssen.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.knieschoner-arbeit",
+    "equipmentSlots": [
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen die genannte Alltagsgefahr; kein Kampfwert."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "knieschoner",
+      "gel",
+      "knien",
+      "arbeit"
+    ]
+  },
+  {
+    "id": "item.warnweste",
+    "name": "Warnweste",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Arbeits- & Einsatzschutz",
+    "description": "Neongelbe Weste mit Reflexstreifen. Macht im Straßenverkehr sichtbar – und verleiht in vielen Situationen den Eindruck, dass man hierher gehört.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 500,
+      "status": "draft",
+      "basis": "Tankstellenware"
+    },
+    "availability": "common",
+    "assetId": "item.warnweste",
+    "equipmentSlots": [
+      "TORSO",
+      "OUTERWEAR"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Erhöht Sichtbarkeit."
+      },
+      {
+        "id": "dazugehoeren",
+        "label": "Als Arbeiter durchgehen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Funktioniert nur, solange niemand genauer nachfragt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "warnweste",
+      "reflex",
+      "sichtbarkeit",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.einweg-schutzanzug",
+    "name": "Einweg-Schutzoverall",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Arbeits- & Einsatzschutz",
+    "description": "Weißer Kapuzenoverall aus Vliesstoff, wie ihn Spurensicherung und Kammerjäger tragen. Verhindert, dass Fasern und Haare zurückbleiben, reißt aber schnell.",
+    "unitWeightGrams": 300,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Laborbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.einweg-schutzanzug",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Reduziert eigene Spuren erzählerisch."
+      },
+      {
+        "id": "tatort",
+        "label": "Spurenarm arbeiten",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nachforschungen",
+        "note": "SL entscheidet, welche Spuren trotzdem entstehen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schutzanzug",
+      "overall",
+      "spurensicherung",
+      "einweg"
+    ]
+  },
+  {
+    "id": "item.kettenhemd-reenactment",
+    "name": "Kettenhemd aus dem Reenactment",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Genietetes Stahlkettenhemd aus einem Mittelaltermarkt-Fundus. In einer modernen Stadt absurd, aber manche alten Kainiten schwören darauf. Schwer, laut und unter keiner Jacke verbergbar.",
+    "unitWeightGrams": 9500,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 35000,
+      "status": "draft",
+      "basis": "Reenactment-Bedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.kettenhemd-reenactment",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 3,
+        "dexterityPenalty": -2
+      },
+      "note": "Entwurf: Klasse 3 gegen Klingen, schwer; Wert gegen Schusswaffen offen."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kettenhemd",
+      "reenactment",
+      "stahl",
+      "anachronismus"
+    ]
+  },
+  {
+    "id": "item.stichschutz-unterarm",
+    "name": "Unterarm-Schnittschutzstulpen",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Stich- & Schnittschutz",
+    "description": "Schlauchförmige Stulpen aus schnitthemmendem Gewebe für die Unterarme. Unter Hemdsärmeln unsichtbar; gedacht für Glaser und Pflegekräfte im Umgang mit unruhigen Patienten.",
+    "unitWeightGrams": 160,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3900,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.stichschutz-unterarm",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Teilschutz der Unterarme; kein allgemeiner Rüstungswert."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stulpen",
+      "unterarm",
+      "schnittschutz",
+      "pflege"
+    ]
+  },
+  {
+    "id": "item.regenanzug-pvc",
+    "name": "Schwerer PVC-Regenanzug",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Arbeits- & Einsatzschutz",
+    "description": "Zweiteiliger Regenanzug aus dickem PVC mit verschweißten Nähten, wie ihn Hafen- und Kanalarbeiter tragen. Hält Wasser, Schlamm und Chemikalienspritzer ab, raschelt aber laut.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "common",
+    "assetId": "item.regenanzug-pvc",
+    "equipmentSlots": [
+      "TORSO",
+      "LEGS"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen die genannte Alltagsgefahr; kein Kampfwert."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "regenanzug",
+      "pvc",
+      "kanal",
+      "hafen"
+    ]
+  },
+  {
+    "id": "item.taktische-handschuhe",
+    "name": "Taktische Handschuhe mit Knöchelschutz",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Verstärkte Kleidung",
+    "description": "Dünne Handschuhe mit gepolsterten Knöcheln und Kunstlederinnenhand. Schützen beim Klettern über Zäune und vor Abschürfungen; als Waffe nicht gedacht.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Sicherheitsfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.taktische-handschuhe",
+    "equipmentSlots": [
+      "GLOVES"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Handschutz gegen Abschürfungen; kein Rüstungs- oder Schadenswert."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "handschuhe",
+      "taktisch",
+      "knöchelschutz",
+      "klettern"
+    ]
+  },
+  {
+    "id": "item.visier-gesichtsschutz",
+    "name": "Klappbares Gesichtsschutzvisier",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Atem-, Augen- & Gehörschutz",
+    "description": "Kopfband mit hochklappbarem Polycarbonat-Visier für Schleif- und Laborarbeiten. Schützt Gesicht und Augen vor Spritzern und Splittern.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2900,
+      "status": "draft",
+      "basis": "Arbeitsschutzhandel"
+    },
+    "availability": "common",
+    "assetId": "item.visier-gesichtsschutz",
+    "equipmentSlots": [
+      "HEAD"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schutzausrüstung ohne Rüstungswert; schützt nur gegen die genannte Alltagsgefahr."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Schützt gegen Staub, Rauch oder Lärm im beschriebenen Rahmen; keine Regelwerte."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "visier",
+      "gesichtsschutz",
+      "polycarbonat",
+      "labor"
+    ]
+  }
+]
