@@ -1,74 +1,55 @@
 # Inventar, Ausrüstung, Taschen, Handel und Economy
 
-Stand 2026-11-18. Projekt läuft; kein Gesamtabschluss und keine Live-Freigabe.
+Stand 2026-11-23. Projekt läuft lokal; kein Gesamtabschluss, keine Veröffentlichung oder Produktionsmigration.
 
-## Ziel und Ausgangspunkt
+## Auftrag und Arbeitsbereich
 
-Mindestens 500 unterschiedliche vollständige Items UND 500 passende geprüfte Einzelassets. Charakterinventar, Charakterbogen, Spieltisch, Taschen, Charakterhandel, Händlerpflege, serverseitige Konten und Buchungsbelege gehören gemeinsam zum Umfang. Bestandserhalt, Rollen-/Medienschutz, mobile Bedienung und echte Würfelengine sind Abnahmekriterien.
+Mindestens 500 eigenständige vollständige Gegenstände mit mindestens 500 passenden individuell geprüften Einzelbildern. Inventar, Ausrüstung, Taschen, Händler, Eurokonto, Kauf, Verkauf, Spielerhandel und Itemaktionen an der bestehenden Würfelengine gehören zusammen zum Umfang. Stil: moderne Urban-Noir-/John-Wick-Ausrüstung, keine pauschale Gothic-Dekoration.
 
-Basis: frisch geholtes origin/main `689579c68e8e2149b6bbfc458d6b8fed4c4ec497`. Eigener Worktree `chroniplay-inventory`, Branch `codex/inventory-economy`. Keine AGENTS.md in übergeordneten Ordnern oder im Repository gefunden. Fremde Checkouts bleiben erhalten.
+Isolierter Worktree chroniplay-inventory, Branch codex/inventory-economy, Basis origin/main 689579c68e8e2149b6bbfc458d6b8fed4c4ec497. Andere Checkouts bleiben erhalten. Die am 23.11. vom Benutzer übergebenen AGENTS.md-Regeln gelten für die Fortsetzung.
 
-## Bestandsabgleich
+## Geprüfter Stand
 
-- `domain/inventory.ts`, `domain/inventory-rules.ts`: zehn Kategorien; Körperplätze, Status, Mengen; bestätigte Slotprofile 4/8/12/20 pro Eintrag. `weightKg` ist optionale Information ohne eindeutige Mengenbasis. Keine echten Behälterbeziehungen.
-- `server/inventory.ts`, `server/inventory-write.ts`: charakterbezogene Eigentumsprüfung, private Projektionen, CAS über Trageprofil, D1-Batch mit Mutations-ID, Archivierung und eigene Medien. Diese Schutzmechanismen weiterverwenden.
-- `app/spielbereich/modules/inventory/`: Körperdarstellung, Kacheln, Editor, Details. Bereits in normalen Spielbereich und Spieltisch integriert.
-- Ausgangsbefund `merchant.tsx`: zwei feste Frontend-Sortimente, Clientpreise und getrennte Geld-/Warenanfragen. Im isolierten Branch inzwischen durch serverseitige Angebote und gemeinsame Kaufbuchung ersetzt.
-- `economy.tsx`: erstes persönliches wirtschaft-Record statt eindeutigem Charakterkonto; frei bearbeiteter Saldo, Einnahmenvorschau; keine gemeinsame atomare Kaufbuchung.
-- Bestehende Waffen-/Rüstungsprofile enthalten freie beschreibende Zahlen/Texte, keine verbindliche vollständige Katalog-Regelsammlung. `domain/w10.ts` unterstützt normale V20-Proben; Hybridregeln und laufende Check-Lifecycle getrennt prüfen.
-
-## Ausführbare Arbeitspakete / Reihenfolge
-
-1. Bestandsaufnahme und isolierter Arbeitsstand; Rollen, Datenfluss, Testeinstiege dokumentieren.
-2. Explizites Stückgewicht in ganzzahligen Gramm ergänzen; Altwerte unverändert halten. Sichere Taschenstruktur, Eigen-/Inhaltsgewicht, Umräumen und Archivschutz durch bestehende CAS-Autorität. Danach echte Oberfläche und Integration prüfen.
-3. Katalogvertrag und vollständige >=500 Definitionen; sichere deklarative Aktionen; Regelentwürfe von bestätigten Regeln trennen; Katalogverwaltung und Such-/Seitennavigation.
-4. >=500 individuelle Assets produzieren/beschaffen, Herkunft/Lizenz/Zuordnung und visuelle Prüfung. Keine geplanten Motive als fertige Bilder zählen.
-5. Charakterkonten, minorUnits EUR, unveränderliche Buchungsbelege, eindeutige Request-IDs. Händlerdaten serverseitig pflegbar. Kauf/Verkauf in einer Transaktion einschließlich Bestand und Itemzugang; echte SQL-Fehler-/Parallel-/Retrytests.
-6. Charakterangebote mit explizitem beidseitigem Einverständnis, reservierten Mengen, Revisionen und Statusübergängen. Übertragung nur in einer Transaktion; private Eigenschaften/Medien gesondert prüfen.
-7. Legacy-Inventar/Finanzprofile nur nach eindeutiger Zuordnung migrieren; Mehrdeutiges zur Prüfung listen. Isolierte Datenkopie, wiederholbare Migration, Vorher/Nachher-Invarianten, Rollbackfolge.
-8. Normale UI-Einstiege, getrennte SL-/Spielerkonten, alte Daten, schmale Ansichten, 500 Bilder/Katalogperformance, Fehler-/Parallelfälle prüfen. Lokale Vorschau und Review; Release separat konkret vorbereiten.
-
-## Zusammenarbeit
-
-Claude Code CLI 2.1.325 gefunden, `auth status` meldete loggedIn:false. Die laufende Claude Desktop Code-App ist dagegen angemeldet (Pro) und zeigt eine neue Sitzung. Deshalb echten App-Zugang nutzen. Separater bereinigter Arbeitsbereich: `C:/Users/Stenz/Documents/ChroniPlay-Claude/inventory-catalog-2026-11-18`; Vertrag in BRIEF.md, ausschließlich bereinigte Mechanikreferenzen. Claude soll >=520 Items, Bildmanifest und >=8 Händlerentwürfe liefern. Erst tatsächliche Ausgabe als erledigt verbuchen.
-
-## Offene Entscheidungen (andere Arbeit läuft weiter)
-
-- Gewichte geben physische Information; bestehende Slotkapazität bleibt bis zu einer bewussten Regelentscheidung gültig. Keine neuen Körperkraft-Traglastmali.
-- Alte `weightKg`-Felder nicht automatisch als Stück-/Gesamtgewicht umdeuten. Neues `unitWeightGrams` hat eindeutige Stückbasis.
-- Neue Waffen-/Rüstungswerte, Taschenkapazitäten, Preise, Händleraufschläge und Ressourcen-Einkommensformel bleiben Entwürfe bis Abgleich/Entscheidung.
-- Gefallen/Schulden sind keine automatisch mit Euro verrechnete Währung.
-
-## Fortschritt (nur geprüfte Mengen)
-
-| Bereich | Stand |
+| Bereich | Tatsächlicher Stand |
 |---|---|
-| Code | Verschachtelte Taschen, explizite Grammgewichte, Katalogsuche, Konten, atomarer Händlerkauf und SL-Pflege implementiert; Abnahme läuft |
-| Regeln | Bestehende Slotregel identifiziert; Kampf-/Economy-Vorschläge offen |
-| Katalogdefinitionen | 570 strukturell vollständige Entwürfe; 527 eigenständige Verwendungsarten nach Claudes transparenter Gruppierung; redaktionelle Spielregelabnahme offen |
-| Fertige Einzelassets | 70 Einzelmotive für 62 / mindestens 500 eigenständige Objektarten tatsächlich importiert, Kennungen/Dateien/Hashes/Provenienz geprüft; Ursprungsteam hat Motive visuell geprüft |
-| Händler | 10 Entwurfsvorlagen; neue SL-Profil-, Preis- und Bestandsverwaltung. Keine automatische Freigabe |
-| Migration | Additive 0019 lokal synthetisch geprüft, wiederholbar. Keine automatische Übernahme alter Salden; Produktionsmigration nicht ausgeführt |
-| Ende-zu-Ende-Abnahme | Offen |
+| Katalog | 570 strukturell vollständige Entwürfe, 527 unterschiedliche Objektarten nach transparenter Gruppierung; redaktionelle Regelabnahme offen |
+| Bilder | 290 tatsächlich importierte Einzelmotive für 262 eigenständige Objektarten; Originale, Transparenz, drei WebP-Größen, Zuordnung und Hashes geprüft; visuelle Abnahme durch das Produktionsteam |
+| Inventar | Normale Charakter-/Spieltischintegration, verschachtelte Taschen, Stückgewicht in Gramm, Eigen-/Inhalts-/Gesamtmasse, Aufbewahrung und bestehende Slotprofile 4/8/12/20 |
+| Händler und Konto | Serverseitige Preise/Bestände, atomarer Kauf, geschützte Herkunft, SL-Verwaltung und begründete Kontobuchungen mit privaten Belegen |
+| Kaufwiederherstellung | Ursprüngliche Anfrage bleibt über Neuladen und neues Fenster erhalten; sicherer serverseitiger Abbruch konkurriert atomar mit der Buchung |
+| Verbrauch | Claudes Kern integriert, echter Besitzerpfad, Einheitenverbrauch und Belege, vollständiger Verbrauch archiviert; Wiederherstellung aufgebrauchter Ware gesperrt |
+| Spielerhandel | Angebot, Reservierung, Ablehnen/Abbruch, atomare Annahme, Teilstapel, Taschen und Bildweitergabe integriert; 32 Bilder pro Paket über echtes lokales D1 geprüft; bezahlter Zwei-Spieler-Handel im Browser beobachtet |
+| Verkauf an Händler | Noch offen; frei angelegte Katalogkopien dürfen keinen ungeprüften Geldwert erzeugen |
+| Migration | Additive Tabellen/Indizes bis 0022 lokal geprüft; alte Daten und Salden werden nicht automatisch umgedeutet; echter Übernahme-/Rollbackablauf bleibt offen |
 
-Fortschritt und Tests im weiteren Verlauf hier oder in verlinkten Prüfberichten aktualisieren. Produktion wurde nicht verändert.
+Die 290 Motive enthalten Varianten und den Referenzrucksack genau einmal. Maßgeblich ist die Zahl 262 unterschiedlicher Objektarten: mindestens 238 weitere fehlen zum Bildziel. Geplante Motive und andere Bildgrößen zählen nicht zusätzlich. Fünf aktuelle Dienstblockaden sind nicht als fertig gezählt: springmesser-alt, kampfmesser-feststehend, pistole-gross-45, machete-buschmesser, katana-deko. Andere Motive werden unabhängig weiterproduziert; keine Doppelproduktion.
 
-## Konkreter Arbeitsstand nach Claude-Korrekturen
+## Datenschutzentscheidung
 
-Claude: Katalog `858d332`, unabhängiger Audit `24d823b`, Korrekturen `63b06d6`. Eingefrorene IDs/Bildmotive beibehalten. Quellcode, Validatoren und Sidecar gemeinsam importiert, `validate.mjs` und `validate-enrichment.mjs` ohne Fehler. 505 handelbare, 63 narrative und 2 Zahlungsmittelvorlagen; 45 ungeprüfte Waffenprofile. Entwürfe werden nicht automatisch zu aktiven Kampfregeln.
+Der Benutzer hat ausdrücklich entschieden: Private Inventare auch aus der SL-Kampagnensicherung ausschließen. Der Export verbirgt fremde private Gegenstände, Carry-Profile, Besitzkanten, abhängige Ereignisse, private Gegenstandsbilder und entsprechende Wiederherstellungsverweise. Private Elternverweise sichtbarer Altinhalte werden entfernt; alte Inventartexte fremder Charaktere ebenfalls. Eigene Daten und bewusst geteilte Gegenstände bleiben erhalten. Vollständige technische D1-/R2-Sicherung erfolgt getrennt.
 
-Einzeltests zuletzt 619/619; Typprüfung, geänderte-Dateien-Lint und Produktionsbuild lokal erfolgreich. Neue D1-Transaktionstests prüfen Käufe, SL-Profil/Bestand/Kontobuchung, späte Fehler, ignorierte Writes, Wiederholungen und konkurrierende Stände. Vollständige HTTP-Suite: 2339 Prüfungen erfolgreich; zusätzliche Rollen-/Rollbackgrundlage: 46 erfolgreich, Prozess Exit 0. Beleg in `outputs/commerce-integration.log`.
+Konten und persönliche Belege bleiben eigentümerbezogen. Händlerbestände und bekannte SL-Gutschriften können indirekte Rückschlüsse ermöglichen; vollständige mathematische Unbeobachtbarkeit wird nicht behauptet. Bei der Handelsintegration zusätzlich entdeckter allgemeiner Entity-Leseweg für private ITEMs und Carry wurde geschlossen; im vollständigen isolierten Anwendungslauf samt Rollenprüfungen nachgewiesen.
 
-Katalog-Nutzeranlage bleibt eine freie Autorenvorlage, kein Wertnachweis und kein Guthaben. Ein künftiger Rückkauf darf deshalb **nie allein** aus frei editierbarer `catalogItemId`, Menge oder Spielerbeschreibung Geld erzeugen. Dafür sind serverseitige Herkunft und freigegebene Verkaufspreise erforderlich. Charakterhandel benötigt beidseitiges Einverständnis, Reservierungen und einen eigenen gemeinsamen Abschluss.
+## Nachweise und Grenzen
 
-Noch offen: Bilder für mindestens 438 weitere eigenständige Objektarten; endgültige Bild-/Katalogabnahme; Rückkauf; Charakterhandel/Reservierungen; konkrete Itemaktionen an der vorhandenen Würfelengine; beschädigte Legacy-Taschen gezielt reparieren; kontrollierte Altfinanz-Zuordnung; vollständiger Migration-/Rollback-Probelauf; aktuelle Desktop-/Mobile-Abnahme; Produktionsfreigabe.
+Geprüfter Handelsstand vom 23.11.: Build und Typprüfung erfolgreich. Vollständiger isolierter Anwendungstest **2438 Prüfungen plus 46 Rollen-/Rollbackprüfungen**, Exit 0; outputs/inventory-20261123-http.log. Die vier zusätzlichen Prüfungen gegenüber dem vorherigen Lauf betreffen anonyme Nutzer und Verbrauch mit eigenem SL-Charakter.
 
-Bilddienst hat zwei Motive (`item.klappmesser-einhand`, `item.pistole-kompakt-9mm`) mit `moderation_blocked` abgelehnt. Keine Bilder dafür vorhanden, keine Umgehungsversuche oder Fertigzählung. Andere Motive werden separat weiterproduziert. Die 70 Bilder enthalten den Referenzrucksack genau einmal.
+Die ausdrücklich verlangte zusätzliche Sammlung aller tests/*.test.mjs deckte zunächst einen echten Befund auf: **787/788**, fehlende Schema-Metadaten ab 0019. Bestehende SQL-Migrationen blieben unverändert. In einer isolierten Kopie erzeugte der vorhandene db:generate-Befehl die vier fehlenden Snapshots 0019–0022. 28 Tabellenvergleiche über neun neue Tabellen, Referenzprüfung und unveränderte SQL-Hashes bestanden. Der Generator meldet im Hauptarbeitsbereich anschließend „No schema changes, nothing to migrate“. Der ursprüngliche, unveränderte Schematest und danach **788/788** vollständige Tests bestanden. Die CI führt diese zusätzliche Sammlung künftig ebenfalls aus.
 
-## Sichtbare Abnahme dieses Zwischenstands
+Aktuelle Ergänzung Händlerverwaltung: **691/691** Pakettests und **790/790** vollständige tests/*.test.mjs bestanden; geänderte TS-/TSX-/MJS-Dateien ohne Lintfehler oder Warnungen. Typprüfung und Build dieser Ergänzung bestanden; der aktuelle HTTP-Lauf bestand mit **2442 plus 46** Prüfungen, Exit 0 (outputs/management-http.log). Die 2438+46 oben beziehen sich auf den vorherigen Build. Browsernachweis: ungespeicherter Händlertext bleibt beim Speichern eines Angebots erhalten; nach künstlichem 503 und zwei unterdrückten Beleglesungen bleibt die originale Kontobuchung über Neuladen erhalten. Erneutes Prüfen liefert genau denselben Vorgang: A 75→76 EUR, genau ein Beleg über +1 EUR. Kein zweiter Kredit. Screenshots management-*-20261123.jpg. Danach wurde die Anzeige des konkreten Betrags/Grunds im offenen Auftrag ergänzt; diese Anzeige und der Bildstand mit 290 Motiven sind im abschließenden Build ebenfalls erfolgreich enthalten (outputs/management-final-build.log).
 
-CUA im echten lokalen Browser: normaler Spielereinstieg über Zuflucht → Inventar; Katalog öffnen/suchen, fertige Rucksack-Freisteller, Blutkonserve mit ausdrücklich nicht geregelten Blutpunkten. Desktop 1440×900 und Handy 390×844 geprüft; Inventar/Katalog/SL-Verwaltung ohne horizontales Überlaufen. Die SL-Route hatte zunächst noch einen alten Bereichsfilter; korrigiert und tatsächlich neu geladen. Händler & Konten ist jetzt eine normale Verwaltungskachel.
+Echter Browser: normaler Kauf 100 → 85 EUR. Danach separater bewusst ausgelöster Testkauf 85 → 70 EUR; die Bestätigung wurde nach der Buchung durch 503 ersetzt und zwei Statuslesungen unterdrückt. Nach vollständigem Neuladen blieb die ursprüngliche Anfrage offen, ein neues Fenster stellte genau diesen Beleg wieder her; keine weitere Abbuchung. Screenshots purchase-pending-before-reload.jpg, purchase-pending-after-reload.jpg und purchase-recovered-new-tab.jpg in outputs. Nur synthetische Daten, keine realen Eurozahlungen.
 
-Getrennte synthetische Anmeldung als SL und Spieler A: Händlerprofil aus Vorlage angelegt, Beschreibung/SL-Notiz gespeichert, Angebot Kuriertasche 15 EUR mit Bestand 3 freigegeben, 100 EUR mit öffentlicher Begründung gutgeschrieben. Danach als Spieler A für 15 EUR gekauft: Konto 85 EUR, Bestand 2, reale Kuriertasche mit Katalogbild im persönlichen Lager. Keine echten Eurozahlungen. Screenshots in outputs (Desktop, Handy, Händlerverwaltung, Kaufbeleg und gekaufte Tasche); kein Produktivzugriff.
+Zusätzlich eingefrorenen Annahmekern einschließlich D1-Grenzwertkorrektur mit 45/45 SQLite-Tests auf echtem Schema geprüft. D1-/HTTP-Lauf enthält vollständige Pakete, Teilstapel, Bezahlung, konkurrierende Annahme, ignorierte Schreibvorgänge mit Rückrollprüfung, 32 private Bilder, Weitergabe und Rechteentzug.
 
-Kompatibilität: Alte Clients dürfen unbefüllte eigene Einzelgegenstände weiterhin ohne neues Grammfeld anlegen. Die Masse bleibt unbekannt, keine Umdeutung von weightKg. Neue Behälter, Inhalte und Katalogkopien benötigen Gramm. Die normale aktuelle Oberfläche erfasst das Stückgewicht ausdrücklich.
+Browser am 23.11., ausschließlich synthetische Konten: A bietet eine Tasche mit Etui und zwei darin liegenden Notizheften für 5 EUR an. B übernimmt das ganze Paket; eigenes Bild lädt über den geschützten Inventarweg, verschachtelte Masse bleibt 1,12 kg. Konten A 70→75, B 50→45 EUR mit je eigenem Beleg. A sieht das Paket nicht mehr. Verbrauch 3→2→aufgebraucht archiviert, keine Wiederherstellungsaktion. Mobile Paketvorschau 390×844 passt ohne horizontalen Überlauf nach Abschluss der Größenanpassung; kein echtes Mobilgerät. Nachweise in outputs/trade-*-20261123.jpg und consumption-archived-20261123.jpg. Der Gesamtauftrag bleibt offen. Aktuelle Details und Befunde stehen in den separaten Claude-Berichten; ursprüngliche Befunde nicht mit behobenen Punkten verwechseln.
+
+## Echte Claude-Zusammenarbeit
+
+Angemeldete Claude Desktop Code-App, eigener bereinigter Arbeitsbereich C:/Users/Stenz/Documents/ChroniPlay-Claude/inventory-catalog-2026-11-18. Kein anderer Codex-Agent wird als Claude ausgegeben. Katalog 858d332, erster Audit 24d823b, Korrekturen 63b06d6; Commerce-Audit 83662a6, Nachprüfung e1bb902; Verbrauchskern 0f9e7d7; Annahmekern d3fe5ea, D1-Grenzwertkorrektur 940087f. Module jeweils eingefroren übernommen, Importpfade angepasst und lokal nachgeprüft. Berichte kennzeichnen ausgeführt, gelesen und nicht geprüft. Kein Push oder Produktionszugriff. Direkter Nutzerwortlaut vom 23.11.: „claude ist erstmal tabu für dich“. Damit ist Claude bis zur Aufhebung tabu: keine App-Bedienung, keine neue Beauftragung, kein Zugriff auf den Claude-Arbeitsbereich. Historische Beiträge bleiben als solche gekennzeichnet.
+
+## Noch zu erfüllen
+
+Nachprüfung der neuen Händlerverwaltungs-Wiederherstellung und Entwurfssicherung; Händler-Rückkauf mit verlässlichem Wertnachweis; Itemaktionen an der vorhandenen W10-/Check-Engine; endgültige Regel-/Katalogabnahme; mindestens 500 passende eigenständige Bilder; gezielte Reparatur beschädigter Altbestände; wiederholbare Zuordnung alter Finanzprofile mit Quellhash und Importbeleg; vollständiger isolierter Migrations-/Rückrollnachweis; abschließende Desktop-/Mobilprüfung und konkret vorbereitete, gesondert zu autorisierende Veröffentlichung.
+
+Vorhandene weightKg-Werte behalten ihre mehrdeutige ursprüngliche Bedeutung. Keine neuen Traglastmali, keine automatische Kampfregel aus Entwurfskatalogen, keine frei erfundenen Blut-/Heilwerte und keine automatische Umrechnung von Gefallen in Euro.

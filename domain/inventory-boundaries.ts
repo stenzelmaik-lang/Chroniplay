@@ -1,4 +1,17 @@
 import type {InventoryItem} from './inventory.ts';
+const purchasedFields=['quantity','catalogItemId','category','unitWeightGrams','slotCost','container','weaponProfile','armorProfile','tags'] as const;
+function canonical(value:unknown):string {
+  if(value===undefined||value===null)return 'null';
+  if(Array.isArray(value))return '['+value.map(canonical).join(',')+']';
+  if(typeof value==='object')return '{'+Object.entries(value).filter(([,v])=>v!==undefined).sort(([a],[b])=>a.localeCompare(b)).map(([k,v])=>JSON.stringify(k)+':'+canonical(v)).join(',')+'}';
+  return JSON.stringify(value);
+}
+/** Purchase identity and physical properties stay attached to the receipt.
+ * Personal description, image and placement are independent authoring fields. */
+export function purchasedPropertyChanged(previous:Record<string,unknown>,next:Record<string,unknown>){
+  const value=(data:Record<string,unknown>,key:typeof purchasedFields[number])=>data[key]??(key==='tags'?[]:key==='slotCost'?1:undefined);
+  return purchasedFields.some(key=>canonical(value(previous,key))!==canonical(value(next,key)));
+}
 const optionalKeys=['weightKg','unitWeightGrams','catalogItemId','container','parentContainerId','imageFileId','weaponProfile','armorProfile','bodySlot','location'] as const;
 /** Missing means retain; explicit undefined (a parsed JSON null) means clear. */
 export function preserveInventoryOptionals<T extends {category?:unknown}>(input:T,previous:Record<string,unknown>):T {

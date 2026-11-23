@@ -141,6 +141,27 @@
       "when": 1795000000000,
       "tag": "0019_inventory_commerce_foundation",
       "breakpoints": true
+    },
+    {
+      "idx": 20,
+      "version": "6",
+      "when": 1795000001000,
+      "tag": "0020_character_trade_reservations",
+      "breakpoints": true
+    },
+    {
+      "idx": 21,
+      "version": "6",
+      "when": 1795000002000,
+      "tag": "0021_inventory_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 22,
+      "version": "6",
+      "when": 1795000003000,
+      "tag": "0022_purchase_cancellations",
+      "breakpoints": true
     }
   ]
 }

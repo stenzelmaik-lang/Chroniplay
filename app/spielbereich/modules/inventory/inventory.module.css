@@ -310,3 +310,32 @@
 .managementForm textarea { min-height:90px;resize:vertical; }
 .managementForm p { color:var(--text-muted);font-size:13px;line-height:1.6; }
 @media(max-width:850px){.commerceManagement{grid-template-columns:1fr;}}
+
+.tradeDialog{width:min(960px,calc(100vw - 28px));max-width:960px;max-height:88dvh;overflow-y:auto;color:var(--text-primary,#ece8e1);background:var(--surface-primary,#12151a);border:1px solid var(--border-subtle,#363b42);padding:clamp(18px,3vw,32px);}
+.tradeTabs{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:6px 0 18px;}
+.tradeTabs [aria-pressed=true]{border-color:#b79e6b;color:#e4c88f;background:#b79e6b12;}
+.tradeCards{display:grid;gap:20px;min-width:0;}
+.tradeCard,.tradeTerms{border:1px solid #ffffff1c;background:#ffffff03;padding:clamp(14px,2vw,22px);border-radius:12px;min-width:0;}
+.tradeCard>header{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:14px;}
+.tradeCard h3,.tradeTerms h3{font-size:1.08rem;margin:0 0 6px;}
+.tradeCard small{color:#aaa9a4;}
+.tradeCard>button,.tradeCard>a{margin-top:12px;}
+.tradeParcel{display:grid;gap:12px;margin:12px 0;min-width:0;}
+.tradeParcelItem{display:flex;align-items:flex-start;gap:14px;padding:12px 0;border-top:1px solid #ffffff10;min-width:0;}
+.tradeParcelItem>img{width:72px;height:88px;object-fit:contain;flex:0 0 72px;}
+.tradeParcelItem>div{min-width:0;overflow-wrap:anywhere;}
+.tradeParcelItem strong{display:block;font-size:.98rem;}
+.tradeParcelItem small{display:block;color:#aaa9a4;line-height:1.6;margin:4px 0;}
+.tradeParcelItem p{font-size:.9rem;line-height:1.6;margin:6px 0;white-space:pre-wrap;}
+.tradeParcelItem details{font-size:.84rem;color:#b9b7b0;}
+.tradeParcelItem summary{cursor:pointer;padding:5px 0;}
+.tradeDecision{display:flex;flex-wrap:wrap;align-items:flex-end;gap:12px;margin-top:14px;}
+.tradeDecision>label,.tradeDecision>p{flex-basis:100%;}
+.tradeDecision>p{margin:0;font-size:.9rem;color:#b9b7b0;}
+@media(max-width:520px){.tradeDialog{width:calc(100vw - 16px);max-height:94dvh;padding:16px;}.tradeCard>header{flex-wrap:wrap;}.tradeParcelItem{gap:10px;}.tradeParcelItem>img{width:52px;height:68px;flex-basis:52px;}.tradeTabs .button{flex:1 1 auto;}.tradeDecision>button{flex:1 1 100%;}}
+
+.tradeDialog{z-index:90;}
+:global(body):has(.tradeDialog[data-slot="dialog-content"]) :global([data-slot="dialog-overlay"]){z-index:80;background:#02060bcc;}
+.tradeSourceFields{display:grid;gap:14px;}
+.tradeSourceFields[hidden]{display:none;}
+.tradeTerms>.button{margin:8px 10px 0 0;}

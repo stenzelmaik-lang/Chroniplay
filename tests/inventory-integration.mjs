@@ -10,7 +10,7 @@ export async function inventory2Integration({req,check,inventory,inventoryCreate
   const bypass=await req('/api/records','a','POST',{id:shirt.d.id,version:1,kind:'inventar',title:'INV2 bypass',visibility:'sl',body:{characterId:id,location:'BODY',bodySlot:'TORSO',slotCost:99}});
   check(bypass.s===403,'INV2 generic record writer cannot bypass Item placement and carry concurrency');
   check((await req('/api/records','a','DELETE',{id:shirt.d.id,version:1})).s===403,'INV2 generic deletion cannot destroy structured Item identity and history');
-  const carryRecord=(await req('/api/export?scope=campaign','gm')).d.records.find(r=>r.kind==='inventory_carry'&&r.title===id);
+  const carryRecord=(await req('/api/export','a')).d.records.find(r=>r.kind==='inventory_carry'&&r.title===id);
   check((await req('/api/records','a','DELETE',{id:carryRecord.id,version:carryRecord.version})).s===403,'INV2 generic deletion cannot reset the carry version guard');
   const gmView=(await inventory('gm',id,true)).d;
   check(gmView.carry.profile==='BACKPACK_LARGE'&&gmView.carry.capacity===20&&gmView.carry.complete===false,'INV2 GM reads character owner carry profile and an explicit incomplete excerpt');

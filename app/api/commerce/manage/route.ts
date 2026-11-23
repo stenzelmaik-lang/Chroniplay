@@ -1,4 +1,4 @@
 import {actor,database,failure,HttpError,input,json,sameOrigin} from '@/server/access';
-import {commerceManagementView,managementInput,manageCommerce} from '@/server/commerce-management';
-export async function GET(req:Request){try{const a=await actor();return json(await commerceManagementView(database(),a,new URL(req.url).searchParams.get('merchantId')));}catch(e){return failure(e,req);}}
+import {commerceManagementView,managementInput,manageCommerce,managementReceipt} from '@/server/commerce-management';
+export async function GET(req:Request){try{const a=await actor();const params=new URL(req.url).searchParams,requestId=params.get('requestId');if(requestId){if(!/^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i.test(requestId))throw new HttpError(400,'Ungültige Anfragekennung.');return json({receipt:await managementReceipt(database(),a,requestId)});}return json(await commerceManagementView(database(),a,params.get('merchantId')));}catch(e){return failure(e,req);}}
 export async function POST(req:Request){try{sameOrigin(req);const a=await actor(),data=managementInput.safeParse(await input(req));if(!data.success)throw new HttpError(400,'Bitte Händler, Angebot oder begründete Kontobuchung vollständig prüfen.');return json(await manageCommerce(database(),a,data.data));}catch(e){return failure(e,req);}}

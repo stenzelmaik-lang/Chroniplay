@@ -5,12 +5,21 @@ import { HttpError } from './database';
 import { characterRecord, inventoryWriteContext, inventoryInputSchema, itemBody, selectCharacter } from './inventory';
 import { catalogAsset, findCatalogItem, catalogTradable } from './item-catalog';
 import { purchasePlan } from './commerce-purchase-plan';
+import {cancelPurchasePlan} from './commerce-cancel-plan';
 
 export type PurchaseInput={characterId:string;stockId:string;quantity:number;expectedStockRevision:number;clientRequestId:string};
 type StoredReceipt={id:string;request_hash:string;body:string};
+async function purchaseHash(data:PurchaseInput){
+  return Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({kind:'purchase',characterId:data.characterId,stockId:data.stockId,expectedStockRevision:data.expectedStockRevision,quantity:data.quantity})))),byte=>byte.toString(16).padStart(2,'0')).join('');
+}
+async function cancelledPurchase(db:D1Database,a:Actor,requestId:string,hash:string){
+ const row=await db.withSession('first-primary').prepare('SELECT request_hash FROM commerce_purchase_cancellations WHERE campaign_id=? AND actor_id=? AND client_request_id=?').bind(a.campaignId,a.id,requestId).first<{request_hash:string}>();
+ if(row&&row.request_hash!==hash)throw new HttpError(409,'Diese Anfragekennung gehört zu einem anderen Kauf.');
+ return !!row;
+}
 const personal=(a:Actor):Actor=>({...a,gm:false,role:'player'});
 async function receiptFor(db:D1Database,a:Actor,requestId:string,hash:string){
-  const row=await db.prepare('SELECT id,request_hash,body FROM commerce_receipts WHERE campaign_id=? AND actor_id=? AND client_request_id=?').bind(a.campaignId,a.id,requestId).first<StoredReceipt>();
+  const row=await db.withSession('first-primary').prepare('SELECT id,request_hash,body FROM commerce_receipts WHERE campaign_id=? AND actor_id=? AND client_request_id=?').bind(a.campaignId,a.id,requestId).first<StoredReceipt>();
   if(row&&row.request_hash!==hash)throw new HttpError(409,'Diese Anfragekennung wurde bereits für einen anderen Auftrag verwendet.');
   return row?JSON.parse(row.body):null;
 }
@@ -22,15 +31,16 @@ export async function commerceView(db:D1Database,a:Actor,characterId:string|null
     const item=findCatalogItem(row.catalog_item_id);return item&&catalogTradable(item.id)?[{id:row.id,catalogItemId:item.id,name:item.name,category:item.category,description:item.description,unitWeightGrams:item.unitWeightGrams,stackLimit:item.stackLimit,unitPriceMinor:row.unit_price_minor,quantity:row.quantity,revision:row.version,asset:catalogAsset(item.id)}]:[];
   }):[];
   const wallet=selection.selected?await db.prepare("SELECT id,balance_minor,currency,version FROM commerce_accounts WHERE campaign_id=? AND character_id=? AND owner_id=?").bind(a.campaignId,selection.selected.id,a.id).first<{id:string;balance_minor:number;currency:string;version:number}>():null;
-  const receipts=selection.selected?(await db.prepare("SELECT id,kind,body,created_at FROM commerce_receipts WHERE campaign_id=? AND kind IN ('purchase','sale','trade','adjustment') AND json_extract(body,'$.characterId')=? ORDER BY created_at DESC,id DESC LIMIT 100").bind(a.campaignId,selection.selected.id).all<{id:string;kind:string;body:string;created_at:string}>()).results.map(row=>({id:row.id,kind:row.kind,body:JSON.parse(row.body),createdAt:row.created_at})):[];
-  return {characters:selection.characters,selectedCharacter:selection.selected,requiresCharacterSelection:selection.characters.length>1&&!selection.selected,wallet:wallet?{id:wallet.id,balanceMinor:wallet.balance_minor,currency:wallet.currency,revision:wallet.version}:null,merchants,selectedMerchant:chosen??null,stock,receipts};
+  const receipts=selection.selected?(await db.prepare("SELECT id,kind,body,created_at FROM commerce_receipts WHERE campaign_id=? AND kind IN ('purchase','sale','trade','adjustment') AND json_extract(body,'$.characterId')=? AND (actor_id=? OR (?=1 AND kind='adjustment')) ORDER BY created_at DESC,id DESC LIMIT 100").bind(a.campaignId,selection.selected.id,a.id,wallet?1:0).all<{id:string;kind:string;body:string;created_at:string}>()).results.map(row=>({id:row.id,kind:row.kind,body:JSON.parse(row.body),createdAt:row.created_at})):[];
+  return {scope:a.campaignId+':'+a.id,characters:selection.characters,selectedCharacter:selection.selected,requiresCharacterSelection:selection.characters.length>1&&!selection.selected,wallet:wallet?{id:wallet.id,balanceMinor:wallet.balance_minor,currency:wallet.currency,revision:wallet.version}:null,merchants,selectedMerchant:chosen??null,stock,receipts};
 }
 export async function purchase(db:D1Database,a:Actor,data:PurchaseInput){
   const character=await characterRecord(db,personal(a),data.characterId);
   if(a.status!=='active'||character.owner_id!==a.id)throw new HttpError(404,'Eigener aktiver Charakter nicht gefunden.');
-  const requestHash=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',new TextEncoder().encode(JSON.stringify({kind:'purchase',characterId:data.characterId,stockId:data.stockId,expectedStockRevision:data.expectedStockRevision,quantity:data.quantity})))),byte=>byte.toString(16).padStart(2,'0')).join('');
+  const requestHash=await purchaseHash(data);
   const existing=await receiptFor(db,a,data.clientRequestId,requestHash);
   if(existing)return {receipt:existing,replayed:true};
+  if(await cancelledPurchase(db,a,data.clientRequestId,requestHash))throw new HttpError(409,'Diese Kaufanfrage wurde beendet. Dafür wird nichts mehr gebucht.');
   const context=await inventoryWriteContext(db,personal(a),data.characterId);
   const account=await db.prepare("SELECT id,balance_minor,version FROM commerce_accounts WHERE campaign_id=? AND character_id=? AND owner_id=? AND currency='EUR'").bind(a.campaignId,data.characterId,a.id).first<{id:string;balance_minor:number;version:number}>();
   if(!account)throw new HttpError(409,'Für diesen Charakter wurde noch kein geprüftes Eurokonto eingerichtet. Alte Finanzprofile bleiben erhalten.');
@@ -51,4 +61,19 @@ export async function purchase(db:D1Database,a:Actor,data:PurchaseInput){
   const committed=await receiptFor(db,a,data.clientRequestId,requestHash);
   if(!committed)throw new HttpError(409,'Konto, Bestand oder Inventar wurde gleichzeitig geändert. Bitte erneut versuchen.');
   return {receipt:committed,replayed:result[1].meta.changes===0};
+}
+
+export async function purchaseReceipt(db:D1Database,a:Actor,requestId:string){
+  const row=await db.withSession('first-primary').prepare("SELECT body FROM commerce_receipts WHERE campaign_id=? AND actor_id=? AND client_request_id=? AND kind='purchase'").bind(a.campaignId,a.id,requestId).first<{body:string}>();
+  return row?JSON.parse(row.body):null;
+}
+
+export async function cancelPurchase(db:D1Database,a:Actor,data:PurchaseInput){
+ if(a.status!=='active')throw new HttpError(403,'Aktive Mitgliedschaft erforderlich.');
+ const hash=await purchaseHash(data),statement=cancelPurchasePlan({campaignId:a.campaignId,actorId:a.id,clientRequestId:data.clientRequestId,requestHash:hash,now:new Date().toISOString()});
+ await db.prepare(statement.sql).bind(...statement.params).run();
+ const receipt=await receiptFor(db,a,data.clientRequestId,hash);
+ if(receipt)return {receipt,cancelled:false};
+ if(await cancelledPurchase(db,a,data.clientRequestId,hash))return {receipt:null,cancelled:true};
+ throw new HttpError(503,'Der Kaufstatus konnte nicht sicher abgeschlossen werden. Die ursprüngliche Anfrage bleibt offen.');
 }

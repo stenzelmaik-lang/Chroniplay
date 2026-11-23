@@ -777,6 +777,36 @@ export const commerceStock = sqliteTable('commerce_stock', {
 export const commerceReceipts = sqliteTable('commerce_receipts', {
   id:text('id').primaryKey(),campaignId:text('campaign_id').notNull().references(()=>campaigns.id),actorId:text('actor_id').notNull().references(()=>members.id),clientRequestId:text('client_request_id').notNull(),requestHash:text('request_hash').notNull(),operationId:text('operation_id').notNull(),kind:text('kind').notNull(),body:text('body').notNull(),integrity:integer('integrity').notNull().default(1),createdAt:text('created_at').notNull(),
 },t=>[
-  uniqueIndex('commerce_request_once').on(t.campaignId,t.actorId,t.clientRequestId),index('idx_commerce_receipts_actor').on(t.campaignId,t.actorId,t.createdAt),
+  uniqueIndex('commerce_request_once').on(t.campaignId,t.actorId,t.clientRequestId),index('idx_commerce_receipts_actor').on(t.campaignId,t.actorId,t.createdAt),index('idx_commerce_receipts_character').on(t.campaignId,sql`json_extract(${t.body},'$.characterId')`,t.createdAt),
   check('commerce_receipt_kind',sql`${t.kind} IN ('purchase','sale','adjustment','trade','merchant','stock')`),check('commerce_receipt_json',sql`json_valid(${t.body})`),check('commerce_receipt_integrity',sql`${t.integrity}=1`),
 ]);
+
+export const commerceTrades=sqliteTable('commerce_trades',{
+ id:text('id').primaryKey(),campaignId:text('campaign_id').notNull(),sellerId:text('seller_id').notNull().references(()=>members.id),recipientId:text('recipient_id').notNull().references(()=>members.id),sellerCharacterId:text('seller_character_id').notNull(),rootItemId:text('root_item_id').notNull(),clientRequestId:text('client_request_id').notNull(),requestHash:text('request_hash').notNull(),integrity:integer('integrity').notNull().default(1),priceMinor:integer('price_minor').notNull(),status:text('status').notNull().default('offered'),version:integer('version').notNull().default(1),expiresAt:text('expires_at').notNull(),createdAt:text('created_at').notNull(),updatedAt:text('updated_at').notNull(),acceptedCharacterId:text('accepted_character_id'),operationId:text('operation_id').notNull(),
+},t=>[
+ uniqueIndex('commerce_trade_campaign').on(t.campaignId,t.id),uniqueIndex('commerce_trade_request').on(t.campaignId,t.sellerId,t.clientRequestId),check('trade_integrity',sql`${t.integrity}=1`),
+ foreignKey({columns:[t.campaignId,t.sellerCharacterId],foreignColumns:[entities.campaignId,entities.id]}),
+ foreignKey({columns:[t.campaignId,t.rootItemId],foreignColumns:[entities.campaignId,entities.id]}),
+ foreignKey({columns:[t.campaignId,t.acceptedCharacterId],foreignColumns:[entities.campaignId,entities.id]}),
+ index('idx_trade_participants').on(t.campaignId,t.recipientId,t.sellerId,t.status,t.expiresAt),
+ check('trade_different_participants',sql`${t.sellerId}<>${t.recipientId}`),check('trade_price',sql`typeof(${t.priceMinor})='integer' AND ${t.priceMinor} BETWEEN 0 AND 9000000000000`),check('trade_status',sql`${t.status} IN ('offered','accepted','rejected','cancelled')`),check('trade_revision',sql`${t.version}>=1`),
+]);
+export const commerceTradeItems=sqliteTable('commerce_trade_items',{
+ campaignId:text('campaign_id').notNull(),tradeId:text('trade_id').notNull(),itemId:text('item_id').notNull(),expectedRevision:integer('expected_revision').notNull(),quantity:integer('quantity').notNull(),sourceQuantity:integer('source_quantity').notNull(),sourceBody:text('source_body').notNull(),preview:text('preview').notNull(),
+},t=>[
+ primaryKey({columns:[t.tradeId,t.itemId]}),foreignKey({columns:[t.campaignId,t.tradeId],foreignColumns:[commerceTrades.campaignId,commerceTrades.id]}),foreignKey({columns:[t.campaignId,t.itemId],foreignColumns:[entities.campaignId,entities.id]}),index('idx_trade_reserved_items').on(t.campaignId,t.itemId,t.tradeId),
+ check('trade_item_revision',sql`${t.expectedRevision}>=1`),check('trade_item_quantity',sql`typeof(${t.quantity})='integer' AND ${t.quantity} BETWEEN 1 AND 100000`),check('trade_item_source_quantity',sql`typeof(${t.sourceQuantity})='integer' AND ${t.sourceQuantity} BETWEEN ${t.quantity} AND 100000`),check('trade_item_source_json',sql`json_valid(${t.sourceBody})`),check('trade_item_preview_json',sql`json_valid(${t.preview})`),
+]);
+export const inventoryMediaGrants=sqliteTable('inventory_media_grants',{
+ campaignId:text('campaign_id').notNull(),itemId:text('item_id').notNull(),fileId:text('file_id').notNull(),ownerId:text('owner_id').notNull().references(()=>members.id),tradeId:text('trade_id').notNull(),createdAt:text('created_at').notNull(),
+},t=>[
+ primaryKey({columns:[t.campaignId,t.itemId,t.fileId,t.ownerId]}),foreignKey({columns:[t.campaignId,t.itemId],foreignColumns:[entities.campaignId,entities.id]}),foreignKey({columns:[t.campaignId,t.fileId],foreignColumns:[files.campaignId,files.id]}),foreignKey({columns:[t.campaignId,t.tradeId],foreignColumns:[commerceTrades.campaignId,commerceTrades.id]}),
+]);
+
+export const commercePurchaseCancellations=sqliteTable('commerce_purchase_cancellations',{
+ campaignId:text('campaign_id').notNull().references(()=>campaigns.id),actorId:text('actor_id').notNull().references(()=>members.id),clientRequestId:text('client_request_id').notNull(),requestHash:text('request_hash').notNull(),createdAt:text('created_at').notNull(),
+},t=>[primaryKey({columns:[t.campaignId,t.actorId,t.clientRequestId]})]);
+
+export const inventoryOperations=sqliteTable('inventory_operations',{
+ id:text('id').primaryKey(),campaignId:text('campaign_id').notNull().references(()=>campaigns.id),actorId:text('actor_id').notNull().references(()=>members.id),clientRequestId:text('client_request_id').notNull(),requestHash:text('request_hash').notNull(),operationId:text('operation_id').notNull(),kind:text('kind').notNull(),characterId:text('character_id').notNull(),itemId:text('item_id').notNull(),body:text('body').notNull(),integrity:integer('integrity').notNull().default(1),createdAt:text('created_at').notNull(),
+},t=>[uniqueIndex('inventory_operation_request').on(t.campaignId,t.actorId,t.clientRequestId),index('idx_inventory_operations_item').on(t.campaignId,t.itemId,t.createdAt),index('idx_inventory_operations_actor').on(t.campaignId,t.actorId,t.createdAt),foreignKey({columns:[t.campaignId,t.characterId],foreignColumns:[entities.campaignId,entities.id]}),foreignKey({columns:[t.campaignId,t.itemId],foreignColumns:[entities.campaignId,entities.id]}),check('inventory_operation_kind',sql`${t.kind}='consumption'`),check('inventory_operation_body',sql`json_valid(${t.body})`),check('inventory_operation_integrity',sql`${t.integrity}=1`)]);

@@ -9,6 +9,14 @@ const campaignId='chronik-von-kleve';
 const gm={id:'gm',campaignId,gm:true,status:'active'};
 const a={id:'a',campaignId,gm:false,status:'active'},b={...a,id:'b'};
 const entity={id:'immutable-1',campaignId,type:'CLUE',canonStatus:'WORKING',ownerId:'gm',visibility:'sl',legacyRecordId:null,title:'Test',content:{text:'RELEASED_ONLY',gmBody:'NESTED_SECRET',parts:[{canonStatus:'GM_SECRET',text:'SECRET_PART'}]},gmBody:'GM_ONLY',version:1,createdAt:'test',updatedAt:'test'};
+test('private items and carry snapshots stay owner-only even through GM and stale knowledge grants',()=>{
+ const item={...entity,type:'ITEM',ownerId:'a',visibility:'private',legacyRecordId:'item.private'};
+ const grant={entity_id:item.id,audience:'group',subject_id:campaignId,state:'DISCOVERED'};
+ assert.equal(projectEntity(gm,item,[grant]),null);assert.equal(projectEntity(b,item,[grant]),null);assert.ok(projectEntity(a,item,[]));
+ const carry={...item,type:'LEGACY',legacyRecordId:'carry.character-a',content:{profile:'BODY_ONLY'}};
+ assert.equal(projectEntity(gm,carry,[grant]),null);assert.equal(projectEntity(b,carry,[grant]),null);assert.ok(projectEntity(a,carry,[]));
+ assert.ok(projectEntity(gm,{...item,visibility:'sl'},[]),'explicitly shared equipment remains available to campaign SL');
+});
 test('Player projection: individual, group, inactive, campaign and GM_SECRET protection',()=>{
  const grant={entity_id:entity.id,audience:'player',subject_id:'a',state:'DISCOVERED'};
  assert.equal(projectEntity(a,entity,[]),null);

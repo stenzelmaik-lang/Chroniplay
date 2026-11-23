@@ -5,13 +5,9 @@ import {characterRecord,selectCharacter} from './inventory';
 import {catalogAsset,catalogTradable,findCatalogItem} from './item-catalog';
 import templates from '@/data/item-catalog/merchants.json';
 import {merchantPlan,stockPlan,adjustmentPlan} from './commerce-management-plan';
-const id=z.string().min(1).max(160),revision=z.number().int().min(0),request={clientRequestId:z.string().uuid()};
-const status=z.enum(['draft','active','archived']);
-export const managementInput=z.discriminatedUnion('action',[
-  z.object({action:z.literal('merchant'),id:id.optional(),expectedRevision:revision,name:z.string().trim().min(1).max(200),role:z.string().trim().min(1).max(300),description:z.string().trim().max(10000),gmNotes:z.string().trim().max(10000),status,buybackBasisPoints:z.number().int().min(0).max(10000),...request}).strict(),
-  z.object({action:z.literal('stock'),id:id.optional(),merchantId:id,catalogItemId:z.string().regex(/^item[.][a-z0-9-]+$/),expectedRevision:revision,unitPriceMinor:z.number().int().min(1).max(9_000_000_000_000).nullable(),quantity:z.number().int().min(0).max(1000000),status,...request}).strict(),
-  z.object({action:z.literal('adjustment'),characterId:id,deltaMinor:z.number().int().min(-9_000_000_000_000).max(9_000_000_000_000).refine(n=>n!==0),reason:z.string().trim().min(3).max(2000),...request}).strict(),
-]);
+import {managementInput} from '../domain/commerce-management-intent';
+export {managementInput};
+
 type Receipt={id:string;request_hash:string;body:string};
 async function existing(db:D1Database,a:Actor,requestId:string,hash:string){
   const row=await db.prepare('SELECT id,request_hash,body FROM commerce_receipts WHERE campaign_id=? AND actor_id=? AND client_request_id=?').bind(a.campaignId,a.id,requestId).first<Receipt>();
@@ -53,5 +49,11 @@ export async function commerceManagementView(db:D1Database,a:Actor,merchantId:st
   ]);
   const selected=merchants.results.find(row=>row.id===merchantId);
   const stock=selected?(await db.prepare('SELECT id,catalog_item_id,unit_price_minor,quantity,status,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? ORDER BY catalog_item_id').bind(a.campaignId,merchantId).all<{id:string;catalog_item_id:string;unit_price_minor:number|null;quantity:number;status:string;version:number}>()).results.map(row=>({...row,name:findCatalogItem(row.catalog_item_id)?.name??row.catalog_item_id,asset:catalogAsset(row.catalog_item_id)})):[];
-  return {merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates};
+  return {scope:a.campaignId+':'+a.id,merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates};
+}
+
+export async function managementReceipt(db:D1Database,a:Actor,requestId:string){
+ gmOnly(a);
+ const row=await db.prepare("SELECT body FROM commerce_receipts WHERE campaign_id=? AND actor_id=? AND client_request_id=? AND kind IN ('merchant','stock','adjustment')").bind(a.campaignId,a.id,requestId).first<{body:string}>();
+ return row?JSON.parse(row.body):null;
 }

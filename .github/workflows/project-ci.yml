@@ -49,6 +49,10 @@ jobs:
           ./node_modules/.bin/eslint "${files[@]}"
       - name: Unit and regression tests
         run: pnpm test
+      - name: ESLint commerce management recovery
+        run: ./node_modules/.bin/eslint domain/commerce-management-intent.ts server/commerce-management.ts app/api/commerce/manage/route.ts app/spielbereich/modules/commerce-manager.tsx tests/commerce-management-intent.test.mjs
+      - name: All test files, including schema consistency
+        run: node --experimental-strip-types --test tests/*.test.mjs
       - name: W10 core and character sheet tests (Linux)
         run: node --experimental-strip-types --test tests/w10-hybrid.test.mjs tests/w10-selection.test.mjs prototypes/spieltisch-2/w10-rules.test.mjs tests/character-vitals.test.mjs
       - name: C1 ordinary checks when present in the PR

@@ -106,6 +106,10 @@ export function projectEntity(
   character?: CharacterKnowledgeContext,
 ): Entity | null {
   if (a.status !== "active" || a.campaignId !== e.campaignId) return null;
+  // Personal inventory is owner-only across generic endpoints too. Neither a
+  // campaign GM nor an old knowledge grant may reveal an item's new private
+  // owner after a transfer. Carry records use the server-reserved carry.* ID.
+  if(e.ownerId!==a.id&&((e.type==='ITEM'&&e.visibility==='private')||e.legacyRecordId?.startsWith('carry.')))return null;
   // Collaboration internals are authorized only by the dedicated room API.
   if (['live-table','live-table-signal','live-table-event'].includes(String(e.content.context))) return null;
   // Personal preparation remains owner-only through every generic read path, even for GMs or grants.

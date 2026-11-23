@@ -16,7 +16,8 @@ import enrichment from '@/data/item-catalog/catalog-enrichment.json';
 
 let catalog: CatalogItem[] | undefined;
 export function itemCatalog() { return catalog ??= parseItemCatalog([documents,electronics,clothes,medicine,keys,armor,bags,personal,consumables,melee,firearms,tools].flat()); }
-export function findCatalogItem(id: string) { return itemCatalog().find(item => item.id === id); }
+let catalogById:Map<string,CatalogItem>|undefined;
+export function findCatalogItem(id: string) { catalogById??=new Map(itemCatalog().map(item=>[item.id,item]));return catalogById.get(id); }
 let enrichments: Map<string,CatalogEnrichment>|undefined;
 export function catalogEnrichment(id:string) { enrichments??=new Map(parseCatalogEnrichment(enrichment,itemCatalog()).map(entry=>[entry.itemId,entry]));return enrichments.get(id); }
 export function catalogTradable(id:string) { return catalogEnrichment(id)?.acquisition==='tradable'; }

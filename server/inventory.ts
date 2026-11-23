@@ -7,6 +7,9 @@ import { inventoryLogistics } from "@/domain/inventory-logistics";
 import { deriveCarry, placementIssue, slotCategoryIssue } from "@/domain/inventory-rules";
 import type { Actor } from "@/domain/types";
 import { canRead, HttpError } from "./access";
+import {catalogConsumable} from '@/domain/inventory-consumption';
+import {tradeProofs} from './inventory-provenance';
+import {purchaseProofs} from './inventory-provenance';
 
 export const weaponProfileSchema = z.object({ damage: z.string().trim().max(120), range: z.string().trim().max(120), rate: z.string().trim().max(120), capacity: z.string().trim().max(120), concealability: z.string().trim().max(120), currentAmmo: z.number().int().min(0).max(100000).optional(), note: z.string().trim().max(2000).optional(), concealmentClass: z.enum(["T", "J", "M", "N"]).nullable().optional(), weaponType: z.enum(["FIREARM", "MELEE", "OTHER"]).optional(), rulesTemplateId: z.string().trim().max(160).optional() }).strict();
 const armorProfileSchema = z.object({ armorClass: z.number().int().min(1).max(5).optional(), armorValue: z.number().min(0).max(100).optional(), dexterityPenalty: z.number().int().min(-20).max(0).optional() }).strict();
@@ -41,7 +44,7 @@ export const inventoryCreateEnvelopeSchema = inventoryInputBase.extend({ action:
 });
 export const inventoryPatchSchema = inventoryInputBase.extend({ id: z.string().startsWith("item.").max(160), expectedRevision: z.number().int().positive(), expectedCarryRevision: z.number().int().min(0).default(0), action: z.enum(["update", "archive", "restore"]).default("update") }).superRefine(validateCategory);
 export type InventoryInput = z.infer<typeof inventoryInputSchema>;
-export type InventoryRecord = { id: string; campaign_id: string; owner_id: string; kind: string; visibility: "private" | "sl" | "group"; title: string; body: string; version: number; created_at: string; updated_at: string };
+export type InventoryRecord = { id: string; campaign_id: string; owner_id: string; kind: string; visibility: "private" | "sl" | "group"; title: string; body: string; gm_body:string; version: number; created_at: string; updated_at: string };
 export function recordBody(row: Pick<InventoryRecord, "body">): Record<string, unknown> { try { const b = JSON.parse(row.body); return b && typeof b === "object" && !Array.isArray(b) ? b : {}; } catch { return {}; } }
 function activeCharacter(row: InventoryRecord) { const b = recordBody(row); return b.archived !== true && b.lifecycleStatus !== "ARCHIVED"; }
 function isGM(a: Actor) { return a.status === "active" && a.gm && ["campaign_owner", "campaign_gm"].includes(a.role); }
@@ -65,7 +68,8 @@ export function parseItem(row: InventoryRecord): InventoryItem | null {
   // Read legacy statuses without silently normalizing their persisted values.
   const parsed = inventoryInputBase.safeParse({ characterId: b.characterId, name: row.title, category: b.category, description: b.description, quantity: b.quantity, status: b.status, visibility: row.visibility, imageFileId: b.imageFileId, tags: b.tags, weaponProfile: b.weaponProfile, armorProfile: b.armorProfile, slotCost: b.slotCost ?? 1, weightKg: b.weightKg, unitWeightGrams: b.unitWeightGrams, catalogItemId: b.catalogItemId, container: b.container, parentContainerId: b.parentContainerId, location, bodySlot: b.bodySlot, testData: b.testData ?? false });
   if (!parsed.success) return null;
-  return { id: row.id, ...parsed.data, catalogAssetPath: catalogAsset(parsed.data.catalogItemId)?.thumbnailPath, location, imageFileId: parsed.data.imageFileId || undefined, lifecycleStatus: b.lifecycleStatus === "ARCHIVED" ? "ARCHIVED" : "ACTIVE", revision: row.version, createdAt: row.created_at, updatedAt: row.updated_at, canEdit: true };
+  const acquisition=z.union([z.object({kind:z.literal("purchase"),receiptId:z.string().min(1).max(160)}).strict(),z.object({kind:z.literal("trade"),tradeId:z.string().min(1).max(160),sourceItemId:z.string().min(1).max(160)}).strict(),z.object({kind:z.literal("authored")}).strict(),z.object({kind:z.literal("legacy")}).strict()]).safeParse(b.acquisition);
+  return { id: row.id, ...parsed.data, acquisition:acquisition.success?acquisition.data:{kind:"legacy"}, catalogAssetPath: catalogAsset(parsed.data.catalogItemId)?.thumbnailPath, location, imageFileId: parsed.data.imageFileId || undefined, lifecycleStatus: b.lifecycleStatus === "ARCHIVED" ? "ARCHIVED" : "ACTIVE", revision: row.version, createdAt: row.created_at, updatedAt: row.updated_at, canEdit: true };
 }
 export async function itemRows(db: D1Database, a: Actor, characterId: string) {
   return (await db.prepare("SELECT r.* FROM relationships rel JOIN records r ON r.id=rel.target_id AND r.campaign_id=rel.campaign_id JOIN entities e ON e.id=r.id AND e.campaign_id=r.campaign_id WHERE rel.campaign_id=? AND rel.source_id=? AND rel.type='character.owns' AND r.kind='inventar' AND e.type='ITEM' AND e.canon_status<>'GM_SECRET' ORDER BY r.updated_at DESC").bind(a.campaignId, characterId).all<InventoryRecord>()).results;
@@ -92,7 +96,7 @@ export async function validateImage(db: D1Database, a: Actor, fileId: string | u
 export function itemBody(incoming: InventoryInput, lifecycleStatus: "ACTIVE" | "ARCHIVED" = "ACTIVE", previous: Record<string, unknown> = {}) {
   const data = preserveInventoryOptionals(incoming, previous);
   const tags = [...new Set(data.tags)], location = data.status === "Gelagert" ? "STORED" : data.location ?? "BACKPACK";
-  return JSON.stringify({ ...previous, characterId: data.characterId, category: data.category, description: data.description, quantity: data.quantity, status: data.status, imageFileId: data.imageFileId || undefined, tags, weaponProfile: data.category === "Waffe" ? data.weaponProfile : undefined, armorProfile: data.category === "Schutz / Rüstung" ? data.armorProfile : undefined, slotCost: data.slotCost, weightKg: data.weightKg, unitWeightGrams: data.unitWeightGrams, catalogItemId: data.catalogItemId, container: data.container, parentContainerId: data.parentContainerId, location, bodySlot: location === "BODY" ? data.bodySlot : undefined, lifecycleStatus, testData: data.testData || tags.includes("TEST_DATA") });
+  return JSON.stringify({ ...previous, acquisition:previous.acquisition??{kind:Object.keys(previous).length?"legacy":"authored"}, characterId: data.characterId, category: data.category, description: data.description, quantity: data.quantity, status: data.status, imageFileId: data.imageFileId || undefined, tags, weaponProfile: data.category === "Waffe" ? data.weaponProfile : undefined, armorProfile: data.category === "Schutz / Rüstung" ? data.armorProfile : undefined, slotCost: data.slotCost, weightKg: data.weightKg, unitWeightGrams: data.unitWeightGrams, catalogItemId: data.catalogItemId, container: data.container, parentContainerId: data.parentContainerId, location, bodySlot: location === "BODY" ? data.bodySlot : undefined, lifecycleStatus, testData: data.testData || tags.includes("TEST_DATA") });
 }
 export const emptyCarry = deriveCarry("BODY_ONLY", 0, []);
 export async function carryState(db: D1Database, a: Actor, characterId: string, items: InventoryItem[], ownerId = a.id, complete = true) {
@@ -106,7 +110,7 @@ export async function inventoryWriteContext(db: D1Database, a: Actor, characterI
   const rows = await itemRows(db, a, characterId), items = rows.map(parseItem);
   if (items.some(i => !i)) throw new HttpError(409, "Dieses Inventar enthält unlesbare Legacy-Daten. Speicherung gestoppt, damit keine bestehenden Gegenstände übergangen werden.");
   const all = items as InventoryItem[];
-  return { character, items: all, carry: await carryState(db, a, characterId, all, character.owner_id) };
+  return { character, rows, items: all, carry: await carryState(db, a, characterId, all, character.owner_id) };
 }
 export async function inventoryProjection(db: D1Database, a: Actor, characterId: string | null, includeArchived = false): Promise<InventoryProjection> {
   const { characters, selected } = await selectCharacter(db, a, characterId);
@@ -116,6 +120,20 @@ export async function inventoryProjection(db: D1Database, a: Actor, characterId:
   const readableRows = rows.filter(r => canRead(a,r));
   const legacyIssues = readableRows.filter(r => !parseItem(r)).map(r => ({id:r.id,name:r.title}));
   const all = readableRows.map(r => { const i = parseItem(r); return i ? { ...i, canEdit: itemCanEdit(a, r) } : null; }).filter((i): i is InventoryItem => !!i);
+  const proofs=await purchaseProofs(db,a.campaignId,all.filter(i=>i.acquisition?.kind==='purchase').map(i=>i.id));
+  for(const item of all)if(item.acquisition?.kind==='purchase')item.acquisition={...item.acquisition,verified:proofs.has(item.id)};
+  const tradeOrigins=await tradeProofs(db,a.campaignId,all.filter(i=>i.acquisition?.kind==='trade').map(i=>i.id));
+  for(const item of all)if(item.acquisition?.kind==='trade')item.acquisition={...item.acquisition,verified:tradeOrigins.has(item.id)};
+  const ids=JSON.stringify(all.map(i=>i.id));
+  const [consumedRows,reservedRows]=await db.batch<{item_id:string}>([
+    db.prepare("SELECT DISTINCT item_id FROM inventory_operations WHERE campaign_id=? AND item_id IN (SELECT value FROM json_each(?)) AND kind='consumption' AND json_extract(body,'$.quantityAfter')=0").bind(a.campaignId,ids),
+    db.prepare("SELECT DISTINCT i.item_id FROM commerce_trade_items i JOIN commerce_trades t ON t.id=i.trade_id AND t.campaign_id=i.campaign_id WHERE i.campaign_id=? AND i.item_id IN (SELECT value FROM json_each(?)) AND t.status='offered' AND t.expires_at>?").bind(a.campaignId,ids,new Date().toISOString()),
+  ]);
+  const consumedIds=new Set(consumedRows.results.map(row=>row.item_id)),reservedIds=new Set(reservedRows.results.map(row=>row.item_id));
+  for(const item of all){
+    item.consumed=consumedIds.has(item.id);item.reserved=reservedIds.has(item.id);if(item.reserved)item.canEdit=false;
+    item.canConsume=selected.own&&item.canEdit&&item.lifecycleStatus==='ACTIVE'&&catalogConsumable(findCatalogItem(item.catalogItemId??''))&&!item.container;
+  }
   const visibleIds = new Set(all.map(i => i.id));
   for (const item of all) if (item.parentContainerId && !visibleIds.has(item.parentContainerId)) { item.parentContainerId = undefined; item.canEdit = false; }
   const active = all.filter(i => i.lifecycleStatus === "ACTIVE");

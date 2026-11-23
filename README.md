@@ -31,6 +31,7 @@ Vorausgesetzt sind Node.js ab 22.13 und die in `package.json` festgelegte pnpm-V
 pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm test
+node --experimental-strip-types --test tests/*.test.mjs
 pnpm run build
 pnpm run test:integration:run
 ```
