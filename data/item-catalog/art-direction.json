@@ -26,5 +26,12 @@
     "manifest": "asset-manifest.json (status planned, source/license/path null bis Abnahme)",
     "stableIds": "stable-item-ids.json, imagePriority = Taschen & Behälter zuerst",
     "acceptance": "Quelle und Lizenz je Bild dokumentieren, dann path setzen und status ändern; prüft Codex/Bildproduktion"
+  },
+  "settingClarification": {
+    "decidedBy": "user",
+    "date": "2026-11-18",
+    "style": "Modernes Urban Noir / zeitgenössischer Neo-Noir-Actionthriller à la John Wick. Vampiruniversum als Erzählkontext, keine pauschale Gothic-Dekoration.",
+    "virtualContext": "Alle Waffen, Messer und Handelsobjekte sind virtuelle Computerspiel- und Story-Items; keine realen Handelsangebote.",
+    "preserve": "Bestehende Item-IDs, Bildmotive und freigestellte Rucksackreferenz beibehalten."
   }
 }
