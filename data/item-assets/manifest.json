@@ -3,6 +3,83 @@
   "artStyle": "urban-noir-plastic-single-v1",
   "assets": [
     {
+      "assetId": "item.abwehrspray-gel",
+      "itemId": "item.abwehrspray-gel",
+      "subject": "Schlanke Sprühdose mit Daumenauslöser und gelber Kappe",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.abwehrspray-gel.webp",
+      "thumbnailPath": "/images/items/item.abwehrspray-gel-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 471,
+          "top": 17,
+          "width": 309,
+          "height": 1221
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:11:30.967Z",
+        "promptFile": "data/item-assets/prompts/item.abwehrspray-gel.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-a9812ec7-18c0-4d44-8c54-4f8f249dce07.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "200712b132e29e67c0a32b8d873e7f72c3e1be51c6e15cf91c396e145bc33a63",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges neutrales schwarzes Spraygehäuse mit gelbem Kopf, ohne Sprühwolke, Beschriftung oder Handlung."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.abwehrspray-gel.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14830,
+          "sha256": "14cbc73ebcf0c0e220304a826db2c5934582cf40341b4128bcf02b46255e6fe2",
+          "sourceFile": "items/item.abwehrspray-gel.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.abwehrspray-gel-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4812,
+          "sha256": "b94aa366615f8b3c294f2544f448eb9325ffdab09ff229d37dfec35e74d907b1",
+          "sourceFile": "items/item.abwehrspray-gel-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.abwehrspray-gel-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 43984,
+          "sha256": "7cbcaeacfe3107989e9fb5492d7f4568308943db3c9af0db728678478b465cc3",
+          "sourceFile": "items/item.abwehrspray-gel-detail.webp"
+        }
+      ],
+      "distinctUseKey": "abwehrspray-gel",
+      "detailPath": "/images/items/item.abwehrspray-gel-detail.webp"
+    },
+    {
       "assetId": "item.adrenalin-autoinjektor",
       "itemId": "item.adrenalin-autoinjektor",
       "subject": "Stiftförmiger Autoinjektor mit Sicherheitskappe, ohne Aufdruck",
@@ -1235,6 +1312,83 @@
       "detailPath": "/images/items/item.bandshirt-vintage-detail.webp"
     },
     {
+      "assetId": "item.bankschliessfach-schluessel",
+      "itemId": "item.bankschliessfach-schluessel",
+      "subject": "Langer Doppelbartschlüssel mit Nummernplakette ohne lesbare Ziffern",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.bankschliessfach-schluessel.webp",
+      "thumbnailPath": "/images/items/item.bankschliessfach-schluessel-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 17,
+          "top": 116,
+          "width": 1192,
+          "height": 1057
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:15:56.076Z",
+        "promptFile": "data/item-assets/prompts/item.bankschliessfach-schluessel.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-5e04a593-f6e3-479d-be1f-a2477e9e266b.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "8ee9db248ba3a33fb0d49eaacfc211ebc1fc68b76aef6b1e0eb0a7a84a3eaf66",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiger neutraler langer Metallschlüssel mit Ring und unbeschriftetem Anhänger, kein tatsächliches Schlüsselvorbild."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.bankschliessfach-schluessel.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 30852,
+          "sha256": "b729f112f4a8ffb13fc3f3d62a1fee08ea98e88196815edd968b9b5774d60ef7",
+          "sourceFile": "items/item.bankschliessfach-schluessel.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.bankschliessfach-schluessel-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11438,
+          "sha256": "0d8c787d0f8a7593df1dcc6e61dabafb84015456267cf6ea9377cfb9c51901f7",
+          "sourceFile": "items/item.bankschliessfach-schluessel-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.bankschliessfach-schluessel-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 90628,
+          "sha256": "adb6385df62be79568458175296439bf60d936deba3b22aab30e2cbef7100f74",
+          "sourceFile": "items/item.bankschliessfach-schluessel-detail.webp"
+        }
+      ],
+      "distinctUseKey": "locker-safe-key",
+      "detailPath": "/images/items/item.bankschliessfach-schluessel-detail.webp"
+    },
+    {
       "assetId": "item.bargeld-buendel",
       "itemId": "item.bargeld-buendel",
       "subject": "Gefaltetes Bündel neutraler Banknoten ohne erkennbare Motive mit Gummiband",
@@ -1850,6 +2004,83 @@
       "detailPath": "/images/items/item.beruhigungsmittel-detail.webp"
     },
     {
+      "assetId": "item.beweisbeutel",
+      "itemId": "item.beweisbeutel",
+      "subject": "Stapel transparenter Druckverschlussbeutel mit leerem Beschriftungsfeld",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.beweisbeutel.webp",
+      "thumbnailPath": "/images/items/item.beweisbeutel-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 18,
+          "top": 3,
+          "width": 1209,
+          "height": 1251
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:13:53.384Z",
+        "promptFile": "data/item-assets/prompts/item.beweisbeutel.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-205ba3e4-0e75-4dee-8c45-71698d00383c.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "9b5055fec69ad22bbb463b3a5382b7a7f7275c3cc736e8f5942b62bd55705e2b",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Eine vollständige neutrale Packung mit transparenten Beuteln und passender Schachtel, keine beschrifteten Beweismittel oder Personendaten."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.beweisbeutel.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 40596,
+          "sha256": "089dc86961ea7d1594b4aef9c4da00d4cf89c700acb5e8e0c913b19a71dddd0d",
+          "sourceFile": "items/item.beweisbeutel.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.beweisbeutel-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14210,
+          "sha256": "b504488800cb7928824638efdfcb66605418b97b298da0c75af45e62e42f6bed",
+          "sourceFile": "items/item.beweisbeutel-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.beweisbeutel-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 120632,
+          "sha256": "20ae986f04a468a824a515dfacb2ba5f66cefed84fb4c826ecb4a22db7bfefd9",
+          "sourceFile": "items/item.beweisbeutel-detail.webp"
+        }
+      ],
+      "distinctUseKey": "beweisbeutel",
+      "detailPath": "/images/items/item.beweisbeutel-detail.webp"
+    },
+    {
       "assetId": "item.bitset-kompakt",
       "itemId": "item.bitset-kompakt",
       "subject": "Kleine aufgeklappte Kunststoffbox mit Bitreihen und Miniratsche",
@@ -2078,6 +2309,83 @@
       ],
       "distinctUseKey": "blutdruckmessgeraet",
       "detailPath": "/images/items/item.blutdruckmessgeraet-detail.webp"
+    },
+    {
+      "assetId": "item.blutzuckermessgeraet",
+      "itemId": "item.blutzuckermessgeraet",
+      "subject": "Kleines Messgerät mit Stechhilfe in schwarzem Etui",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.blutzuckermessgeraet.webp",
+      "thumbnailPath": "/images/items/item.blutzuckermessgeraet-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 4,
+          "top": 138,
+          "width": 1242,
+          "height": 999
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:19:57.889Z",
+        "promptFile": "data/item-assets/prompts/item.blutzuckermessgeraet.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-3c07b0be-8f0f-479a-8b63-cdd809c1e969.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "d1a80602cb5fcbe8d16d7978ba7da360edb0ca0424f47bf817476519e11656ce",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Eine vollständige zusammengehörige Einheit im offenen Etui mit Gerät und passendem Zubehör, ohne Patientendaten oder Anwendungstext."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.blutzuckermessgeraet.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 54052,
+          "sha256": "29eeb29574a12c8061171595c2b7d610eaba66a448c27a467f3b376999b3f0a3",
+          "sourceFile": "items/item.blutzuckermessgeraet.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.blutzuckermessgeraet-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14864,
+          "sha256": "39deaabbfdbb21b51c60cae538d9f4f4911dfa6bbd9e6d770ecdcafa420240ad",
+          "sourceFile": "items/item.blutzuckermessgeraet-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.blutzuckermessgeraet-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 183952,
+          "sha256": "f542fd6e2444a6b94a7a1d3b549a45378339e205c47fd93633a64d69ab46f577",
+          "sourceFile": "items/item.blutzuckermessgeraet-detail.webp"
+        }
+      ],
+      "distinctUseKey": "blutzuckermessgeraet",
+      "detailPath": "/images/items/item.blutzuckermessgeraet-detail.webp"
     },
     {
       "assetId": "item.bodycam",
@@ -2384,6 +2692,83 @@
       ],
       "distinctUseKey": "vehicle-key",
       "detailPath": "/images/items/item.bootsschluessel-schwimmer-detail.webp"
+    },
+    {
+      "assetId": "item.brecheisen-kurz",
+      "itemId": "item.brecheisen-kurz",
+      "subject": "Rot lackiertes kurzes Brecheisen mit gespaltener Spitze",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.brecheisen-kurz.webp",
+      "thumbnailPath": "/images/items/item.brecheisen-kurz-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 18,
+          "top": 189,
+          "width": 1206,
+          "height": 971
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:17:12.681Z",
+        "promptFile": "data/item-assets/prompts/item.brecheisen-kurz.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-76b953be-148c-44bd-866e-b4e990aa836f.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "bb1ccf95a9985971a9ce6708835bf33bd4bd873f5d2bb2fc3cad11efc15c771f",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges einzelnes kurzes rotes Metallwerkzeug mit vollständigen Enden und klaren Gebrauchsspuren, ohne Anwendungsszene."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.brecheisen-kurz.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 19542,
+          "sha256": "b8c368b2698dce1b4e5b5c7495fd9a59020ed0e6cae8b9f0fc0fd08708e57f85",
+          "sourceFile": "items/item.brecheisen-kurz.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.brecheisen-kurz-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7132,
+          "sha256": "4d34924891a7653dbb73df1bac000838fb83f5fa52b2ffc75eac954c6affeb1a",
+          "sourceFile": "items/item.brecheisen-kurz-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.brecheisen-kurz-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 57954,
+          "sha256": "dfaddf6f0d11de598caa4135ce95de2d8f1155bfc5179a4587783f647e2565a3",
+          "sourceFile": "items/item.brecheisen-kurz-detail.webp"
+        }
+      ],
+      "distinctUseKey": "brecheisen-kurz",
+      "detailPath": "/images/items/item.brecheisen-kurz-detail.webp"
     },
     {
       "assetId": "item.briefmarkenalbum",
@@ -4836,6 +5221,83 @@
       "detailPath": "/images/items/item.feuerwehrhandschuhe-detail.webp"
     },
     {
+      "assetId": "item.fieberthermometer-infrarot",
+      "itemId": "item.fieberthermometer-infrarot",
+      "subject": "Weißes Infrarot-Stirnthermometer in Pistolenform, Display leer",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.fieberthermometer-infrarot.webp",
+      "thumbnailPath": "/images/items/item.fieberthermometer-infrarot-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 425,
+          "top": 12,
+          "width": 404,
+          "height": 1233
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:14:22.412Z",
+        "promptFile": "data/item-assets/prompts/item.fieberthermometer-infrarot.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-e8b36a43-1154-4475-b564-71b62f73f4ae.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "bf3dbb19c4c18957cfe19baca265cd249ed1d4cf2436ebd95852eafc7ca0e2b5",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges neutrales weißes Handgerät mit Display und Tasten, keine Messwerte oder medizinischen Aussagen."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.fieberthermometer-infrarot.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12902,
+          "sha256": "1c631faf415a1dfef0a30799372254f2bbbc93e2e0ec3b3278028705be8bfc5d",
+          "sourceFile": "items/item.fieberthermometer-infrarot.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.fieberthermometer-infrarot-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5272,
+          "sha256": "daa12fa10d1b9802b0ee9081e6fabab30b0dd48f371a211910e7c18d022c3714",
+          "sourceFile": "items/item.fieberthermometer-infrarot-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.fieberthermometer-infrarot-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 36294,
+          "sha256": "48b34732beff0ef9fa4917d214e5335861892e0f84c6ac7291675ecbce0cada2",
+          "sourceFile": "items/item.fieberthermometer-infrarot-detail.webp"
+        }
+      ],
+      "distinctUseKey": "fieberthermometer-infrarot",
+      "detailPath": "/images/items/item.fieberthermometer-infrarot-detail.webp"
+    },
+    {
       "assetId": "item.flachmann-gefuellt",
       "itemId": "item.flachmann-gefuellt",
       "subject": "Gebürsteter Edelstahl-Flachmann mit Schraubdeckel",
@@ -5753,6 +6215,83 @@
       ],
       "distinctUseKey": "generalschluessel-hotel",
       "detailPath": "/images/items/item.generalschluessel-hotel-detail.webp"
+    },
+    {
+      "assetId": "item.gesellschaftsvertrag-briefkasten",
+      "itemId": "item.gesellschaftsvertrag-briefkasten",
+      "subject": "Gebundene Urkunde mit rotem Siegelband",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.gesellschaftsvertrag-briefkasten.webp",
+      "thumbnailPath": "/images/items/item.gesellschaftsvertrag-briefkasten-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 43,
+          "top": 8,
+          "width": 1128,
+          "height": 1237
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:16:27.947Z",
+        "promptFile": "data/item-assets/prompts/item.gesellschaftsvertrag-briefkasten.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-dce294fa-bb47-43a0-ae6f-ef55476479b3.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "eccac7fecd9a317dcaecfca340b3900541993a425d3495428387b068734fcc81",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Vollständige fiktive Dokumentmappe mit passendem rotem Verschlussband und Siegel; keine leserlichen Firmendaten."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.gesellschaftsvertrag-briefkasten.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 33444,
+          "sha256": "7a77e7bb22fa1ffc7133e37e4064258d794e109c74129c8cbc276ea0b73fd6ad",
+          "sourceFile": "items/item.gesellschaftsvertrag-briefkasten.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.gesellschaftsvertrag-briefkasten-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 10224,
+          "sha256": "36b726d8d90c8c00da8326049766a278ed40071c1cdfd2d38d7f169f6b6badbb",
+          "sourceFile": "items/item.gesellschaftsvertrag-briefkasten-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.gesellschaftsvertrag-briefkasten-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 131096,
+          "sha256": "9a7d1240993700d294cdf026548fd4d71adfbc6667f0dbe18a0ac285effbad19",
+          "sourceFile": "items/item.gesellschaftsvertrag-briefkasten-detail.webp"
+        }
+      ],
+      "distinctUseKey": "gesellschaftsvertrag-briefkasten",
+      "detailPath": "/images/items/item.gesellschaftsvertrag-briefkasten-detail.webp"
     },
     {
       "assetId": "item.gitarrenkoffer",
@@ -8289,6 +8828,83 @@
       "detailPath": "/images/items/item.keramikplatte-detail.webp"
     },
     {
+      "assetId": "item.kerzen-stumpen",
+      "itemId": "item.kerzen-stumpen",
+      "subject": "Vier weiße Stumpenkerzen unterschiedlicher Höhe, ungezündet",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.kerzen-stumpen.webp",
+      "thumbnailPath": "/images/items/item.kerzen-stumpen-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 151,
+          "top": 10,
+          "width": 952,
+          "height": 1234
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:20:28.890Z",
+        "promptFile": "data/item-assets/prompts/item.kerzen-stumpen.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-f63a4e64-2f22-4330-8cc3-caa2e7c62751.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "1bdb4167b2de41e6d8b30273a06b3d5b962b73c17f5b92585039d72905324ea9",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Genau vier vollständige zusammengehörige weiße unangezündete Stumpenkerzen, keine Kulisse oder zusätzliche Unterlage."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.kerzen-stumpen.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20376,
+          "sha256": "0ab9d1aad3ecbefb742d4e7da53eaa68765259505b03abe305bdaa9a795924b2",
+          "sourceFile": "items/item.kerzen-stumpen.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.kerzen-stumpen-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7740,
+          "sha256": "e7a47decff6d9067ea742f3ec9837ca96067705e247ee6de4cda270a777ed9bb",
+          "sourceFile": "items/item.kerzen-stumpen-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.kerzen-stumpen-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 58704,
+          "sha256": "bb12dc87ad8716cbf11b5b291f5345e76b3812b2fd0eee575c755b26032e2cad",
+          "sourceFile": "items/item.kerzen-stumpen-detail.webp"
+        }
+      ],
+      "distinctUseKey": "candles",
+      "detailPath": "/images/items/item.kerzen-stumpen-detail.webp"
+    },
+    {
       "assetId": "item.klammerpflaster",
       "itemId": "item.klammerpflaster",
       "subject": "Karte mit schmalen weißen Klebestreifen, in Folienhülle",
@@ -8594,6 +9210,83 @@
       ],
       "distinctUseKey": "knicklichter",
       "detailPath": "/images/items/item.knicklichter-detail.webp"
+    },
+    {
+      "assetId": "item.knieschoner-arbeit",
+      "itemId": "item.knieschoner-arbeit",
+      "subject": "Paar schwarze Knieschoner mit Klettriemen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.knieschoner-arbeit.webp",
+      "thumbnailPath": "/images/items/item.knieschoner-arbeit-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 36,
+          "top": 84,
+          "width": 1276,
+          "height": 1115
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:17:42.624Z",
+        "promptFile": "data/item-assets/prompts/item.knieschoner-arbeit.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-461395ad-e159-4da9-b666-55186d03b237.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "4307aea70778fc11e61830e5d30c53754677d9f5d6241a29dd6cbcd181f08d1b",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges zusammengehöriges Paar schwarzer Knieschoner mit Hartschalen und passenden Haltebändern."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.knieschoner-arbeit.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 45852,
+          "sha256": "46fb8a6885f9317af74288883c6f30f1094bddbe18ea5d10c50859181499890f",
+          "sourceFile": "items/item.knieschoner-arbeit.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.knieschoner-arbeit-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 13616,
+          "sha256": "e703ffa83b5ef1d73bb98101b6380d27e561456f66a48cb7c7a28cadb93efad4",
+          "sourceFile": "items/item.knieschoner-arbeit-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.knieschoner-arbeit-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 180030,
+          "sha256": "47c1eb54328022164158d960f1abbcba3921c698a0f4b57d5d0add3d926da369",
+          "sourceFile": "items/item.knieschoner-arbeit-detail.webp"
+        }
+      ],
+      "distinctUseKey": "knieschoner-arbeit",
+      "detailPath": "/images/items/item.knieschoner-arbeit-detail.webp"
     },
     {
       "assetId": "item.koffeintabletten",
@@ -9516,6 +10209,83 @@
       "detailPath": "/images/items/item.laptoptasche-nylon-detail.webp"
     },
     {
+      "assetId": "item.laufschuhe",
+      "itemId": "item.laufschuhe",
+      "subject": "Dunkelgrauer Laufschuh mit reflektierenden Details",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.laufschuhe.webp",
+      "thumbnailPath": "/images/items/item.laufschuhe-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 35,
+          "top": 83,
+          "width": 1463,
+          "height": 833
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:12:56.298Z",
+        "promptFile": "data/item-assets/prompts/item.laufschuhe.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-180d3033-8dc8-43df-9a60-abfaf4a404a1.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "30e06a090c2e3fd397296acc378cce9b6fa3eda63b1b4fcc9666cf53b2f4cfae",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges zusammengehöriges Paar grauer moderner Laufschuhe mit vollständigen Sohlen und Schnürungen."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.laufschuhe.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 34374,
+          "sha256": "2faa1739567b5f96e1cb5b9ac1a1db5f3ef1364cf3b71e557d155de1da8c7dc5",
+          "sourceFile": "items/item.laufschuhe.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.laufschuhe-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11026,
+          "sha256": "9871f6b7c607aaec34e5f489a19775cdf03695563e4ad8e566ccca61a832e9c8",
+          "sourceFile": "items/item.laufschuhe-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.laufschuhe-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 112058,
+          "sha256": "a43324152f70ec8cd03a0a0d87740d73c9ec8f538be6aca2421cdd0d51fe4b3d",
+          "sourceFile": "items/item.laufschuhe-detail.webp"
+        }
+      ],
+      "distinctUseKey": "laufschuhe",
+      "detailPath": "/images/items/item.laufschuhe-detail.webp"
+    },
+    {
       "assetId": "item.leckerli-beutel",
       "itemId": "item.leckerli-beutel",
       "subject": "Kleine Papiertüte mit herausschauenden getrockneten Fleischstreifen",
@@ -10050,6 +10820,83 @@
       "detailPath": "/images/items/item.loetkolben-gas-detail.webp"
     },
     {
+      "assetId": "item.luminol-spray",
+      "itemId": "item.luminol-spray",
+      "subject": "Kleine braune Sprühflasche mit Pumpkopf neben Mischfläschchen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.luminol-spray.webp",
+      "thumbnailPath": "/images/items/item.luminol-spray-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 22,
+          "top": 72,
+          "width": 1213,
+          "height": 1119
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:19:03.876Z",
+        "promptFile": "data/item-assets/prompts/item.luminol-spray.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-e3e225f0-132a-47a8-a831-e2f1343b608f.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "d0b39fef7bdcfe0b74b27cc9dbd64941cd2d632a708cedfda9886ad96d40f5cb",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Eine vollständige zusammengehörige Koffereinheit mit neutralen Flaschen und Zubehör, ohne Blutspuren, Rezeptur oder Verfahrensanleitung."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.luminol-spray.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 48168,
+          "sha256": "34088b42b4f84aeadf9c8ecb8a42b9f51593a64afc47e924f304c353b42aa900",
+          "sourceFile": "items/item.luminol-spray.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.luminol-spray-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 16116,
+          "sha256": "aa94ec8a6134172d659946b40a5dd10f7be55ab889b3db1c3765f0569201bf71",
+          "sourceFile": "items/item.luminol-spray-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.luminol-spray-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 146906,
+          "sha256": "a17107d516c13c0d2ad151b042289b8b15cadc71658bb0201cf92adc13bf2226",
+          "sourceFile": "items/item.luminol-spray-detail.webp"
+        }
+      ],
+      "distinctUseKey": "luminol-spray",
+      "detailPath": "/images/items/item.luminol-spray-detail.webp"
+    },
+    {
       "assetId": "item.lupe-juwelier",
       "itemId": "item.lupe-juwelier",
       "subject": "Kleine verchromte Einschlaglupe neben braunem Lederetui",
@@ -10125,6 +10972,83 @@
       ],
       "distinctUseKey": "lupe-juwelier",
       "detailPath": "/images/items/item.lupe-juwelier-detail.webp"
+    },
+    {
+      "assetId": "item.mietvertrag",
+      "itemId": "item.mietvertrag",
+      "subject": "Geheftete Vertragsseiten mit Unterschriftenlinie, Text unleserlich",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.mietvertrag.webp",
+      "thumbnailPath": "/images/items/item.mietvertrag-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 26,
+          "top": 28,
+          "width": 1176,
+          "height": 1203
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:11:20.282Z",
+        "promptFile": "data/item-assets/prompts/item.mietvertrag.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-091e4aa4-b75b-42df-8c0a-b9c0fd8adcb0.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "716b7533b5528fd5724283d83b9a61eaf3d761669322594c67b15e7d91e3b2a2",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Vollständiger neutraler Dokumentumschlag mit zugehörigen unleserlichen Papierseiten, keine echten Vertrags- oder Personendaten."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.mietvertrag.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 31672,
+          "sha256": "52753673c51aab3b708d2ba6df1525c417c4199c6c2031a45c18164419d5e211",
+          "sourceFile": "items/item.mietvertrag.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.mietvertrag-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9086,
+          "sha256": "92433f62b99a642473d40f7571de2d1474bc08cb30fd11bbc4c23a49aa621ff0",
+          "sourceFile": "items/item.mietvertrag-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.mietvertrag-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 113528,
+          "sha256": "a960f43359748465e1b13f4e5ec2667ea7e895a30dc748ac04248cb4c2d7c88b",
+          "sourceFile": "items/item.mietvertrag-detail.webp"
+        }
+      ],
+      "distinctUseKey": "mietvertrag",
+      "detailPath": "/images/items/item.mietvertrag-detail.webp"
     },
     {
       "assetId": "item.mini-pc-einplatinen",
@@ -11430,6 +12354,83 @@
       "detailPath": "/images/items/item.ouija-brett-detail.webp"
     },
     {
+      "assetId": "item.oxford-schuhe",
+      "itemId": "item.oxford-schuhe",
+      "subject": "Polierter schwarzer Oxford-Schnürschuh im Profil",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.oxford-schuhe.webp",
+      "thumbnailPath": "/images/items/item.oxford-schuhe-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 81,
+          "top": 211,
+          "width": 1390,
+          "height": 625
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:17:33.775Z",
+        "promptFile": "data/item-assets/prompts/item.oxford-schuhe.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-44a86222-b2ce-4bf6-bd3d-369a71a2a9c0.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "b64f17c87924ce9d54093a8e2b5cb6e6ff221f69e2713f4a870d4c32593ca604",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges zusammengehöriges Paar schwarzer klassischer Lederschuhe, klare Schnürung und realistische Lederoberfläche."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.oxford-schuhe.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 21592,
+          "sha256": "d06b0faae22bb08c12b1a2f22026b568bf0d4685ea98c986218016ec3a3b2f64",
+          "sourceFile": "items/item.oxford-schuhe.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.oxford-schuhe-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7982,
+          "sha256": "30e2ccd146f7e2d6e79e9fb44bde180ec65ef9fa3962fa3f29b7bf136924830c",
+          "sourceFile": "items/item.oxford-schuhe-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.oxford-schuhe-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 64796,
+          "sha256": "bd400a7f7b8d79177313713fde8a40001b7576c5a08a5588f6e391bb09fd3a43",
+          "sourceFile": "items/item.oxford-schuhe-detail.webp"
+        }
+      ],
+      "distinctUseKey": "oxford-schuhe",
+      "detailPath": "/images/items/item.oxford-schuhe-detail.webp"
+    },
+    {
       "assetId": "item.packsack-wasserdicht",
       "itemId": "item.packsack-wasserdicht",
       "subject": "Leuchtend gelber kleiner Packsack mit eingerolltem Verschluss, aufrecht",
@@ -11582,6 +12583,83 @@
       "detailPath": "/images/items/item.parka-oliv-detail.webp"
     },
     {
+      "assetId": "item.parkhaus-dauerkarte",
+      "itemId": "item.parkhaus-dauerkarte",
+      "subject": "Graue Kunststoffkarte mit Magnetstreifen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.parkhaus-dauerkarte.webp",
+      "thumbnailPath": "/images/items/item.parkhaus-dauerkarte-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 27,
+          "top": 156,
+          "width": 1266,
+          "height": 894
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:10:31.134Z",
+        "promptFile": "data/item-assets/prompts/item.parkhaus-dauerkarte.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-6dfb9b43-210d-43fa-b448-aa51e7e4c578.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "6fc4586d6d2e9e3872d4873896000df0442b911bf1225921f23da9551ae6ac62",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Eine vollständige neutrale graue Magnetstreifenkarte ohne leserliche Parkhaus- oder Personendaten."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.parkhaus-dauerkarte.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 22400,
+          "sha256": "9dbcc5986c50fa26c7cc85e8e1191f5d48e8a953a1ff91e82285eb700263ed15",
+          "sourceFile": "items/item.parkhaus-dauerkarte.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.parkhaus-dauerkarte-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8676,
+          "sha256": "2fafe00c3f530f1e9930303aa57eb5bb436eade1bf8ed9246934cb1da8c5ad94",
+          "sourceFile": "items/item.parkhaus-dauerkarte-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.parkhaus-dauerkarte-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 71758,
+          "sha256": "33a42360129994b77b60ab9d4da50d30c4461c13efcb9db8b7750ab0cda797dd",
+          "sourceFile": "items/item.parkhaus-dauerkarte-detail.webp"
+        }
+      ],
+      "distinctUseKey": "access-card",
+      "detailPath": "/images/items/item.parkhaus-dauerkarte-detail.webp"
+    },
+    {
       "assetId": "item.pelicase",
       "itemId": "item.pelicase",
       "subject": "Schwarzer schlagfester Kunststoffkoffer mit zwei Klappverschlüssen",
@@ -11656,6 +12734,85 @@
       ],
       "distinctUseKey": "pelicase",
       "detailPath": "/images/items/item.pelicase-detail.webp"
+    },
+    {
+      "assetId": "item.pendel-messing",
+      "itemId": "item.pendel-messing",
+      "subject": "Spitzes Messingpendel an feiner Kette hängend",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.pendel-messing.webp",
+      "thumbnailPath": "/images/items/item.pendel-messing-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 287,
+          "top": 34,
+          "width": 780,
+          "height": 961
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-23",
+        "generatedAtUtc": "2026-11-23T20:47:35.608Z",
+        "promptFile": "data/item-assets/prompts/item.pendel-messing.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-31fe4bfe-a34c-415e-85ad-b873dcd50be4.png",
+        "generationIntent": "edit",
+        "referenceImages": [
+          "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-3fb8a7b7-e492-43ed-be76-b9561c0357c9.png"
+        ],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "090cacca5398318480b2d5461772add808c2af15f230389829e51970054965f9",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Korrigiertes Original und Alpha-Komposition auf hellem/dunklem Hintergrund am23.11.2026 angesehen: vollständiges Messingpendel mit ganzer Kette, Holzblock und Boden vollständig entfernt."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.pendel-messing.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 48734,
+          "sha256": "03acd93bb1f5a7ff4fdb117c14f7d96c4beccf34a2ed2357a98b1338e7957098",
+          "sourceFile": "items/item.pendel-messing.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.pendel-messing-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 17224,
+          "sha256": "eae8575c7a01a527dcdf93dc484be288681757f2f95387618102da557ab2024c",
+          "sourceFile": "items/item.pendel-messing-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.pendel-messing-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 133384,
+          "sha256": "de20746870f89af511f9bacc69507733a28827e01ecdcfa2f381a6fb56516bf6",
+          "sourceFile": "items/item.pendel-messing-detail.webp"
+        }
+      ],
+      "distinctUseKey": "pendel-messing",
+      "detailPath": "/images/items/item.pendel-messing-detail.webp"
     },
     {
       "assetId": "item.perlenkette",
@@ -12652,6 +13809,83 @@
       ],
       "distinctUseKey": "protektorenhemd-sport",
       "detailPath": "/images/items/item.protektorenhemd-sport-detail.webp"
+    },
+    {
+      "assetId": "item.pulsoximeter",
+      "itemId": "item.pulsoximeter",
+      "subject": "Kleiner grauer Fingerclip-Pulsoximeter, aufgeklappt",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.pulsoximeter.webp",
+      "thumbnailPath": "/images/items/item.pulsoximeter-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 109,
+          "top": 201,
+          "width": 1030,
+          "height": 884
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:10:21.727Z",
+        "promptFile": "data/item-assets/prompts/item.pulsoximeter.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-c40d2c61-aea2-45b4-96e6-d627948258cd.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "95ad3ba36ea322b24203c5e79195d6cac3a6d76784c65a21001a77300915e28d",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges neutrales Fingerclip-Messgerät mit dunklem Display, ohne Person oder erfundene Messwerte."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.pulsoximeter.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 24320,
+          "sha256": "896321e66d89eb0c0f0263be2119825278e4597cb761c18fc2acdcc8f005c187",
+          "sourceFile": "items/item.pulsoximeter.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.pulsoximeter-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9008,
+          "sha256": "30134ad8f3110e052def54b3b2be39cac8a93ed95951ea01b315316604a52ca7",
+          "sourceFile": "items/item.pulsoximeter-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.pulsoximeter-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 78336,
+          "sha256": "e28ec976e3d58fe88157b00c1e7408f106203152fa43648e286c76e4411c0b98",
+          "sourceFile": "items/item.pulsoximeter-detail.webp"
+        }
+      ],
+      "distinctUseKey": "pulsoximeter",
+      "detailPath": "/images/items/item.pulsoximeter-detail.webp"
     },
     {
       "assetId": "item.rasiermesser-barbier",
@@ -15877,6 +17111,83 @@
       "detailPath": "/images/items/item.sicherheitskoffer-kette-detail.webp"
     },
     {
+      "assetId": "item.sicherheitsschuhe-s3",
+      "itemId": "item.sicherheitsschuhe-s3",
+      "subject": "Schwarze knöchelhohe Arbeitsschuhe mit verstärkter Kappe, seitlich",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.sicherheitsschuhe-s3.webp",
+      "thumbnailPath": "/images/items/item.sicherheitsschuhe-s3-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 27,
+          "top": 147,
+          "width": 1200,
+          "height": 959
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:12:11.466Z",
+        "promptFile": "data/item-assets/prompts/item.sicherheitsschuhe-s3.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-17b144fe-ba53-4537-b002-6c80758457da.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "a860f6c187fa26011cbbfd73a562d14e2f6a4bd3d64857e49db4791683e3d721",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges zusammengehöriges Paar schwarzer Sicherheitsstiefel mit sichtbaren Sohlen, Nähten und Schnürungen, ohne Marken- oder Zertifikatsaufdruck."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.sicherheitsschuhe-s3.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 34856,
+          "sha256": "81b443f45215c0c534580e297fec9aafeb3d7cf86e03a3786bcd7e13eddff6a0",
+          "sourceFile": "items/item.sicherheitsschuhe-s3.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.sicherheitsschuhe-s3-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11022,
+          "sha256": "35e956655804f687dadd1968bc4054bd9e708efb4965f701a3d842dcab6b03fe",
+          "sourceFile": "items/item.sicherheitsschuhe-s3-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.sicherheitsschuhe-s3-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 118960,
+          "sha256": "628cd9a29653baad3317e59483b360c4efaa254068407aaa723b69c09f92348b",
+          "sourceFile": "items/item.sicherheitsschuhe-s3-detail.webp"
+        }
+      ],
+      "distinctUseKey": "sicherheitsschuhe-s3",
+      "detailPath": "/images/items/item.sicherheitsschuhe-s3-detail.webp"
+    },
+    {
       "assetId": "item.siegelring-familie",
       "itemId": "item.siegelring-familie",
       "subject": "Massiver Goldsiegelring mit abstraktem Wappen auf Samt",
@@ -16490,6 +17801,83 @@
       ],
       "distinctUseKey": "spazierstock-knauf",
       "detailPath": "/images/items/item.spazierstock-knauf-detail.webp"
+    },
+    {
+      "assetId": "item.spiegelreflexkamera",
+      "itemId": "item.spiegelreflexkamera",
+      "subject": "Schwarze Systemkamera mit langem Teleobjektiv, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.spiegelreflexkamera.webp",
+      "thumbnailPath": "/images/items/item.spiegelreflexkamera-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 75,
+          "top": 91,
+          "width": 1665,
+          "height": 698
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:18:08.962Z",
+        "promptFile": "data/item-assets/prompts/item.spiegelreflexkamera.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-8630cdbc-f354-42af-ad50-95d0341472e1.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "3b8a0696180baeb86d00eb99ff1be5530f93117d610752cd134d82b2a749ef75",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Vollständige neutrale moderne Kamera mit angesetztem Teleobjektiv, realistische Materialien und keine Markenlogos."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.spiegelreflexkamera.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 19148,
+          "sha256": "9372aa8dd4d04897ad0ed5cda7240a5cf5bc97802e98f315b33cbae30850997f",
+          "sourceFile": "items/item.spiegelreflexkamera.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.spiegelreflexkamera-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6768,
+          "sha256": "4a294d41a3a530e02f76e4bf27cd90d442eda393fab2ec0104fc11269c2271cd",
+          "sourceFile": "items/item.spiegelreflexkamera-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.spiegelreflexkamera-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 53482,
+          "sha256": "d246cc69eb16412104ab6160b314330f5d0a13d84d1f9ef303878acd06be9b00",
+          "sourceFile": "items/item.spiegelreflexkamera-detail.webp"
+        }
+      ],
+      "distinctUseKey": "spiegelreflexkamera",
+      "detailPath": "/images/items/item.spiegelreflexkamera-detail.webp"
     },
     {
       "assetId": "item.sporttasche",
@@ -17183,6 +18571,83 @@
       "detailPath": "/images/items/item.stoersender-attrappe-detail.webp"
     },
     {
+      "assetId": "item.streichhoelzer-sturm",
+      "itemId": "item.streichhoelzer-sturm",
+      "subject": "Kleine Röhrchendose mit dicken Sturmstreichhölzern daneben",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.streichhoelzer-sturm.webp",
+      "thumbnailPath": "/images/items/item.streichhoelzer-sturm-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 95,
+          "top": 53,
+          "width": 1066,
+          "height": 1153
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:14:39.240Z",
+        "promptFile": "data/item-assets/prompts/item.streichhoelzer-sturm.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-6a0275fb-dcd2-441d-9bf1-35225191de9c.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "4b83ae36865dd7388eef1324466bdc31499c6094787f0a7e48d72d6e43f4ebe5",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges zusammengehöriges Set aus neutralem Metallbehälter und passenden Sturmstreichhölzern, ohne Flamme oder Nutzungsszene."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.streichhoelzer-sturm.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 45382,
+          "sha256": "100f020c5e41addc76db09554d841588b6ad4c1ed5fb963ec78e2d3d1f4ca243",
+          "sourceFile": "items/item.streichhoelzer-sturm.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.streichhoelzer-sturm-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14740,
+          "sha256": "3ced4e189706e99ced0436e3e9826030dd8b8f6e0435f760670adfbff6162103",
+          "sourceFile": "items/item.streichhoelzer-sturm-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.streichhoelzer-sturm-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 139928,
+          "sha256": "1755a5553f3c44d05028b213174c2be6edb67f1ef1966e50fe82ac18914b2fb6",
+          "sourceFile": "items/item.streichhoelzer-sturm-detail.webp"
+        }
+      ],
+      "distinctUseKey": "matches",
+      "detailPath": "/images/items/item.streichhoelzer-sturm-detail.webp"
+    },
+    {
       "assetId": "item.strickjacke-grob",
       "itemId": "item.strickjacke-grob",
       "subject": "Cremefarbene Grobstrickjacke mit Holzknöpfen gefaltet",
@@ -17489,6 +18954,85 @@
       ],
       "distinctUseKey": "tape-kinesio",
       "detailPath": "/images/items/item.tape-kinesio-detail.webp"
+    },
+    {
+      "assetId": "item.tarotdeck-alt",
+      "itemId": "item.tarotdeck-alt",
+      "subject": "Gefächerte alte Tarotkarten ohne lesbare Beschriftung auf violettem Seidentuch",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.tarotdeck-alt.webp",
+      "thumbnailPath": "/images/items/item.tarotdeck-alt-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 37,
+          "top": 93,
+          "width": 1452,
+          "height": 857
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-23",
+        "generatedAtUtc": "2026-11-23T20:48:24.552Z",
+        "promptFile": "data/item-assets/prompts/item.tarotdeck-alt.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-0a91e499-2749-4845-bf6b-1752eb2444d1.png",
+        "generationIntent": "edit",
+        "referenceImages": [
+          "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-8794c91d-9d4f-47bb-a1d9-fdf5f0b8609f.png"
+        ],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "2acfd47c4c06dfc7ca8d512f5b1001a4027a73de9e63ca9bc80c247f41ca992f",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Korrigiertes Original und Alpha-Komposition auf hellem/dunklem Hintergrund am23.11.2026 angesehen: vollständiger Kartenfächer ohne Holzscheibe, Stoff oder Außenhintergrund."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.tarotdeck-alt.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 46918,
+          "sha256": "99afa08eb7b6252e8ca1a355b80524b933f57860af487f7c92fa4ca4a871b1f4",
+          "sourceFile": "items/item.tarotdeck-alt.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.tarotdeck-alt-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14696,
+          "sha256": "4ebd251829fef9923fe7717f5d0fec42c51f1544967360550888ec8a8549e9f9",
+          "sourceFile": "items/item.tarotdeck-alt-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.tarotdeck-alt-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 149936,
+          "sha256": "9ce0b92cccf6f5bc2e1f7f93f318a320376007a71816af45e16917395826f133",
+          "sourceFile": "items/item.tarotdeck-alt-detail.webp"
+        }
+      ],
+      "distinctUseKey": "tarotdeck-alt",
+      "detailPath": "/images/items/item.tarotdeck-alt-detail.webp"
     },
     {
       "assetId": "item.taschenlampe-taktisch",
@@ -19718,6 +21262,83 @@
       "detailPath": "/images/items/item.weekender-reisetasche-detail.webp"
     },
     {
+      "assetId": "item.weihwasser-flakon",
+      "itemId": "item.weihwasser-flakon",
+      "subject": "Kleiner durchsichtiger Flakon mit Schraubdeckel und Kreuzprägung",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.weihwasser-flakon.webp",
+      "thumbnailPath": "/images/items/item.weihwasser-flakon-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 340,
+          "top": 74,
+          "width": 572,
+          "height": 1105
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:15:06.507Z",
+        "promptFile": "data/item-assets/prompts/item.weihwasser-flakon.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-fe372187-086d-4ba9-961b-1e6a56f0e502.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "4bf54bfff437196653ea4c3b061aba5d9746526446707a330ba58500b11ea264",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Ein vollständiges kleines klares Fläschchen mit dem zum konkret benannten Gegenstand passenden Kreuzmotiv, ohne zusätzliche Unterlage oder Szene."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.weihwasser-flakon.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 37232,
+          "sha256": "b7a3f2c3667c5b4a34f05b4fb863c72d811610d97939a1f4e8981515017cff12",
+          "sourceFile": "items/item.weihwasser-flakon.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.weihwasser-flakon-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 10420,
+          "sha256": "a33d124ececee1a700c34c7db06fc4393aac56d9c5c058500f7bd99f233d4e4a",
+          "sourceFile": "items/item.weihwasser-flakon-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.weihwasser-flakon-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 119526,
+          "sha256": "3734ce684e020e6067386ee1b5ed8f424725aa26791037c245d6cd28f3d4f3b7",
+          "sourceFile": "items/item.weihwasser-flakon-detail.webp"
+        }
+      ],
+      "distinctUseKey": "weihwasser-flakon",
+      "detailPath": "/images/items/item.weihwasser-flakon-detail.webp"
+    },
+    {
       "assetId": "item.werkzeugkiste-metall",
       "itemId": "item.werkzeugkiste-metall",
       "subject": "Rote Stahlwerkzeugkiste mit Klappdeckel, geschlossen",
@@ -19945,6 +21566,83 @@
       ],
       "distinctUseKey": "spirits",
       "detailPath": "/images/items/item.whisky-single-malt-detail.webp"
+    },
+    {
+      "assetId": "item.wildkamera",
+      "itemId": "item.wildkamera",
+      "subject": "Tarnfarbene Wildkamera mit Gurt und IR-Feld",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "path": "/images/items/item.wildkamera.webp",
+      "thumbnailPath": "/images/items/item.wildkamera-thumbnail.webp",
+      "normalization": {
+        "sourceAlphaBounds": {
+          "left": 173,
+          "top": 4,
+          "width": 927,
+          "height": 1220
+        },
+        "alphaThreshold": 8,
+        "retainedEdgePaddingPixels": 4,
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "generatedOn": "2026-11-19",
+        "generatedAtUtc": "2026-11-19T08:13:51.646Z",
+        "promptFile": "data/item-assets/prompts/item.wildkamera.txt",
+        "originalGeneratedFile": "C:\\Users\\Stenz\\.codex\\generated_images\\01a1de4f-90db-7532-a096-bbbaf99a90e8\\exec-f9d60dab-2e77-419d-856a-3fe896537157.png",
+        "generationIntent": "generate",
+        "referenceImages": [],
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated using the built-in image tool for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "022598279a12b62bd7805188237861dd9a45662f3f896a4f04ed571c81c409b1",
+        "sourceManifestCommit": "858d332a27bc41b08a0081b1d34b5fb96ec1624d"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-11-23",
+        "reviewer": "Codex visual inspection",
+        "status": "accepted",
+        "notes": "Sichtprüfung Kontaktbogen am23.11.2026: Vollständige moderne kompakte Wildkamera mit Optik, Sensorfenster, Halteband und neutralem Tarnmuster."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.wildkamera.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 39500,
+          "sha256": "acf14dd0720850c12ddebe68dfd07991e90466c2949690619565784bc16b8d52",
+          "sourceFile": "items/item.wildkamera.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.wildkamera-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12652,
+          "sha256": "9da252977d5f9836f5222038a864dad84790db0ea95c567ab8fabf1a3b5677e7",
+          "sourceFile": "items/item.wildkamera-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.wildkamera-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 125280,
+          "sha256": "aeff4d36ac89b43864dc6d114e133b537b147bdb83c92be84f59d56f699a30bd",
+          "sourceFile": "items/item.wildkamera-detail.webp"
+        }
+      ],
+      "distinctUseKey": "wildkamera",
+      "detailPath": "/images/items/item.wildkamera-detail.webp"
     },
     {
       "assetId": "item.winkelschleifer-akku",
@@ -20561,7 +22259,7 @@
       "detailPath": "/images/items/item.zugangskarte-buero-detail.webp"
     }
   ],
-  "distinctReadyItemMotifs": 268,
-  "distinctReadyObjectKinds": 241,
+  "distinctReadyItemMotifs": 290,
+  "distinctReadyObjectKinds": 262,
   "catalogEnrichmentSha256": "3cd70b2acdd29b9a90434ac07ae68ad8375a065623a2bbc1ab459b22c4f71bb6"
 }
