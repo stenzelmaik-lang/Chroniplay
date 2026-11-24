@@ -5,6 +5,7 @@ import type { BodySlot, InventoryItem, InventoryProjection } from "@/domain/inve
 import { bodySlots } from "@/domain/inventory";
 import { inventoryLogistics, formatInventoryMass } from "@/domain/inventory-logistics";
 import { slotCategoryIssue } from "@/domain/inventory-rules";
+import {ItemCatalogActions} from './item-catalog-actions';
 import {ItemConsumption} from "./item-consumption";
 import { ItemImage } from "./item-tile";
 import { bodySlotLabels, concealmentLabels, placementText, visibilityLabels } from "./shared";
@@ -23,6 +24,7 @@ export function ItemInspector({ item, projection, busy, dataScope, onConsumed, o
     {item.weaponProfile && <div className={styles.ruleReadout}><h4>Waffenprofil</h4><dl>{([["damage", "Schaden"], ["range", "Reichweite"], ["rate", "Schussfolge"], ["capacity", "Magazin"], ["currentAmmo", "Munition"]] as const).map(([k, l]) => <div key={k}><dt>{l}</dt><dd>{item.weaponProfile?.[k] ?? "—"}</dd></div>)}</dl><p>{item.weaponProfile.concealmentClass ? concealmentLabels[item.weaponProfile.concealmentClass] : item.weaponProfile.concealability || "Verbergung nicht hinterlegt"}</p>{item.weaponProfile.note && <p>{item.weaponProfile.note}</p>}{warning && <p className={styles.warning}>Offen oder nicht zur Verbergung passend platziert.</p>}</div>}
     {item.armorProfile && <div className={styles.ruleReadout}><h4>Schutz / Rüstung</h4><dl><div><dt>Klasse</dt><dd>{item.armorProfile.armorClass ?? "—"}</dd></div><div><dt>Rüstungswert</dt><dd>{item.armorProfile.armorValue ?? "—"}</dd></div><div><dt>Geschick-Abzug</dt><dd>{item.armorProfile.dexterityPenalty ?? "—"}</dd></div></dl><p>Vorhandene Werte · keine automatische Änderung des Charakterbogens.</p></div>}
     <p className={styles.scopeNotice}>Herkunft: {item.acquisition?.kind==='purchase'?(item.acquisition.verified?'Händlerkauf mit geprüftem Beleg':'Kaufangabe – Belegzuordnung muss geprüft werden'):item.acquisition?.kind==='trade'?(item.acquisition.verified?'Spielerhandel mit geprüftem Abschluss':'Handelsangabe – Abschluss muss geprüft werden'):item.acquisition?.kind==='authored'?'Eigene Angabe – kein Erwerbsnachweis':'Bisheriger Bestand – Herkunft ungeprüft'}.</p>
+    {item.catalogItemId&&item.lifecycleStatus==="ACTIVE"&&<ItemCatalogActions key={item.catalogItemId} catalogItemId={item.catalogItemId}/>}
     {item.tags.length > 0 && <div className={styles.tags}>{item.tags.map(t => <span key={t}>{t}</span>)}</div>}
     {item.canEdit ? <div className={styles.detailActions}>
       {archived ? item.sold?<p>Verkauft. Der Verkaufsbeleg bleibt erhalten.</p>:item.consumed?<p>Aufgebraucht. Der Verbrauchsbeleg bleibt erhalten.</p>:<button className="button" disabled={busy} onClick={onRestore}><RotateCcw size={16}/>Ins Lager wiederherstellen</button> : <>

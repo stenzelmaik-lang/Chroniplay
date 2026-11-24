@@ -140,7 +140,7 @@ export async function inventoryProjection(db: D1Database, a: Actor, characterId:
   const active = all.filter(i => i.lifecycleStatus === "ACTIVE");
   const logistics = inventoryLogistics(all);
   const summaryStatus = (i: InventoryItem) => !i.parentContainerId ? i.status : logistics.items[i.id]?.effectiveLocation === "STORED" ? "Gelagert" : "Mitgeführt";
-  return { characters, selectedCharacter: selected, requiresCharacterSelection: false,
+  return { scope:a.campaignId+':'+a.id, characters, selectedCharacter: selected, requiresCharacterSelection: false,
     inventorySummary: { active: active.length, archived: all.length - active.length, equipped: active.filter(i => summaryStatus(i) === "Ausgerüstet").length, carried: active.filter(i => summaryStatus(i) === "Mitgeführt").length, stored: active.filter(i => summaryStatus(i) === "Gelagert").length },
     legacyIssues, items: includeArchived ? all : active, carry: { ...await carryState(db, a, selected.id, all, character.owner_id, selected.own && legacyIssues.length === 0), ...(selected.own ? {} : { revision: 0 }) },
     permissions: { canCreate: true, canEdit: true, canChangeProfile: selected.own, allowedVisibilities: selected.own ? ["private", "sl", "group"] : ["sl", "group"] } };

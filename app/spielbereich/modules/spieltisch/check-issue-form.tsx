@@ -3,6 +3,7 @@ import {useRef,useState} from 'react';
 import {Dices,SlidersHorizontal} from 'lucide-react';
 import {W10_ATTRIBUTE_KEYS,W10_ABILITY_KEYS} from '@/domain/trait-ids';
 import {parsePreparedCheck,traitLine,isTablePlayer,checkRequestBody,defaultCheckTitle,type CheckSpec} from '@/domain/live-checks';
+import {ItemCheckPicker} from './item-check-picker';
 import {CheckProgressList} from './live-check-panel';
 import type {DiceEvent,RegieContext,Snapshot} from './types';
 import styles from './live-check-panel.module.css';
@@ -49,6 +50,7 @@ export function CheckIssueForm({sceneId,notes,crew,figures=[],checks=[],checksEn
    <span><strong>{n.title}</strong><small>{traitLine(p)} · SG {p.difficulty}{ready.length?' · '+ready.map(figureName).join(', '):p.targetCharacterIds.length?' · vorgesehene Figur nicht am Tisch':' · Figur live wählen'}{done?' · bereits ausgegeben':''}</small></span>
    <span className={styles.preparedActions}><button type="button" aria-label={'Anpassen: '+n.title} title="In das Formular übernehmen" onClick={()=>load(p)}><SlidersHorizontal size={15}/></button>{ready.length?<button type="button" className={styles.primary} disabled={busy||working} onClick={()=>void send({...p,targetCharacterIds:ready})}>Ausgeben</button>:<button type="button" onClick={()=>load(p)}>Figur wählen</button>}</span>
   </li>;})}</ul></div>}
+  <ItemCheckPicker figures={atTable} difficulty={difficulty} disabled={busy||working} onPrepare={spec=>load({...spec,sceneId})}/>
   <h3>Neue Probe{prepared?<small> · aus „{prepared.title}“</small>:null}</h3>
   <fieldset className={styles.issueAudience}><legend>Wer würfelt?</legend><button type="button" aria-pressed={!targets.length} onClick={()=>setTargets([])}>Ganze Runde</button>{atTable.map(f=><button type="button" key={f.id} aria-pressed={targets.includes(f.id)} onClick={()=>toggle(f.id)}>{f.title}<small>{players.find(p=>p.id===f.ownerId)?.name}</small></button>)}</fieldset>
   <div className={styles.issueGrid}><label>SG<input aria-label="SG" type="number" min={2} max={10} value={difficulty} onChange={e=>setDifficulty(Number(e.target.value))}/></label><label>Attribut<select aria-label="Attribut" value={attributeId} onChange={e=>setAttribute(e.target.value)}><option value="">Spieler wählt</option>{attributes.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label><label>Fähigkeit<select aria-label="Fähigkeit" value={abilityId} onChange={e=>setAbility(e.target.value)}><option value="">Spieler wählt</option>{abilities.map(([id,name])=><option key={id} value={id}>{name}</option>)}</select></label></div>

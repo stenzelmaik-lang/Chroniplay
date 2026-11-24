@@ -6,6 +6,7 @@ export async function commerceIntegration({req,check,inventory,characterBody,loc
  const [anonymous,foreign,unfunded]=await Promise.all([req('/api/commerce'),req('/api/commerce?characterId='+characterId,'b'),req('/api/commerce?characterId='+characterId,'a')]);
  check(anonymous.s===401&&foreign.s===404,'COMMERCE anonymous and unrelated character accounts denied');
  check(unfunded.s===200&&unfunded.d.wallet===null,'COMMERCE no balance is invented from legacy profiles');
+ check((await inventory('a',characterId,true)).d.scope===unfunded.d.scope,'SALE recovery scope uses the authenticated account consistently across inventory hosts');
  check((await req('/api/commerce/manage','a')).s===403&&(await req('/api/commerce/manage','blockedGm')).s===403,'COMMERCE management requires an active campaign SL');
  const profile={action:'merchant',expectedRevision:0,name:'SYNTHETISCH – Laden',role:'Testkontakt',description:'Nur isolierte Abnahme',gmNotes:'COMMERCE_GM_SECRET',status:'active',buybackBasisPoints:0,clientRequestId:randomUUID()};
  const shop=await req('/api/commerce/manage','gm','POST',profile),merchantId=shop.d.receipt?.merchantId;

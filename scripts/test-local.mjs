@@ -32,7 +32,8 @@ const storyWork=process.argv.includes('--story-workspace');
 const characterThree=process.argv.includes('--charakter-3');
 // Zustandswerte am Spieltisch: Spieltisch-Fixture plus bestätigte Charaktere für Spieler A und B.
 // W10-Hybrid Phase B: wie --ultio-pager, eigener Speicher und Port, zusätzlich die lokale Würfelvorschau (W10_HYBRID_PREVIEW).
-const ge01Demo=process.argv.includes('--ge-01');
+const itemActionsDemo=process.argv.includes('--inventory-actions');
+const ge01Demo=process.argv.includes('--ge-01')||itemActionsDemo;
 const w10Demo=process.argv.includes('--w10-hybrid')||ge01Demo;
 // Spielmaterial 3.0: wie --ultio-pager, eigener Speicher und Port, zusätzlich Darstellungs-Assets und Materialien für alle Abnahmefälle.
 const materialDemo=process.argv.includes('--material-3');
@@ -56,7 +57,7 @@ const codexAll=process.argv.includes('--codex-all')||codexPlayers;
 const codexDemo=process.argv.includes('--codex')||codexAll;
 const interactive=mailDemo||stageDemo||stageReleaseTest||areaDemo||codexDemo||npcDemo||storyWork||commandDemo||process.argv.includes('--command-center')||process.argv.includes('--weekend')||accessDemo||inventoryDemo;
 const preserve=mailDemo||storyWork||commandDemo||stageDemo||process.argv.includes('--weekend')||accessDemo||inventoryDemo;
-const state=preserve?resolve(storyboardDemo?'.local-test/storyboard':mailDemo?'.local-test/nachrichten':storyWork?'.local-work/story-workspace':materialDemo?'.local-test/material-3':ge01Demo?'.local-test/ge-01':w10Demo?'.local-test/w10-hybrid':visionAssetsDemo?'.local-test/vision-assets':pagerDemo?'.local-test/ultio-pager':regieDemo?'.local-test/regie':vitalsDemo?'.local-test/zustandswerte':stageDemo?'.local-test/spieltisch-2':characterThree?'.local-test/charakter-3':commandDemo?'.local-test/command-center-2':inventoryAuditDemo?'.local-test/inventory-audit':inventoryTradeDemo?'.local-test/inventory-trade':inventoryProjectDemo?'.local-test/inventory-project':inventoryDemo?'.local-test/inventory-2':accessDemo?'.local-test/closed-alpha-access':'.local-test/character-weekend'):join(tmpdir(),'cvk-phase-c-tests-'+randomUUID());
+const state=preserve?resolve(itemActionsDemo?'.local-test/inventory-actions':storyboardDemo?'.local-test/storyboard':mailDemo?'.local-test/nachrichten':storyWork?'.local-work/story-workspace':materialDemo?'.local-test/material-3':ge01Demo?'.local-test/ge-01':w10Demo?'.local-test/w10-hybrid':visionAssetsDemo?'.local-test/vision-assets':pagerDemo?'.local-test/ultio-pager':regieDemo?'.local-test/regie':vitalsDemo?'.local-test/zustandswerte':stageDemo?'.local-test/spieltisch-2':characterThree?'.local-test/charakter-3':commandDemo?'.local-test/command-center-2':inventoryAuditDemo?'.local-test/inventory-audit':inventoryTradeDemo?'.local-test/inventory-trade':inventoryProjectDemo?'.local-test/inventory-project':inventoryDemo?'.local-test/inventory-2':accessDemo?'.local-test/closed-alpha-access':'.local-test/character-weekend'):join(tmpdir(),'cvk-phase-c-tests-'+randomUUID());
 const purpose=storyWork?'persistent-local-authoring':'synthetic-local-weekend';
 const marker=join(state,'synthetic-weekend.json');
 const migrations=['drizzle/0000_aromatic_network.sql','drizzle/0001_purple_blockbuster.sql','drizzle/0002_thick_mister_fear.sql','drizzle/0003_careful_leech.sql','drizzle/0004_role_membership_foundation.sql','drizzle/0005_phase_c_editorial_revisions.sql','drizzle/0006_auth_platform.sql','drizzle/0007_auth_profiles_closed_alpha.sql'];
