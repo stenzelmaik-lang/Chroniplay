@@ -1,4 +1,23 @@
 import type {D1Database} from '@cloudflare/workers-types';
+/** A sale must value the actual remaining purchased identity. A copied label,
+ * receipt identifier, changed owner or increased quantity is never sufficient. */
+export async function purchaseValueProof(db:D1Database,campaignId:string,ownerId:string,itemId:string){
+ return db.prepare(`SELECT p.id receiptId,json_extract(p.body,'$.unitPriceMinor') unitPriceMinor
+  FROM records r JOIN commerce_receipts p ON p.id=json_extract(r.body,'$.acquisition.receiptId')
+  AND p.campaign_id=r.campaign_id AND p.actor_id=r.owner_id AND p.kind='purchase'
+  WHERE r.id=? AND r.campaign_id=? AND r.owner_id=? AND r.kind='inventar'
+  AND json_extract(r.body,'$.acquisition.kind')='purchase'
+  AND json_extract(r.body,'$.lifecycleStatus')='ACTIVE'
+  AND json_extract(p.body,'$.itemId')=r.id
+  AND json_extract(p.body,'$.characterId')=json_extract(r.body,'$.characterId')
+  AND json_extract(p.body,'$.catalogItemId')=json_extract(r.body,'$.catalogItemId')
+  AND typeof(json_extract(r.body,'$.quantity'))='integer'
+  AND json_extract(r.body,'$.quantity') BETWEEN 1 AND json_extract(p.body,'$.quantity')
+  AND typeof(json_extract(p.body,'$.unitPriceMinor'))='integer'
+  AND json_extract(p.body,'$.unitPriceMinor') BETWEEN 1 AND 9000000000000
+  AND json_extract(p.body,'$.totalMinor')=json_extract(p.body,'$.unitPriceMinor')*json_extract(p.body,'$.quantity')`)
+ .bind(itemId,campaignId,ownerId).first<{receiptId:string;unitPriceMinor:number}>();
+}
 /** A label or copied receipt ID is not proof. Economic actions must use this
  * database association, never trust the acquisition object received from a UI. */
 export async function purchaseProofs(db:D1Database,campaignId:string,itemIds:string[]){
