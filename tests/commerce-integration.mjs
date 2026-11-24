@@ -110,4 +110,47 @@ export async function commerceIntegration({req,check,inventory,characterBody,loc
  check((await req('/api/item-catalog?limit=49','a')).s===400&&(await req('/api/item-catalog')).s===401,'CATALOG bounded pages and active authentication enforced');
  const catalog=(await req('/api/item-catalog?query=Kuriertasche&limit=24','a')).d;
  check(catalog.catalogCount>=570&&catalog.items.some(i=>i.id==='item.kurierttasche')&&catalog.items.length<=24,'CATALOG real authenticated search returns catalog items in a bounded page');
+ const sellChar=(await req('/api/records','a','POST',{kind:'charaktere',title:'SALE synthetic owner',visibility:'sl',body:{...characterBody,testData:true}})).d.id;
+ const sellShop=(await req('/api/commerce/manage','gm','POST',{...profile,name:'SALE synthetic merchant',buybackBasisPoints:5000,clientRequestId:randomUUID()})).d.receipt.merchantId;
+ const sellStock=(await req('/api/commerce/manage','gm','POST',{...offer,merchantId:sellShop,quantity:4,unitPriceMinor:100,clientRequestId:randomUUID()})).d.receipt.stockId;
+ await req('/api/commerce/manage','gm','POST',{...credit,characterId:sellChar,deltaMinor:1000,clientRequestId:randomUUID()});
+ const sellBuy=await req('/api/commerce','a','POST',{action:'purchase',characterId:sellChar,stockId:sellStock,quantity:1,expectedStockRevision:1,clientRequestId:randomUUID()});
+ const sellId=sellBuy.d.receipt.itemId,sellInv=(await inventory('a',sellChar,true)).d,sellItem=sellInv.items.find(i=>i.id===sellId);
+ const saleUrl='/api/inventory/sell?itemId='+sellId;
+ check((await req(saleUrl)).s===401&&(await req(saleUrl,'b')).s===404&&(await req(saleUrl,'gm')).s===404,'SALE anonymous, unrelated player and foreign SL cannot read private sale offers');
+ const saleView=(await req(saleUrl,'a')).d,saleOffer=saleView.offers.find(o=>o.stockId===sellStock);
+ check(saleOffer?.unitPriceMinor===50,'SALE normal HTTP quote uses verified original price and configured merchant fraction');
+ const sale={itemId:sellId,stockId:sellStock,quantity:1,expectedRevision:sellItem.revision,expectedCarryRevision:sellInv.carry.revision,expectedStockRevision:saleOffer.stockRevision,expectedMerchantRevision:saleOffer.merchantRevision,clientRequestId:randomUUID()};
+ check((await req('/api/inventory/sell',undefined,'POST',sale)).s===401&&(await req('/api/inventory/sell','b','POST',sale)).s===404&&(await req('/api/inventory/sell','gm','POST',sale)).s===404,'SALE mutation enforces anonymous/player/SL owner boundaries');
+ for(const injection of [{unitPriceMinor:10000},{ownerId:'sprint1-b'},{quantity:0}])check((await req('/api/inventory/sell','a','POST',{...sale,...injection})).s===400,'SALE rejects injected price, owner or invalid quantity');
+ localSql("CREATE TRIGGER sale_http_ignore BEFORE UPDATE ON commerce_stock WHEN OLD.id="+sqlQuote(sellStock)+" BEGIN SELECT RAISE(IGNORE); END;");
+ let saleFailure;try{saleFailure=await req('/api/inventory/sell','a','POST',sale);}finally{localSql('DROP TRIGGER sale_http_ignore;');}
+ check(saleFailure.s===503&&(await req('/api/commerce?characterId='+sellChar,'a')).d.wallet.balanceMinor===900&&(await inventory('a',sellChar,true)).d.items.find(i=>i.id===sellId).lifecycleStatus==='ACTIVE','SALE ignored late stock write rolls back credit, receipt and item archive');
+ const saleRace=await Promise.all([req('/api/inventory/sell','a','POST',sale),req('/api/inventory/sell','a','POST',{...sale,clientRequestId:randomUUID()})]);
+ check(saleRace.filter(r=>r.s===200).length===1&&(await req('/api/commerce?characterId='+sellChar,'a')).d.wallet.balanceMinor===950,'SALE competing requests sell the physical item and credit the account exactly once');
+ const winner=saleRace.find(r=>r.s===200);
+ check(winner.d.receipt.quantityAfter===0&&(await inventory('a',sellChar,true)).d.items.find(i=>i.id===sellId).lifecycleStatus==='ARCHIVED','SALE full sale retains a historical archived item and zero remaining quantity on its receipt');
+ const archivedSale=(await inventory('a',sellChar,true)).d;
+ check((await req('/api/inventory','a','PATCH',{id:sellId,characterId:sellChar,name:sellItem.name,category:sellItem.category,description:sellItem.description,quantity:1,status:'Gelagert',location:'STORED',visibility:'private',tags:sellItem.tags,slotCost:sellItem.slotCost,expectedRevision:archivedSale.items.find(i=>i.id===sellId).revision,expectedCarryRevision:archivedSale.carry.revision,action:'restore'})).s===409,'SALE archived sold stock cannot be restored as fresh goods');
+
+ const partialStock=(await req('/api/commerce/manage','gm','POST',{...offer,merchantId:sellShop,catalogItemId:'item.energieriegel',quantity:10,unitPriceMinor:101,clientRequestId:randomUUID()})).d.receipt.stockId;
+ const partialBuy=await req('/api/commerce','a','POST',{action:'purchase',characterId:sellChar,stockId:partialStock,quantity:3,expectedStockRevision:1,clientRequestId:randomUUID()});
+ const partialId=partialBuy.d.receipt.itemId;
+ let partialInv=(await inventory('a',sellChar,true)).d,partialItem=partialInv.items.find(i=>i.id===partialId);
+ const partialOffer=(await req('/api/inventory/sell?itemId='+partialId,'a')).d.offers.find(o=>o.stockId===partialStock);
+ const partialSale={...sale,itemId:partialId,stockId:partialStock,expectedRevision:partialItem.revision,expectedCarryRevision:partialInv.carry.revision,expectedStockRevision:partialOffer.stockRevision,expectedMerchantRevision:partialOffer.merchantRevision,clientRequestId:randomUUID()};
+ check((await req('/api/inventory/sell','a','POST',{...partialSale,expectedStockRevision:1})).s===409,'SALE stale merchant stock quote cannot silently book at a refreshed price');
+ const reservationId='sale-reservation.'+randomUUID();
+ localSql(`INSERT INTO commerce_trades(id,campaign_id,seller_id,recipient_id,seller_character_id,root_item_id,client_request_id,request_hash,price_minor,status,version,expires_at,created_at,updated_at,operation_id,integrity) VALUES(${sqlQuote(reservationId)},'chronik-von-kleve','sprint1-a','sprint1-b',${sqlQuote(sellChar)},${sqlQuote(partialId)},${sqlQuote(randomUUID())},'sale-test',0,'offered',1,'2099-01-01T00:00:00Z','now','now','sale-test',1); INSERT INTO commerce_trade_items(campaign_id,trade_id,item_id,expected_revision,quantity,source_quantity,source_body,preview) SELECT campaign_id,${sqlQuote(reservationId)},id,version,1,3,body,'{}' FROM records WHERE id=${sqlQuote(partialId)};`);
+ check((await req('/api/inventory/sell','a','POST',partialSale)).s===409,'SALE active player-trade reservation prevents merchant sale in the same transaction');
+ localSql(`UPDATE commerce_trades SET status='cancelled' WHERE id=${sqlQuote(reservationId)};`);
+ const partialSold=await req('/api/inventory/sell','a','POST',partialSale),partialReplay=await req('/api/inventory/sell','a','POST',partialSale);
+ partialInv=(await inventory('a',sellChar,true)).d;partialItem=partialInv.items.find(i=>i.id===partialId);
+ check(partialSold.s===200&&partialReplay.d.replayed&&partialItem.quantity===2&&partialItem.lifecycleStatus==='ACTIVE'&&partialSold.d.receipt.totalMinor===50&&(await req('/api/commerce?characterId='+sellChar,'a')).d.wallet.balanceMinor===697,'SALE partial stack sale and replay preserve remaining quantity and credit the rounded unit value exactly once');
+ const receiptPath='/api/inventory/sell?requestId='+partialSale.clientRequestId;
+ check((await req(receiptPath,'a')).d.receipt.id===partialSold.d.receipt.id&&(await req(receiptPath,'b')).d.receipt===null&&(await req(receiptPath,'gm')).d.receipt===null&&(await req(receiptPath)).s===401,'SALE recovery receipt belongs only to the actual seller, including against foreign SL');
+ check((await req('/api/inventory/sell','a','POST',{...partialSale,quantity:2})).s===409,'SALE an existing request identity cannot be reused for a different amount');
+ const unproven=(await req('/api/inventory','a','POST',{action:'create',characterId:sellChar,name:'SALE unproven clone',category:'Verbrauchsgegenstand',description:'Synthetic',quantity:1,status:'Gelagert',location:'STORED',visibility:'private',tags:[],slotCost:1,unitWeightGrams:50,catalogItemId:'item.energieriegel',expectedCarryRevision:partialInv.carry.revision})).d;
+ check((await req('/api/inventory/sell?itemId='+unproven.id,'a')).s===409,'SALE free authored catalog copies do not receive merchant money or a forged value proof');
+
 }

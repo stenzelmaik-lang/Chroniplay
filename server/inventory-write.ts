@@ -9,6 +9,7 @@ import { assertPlacement, inventoryInputSchema, inventoryWriteContext, itemBody,
  * same D1 transaction. A unique operation ID prevents a losing request from
  * borrowing the winner's incremented revision. No ownership transfer here. */
 export async function writeInventoryItem(db: D1Database, a: Actor, incoming: InventoryInput, expectedCarryRevision: number, old?: InventoryRecord, action: "update" | "archive" | "restore" = "update") {
+  if(old&&action==='restore'&&await db.prepare("SELECT 1 FROM commerce_receipts WHERE campaign_id=? AND kind='sale' AND json_extract(body,'$.itemId')=? AND json_extract(body,'$.quantityAfter')=0").bind(a.campaignId,old.id).first())throw new HttpError(409,'Dieser Bestand wurde verkauft. Der Verkaufsbeleg bleibt im Archiv.');
   const previous = old ? recordBody(old) : {};
   if(old&&action==='restore'&&await db.prepare("SELECT 1 ok FROM inventory_operations WHERE campaign_id=? AND item_id=? AND kind='consumption' AND json_extract(body,'$.quantityAfter')=0").bind(a.campaignId,old.id).first())throw new HttpError(409,"Dieser Eintrag ist vollständig aufgebraucht. Sein Beleg bleibt im Archiv; er kann nicht als neue Ware wiederhergestellt werden.");
   const data = inventoryInputSchema.parse(preserveInventoryOptionals(incoming, previous));

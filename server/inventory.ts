@@ -125,13 +125,14 @@ export async function inventoryProjection(db: D1Database, a: Actor, characterId:
   const tradeOrigins=await tradeProofs(db,a.campaignId,all.filter(i=>i.acquisition?.kind==='trade').map(i=>i.id));
   for(const item of all)if(item.acquisition?.kind==='trade')item.acquisition={...item.acquisition,verified:tradeOrigins.has(item.id)};
   const ids=JSON.stringify(all.map(i=>i.id));
-  const [consumedRows,reservedRows]=await db.batch<{item_id:string}>([
+  const [consumedRows,reservedRows,soldRows]=await db.batch<{item_id:string}>([
     db.prepare("SELECT DISTINCT item_id FROM inventory_operations WHERE campaign_id=? AND item_id IN (SELECT value FROM json_each(?)) AND kind='consumption' AND json_extract(body,'$.quantityAfter')=0").bind(a.campaignId,ids),
     db.prepare("SELECT DISTINCT i.item_id FROM commerce_trade_items i JOIN commerce_trades t ON t.id=i.trade_id AND t.campaign_id=i.campaign_id WHERE i.campaign_id=? AND i.item_id IN (SELECT value FROM json_each(?)) AND t.status='offered' AND t.expires_at>?").bind(a.campaignId,ids,new Date().toISOString()),
+    db.prepare("SELECT DISTINCT json_extract(body,'$.itemId') item_id FROM commerce_receipts WHERE campaign_id=? AND kind='sale' AND json_extract(body,'$.quantityAfter')=0 AND json_extract(body,'$.itemId') IN (SELECT value FROM json_each(?))").bind(a.campaignId,ids),
   ]);
   const consumedIds=new Set(consumedRows.results.map(row=>row.item_id)),reservedIds=new Set(reservedRows.results.map(row=>row.item_id));
   for(const item of all){
-    item.consumed=consumedIds.has(item.id);item.reserved=reservedIds.has(item.id);if(item.reserved)item.canEdit=false;
+    item.sold=soldRows.results.some(row=>row.item_id===item.id);item.consumed=consumedIds.has(item.id);item.reserved=reservedIds.has(item.id);if(item.reserved)item.canEdit=false;
     item.canConsume=selected.own&&item.canEdit&&item.lifecycleStatus==='ACTIVE'&&catalogConsumable(findCatalogItem(item.catalogItemId??''))&&!item.container;
   }
   const visibleIds = new Set(all.map(i => i.id));

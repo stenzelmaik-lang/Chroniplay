@@ -47,6 +47,8 @@ jobs:
           if [[ -f domain/w10-c1-ordinary.ts ]]; then files+=(domain/w10-c1-ordinary.ts); fi
           if [[ -f tests/w10-c1-ordinary.test.mjs ]]; then files+=(tests/w10-c1-ordinary.test.mjs); fi
           ./node_modules/.bin/eslint "${files[@]}"
+      - name: ESLint merchant buyback
+        run: ./node_modules/.bin/eslint domain/commerce-buyback.ts domain/commerce-sale-intent.ts server/commerce-sale.ts server/commerce-sale-plan.ts app/api/inventory/sell/route.ts app/spielbereich/modules/inventory/item-sale.tsx tests/commerce-buyback.test.mjs tests/commerce-value-proof.test.mjs tests/commerce-sale-transactions.test.mjs tests/inventory-upgrade-restore.test.mjs
       - name: Unit and regression tests
         run: pnpm test
       - name: ESLint commerce management recovery

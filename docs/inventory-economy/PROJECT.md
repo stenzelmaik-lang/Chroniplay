@@ -1,6 +1,6 @@
 # Inventar, Ausrüstung, Taschen, Handel und Economy
 
-Stand 2026-11-23. Projekt läuft lokal; kein Gesamtabschluss, keine Veröffentlichung oder Produktionsmigration.
+Stand 2026-11-24. Projekt läuft lokal; kein Gesamtabschluss, keine Veröffentlichung oder Produktionsmigration.
 
 ## Auftrag und Arbeitsbereich
 
@@ -13,16 +13,16 @@ Isolierter Worktree chroniplay-inventory, Branch codex/inventory-economy, Basis 
 | Bereich | Tatsächlicher Stand |
 |---|---|
 | Katalog | 570 strukturell vollständige Entwürfe, 527 unterschiedliche Objektarten nach transparenter Gruppierung; redaktionelle Regelabnahme offen |
-| Bilder | 290 tatsächlich importierte Einzelmotive für 262 eigenständige Objektarten; Originale, Transparenz, drei WebP-Größen, Zuordnung und Hashes geprüft; visuelle Abnahme durch das Produktionsteam |
+| Bilder | 361 tatsächlich importierte Einzelmotive für 328 eigenständige Objektarten; Originale, Transparenz, drei WebP-Größen, Zuordnung und Hashes geprüft; visuelle Abnahme durch das Produktionsteam |
 | Inventar | Normale Charakter-/Spieltischintegration, verschachtelte Taschen, Stückgewicht in Gramm, Eigen-/Inhalts-/Gesamtmasse, Aufbewahrung und bestehende Slotprofile 4/8/12/20 |
 | Händler und Konto | Serverseitige Preise/Bestände, atomarer Kauf, geschützte Herkunft, SL-Verwaltung und begründete Kontobuchungen mit privaten Belegen |
 | Kaufwiederherstellung | Ursprüngliche Anfrage bleibt über Neuladen und neues Fenster erhalten; sicherer serverseitiger Abbruch konkurriert atomar mit der Buchung |
 | Verbrauch | Claudes Kern integriert, echter Besitzerpfad, Einheitenverbrauch und Belege, vollständiger Verbrauch archiviert; Wiederherstellung aufgebrauchter Ware gesperrt |
 | Spielerhandel | Angebot, Reservierung, Ablehnen/Abbruch, atomare Annahme, Teilstapel, Taschen und Bildweitergabe integriert; 32 Bilder pro Paket über echtes lokales D1 geprüft; bezahlter Zwei-Spieler-Handel im Browser beobachtet |
-| Verkauf an Händler | Noch offen; frei angelegte Katalogkopien dürfen keinen ungeprüften Geldwert erzeugen |
+| Verkauf an Händler | Benutzbarer Rückkauf direkt nachgewiesener Händlerkäufe: Teilmengen, leere Taschen, atomare Buchung, private Belege und Wiederaufnahme nach verlorener Antwort; zusätzliche Bewertung von Altbeständen/Spielerhandel offen |
 | Migration | Additive Tabellen/Indizes bis 0022 lokal geprüft; alte Daten und Salden werden nicht automatisch umgedeutet; echter Übernahme-/Rollbackablauf bleibt offen |
 
-Die 290 Motive enthalten Varianten und den Referenzrucksack genau einmal. Maßgeblich ist die Zahl 262 unterschiedlicher Objektarten: mindestens 238 weitere fehlen zum Bildziel. Geplante Motive und andere Bildgrößen zählen nicht zusätzlich. Fünf aktuelle Dienstblockaden sind nicht als fertig gezählt: springmesser-alt, kampfmesser-feststehend, pistole-gross-45, machete-buschmesser, katana-deko. Andere Motive werden unabhängig weiterproduziert; keine Doppelproduktion.
+Die 361 Motive enthalten Varianten und den Referenzrucksack genau einmal. Maßgeblich ist die Zahl 328 unterschiedlicher Objektarten: mindestens 172 weitere fehlen zum Bildziel. Geplante Motive und andere Bildgrößen zählen nicht zusätzlich. Fünf aktuelle Dienstblockaden sind nicht als fertig gezählt: springmesser-alt, kampfmesser-feststehend, pistole-gross-45, machete-buschmesser, katana-deko. Andere Motive werden unabhängig weiterproduziert; keine Doppelproduktion.
 
 ## Datenschutzentscheidung
 
@@ -50,6 +50,9 @@ Angemeldete Claude Desktop Code-App, eigener bereinigter Arbeitsbereich C:/Users
 
 ## Noch zu erfüllen
 
-Nachprüfung der neuen Händlerverwaltungs-Wiederherstellung und Entwurfssicherung; Händler-Rückkauf mit verlässlichem Wertnachweis; Itemaktionen an der vorhandenen W10-/Check-Engine; endgültige Regel-/Katalogabnahme; mindestens 500 passende eigenständige Bilder; gezielte Reparatur beschädigter Altbestände; wiederholbare Zuordnung alter Finanzprofile mit Quellhash und Importbeleg; vollständiger isolierter Migrations-/Rückrollnachweis; abschließende Desktop-/Mobilprüfung und konkret vorbereitete, gesondert zu autorisierende Veröffentlichung.
+Bewertung von Altbeständen und aus Spielerhandel erhaltenen Gegenständen für den Händlerrückkauf; Itemaktionen an der vorhandenen W10-/Check-Engine; endgültige Regel-/Katalogabnahme; mindestens 500 passende eigenständige Bilder; gezielte Reparatur beschädigter Altbestände; wiederholbare Zuordnung alter Finanzprofile mit Quellhash und Importbeleg; vollständiger isolierter Migrations-/Rückrollnachweis; abschließende Desktop-/Mobilprüfung und konkret vorbereitete, gesondert zu autorisierende Veröffentlichung.
 
 Vorhandene weightKg-Werte behalten ihre mehrdeutige ursprüngliche Bedeutung. Keine neuen Traglastmali, keine automatische Kampfregel aus Entwurfskatalogen, keine frei erfundenen Blut-/Heilwerte und keine automatische Umrechnung von Gefallen in Euro.
+
+
+Aktueller Rückkaufnachweis: 696 Pakettests, zusätzlich 795 vollständige Tests, 2458 HTTP-Prüfungen plus 46 Rollen-/Rückrollprüfungen bestanden. Typprüfung, Lint und Build erfolgreich; beobachtete Browser-Wiederaufnahme mit genau einmaligem Erlös. Einzelheiten und Grenzen in [BUYBACK-HANDOFF-2026-11-24.md](BUYBACK-HANDOFF-2026-11-24.md).

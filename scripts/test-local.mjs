@@ -109,6 +109,8 @@ let localDb;
 const dropCommerceResponse=inventoryTradeDemo&&process.env.CVK_TEST_DROP_COMMERCE_RESPONSE_ONCE==='1';
 if(dropCommerceResponse)console.log('SYNTHETIC QA: purchase-response fault injection enabled on loopback port '+port);
 let droppedPurchaseRequestId='',suppressedReceiptReads=0,commerceDropDone=false;
+const dropSaleResponse=inventoryAuditDemo&&process.env.CVK_TEST_DROP_SALE_RESPONSE_ONCE==='1';
+let droppedSaleRequestId='',suppressedSaleReads=0;
 const dropManagementResponse=inventoryAuditDemo&&process.env.CVK_TEST_DROP_MANAGEMENT_RESPONSE_ONCE==='1';
 let droppedManagementRequestId='',suppressedManagementReads=0;
 try{
@@ -137,6 +139,7 @@ try{
    if(dropCommerceResponse&&req.method==='GET'&&pathname==='/api/commerce'&&requestUrl.searchParams.get('requestId')===droppedPurchaseRequestId&&suppressedReceiptReads>0){
     suppressedReceiptReads--;res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall für die lokale Wiederholungsprüfung.'}));return;
    }
+   if(dropSaleResponse&&req.method==='GET'&&pathname==='/api/inventory/sell'&&requestUrl.searchParams.get('requestId')===droppedSaleRequestId&&suppressedSaleReads>0){suppressedSaleReads--;res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall bei Verkaufsprüfung.'}));return;}
    const response=await mf.dispatchFetch(url,{method:req.method,headers,body,redirect:'manual'});
    if(dropManagementResponse&&!droppedManagementRequestId&&req.method==='POST'&&pathname==='/api/commerce/manage'&&response.status===200){
     const attempted=JSON.parse(body?.toString('utf8')||'{}');
@@ -146,6 +149,7 @@ try{
     const attempted=JSON.parse(body?.toString('utf8')||'{}');
     if(attempted.action==='purchase'){commerceDropDone=true;droppedPurchaseRequestId=attempted.clientRequestId;suppressedReceiptReads=2;console.log('SYNTHETIC QA: committed purchase response replaced by 503 once; next two receipt reads suppressed.');res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall nach der Buchung.'}));return;}
    }
+   if(dropSaleResponse&&!droppedSaleRequestId&&req.method==='POST'&&pathname==='/api/inventory/sell'&&response.status===200){const attempted=JSON.parse(body?.toString('utf8')||'{}');droppedSaleRequestId=attempted.clientRequestId;suppressedSaleReads=2;console.log('SYNTHETIC QA: committed sale response replaced by 503 once; next two receipt reads suppressed.');res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall nach Verkauf.'}));return;}
    res.statusCode=response.status;
    response.headers.forEach((value,key)=>res.setHeader(key,value));
    res.end(Buffer.from(await response.arrayBuffer()));
