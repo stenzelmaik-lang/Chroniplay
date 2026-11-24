@@ -1,0 +1,9 @@
+# Rückkauf: Fortsetzung am 24.11.2026
+
+Branch codex/inventory-economy, Basis dieser Fortsetzung 05a5a31. Sauberer Arbeitsbaum und keine laufenden lokalen Testserver beim Wiederaufnehmen beobachtet. Claude nicht geöffnet oder gelesen.
+
+Erster Berechnungskern domain/commerce-buyback.ts: Preisgrundlage ist der kleinere Wert aus nachgewiesenem ursprünglichem Stückpreis und aktuellem Händlerpreis. Der bewusst konfigurierte Rückkaufanteil wird in Basispunkten angewendet, je Stück abgerundet. BigInt-Zwischenrechnung verhindert Rundungsgewinne auch bei großen Beträgen. Nullbewertung bleibt möglich und darf später nicht als bezahltes Verkaufsangebot dargestellt werden. Ungültige Werte und übergroße Gesamtsummen werden abgewiesen.
+
+Ausgeführt: zwei gezielte Berechnungstests bestanden; zusätzlich alle tests/*.test.mjs mit 792/792 und das vorhandene Pakettest-Script mit 691/691 bestanden. Kein Test geändert oder gelöscht. Keine Abhängigkeit oder Migration hinzugefügt.
+
+Dieser Kern ist ausdrücklich noch kein nutzbarer Verkauf: Die Datenbankverknüpfung von tatsächlichem Gegenstand, aktuellem Besitzer und Originalbeleg, atomare Bestands-/Konten-/Inventaränderung, Reservierungsprüfung, Schutz gegen Wiederherstellung verkaufter Ware, Wiederholungsbeleg und normale Oberfläche müssen noch angeschlossen und direkt geprüft werden. Frei angelegte oder ungeprüft übernommene Ware erhält durch die Berechnung keinen Wertnachweis. Weitere Gesamtprojekt-Lücken siehe PROJECT.md. Kein Push, Deploy oder Produktionszugriff.
