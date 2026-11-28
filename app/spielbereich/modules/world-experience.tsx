@@ -27,6 +27,12 @@ import {
   X,
   ZoomIn,
   ZoomOut,
+  Lightbulb,
+  StickyNote,
+  ListChecks,
+  History,
+  Waypoints,
+  Pin,
 } from "lucide-react";
 import { type ComponentType, type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
@@ -629,12 +635,18 @@ export function WorldExperience({
             {location.knownInformation.length > 0 && <section className={styles.informationSection}>
               <header className={styles.detailSectionHeader}><div><p className={styles.kicker}>FREIGEGEBENE ERKENNTNISSE</p><h2>Was hängen blieb</h2></div><BookOpen size={19} /></header>
               {/* Orte, B: known information as cards. Turning shows the text; "Ganz lesen" opens the existing reader with media. */}
-              <div className={styles.informationCards}>{location.knownInformation.map((info) => { const turned = turnedCards.includes(info.id), plain = richTextToPlainText(info.text); return <article className={styles.infoCard} data-turned={turned || undefined} key={info.id} aria-label={info.title}>
+              <div className={styles.informationCards}>{location.knownInformation.map((info, index) => { const turned = turnedCards.includes(info.id), plain = richTextToPlainText(info.text), Icon = noteKindIcon(info.noteType), images = (info.media ?? []).filter(item => item.mime.startsWith("image/")).length; return <article className={styles.infoCard} data-kind={noteKindIcons[info.noteType] ? info.noteType : "insight"} data-turned={turned || undefined} data-pinned={info.pinned || undefined} key={info.id} aria-label={info.title}>
                 <div className={styles.infoCardInner}>
-                  <div className={styles.infoCardFront} aria-hidden={turned} inert={turned}><p className={styles.infoKicker}><Sparkles size={12} aria-hidden="true"/>{noteKindLabel(info.noteType)}</p><h3>{info.title}</h3>{plain && <p className={styles.infoTeaser}>{plain}</p>}</div>
-                  <div className={styles.infoCardBack} aria-hidden={!turned} inert={!turned}><p className={styles.infoKicker}>{info.title}</p><div className={styles.infoBackText}>{plain || "Kein weiterer Text."}</div></div>
+                  <div className={styles.infoCardFront} aria-hidden={turned} inert={turned}>
+                    <Icon className={styles.infoWatermark} aria-hidden="true"/>
+                    <div className={styles.infoTopline}><p className={styles.infoKicker}><span className={styles.infoKindIcon}><Icon size={13} aria-hidden="true"/></span>{noteKindLabel(info.noteType)}</p><span className={styles.infoNumber}>Nr. {String(index + 1).padStart(2, "0")}</span></div>
+                    <h3>{info.title}</h3>
+                    {plain && <p className={styles.infoTeaser}>{plain}</p>}
+                    {(info.pinned || images > 0) && <p className={styles.infoBadges}>{info.pinned && <span><Pin size={11} aria-hidden="true"/>Angeheftet</span>}{images > 0 && <span><ImageIcon size={11} aria-hidden="true"/>{images === 1 ? "1 Bild" : images + " Bilder"}</span>}</p>}
+                  </div>
+                  <div className={styles.infoCardBack} aria-hidden={!turned} inert={!turned}><p className={styles.infoKicker}><span className={styles.infoKindIcon}><Icon size={13} aria-hidden="true"/></span>{info.title}</p><div className={styles.infoBackText}>{plain || "Kein weiterer Text."}</div></div>
                 </div>
-                <div className={styles.infoCardActions}><button type="button" aria-pressed={turned} onClick={() => toggleCard(info.id)}>Umdrehen</button><button type="button" onClick={(event) => { lastOverlayTrigger.current = event.currentTarget; setOverlay({ kind: "clue", title: info.title, text: info.text, media: info.media }); }}>Ganz lesen <ArrowUpRight size={14} aria-hidden="true"/></button></div>
+                <div className={styles.infoCardActions}><button type="button" aria-pressed={turned} onClick={() => toggleCard(info.id)}><RotateCcw size={13} aria-hidden="true"/>{turned ? "Zurück" : "Umdrehen"}</button><button type="button" onClick={(event) => { lastOverlayTrigger.current = event.currentTarget; setOverlay({ kind: "clue", title: info.title, text: info.text, media: info.media }); }}>Ganz lesen <ArrowUpRight size={14} aria-hidden="true"/></button></div>
               </article>; })}</div>
             </section>}
 
@@ -689,6 +701,9 @@ function discoveryLabel(value: string) {
   return labels[value] ?? "Bekannt";
 }
 
+/** Each kind of Erkenntnis gets its own sign and accent (CSS: [data-kind]); unknown kinds read as Erkenntnis. */
+const noteKindIcons: Record<string, typeof Sparkles> = { note: StickyNote, suspicion: Eye, insight: Lightbulb, question: CircleHelp, task: ListChecks, memory: History, theory: Waypoints };
+function noteKindIcon(kind: string) { return noteKindIcons[kind] ?? Lightbulb; }
 function noteKindLabel(kind: string) {
   const labels: Record<string, string> = { note: "Hinweis", suspicion: "Verdacht", insight: "Erkenntnis", question: "Frage", task: "Aufgabe", memory: "Erinnerung", theory: "Theorie" };
   return labels[kind] ?? "Erkenntnis";

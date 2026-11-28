@@ -701,20 +701,42 @@
 :global(.user-reduced-motion) .stateEffect, :global(.user-reduced-motion) .stateEffect::after { animation: none !important; }
 
 /* Orte, B: known information as cards. Turning shows the text; "Ganz lesen" opens the existing reader with media. */
-.informationCards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 250px), 1fr)); gap: 14px; }
-.infoCard { display: grid; grid-template-rows: 1fr auto; min-height: 200px; border: 1px solid rgba(190,177,143,.2); border-radius: 6px; background: linear-gradient(180deg, rgba(24,33,37,.92), rgba(15,21,24,.96)); perspective: 1200px; }
+.informationCards { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 260px), 1fr)); gap: 16px; }
+/* Accent per kind (no purple): Hinweis gold, Verdacht rost, Erkenntnis bernstein, Frage stahlblau, Aufgabe salbei, Erinnerung sepia, Theorie schiefer. */
+.infoCard { --note-accent: #d6b36f; position: relative; display: grid; grid-template-rows: 1fr auto; min-height: 220px; border: 1px solid rgba(190,177,143,.18); border-top: 3px solid var(--note-accent); border-radius: 8px; background: radial-gradient(circle at 100% 0%, color-mix(in srgb, var(--note-accent) 16%, transparent), transparent 55%), linear-gradient(180deg, rgba(26,35,39,.96), rgba(13,19,22,.98)); box-shadow: 0 10px 28px rgba(0,0,0,.35); perspective: 1200px; overflow: hidden; }
+.infoCard[data-kind="note"] { --note-accent: #d6b36f; }
+.infoCard[data-kind="suspicion"] { --note-accent: #c9714f; }
+.infoCard[data-kind="insight"] { --note-accent: #e2a94f; }
+.infoCard[data-kind="question"] { --note-accent: #7fa6bf; }
+.infoCard[data-kind="task"] { --note-accent: #8fae8b; }
+.infoCard[data-kind="memory"] { --note-accent: #b89a76; }
+.infoCard[data-kind="theory"] { --note-accent: #9aa7b1; }
+.infoCard::after { content: ""; position: absolute; top: 0; right: 0; width: 22px; height: 22px; background: linear-gradient(225deg, rgba(10,14,16,.9) 50%, color-mix(in srgb, var(--note-accent) 40%, #2a3337) 50%); border-bottom-left-radius: 4px; pointer-events: none; }
 .infoCardInner { position: relative; transform-style: preserve-3d; transition: transform .5s ease; }
 .infoCard[data-turned] .infoCardInner { transform: rotateY(180deg); }
-.infoCardFront, .infoCardBack { padding: 16px 16px 6px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
-.infoCardBack { position: absolute; inset: 0; transform: rotateY(180deg); overflow: auto; }
-.infoKicker { display: flex; align-items: center; gap: 6px; margin: 0 0 7px; color: #cda66b; font-size: 12px; letter-spacing: .04em; }
-.infoCard h3 { margin: 0 0 8px; color: #f1eadb; font: normal 19px/1.25 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
-.infoTeaser { margin: 0; color: #c9c1b0; font-size: 14px; line-height: 1.55; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-.infoBackText { color: #ddd5c4; font-size: 14px; line-height: 1.6; white-space: pre-line; overflow-wrap: anywhere; }
-.infoCardActions { display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 16px 14px; }
-.infoCardActions button { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 0 12px; border: 1px solid rgba(205,166,107,.32); border-radius: 4px; background: rgba(12,18,20,.6); color: #ecdcbb; font-size: 13px; cursor: pointer; }
-.infoCardActions button:hover { border-color: rgba(205,166,107,.6); }
+.infoCardFront, .infoCardBack { position: relative; padding: 16px 18px 8px; backface-visibility: hidden; -webkit-backface-visibility: hidden; }
+.infoCardFront { min-height: 100%; }
+.infoCardBack { position: absolute; inset: 0; transform: rotateY(180deg); overflow: auto; background: repeating-linear-gradient(180deg, transparent 0 25px, rgba(205,180,130,.09) 25px 26px), linear-gradient(180deg, rgba(30,38,41,.98), rgba(18,24,27,.98)); }
+.infoWatermark { position: absolute; right: -14px; bottom: -18px; width: 120px; height: 120px; color: var(--note-accent); opacity: .07; pointer-events: none; }
+.infoTopline { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 10px; }
+.infoKicker { display: flex; align-items: center; gap: 8px; margin: 0; color: var(--note-accent); font-size: 12px; font-weight: 600; letter-spacing: .06em; text-transform: uppercase; }
+.infoKindIcon { display: grid; place-items: center; width: 24px; height: 24px; border: 1px solid color-mix(in srgb, var(--note-accent) 55%, transparent); border-radius: 50%; background: color-mix(in srgb, var(--note-accent) 12%, transparent); }
+.infoNumber { color: rgba(214,205,186,.45); font: 12px/1 Georgia, "Times New Roman", serif; letter-spacing: .08em; }
+.infoCard h3 { margin: 0 0 8px; color: #f4ecdc; font: normal 21px/1.22 Georgia, "Times New Roman", serif; overflow-wrap: anywhere; }
+.infoTeaser { position: relative; margin: 0; color: #cdc5b4; font-size: 14px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.infoBadges { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 0; }
+.infoBadges span { display: inline-flex; align-items: center; gap: 4px; padding: 2px 8px; border: 1px solid rgba(205,180,130,.22); border-radius: 999px; color: #bdb4a2; font-size: 11px; }
+.infoCard[data-pinned] .infoBadges span:first-child { border-color: color-mix(in srgb, var(--note-accent) 60%, transparent); color: var(--note-accent); }
+.infoBackText { color: #e2dacb; font: 15px/26px Georgia, "Times New Roman", serif; white-space: pre-line; overflow-wrap: anywhere; }
+.infoCardActions { position: relative; display: flex; flex-wrap: wrap; gap: 8px; padding: 10px 18px 16px; border-top: 1px solid rgba(190,177,143,.1); }
+.infoCardActions button { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 0 13px; border: 1px solid rgba(205,166,107,.32); border-radius: 6px; background: rgba(12,18,20,.6); color: #ecdcbb; font-size: 13px; cursor: pointer; }
+.infoCardActions button:hover { border-color: var(--note-accent); color: #fff4dc; }
 .infoCardActions button:focus-visible { outline: 2px solid #e0c58c; outline-offset: 2px; }
-.infoCardActions button[aria-pressed="true"] { background: rgba(205,166,107,.14); }
+.infoCardActions button[aria-pressed="true"] { background: color-mix(in srgb, var(--note-accent) 16%, transparent); border-color: var(--note-accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .infoCard { transition: transform .2s ease, box-shadow .2s ease, border-color .2s ease; }
+  .infoCard:hover, .infoCard:focus-within { transform: translateY(-3px); box-shadow: 0 16px 36px rgba(0,0,0,.45); }
+}
 @media (prefers-reduced-motion: reduce) { .infoCardInner { transition: none; } }
-:global(.user-reduced-motion) .infoCardInner { transition: none; }
+:global(.user-reduced-motion) .infoCardInner, :global(.user-reduced-motion) .infoCard { transition: none; }
+:global(.user-reduced-motion) .infoCard:hover, :global(.user-reduced-motion) .infoCard:focus-within { transform: none; }
