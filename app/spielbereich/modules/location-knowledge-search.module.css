@@ -1,0 +1,25 @@
+.search{display:grid;gap:14px;margin:8px 0 40px;padding:20px 22px;border:1px solid rgba(190,177,143,.18);border-radius:10px;background:linear-gradient(180deg,rgba(24,33,37,.85),rgba(14,20,23,.9))}
+.head{display:flex;align-items:center;gap:14px}
+.head h3{margin:0;color:#f1eadb;font:normal 20px/1.2 Georgia,"Times New Roman",serif}
+.head p{margin:3px 0 0;color:#a9a294;font-size:13px;line-height:1.45}
+.icon{display:grid;place-items:center;flex:none;width:38px;height:38px;border:1px solid rgba(205,166,107,.4);border-radius:50%;color:#d9b77a;background:rgba(205,166,107,.08)}
+.controls{display:flex;flex-wrap:wrap;align-items:center;gap:10px}
+.field{position:relative;display:flex;align-items:center;flex:1 1 280px;min-width:0}
+.field svg{position:absolute;left:13px;color:#8f897c;pointer-events:none}
+.field input{width:100%;min-height:44px;padding:0 14px 0 38px;border:1px solid rgba(190,177,143,.25);border-radius:8px;background:rgba(8,12,14,.7);color:#f1eadb;font-size:15px}
+.field input::placeholder{color:#7f796d}
+.field input:focus-visible{outline:2px solid #e0c58c;outline-offset:2px;border-color:transparent}
+.scope{display:inline-flex;flex:none;padding:3px;border:1px solid rgba(190,177,143,.22);border-radius:999px;background:rgba(8,12,14,.6)}
+.scope button{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:#bdb4a2;font-size:13px;cursor:pointer}
+.scope button[aria-checked="true"]{background:rgba(205,166,107,.18);color:#f3dfb4}
+.scope button:focus-visible{outline:2px solid #e0c58c;outline-offset:1px}
+.message{margin:0;color:#a9a294;font-size:13px}
+.results{display:grid;gap:8px;margin:0;padding:0;list-style:none}
+.results a{position:relative;display:grid;gap:4px;padding:12px 40px 12px 14px;border:1px solid rgba(190,177,143,.16);border-radius:8px;background:rgba(10,15,17,.6);color:inherit;text-decoration:none}
+.results a:hover,.results a:focus-visible{border-color:rgba(205,166,107,.5);background:rgba(205,166,107,.06);outline:none}
+.resultTop{display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.resultTop strong{color:#f1eadb;font:normal 16px/1.3 Georgia,"Times New Roman",serif}
+.resultTop small{color:#cda66b;font-size:12px}
+.snippet{color:#c4bcab;font-size:13.5px;line-height:1.5}
+.open{position:absolute;top:14px;right:14px;color:#a9a294}
+@media (max-width:560px){.search{padding:16px}.scope{width:100%}.scope button{flex:1}}

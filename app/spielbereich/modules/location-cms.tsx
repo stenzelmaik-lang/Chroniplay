@@ -537,7 +537,7 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
           {publisher&&<details className={"panel "+cmsStyles.editorControlPanel}><summary>Medien, Verknüpfungen und Suche</summary><div className={cmsStyles.supportTools}>
           <details className={libraryStyles.chapter}><summary>Dauerhafte Verknüpfungen</summary><div className={libraryStyles.body}><LocationConnections key={node.id+":relations"} entityId={node.id} view="sl" editable/></div></details>
           <details className={libraryStyles.chapter}><summary>Medienbestand dieses Eintrags</summary><div className={libraryStyles.body}><LocationMediaManager key={node.id} entityId={node.id} onDirty={setMediaDirty}/></div></details>
-          <details className={libraryStyles.chapter}><summary>Ortswissen durchsuchen</summary><div className={libraryStyles.body}><LocationKnowledgeSearch placeId={placeId} view="sl"/></div></details>
+          <details className={libraryStyles.chapter}><summary>Ortswissen durchsuchen</summary><div className={libraryStyles.body}><LocationKnowledgeSearch hideHeading placeId={placeId} view="sl"/></div></details>
 
           </div></details>}
           {publisher&&<LocationStructureControls disabled={dirty||chapterDirty||mediaDirty} key={node.id+":"+node.revision} node={node} nodes={nodes} locations={catalog.locations} onChanged={async next=>{setPlaceId(next.locationId);const result=await api<{nodes:NodeOption[]}>(`/api/cms/locations?place=${encodeURIComponent(next.locationId)}${includeInactive?'&includeInactive=1':''}`);setNodes(result.nodes);setNodeId(result.nodes.some(item=>item.id===next.entityId)?next.entityId:result.nodes.find(item=>item.level==='location')?.id||'');clearDossierViews();await loadCatalog();}}/>}
