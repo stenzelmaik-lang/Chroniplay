@@ -43,7 +43,7 @@ export function LocationSLDossier({ projection, selectedId, onSelect, initialSel
       </select></label>
 
     </div>
-    <details><summary>Ortswissen durchsuchen</summary><LocationKnowledgeSearch onNavigate={onNavigate} placeId={projection.location.id} view="sl"/></details>
+    <details><summary>Ortswissen durchsuchen</summary><LocationKnowledgeSearch hideHeading onNavigate={onNavigate} placeId={projection.location.id} view="sl"/></details>
     {shown.map(entry => {
       const area=projection.location.areas.find(item=>item.viewKey===entry.id);
       const room=projection.location.areas.flatMap(item=>item.rooms).find(item=>item.viewKey===entry.id);
