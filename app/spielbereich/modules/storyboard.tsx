@@ -768,8 +768,8 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       <EveningShelf title="Spielabende ohne Buch" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
       <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
       <ArchiveShelf busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={[
-        ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title })),
-        ...sessions.filter(item => item.document.status === "archived").map(item => ({ kind: "session" as const, id: item.id, title: item.document.title })),
+        ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title, coverFileId: item.coverFileId, meta: item.summary?.slice(0, 90) })),
+        ...sessions.filter(item => item.document.status === "archived").map(item => ({ kind: "session" as const, id: item.id, title: item.document.title, meta: item.document.date ? "Termin " + item.document.date.slice(0, 10).split("-").reverse().join(".") : "Ohne Termin" })),
         ...scenes.filter(item => item.archived).map(item => ({ kind: "scene" as const, id: item.id, title: item.title })),
         ...threads.filter(item => item.document.archived).map(item => ({ kind: "thread" as const, id: item.id, title: item.document.title })),
       ]} />

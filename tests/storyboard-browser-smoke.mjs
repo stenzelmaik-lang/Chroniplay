@@ -85,6 +85,16 @@ try {
   assert.equal(story.body.story.status, "draft");
   await screenshot("buch-akte-desktop");
 
+  phase = "Chronik: book card with summary, next evening, card tools";
+  await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
+  const card = page.getByRole("button", { name: "Buch öffnen: " + bookTitle });
+  await card.getByText("Kurzbeschreibung " + tag).waitFor();
+  await page.getByRole("button", { name: "Archivieren: " + bookTitle }).waitFor();
+  await page.getByRole("button", { name: "Löschen: " + bookTitle }).waitFor();
+  assert.equal(await page.locator("ol[aria-label^='Geführte Vorbereitung']").count(), 0, "The guide is folded by default");
+  await card.click();
+  await page.waitForFunction(id => new URLSearchParams(location.search).get("buch") === id, bookId);
+
   phase = "new evening, plan, status and central places";
   await page.getByRole("button", { name: "Neuer Spielabend", exact: true }).click();
   await page.waitForFunction(() => new URLSearchParams(location.search).has("abend"));
@@ -203,6 +213,7 @@ try {
   await until("archived evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.status === "archived");
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
   await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
+  await page.getByRole("tab", { name: /Spielabende/ }).click();
   const archived = page.getByRole("region", { name: "Archivierte Spielabende" }).getByRole("listitem").filter({ hasText: eveningTitle });
   await archived.waitFor();
   await archived.getByRole("button", { name: "Endgültig löschen" }).click();
@@ -221,6 +232,7 @@ try {
   await until("archived again", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.status === "archived");
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
   await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
+  await page.getByRole("tab", { name: /Spielabende/ }).click();
   await archived.getByRole("button", { name: "Endgültig löschen" }).click();
   await confirm();
   await until("deleted evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.status === 404);
