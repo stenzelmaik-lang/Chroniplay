@@ -33,8 +33,6 @@
 .guide li[data-next]>button{border-color:var(--sb-gold);color:var(--sb-ink);background:var(--sb-gold-soft)}
 .guide li[data-next] .guideNo{background:var(--sb-gold);color:#14100a}
 .guideHint{flex:1 1 260px;display:flex;align-items:center;justify-content:flex-end;font-size:12.5px;color:var(--sb-mute)}
-.classic{margin:6px 0 0;text-align:right}
-.classic button{background:none;border:0;padding:4px;color:var(--sb-mute);text-decoration:underline;text-underline-offset:3px;font-size:12px}
 
 /* Ebenen */
 .levelHead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:16px;margin-bottom:14px}
@@ -226,8 +224,6 @@
 .branch .ghost{justify-self:start}
 .areaNav{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap}
 .skip{padding:8px 12px;border:0;background:none;color:var(--sb-mute);font-size:13px;text-decoration:underline;text-underline-offset:3px}
-.classicScene{margin:0;text-align:center}
-.classicScene button{display:inline-flex;align-items:center;gap:6px;padding:4px;border:0;background:none;color:var(--sb-mute);font-size:12px;text-decoration:underline;text-underline-offset:3px}
 .titleInput{display:block;resize:none;overflow:hidden;width:100%;box-sizing:border-box;padding:0;border:0;border-bottom:1px dashed transparent;background:none;color:var(--sb-title);font:normal clamp(26px,3vw,36px)/1.15 'Spectral',Georgia,serif}
 .titleInput:hover,.titleInput:focus{border-bottom-color:var(--sb-line-strong);outline:none}
 
@@ -698,3 +694,25 @@
   .board[data-level=scene] .pathScenes{flex-wrap:wrap;min-width:0}
   .board[data-level=scene] .pathTools{margin-left:auto}
 }
+/* Buch-Akte, Archiv und zentrale Orte (übernommen aus der klassischen Vorbereitungsansicht, 29.11.2026) */
+.bookFile,.archiveShelf{margin:14px 0;border:1px solid var(--sb-line);border-left:3px solid var(--sb-gold);border-radius:4px;background:linear-gradient(160deg,var(--sb-panel-2),var(--sb-card))}
+.archiveShelf{margin-top:26px;border-left-color:var(--sb-line-strong)}
+.bookFile>summary,.archiveShelf>summary,.planPlaces>summary{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:12px 16px;cursor:pointer;font:normal 18px 'Spectral',Georgia,serif;color:var(--sb-title)}
+.planPlaces>summary{padding:6px 0;font-size:15px}
+.bookFile>summary small,.archiveShelf>summary small,.planPlaces>summary small{font:12px Arial,sans-serif;color:var(--sb-mute)}
+.bookFileBody{display:grid;gap:18px;padding:4px 16px 16px}
+.bookFileRow{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.bookFileSection{display:grid;gap:8px;padding-top:12px;border-top:1px solid var(--sb-line-2)}
+.bookFileSection h4,.archiveShelf h4{margin:0;font:normal 16px 'Spectral',Georgia,serif;color:var(--sb-title)}
+.archiveShelf>p,.archiveShelf>section{margin:0;padding:0 16px 14px}
+.archiveShelf h4 small{font:12px Arial,sans-serif;color:var(--sb-mute)}
+.archiveList{display:grid;gap:8px;margin:8px 0 0;padding:0;list-style:none}
+.archiveList li{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;border:1px dashed var(--sb-line-strong);border-radius:4px}
+.archiveList li strong{min-width:0;flex:1 1 200px;overflow-wrap:anywhere}
+.archiveList li span{display:flex;flex-wrap:wrap;gap:8px}
+.ghost.danger{color:#e3a197}
+/* The board column never grows past the board (phones): grid items otherwise keep their widest content. */
+.board{grid-template-columns:minmax(0,1fr)}
+/* Phones: section heads wrap, and the thread shelf column stays inside its box (heads overflowed at 390 px). */
+.planHead{flex-wrap:wrap}
+.threadShelf{grid-template-columns:minmax(0,1fr)}

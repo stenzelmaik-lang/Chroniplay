@@ -22,7 +22,7 @@ export const plan = [
   { test: 'material-3-browser.mjs', flag: '--material-3', port: 8893, source: 'start-material-3.ps1' },
   { test: 'material-packets-browser.mjs', flag: '--material-3', port: 8882, source: 'vermutet' },
   { test: 'material-tooltip-browser.mjs', flag: '--material-3', port: 8893, source: 'start-material-3.ps1' },
-  { test: 'preparation-guide-browser.mjs', flag: '--spieltisch-release', port: 8820, source: 'Testkopf (Port-Liste)' },
+  { test: 'storyboard-browser-smoke.mjs', flag: '--spieltisch-release', port: 8820, source: 'Testkopf (Port-Liste)' },
   { test: 'regie-nachbesserung-browser.mjs', flag: '--ultio-pager', port: 8881, source: 'start-regie-nachbesserung.ps1' },
   { test: 'regie-zweitfenster-browser.mjs', flag: '--regie', port: 8870, source: 'start-regie.ps1' },
   { test: 'spielpause-browser.mjs', flag: '--zustandswerte', port: 8847, source: 'Testkopf' },
