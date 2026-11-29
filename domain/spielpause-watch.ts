@@ -34,7 +34,6 @@ export const watchCommandSchema=z.discriminatedUnion('action',[
  z.object({action:z.literal('withdraw'),sessionId,runId,viewerId:memberId}).strict(),
  z.object({action:z.literal('publish'),sessionId,runId,feed:cubeFeedSchema}).strict(),
 ]);
-export type WatchCommand=z.infer<typeof watchCommandSchema>;
 
 export type WatchPair={hostId:string;viewerId:string;since:string};
 export type WatchState={runId:string;pairs:WatchPair[]};

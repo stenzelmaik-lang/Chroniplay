@@ -260,16 +260,3 @@ export function VitalsPanel({vitals,gm,busy,run,part='pressure'}:{vitals:VitalsS
  </div>;
 }
 
-/** Simple own-value actions for the player menu in the header: one choice, one button. */
-export type QuickAction={value:string;label:string;command:Record<string,unknown>};
-export function quickActions(vitals:VitalsSnapshot|undefined):{characterId:string;title:string;actions:QuickAction[]}|null{
- const c=vitals?.characters.find(x=>x.own);if(!vitals||!c)return null;
- const ops=vitals.operations as string[],b=c.vitals.blood,w=c.vitals.willpower,h=c.vitals.health,active=h.status==='active';
- const list:QuickAction[]=[];
- if(ops.includes('willpower.spend')&&w.permanent!==null&&w.temporary&&active)list.push({value:'will',label:'Willenskraft einsetzen (−1)',command:{op:'willpower.spend'}});
- if(ops.includes('blood.spend')&&b.current&&c.bloodRemaining!==0&&active)list.push({value:'blood',label:'1 Blut ausgeben',command:{op:'blood.spend',amount:1}});
- if(ops.includes('blood.gain')&&b.current!==null&&b.max!==null&&b.current!==b.max)list.push({value:'drink',label:'1 Blut trinken',command:{op:'blood.gain',amount:1}});
- if(ops.includes('heal.blood')&&b.current&&c.bloodRemaining!==0&&active&&h.track.some(t=>t!=='aggravated'))list.push({value:'heal',label:'Normalschaden heilen (1 Blut)',command:{op:'heal.blood'}});
- if(ops.includes('damage'))for(const [type,label] of [['bashing','Wucht'],['lethal','Tödlich'],['aggravated','Schwer']] as const)list.push({value:'damage-'+type,label:'Schaden: 1 '+label,command:{op:'damage',type,levels:1}});
- return {characterId:c.id,title:c.title,actions:list};
-}

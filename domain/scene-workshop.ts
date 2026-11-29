@@ -213,7 +213,6 @@ export const workshopAreas = [
   { id: 'notes', reach: 'sl', group: 'Abschluss', label: 'Notizen', table: 'Nichts – Notizen sind nur für dich.' },
 ] as const;
 export type WorkshopArea = typeof workshopAreas[number]['id'];
-export type WorkshopReach = typeof workshopAreas[number]['reach'];
 
 /** How full each area is (for the area list). Counts only what exists; nothing is required. */
 export function workshopFill(doc: SceneDocument): Record<WorkshopArea, number> {

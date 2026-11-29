@@ -83,7 +83,6 @@ const gmSecretPayload = z.object({
 }).strict();
 
 export type LocationLevel = "location" | "area" | "room" | "information";
-export type EditorialAudience = "gm" | "public" | "group" | "player";
 export type GeographyDraft = z.infer<typeof geographyDraftSchema>;
 
 export function parsePlayerPayload(level: LocationLevel, payload: unknown) {

@@ -25,7 +25,6 @@ export const slNoteCommandSchema = z.discriminatedUnion('action', [
   }).strict(),
   z.object({ action: z.literal('delete'), id: z.string().min(1).max(100), version: z.number().int().positive() }).strict(),
 ]);
-export type SlNoteCommand = z.infer<typeof slNoteCommandSchema>;
 
 export type SlNote = NotebookPage & { kind: SlNoteKind; refs: SlNoteRefs };
 

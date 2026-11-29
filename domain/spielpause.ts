@@ -3,7 +3,6 @@
 import {z} from 'zod';
 
 export const SPIELPAUSE_GAMES=['rubik'] as const;
-export type SpielpauseGame=typeof SPIELPAUSE_GAMES[number];
 
 /** Saved solves per player and hour; protects the table from a runaway client, not from honest play. */
 export const RESULTS_PER_HOUR=60;

@@ -4,11 +4,9 @@ export type BoardElement = { id:string; memberId:string; name:string; color:stri
 export const BOARD_MAX_ELEMENTS = 400;
 export const BOARD_MAX_CHARS = 160000;
 export const BOARD_POINTS = 128;
-export const BOARD_WIDTHS = [2,4,8] as const;
 export type TablePeer = {id:string;memberId:string;name:string;seen:number};
 export type TableScreen = {peerId:string;screenId:string};
 export const TABLE_PEER_TTL = 30000;
-export const TABLE_CONTEXTS = ['live-table','live-table-signal','live-table-event'];
 export function tablePeerId(value:unknown):value is string { return typeof value==='string'&&/^[a-f0-9-]{36}$/.test(value); }
 export function boardElement(value:unknown):Omit<BoardElement,'memberId'|'name'> {
   if(!value||typeof value!=='object')throw new Error('Ungültiger Whiteboard-Eintrag.');

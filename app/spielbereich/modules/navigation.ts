@@ -67,8 +67,6 @@ export const sections: Section[] = [
   { id: "wuerfel", name: "Würfel", icon: Dices, desc: "Lass das Schicksal entscheiden. Gewürfelt wird am Spieltisch.", mainNav: false },
 ];
 
-/** Menu groups in display order (4c). */
-export const navGroups = ["Mein Abend", "Mein Charakter", "Meine Seiten", "Die Welt", "Spielleitung"];
 
 /** "Die Welt" dropdown and world bar in the header (4c, version 3), in this order. */
 export const worldSections = ["schauplaetze", "chronik", "nscs", "archiv", "regelwerk", "neuigkeiten", "haendler"].map(id => sections.find(s => s.id === id)!);

@@ -23,7 +23,6 @@ const paths = {
 } as const;
 
 export type CpIconName = keyof typeof paths;
-export const cpIconNames = Object.keys(paths) as CpIconName[];
 
 export function CpIcon({ name, size = 22, ...rest }: { name: CpIconName; size?: number } & Omit<SVGProps<SVGSVGElement>, "name">) {
   return <svg viewBox="0 0 24 24" width={size} height={size} fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="square" strokeLinejoin="miter" aria-hidden="true" focusable="false" {...rest}><path d={paths[name]} /></svg>;

@@ -13,11 +13,6 @@ const hex = (v: ArrayBuffer) => [...new Uint8Array(v)].map((x) => x.toString(16)
 async function sha(value: string) { return hex(await crypto.subtle.digest("SHA-256", enc.encode(value))); }
 export { hashPassword, verifyPassword };
 export const normalizeEmail = (email: string) => email.trim().toLowerCase();
-export const validateCredentials = (email: string, password: string) => {
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email) || email.length > 320) return "Bitte eine gültige E-Mail-Adresse eingeben.";
-  if (password.length < 12 || password.length > 200) return "Das Passwort muss 12 bis 200 Zeichen lang sein.";
-  return null;
-};
 function cookieValue(request: Request) { return request.headers.get("Cookie")?.match(new RegExp(`(?:^|; )${COOKIE}=([^;]+)`))?.[1] ?? null; }
 export function sessionCookie(token: string, request: Request, clear = false) {
   const secure = new URL(request.url).protocol === "https:" ? "; Secure" : "";
