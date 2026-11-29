@@ -8,6 +8,7 @@ import { LiveSession } from './live-session';
 import { StoryWorkspace } from './story-workspace';
 import { Storyboard } from './storyboard';
 import { XpSessionDesk } from './xp-session-desk';
+import { XpAccess } from './xp-access';
 import { api } from './api-client';
 import type { campaignEngagementOverview } from '@/server/engagement-awards';
 import styles from './xp-session-access.module.css';
@@ -23,7 +24,7 @@ export function CommandCenter(props: { entries: Entry[]; a: Actor; onRefresh: ()
   const openClassic=(sceneId?:string)=>{const url=new URL(window.location.href);for(const key of ['buch','abend','szene'])url.searchParams.delete(key);url.searchParams.set('ansicht','klassisch');if(sceneId)url.searchParams.set('scene',sceneId);window.location.assign(url.toString());};
   const openStoryboard=()=>{window.location.assign(new URL('/sl/command-center?bereich=sitzung',window.location.origin).toString());};
   if (props.preparation && commandCenterAllowed(props.a) && classic===null) return <p role="status">Lade Vorbereitung …</p>;
-  if (props.preparation && commandCenterAllowed(props.a) && !classic) return <Storyboard key={props.a.campaignId+':'+props.a.id} a={props.a} onDirty={props.onPreparationDirty} onClassic={openClassic}/>;
+  if (props.preparation && commandCenterAllowed(props.a) && !classic) return <Storyboard key={props.a.campaignId+':'+props.a.id} a={props.a} onDirty={props.onPreparationDirty} onClassic={openClassic} chronicleTools={<XpAccess entries={props.entries} engagementAvailable={props.engagementAvailable}/>}/>;
   if (props.preparation && commandCenterAllowed(props.a)) return <div>
     <p><button type="button" className={styles.backLink} onClick={openStoryboard}>← Zurück zum Storyboard</button></p>
     <section className={styles.entry} aria-label="Erfahrungspunkte nach Spielabenden">
