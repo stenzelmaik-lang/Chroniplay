@@ -28,7 +28,7 @@ Gemessen wurde versionierter Quellcode ohne Tests: `app`, `server`, `domain`, `c
 
 Gesamtdiff gegenüber `fc7b340` ohne diese Übergabe: 81 Dateien, 83 Zeilen hinzugefügt, 6.741 Zeilen entfernt.
 
-**Einordnung:** Die entfernten Dateien wurden nirgends importiert und waren deshalb nie im ausgelieferten Bundle. Das Repo ist kleiner und übersichtlicher, die Ladezeit für Spieler ändert sich nicht. Es wurde keine Datei nur aufgeteilt und dann als Ersparnis gezählt.
+**Einordnung:** Die entfernten Dateien wurden nirgends importiert und waren deshalb nie im ausgelieferten JavaScript-Bundle. Das Repo ist kleiner und übersichtlicher, das JS-Bundle bleibt unverändert. Das CSS kann minimal schrumpfen, weil Tailwind die entfernten Dateien nicht mehr nach Klassen durchsucht. Das wurde nicht gemessen. Es wurde keine Datei nur aufgeteilt und dann als Ersparnis gezählt.
 
 ## Phase 0: Baseline (vor jeder Änderung)
 
@@ -58,7 +58,7 @@ Gesamtdiff gegenüber `fc7b340` ohne diese Übergabe: 81 Dateien, 83 Zeilen hinz
    - `MousePointer2` und `DicePresentation` in `prototypes/spieltisch-2/main.tsx`.
    - `server/location-cms-service.ts`: `playerPayloadFromNode(db, actor, row)` wird zu `playerPayloadFromNode(row)`.
      - Die Funktion bereinigt nur Felder für die Spieleransicht.
-     - Die Rollenprüfung findet bei beiden Aufrufern in derselben Datei vorher statt (`requireCms*`).
+     - Die Rollenprüfung findet bei beiden Aufrufern in derselben Datei vorher statt: `locationDraftBaseline` (Zeile 203) und `createLocationDraft` (Zeile 222) rufen zuerst `requireCmsEditor(actor)` auf.
      - Das ist keine fehlende Prüfung, sondern ein toter Parameter.
    - `server/w10-preview.ts`: `const { room } = await stageRoom(...)` wird zu `await stageRoom(...)`.
      - Der Aufruf bleibt erhalten, denn er prüft, dass der Abend existiert, offen ist und für den Akteur sichtbar ist.
@@ -81,7 +81,22 @@ Gesamtdiff gegenüber `fc7b340` ohne diese Übergabe: 81 Dateien, 83 Zeilen hinz
      - `sl()` bzw. `requireSL`: `relationships`, `content-blocks`
      - Eigentümer- oder SL-Bindung: `inventory/*`
      - `previewCharacter`: `w10-preview`
+     - `ownedActiveCharacter`: `character-selection`
+     - `feedback`: Anlegen nur für aktive Mitglieder, Bearbeiten nur mit `gmOnly`
+     - `live-voice`: `gated(a)`, Rolle aus `a.gm`
+     - `spielpause/watch`: an den laufenden Abend und das eigene Konto gebunden
+   - **Umfang:** Für jede Route, die in der Route selbst keine Rollenprüfung zeigt, wurde der Einstieg des aufgerufenen Service gelesen. Routen mit `gmOnly`/`requireCms*` direkt in der Route wurden nur dort geprüft.
    - **Ergebnis:** Kein Rechtefehler gefunden, deshalb kein Fix. Offener Punkt zu `table-materials` siehe unten.
+7. **Spieler-Routen und Geheimnistests:** Jede der 75 lesenden Routen (GET) wird in mindestens einer Datei unter `tests/` mit ihrem Pfad genannt, Unit-, Integrations- oder Browsertest.
+   - Ob jede davon ausdrücklich Geheimnisse, private Charaktere und SL-Inhalte ausschließt, wurde **nicht** einzeln geprüft.
+   - Breit abgedeckt sind zum Beispiel `npc-redacted`, `character-access`, `public-world`, `location-*`, `live-stage`, `live-table`, `records` und `files`.
+   - Diese Routen haben keine Rollenprüfung in der Route und werden nur in genau einer Testdatei genannt:
+     - `character-gallery`, `display-assets`, `feedback`
+     - `inventory/material`, `inventory/media`
+     - `live-deliveries/asset`, `live-figures`, `live-voice`
+     - `locations/milestone`, `profile/avatar`, `profile/style-reviews`
+
+     Sie sind die ersten Kandidaten, um gezielt einen Spieler- und Nicht-angemeldet-Test zu ergänzen (siehe offene Punkte).
 5. **Rohfehler an Spieler:** `failure()` gibt nur `HttpError`-Texte weiter. Alles andere wird geloggt und mit einer allgemeinen 503-Meldung beantwortet. `conflictError()` im Orts-CMS gibt ebenfalls nur feste Texte zurück. Kein Leck gefunden.
 6. **ESLint-Fehler:** Alle 12 stehen in `prototypes/spieltisch-2/` (`dice-effect.tsx`, `main.tsx`, `sticky-note.tsx`, `use-shared-dice.ts`).
    - Keine Produktdatei importiert aus `prototypes/spieltisch-2`.
@@ -132,11 +147,16 @@ Gesamtdiff gegenüber `fc7b340` ohne diese Übergabe: 81 Dateien, 83 Zeilen hinz
 | ESLint gesamt | 12 Fehler, 19 Warnungen | 12 Fehler (alle Prototyp), 16 Warnungen |
 | `npm run build` | läuft durch | läuft durch |
 
-Die drei zusätzlichen Tests stammen aus `tests/route-error-mapping.test.mjs`. Drei Warnungen sind weg, weil die ungenutzten Importe entfernt wurden.
+Die drei zusätzlichen Tests stammen aus `tests/route-error-mapping.test.mjs`. Drei Warnungen sind weg (`MousePointer2`, `DicePresentation`, `room`), per Diff der ESLint-Ausgabe bestätigt.
 
 ## Prüfgrenzen
 
 - Nur Windows, Node 26.13.1. Die CI und `engines` nutzen Node 22.13 bzw. 22.16. Ein Node 22 war lokal nicht vorhanden. Der erste CI-Lauf dieses PRs ist also der erste Lauf der 34 ergänzten Testdateien unter Node 22 und Linux.
+  - Zur Risikominderung statisch geprüft:
+    - **Importgraph:** Der Importgraph der 34 Dateien (116 Module) nutzt nur deklarierte Pakete (`three`, `@dimforge/rapier3d-compat`, `zod`, `parse5`). Das ist wichtig für pnpm, das keine undeklarierten Pakete auflöst.
+    - **Groß- und Kleinschreibung:** Alle relativen Pfade stimmen exakt mit `git ls-files` überein, also kein Problem unter Linux.
+    - **Plattform:** Kein `'\\'`, `win32` oder `process.platform` in den Testdateien.
+    - **`node:sqlite`:** Läuft bereits mit `foundation.test.mjs` und `account-access.test.mjs` in der CI auf Node 22.16.
 - Installation mit `npm ci` statt `pnpm install --frozen-lockfile`. Die Lockfiles sind unverändert, da keine Abhängigkeit geändert wurde.
 - Keine Browserprüfung, kein Mobilgerät, keine Integrationsläufe (`tests/*-integration.mjs`, `tests/*-browser.mjs`). Die entfernten Dateien waren nie importiert, typecheck und build bestätigen das.
 - Prototypen nicht funktional geprüft, nur ihre Unit-Tests.
@@ -147,6 +167,8 @@ Die drei zusätzlichen Tests stammen aus `tests/route-error-mapping.test.mjs`. D
 1. **11 npm-Abhängigkeiten werden nirgends mehr importiert:**
    - `@base-ui/react`, `@hookform/resolvers`, `@shadcn/react`, `cmdk`, `date-fns`
    - `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-hook-form`, `recharts`, `vaul`
+
+   Gegengeprüft mit einer Suche nach dem Paketnamen im ganzen Repo, auch CSS, Konfiguration und `components.json` (ohne Lockfiles und Doku): kein Treffer.
 
    Vorschlag: entfernen, mit beiden Lockfiles. Das ändert die Abhängigkeiten, deshalb nur nach Rücksprache.
 2. **Prototyp `prototypes/spieltisch-2`** (34 Dateien): enthält alle 12 ESLint-Fehler und die doppelte `dice-effect.tsx`.
@@ -166,7 +188,9 @@ Die drei zusätzlichen Tests stammen aus `tests/route-error-mapping.test.mjs`. D
    - Der Skill `chroniplay-arbeitsregeln` nennt `project-ci.yml` und 66/34 Testdateien.
    - Die Wurzel enthält Altlasten: `PHASE2A-*`, `CLOUDFLARE_PR_PREVIEW_ISOLATION_REVIEW.md` und sechs `Start-*.cmd/.ps1`.
    - Vorschlag: aufräumen bzw. nach `docs/` verschieben.
-7. **Ungenutzte Exporte** innerhalb genutzter Module wurden nicht systematisch untersucht. Dafür wäre ein Werkzeug wie `knip` nötig, also eine neue Abhängigkeit.
+7. **Geheimnistests für Spieler-Routen:** Für die elf in Phase 1, Punkt 7 genannten Routen gezielt Tests für Spieler, SL und nicht angemeldet ergänzen. Danach die übrigen Routen auf ausdrückliche Prüfung der Schwärzung durchgehen.
+8. **Toter CSS-Code:** In `app/globals.css` gibt es noch `[data-sidebar]`-Regeln. Seit `sidebar.tsx` entfernt ist, greifen sie ins Leere.
+9. **Ungenutzte Exporte** innerhalb genutzter Module wurden nicht systematisch untersucht. Dafür wäre ein Werkzeug wie `knip` nötig, also eine neue Abhängigkeit.
 
 ## Ausdrücklich nicht getan
 
