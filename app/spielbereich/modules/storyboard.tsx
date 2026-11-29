@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- material thumbnails come from the protected /api/files endpoint. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { MoreHorizontal, ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clapperboard, Archive, Clock, Compass, GitBranch, FileText, Link2, Undo2, Film, GripVertical, LayoutGrid, Lightbulb, MapPin, PencilLine, Plus, RotateCcw, ScrollText, Users, Wrench } from "lucide-react";
+import { MoreHorizontal, ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clapperboard, Archive, Clock, Compass, GitBranch, FileText, Link2, Undo2, Film, GripVertical, LayoutGrid, Lightbulb, MapPin, PencilLine, Plus, RotateCcw, ScrollText, Users } from "lucide-react";
 import type { PreparationRecipient } from "@/domain/personal-message";
 import { sceneGuideSteps } from "@/domain/preparation-guide";
 import { richTextToPlainText } from "@/domain/location-rich-text";
@@ -80,7 +80,7 @@ function writeRoute(next: Route, mode: "push" | "replace" = "push") {
   if (url.pathname + url.search !== window.location.pathname + window.location.search) window.history[mode === "push" ? "pushState" : "replaceState"](null, "", url);
 }
 
-export function Storyboard({ a, onDirty, onClassic, chronicleTools }: { a: Actor; onDirty?: (dirty: boolean) => void; onClassic: (sceneId?: string) => void; chronicleTools?: ReactNode }) {
+export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?: (dirty: boolean) => void; chronicleTools?: ReactNode }) {
   const [books, setBooks] = useState<Book[]>([]);
   const [allStories, setAllStories] = useState<Book[]>([]);
   const [sessions, setSessions] = useState<PreparedSession[]>([]);
@@ -390,7 +390,7 @@ export function Storyboard({ a, onDirty, onClassic, chronicleTools }: { a: Actor
     } catch (error) { setMessage((error as Error).message); setBusy(false); }
   }
 
-  /** Archives the open scene: it leaves this evening, content, connections and play history stay. Restoring is done in the classic view for now. */
+  /** Archives the open scene: it leaves this evening, content, connections and play history stay. Restoring happens in the Archiv on the Chronik level. */
   async function archiveScene() {
     if (!open || busy) return;
     if (!(await confirmation.ask("„" + open.document.title + "“ archivieren? Inhalte, Verbindungen und Spielverlauf bleiben erhalten. Die Szene verschwindet aus Storyboard und Abend."))) return;
@@ -874,7 +874,6 @@ export function Storyboard({ a, onDirty, onClassic, chronicleTools }: { a: Actor
         <details className={s.moreMenu}>
           <summary aria-label="Weitere Aktionen"><MoreHorizontal size={18} aria-hidden="true" /></summary>
           <div role="menu" onClick={event => { (event.currentTarget.parentElement as HTMLDetailsElement).open = false; }}>
-            <button type="button" role="menuitem" onClick={() => void save().then(ok => ok && onClassic(open.id))}><Wrench size={14} aria-hidden="true" />Klassische Ansicht</button>
             {evening && sceneIndex >= 0 && <button type="button" role="menuitem" disabled={busy} onClick={() => void removeFromEvening()}><Undo2 size={14} aria-hidden="true" />Aus dem Spielabend nehmen</button>}
             <button type="button" role="menuitem" className={s.danger} disabled={busy} onClick={() => void archiveScene()}><Archive size={14} aria-hidden="true" />Szene archivieren</button>
           </div>
@@ -986,6 +985,5 @@ export function Storyboard({ a, onDirty, onClassic, chronicleTools }: { a: Actor
         </button>)}
       </nav>}
     </section> : <p className={s.empty}>Diese Akte ist nicht mehr verfügbar. <button type="button" onClick={() => void go({ book: "", evening: "", scene: "" })}>Zur Chronik</button></p>}
-    {level !== "scene" && <p className={s.classic}><button type="button" onClick={() => onClassic()}>Klassische Vorbereitungsansicht öffnen</button></p>}
   </div>;
 }
