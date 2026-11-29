@@ -305,6 +305,8 @@ Der lokale Demo-Store `.local-test/storyboard` und die temporären Test-Datenban
 
 # Runde 3: offene Punkte nach Runde 2
 
+PR #130 (Runde 1 und 2, Stand `3a28ee6`) wurde am 29.11.2026 um 19:08 per Squash als `33cdcc4` in `main` übernommen. Runde 3 liegt deshalb auf dem neuen Branch `claude/slim-bugfix-runde-3`, der auf `33cdcc4` aufsetzt und dieselben drei Commits übernimmt.
+
 ## 1. Erster CI-Lauf: grün
 PR #130, Lauf für `3a28ee6`: **alle Schritte erfolgreich**. Damit ist unter Linux, Node 22.16 und pnpm beobachtet:
 - gesperrte Installation mit pnpm
