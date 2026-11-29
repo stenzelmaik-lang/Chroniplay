@@ -124,7 +124,7 @@ jobs:
           ./node_modules/.bin/playwright install --with-deps chromium
           ln -sfn "$RUNNER_TEMP/pw/node_modules/playwright" "$GITHUB_WORKSPACE/node_modules/playwright"
           ln -sfn "$RUNNER_TEMP/pw/node_modules/playwright-core" "$GITHUB_WORKSPACE/node_modules/playwright-core"
-      - name: "Browser · Rundgang SL (Desktop, Handy, Vorbereitungsführung)"
+      - name: "Browser · Rundgang SL (Storyboard: Desktop, Handy, Archiv, Datenschutz)"
         if: steps.bereiche.outputs.browser == 'true'
         shell: bash
         run: |
@@ -139,14 +139,12 @@ jobs:
             sleep 2
           done
           if [ "$ready" != "1" ]; then cat "$RUNNER_TEMP/browser.log"; echo "Browser-Testserver ist nicht bereit geworden"; exit 1; fi
-          CVK_TEST_URL=http://127.0.0.1:8820 node tests/story-browser-smoke.mjs || { tail -n 100 "$RUNNER_TEMP/browser.log"; exit 1; }
-          CVK_TEST_URL=http://127.0.0.1:8820 node --experimental-strip-types tests/preparation-guide-browser.mjs || { tail -n 100 "$RUNNER_TEMP/browser.log"; exit 1; }
+          CVK_TEST_URL=http://127.0.0.1:8820 node tests/storyboard-browser-smoke.mjs || { tail -n 100 "$RUNNER_TEMP/browser.log"; exit 1; }
       - name: "Browser · Bildschirmfotos sichern"
         if: always() && steps.bereiche.outputs.browser == 'true'
         uses: actions/upload-artifact@v6
         with:
           name: browser-bildschirmfotos
           path: |
-            artifacts/story-browser-smoke/*.png
-            artifacts/preparation-guide/*.png
+            artifacts/storyboard-browser-smoke/*.png
           if-no-files-found: ignore

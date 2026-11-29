@@ -134,9 +134,17 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     setThreads(plot.threads); setKnowledge(plot.knowledge);
   }, []);
 
+  // Only the latest request may open a scene. "Back" pressed while the next scene was still loading used to leave the
+  // address on scene B while scene A opened and was edited (reproduced 5 of 5 times, 29.11.2026).
+  const loadToken = useRef(0), requestedScene = useRef("");
   const loadScene = useCallback(async (id: string) => {
+    const token = ++loadToken.current;
+    requestedScene.current = id;
     if (!id) { setOpen(null); setSaved(""); return; }
-    const data = await call<{ scene: SceneView }>("/api/command-center/scenes?id=" + encodeURIComponent(id));
+    let data: { scene: SceneView };
+    try { data = await call<{ scene: SceneView }>("/api/command-center/scenes?id=" + encodeURIComponent(id)); }
+    catch (error) { if (token === loadToken.current) requestedScene.current = latest.current?.id || ""; throw error; }
+    if (token !== loadToken.current) return;
     // Older scenes open in the workshop (narration → passage 1, picture and music → default mood). The converted
     // form is the baseline, so nothing is saved until the SL changes something.
     const next = { id: data.scene.id, version: data.scene.version, document: toWorkshop(data.scene.document) };
@@ -229,7 +237,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     }
     writeRoute(next, mode); setRoute(next); setPlanDraft(null);
     try {
-      if (next.scene !== latest.current?.id) await loadScene(next.scene);
+      if (next.scene !== requestedScene.current) await loadScene(next.scene);
       if (next.scene) {
         setWsArea("passages"); setWriting(null);
         const title = scenes.find(scene => scene.id === next.scene)?.title || "Szene";

@@ -12,7 +12,7 @@ Ein Linux-Rechner, die Schritte laufen nacheinander. Im Protokoll beginnt jeder 
 | **Basis** | immer | gesperrte Installation (`pnpm install --frozen-lockfile`), TypeScript, ESLint über das ganze Repo (`pnpm run lint`), `pnpm test` (alle Unit-Testdateien), W10-Kern, C1-Proben, Tagebuch-Brücke (Python), Build |
 | **Lockfile** | `package.json` oder `package-lock.json` geändert | `npm ci` in eigenem Ordner: passt `package-lock.json` zu `package.json`? |
 | **Server** | Server, API, Domäne, Datenbank, Migrationen, Integrationstests oder gemeinsame Dateien geändert | W10-Integration und Projekt-Integration: lokaler Worker mit Test-Datenbank, über 2300 HTTP-Prüfungen |
-| **Browser** | Oberfläche (`app/`, `components/`, `public/`), Browsertests oder gemeinsame Dateien geändert | echter Chromium: Spielabend als SL anlegen, Szenen, Vorschau, Neuladen, Handy, Datenschutz für Spieler, Löschen, Vorbereitungsführung. Bildschirmfotos werden als Anhang gesichert. |
+| **Browser** | Oberfläche (`app/`, `components/`, `public/`), Browsertests oder gemeinsame Dateien geändert | echter Chromium: Storyboard als SL (Buch, Buch-Akte, Spielabend, Szenen, Reihenfolge, Herausnehmen), EP-Abrechnung, Handy, Datenschutz für Spieler und Gäste, Archiv und Löschen. Bildschirmfotos werden als Anhang gesichert. |
 
 „Gemeinsame Dateien“ sind `package.json`, `pnpm-lock.yaml`, `scripts/test-local.mjs`, `middleware.ts`, `next.config.ts`, Vite-, Wrangler- und Workflow-Datei. Wer sie ändert, löst Server und Browser aus.
 
@@ -26,7 +26,7 @@ Ein Linux-Rechner, die Schritte laufen nacheinander. Im Protokoll beginnt jeder 
 | Basis | `pnpm run typecheck`, `pnpm run lint`, `pnpm test`, `pnpm run build` |
 | Lockfile | `package.json` und `package-lock.json` in einen leeren Ordner kopieren, dort `npm ci --ignore-scripts` |
 | Server | `CVK_TEST_PORT=88xx pnpm run test:integration:run` (eigener Port, damit Codex und Claude sich nicht stören) |
-| Browser | Server: `node --experimental-strip-types scripts/test-local.mjs --spieltisch-release` (Port 8820), dann `CVK_TEST_URL=http://127.0.0.1:8820 node tests/story-browser-smoke.mjs` und `… tests/preparation-guide-browser.mjs`. Unter Windows mit `CVK_BROWSER_CHANNEL=msedge`. |
+| Browser | Server: `node --experimental-strip-types scripts/test-local.mjs --spieltisch-release` (Port 8820), dann `CVK_TEST_URL=http://127.0.0.1:8820 node tests/storyboard-browser-smoke.mjs` (Storyboard-Rundgang, ersetzt seit 29.11.2026 die beiden Tests der klassischen Ansicht). Unter Windows mit `CVK_BROWSER_CHANNEL=msedge`. |
 | Tagebuch-Brücke | in `.github/chroniplay-discord`: `python -m unittest` |
 
 ## Laufumgebung
