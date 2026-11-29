@@ -20,6 +20,12 @@ const eslintConfig = defineConfig([
     "outputs/**",
   ]),
   {
+    // Dropping fields with a rest pattern ({secret, ...rest}) is intended, not an unused variable.
+    rules: {
+      "@typescript-eslint/no-unused-vars": ["warn", { ignoreRestSiblings: true }],
+    },
+  },
+  {
     files: ["components/ui/**/*.{ts,tsx}"],
     rules: {
       // These files are vendored verbatim from shadcn@4.17.0. Keep the

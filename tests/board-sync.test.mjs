@@ -13,7 +13,7 @@ const deviation=(ideal,stored)=>Math.max(...ideal.map(q=>{let best=Infinity;for(
 function legacy(points){let kept=[points[0]];for(const p of points.slice(1))kept=[...(kept.length>=128?kept.filter((_,i)=>i%2===0):kept),p];return kept;}
 
 test('old halving decimation deforms the early curve (defect 3)',()=>{
- const old=legacy(path),curve=old.filter(([x,y])=>y>181&&y<299);
+ const old=legacy(path),curve=old.filter(([,y])=>y>181&&y<299);
  assert.ok(curve.length<=8,'the half circle keeps only a handful of points: '+curve.length);
  assert.ok(deviation(path,old)>5,'the stored stroke leaves the drawn path by several units');
 });
@@ -22,7 +22,7 @@ test('finished strokes keep their shape within one board unit and fit the storag
  for(const piece of pieces){assert.ok(piece.length<=BOARD_POINTS);assert.doesNotThrow(()=>boardElement({id:randomUUID(),color:'#d6b36f',points:piece}));}
  const joined=pieces.flatMap((p,i)=>i?p.slice(1):p);
  assert.ok(deviation(path,joined)<1.3,'shape preserved: '+deviation(path,joined).toFixed(2));
- assert.ok(joined.filter(([x,y])=>y>181&&y<299).length>=10,'the curve keeps enough points to stay round');
+ assert.ok(joined.filter(([,y])=>y>181&&y<299).length>=10,'the curve keeps enough points to stay round');
  for(let i=1;i<pieces.length;i++)assert.deepEqual(pieces[i][0],pieces[i-1].at(-1),'pieces join without a gap');
 });
 test('very long strokes are split into pieces instead of being thinned further',()=>{

@@ -64,7 +64,7 @@ export async function locationLibraryIntegration({req,check,base,ids}){
   check((await discover(hall.id,'hidden',1,true)).s===200&&(await raw(mediaUrl,'a')).status===404,'LIBRARY administrative correction immediately hides area media');
   check((await discover(hall.id,'known',2)).s===200,'LIBRARY explicit rediscovery restores the same stable entry');
   const tree=async id=>(await req('/api/cms/locations?place='+id,'gm')).d.nodes;
-  const hallBefore=(await tree(root.id)).find(n=>n.id===hall.id),roomBefore=(await tree(root.id)).find(n=>n.id===room.id);
+  const hallBefore=(await tree(root.id)).find(n=>n.id===hall.id);
   check((await write('/api/cms/location-structure',{action:'move',entityId:hall.id,parentId:room.id,expectedRevision:hallBefore.revision,reason:'Invalid cycle'})).s===400,'LIBRARY structure rejects cycles and invalid parents');
   const root2=await create('location','LIBRARY_QA_SECOND_ROOT');
   const moved=await write('/api/cms/location-structure',{action:'move',entityId:hall.id,parentId:root2.id,expectedRevision:hallBefore.revision,reason:'Move synthetic area'});check(moved.s===200,'LIBRARY area moves with its entire subtree');
