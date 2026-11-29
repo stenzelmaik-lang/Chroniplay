@@ -18,9 +18,11 @@ Die vollständige Commit-Historie ist maßgeblich. Die Tabelle bündelt Funktion
 
 ## Testumfang (frisch gezählt am 29.11.2026, Branch `claude/slim-bugfix-2026-11-29`)
 
-- `tests/` und `prototypes/` enthalten **142** Dateien `*.test.mjs` (135 in `tests/`, 7 in `prototypes/`).
-- `pnpm test` führt jetzt **alle 142** aus (vorher 108; 34 ergänzt). Lokal beobachtet: 955 Tests, 955 bestanden, 0 fehlgeschlagen (Windows, Node 26.13.1; die CI nutzt Node 22.16).
-- Integrations- und Browserprüfungen (`tests/*-integration.mjs`, `tests/*-browser.mjs`) laufen weiterhin über eigene Skripte und sind darin nicht enthalten.
+- `tests/` und `prototypes/` enthalten **139** Dateien `*.test.mjs` (138 in `tests/`, 1 in `prototypes/vision-engine/`). Der Prototyp `prototypes/spieltisch-2` ist archiviert (`docs/archiv/prototyp-spieltisch-2/`).
+- `pnpm test` führt **alle 139** aus (vorher 108). Lokal beobachtet: 929 Tests, 929 bestanden, 0 fehlgeschlagen (Windows, Node 26.13.1; die CI nutzt Node 22.16).
+- `pnpm run test:integration` (HTTP-Integration gegen einen isolierten lokalen Worker): lokal 2.788 Prüfungen bestanden, einschließlich der Rollen-Matrix `tests/role-matrix-integration.mjs`.
+- Die CI lintet das ganze Repo (`pnpm run lint`): 0 Fehler.
+- Browserprüfungen (`tests/*-browser.mjs`) laufen weiterhin über eigene Skripte.
 - Ältere Zahlen in diesem Dokument und in der Skill-Beschreibung (66 Dateien, 34 in `pnpm test`) sind überholt. Details: `docs/UEBERGABE-2026-11-29-slim-bugfix.md`.
 
 ## GitHub und Live-Stand

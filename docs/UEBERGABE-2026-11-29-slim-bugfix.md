@@ -2,33 +2,49 @@
 
 - **Auftraggeber:** Pano
 - **Ausgeführt von:** Claude Code
-- **Branch:** `claude/slim-bugfix-2026-11-29` (lokal, nicht gepusht)
+- **Branch:** `claude/slim-bugfix-2026-11-29`
 - **Basis:** `main` @ `fc7b340` (Release-Nachweis 2.8.2)
+- **Zwei Runden:**
+  - **Runde 1:** Auftrag Phasen 0–3.
+  - **Runde 2:** Pano: „Punkt 1 bis 7 abarbeiten“, also die offenen Baustellen aus Runde 1.
 
 ## Commits
 
-| Commit | Inhalt |
-| --- | --- |
-| `0271178` | Phase 1: Würfeltest plattformunabhängig, ungenutzte Variablen, leere catch-Blöcke begründet |
-| `1aa89d2` | Phase 2: 29 ungenutzte Module entfernt, Fehlerabbildung der Routen zusammengeführt, Schutztest |
-| `9c558c8` | Phase 3: alle 142 Testdateien in `pnpm test`, Testzahlen in `docs/PROJECT_STATUS.md` |
-| `455958c` | Phase 2b: weitere 29 nie importierte shadcn-Bausteine und `hooks/use-mobile.ts` entfernt |
-| (dieser) | Übergabe |
+| Commit | Runde | Inhalt |
+| --- | --- | --- |
+| `0271178` | 1 | Phase 1: Würfeltest plattformunabhängig, ungenutzte Variablen, leere catch-Blöcke begründet |
+| `1aa89d2` | 1 | Phase 2: 29 ungenutzte Module entfernt, Fehlerabbildung der Routen zusammengeführt, Schutztest |
+| `9c558c8` | 1 | Phase 3: alle Testdateien in `pnpm test`, Testzahlen in `docs/PROJECT_STATUS.md` |
+| `455958c` | 1 | Phase 2b: weitere 29 nie importierte shadcn-Bausteine und `hooks/use-mobile.ts` entfernt |
+| `152436b`, `cfe72d8` | 1 | Übergabe und Ergänzungen |
+| `66a035d` | 2 | 11 ungenutzte npm-Pakete entfernt, beide Lockfiles konsistent |
+| `e12c463` | 2 | Prototyp `spieltisch-2` archiviert, CI lintet das ganze Repo |
+| `9bba0a1` | 2 | Rollen-Matrix für Spieler-Routen, Storyboard-Teile ausgelagert, Altlasten aufgeräumt |
+| (dieser) | 2 | Übergabe aktualisiert |
 
-## Ergebnis in Zahlen
+## Ergebnis in Zahlen (Endstand)
 
 Gemessen wurde versionierter Quellcode ohne Tests: `app`, `server`, `domain`, `components`, `lib`, `hooks`, `prototypes`, `db` und `middleware.ts`, jeweils `.ts`, `.tsx`, `.js`, `.mjs` und `.css`.
 
-| Messgröße | vorher (`fc7b340`) | nachher | Ersparnis |
-| --- | --- | --- | --- |
-| Dateien | 758 | 700 | −58 (−7,7 %) |
-| Zeilen | 69.024 | 62.330 | −6.694 (−9,7 %) |
-| Bytes | 5.438.218 | 5.229.526 | −208.692 (−3,8 %) |
-| `components/ui` | 61 Dateien | 8 Dateien | −53 |
+| Messgröße | vorher (`fc7b340`) | nach Runde 1 | Endstand | Ersparnis gesamt |
+| --- | --- | --- | --- | --- |
+| Dateien | 758 | 700 | 682 | −76 (−10,0 %) |
+| Zeilen | 69.024 | 62.330 | 61.477 | −7.547 (−10,9 %) |
+| Bytes | 5.438.218 | 5.229.526 | 5.116.031 | −322.187 (−5,9 %) |
+| `components/ui` | 61 Dateien | 8 | 8 | −53 |
+| npm-Abhängigkeiten (`dependencies`) | 31 | 31 | 20 | −11 |
 
-Gesamtdiff gegenüber `fc7b340` ohne diese Übergabe: 81 Dateien, 83 Zeilen hinzugefügt, 6.741 Zeilen entfernt.
+- Die Lockfiles sind zusätzlich um 1.334 Zeilen kürzer geworden (`package-lock.json` und `pnpm-lock.yaml`).
+- Gesamtdiff gegenüber `fc7b340` vor dieser Übergabe: 130 Dateien, 518 Zeilen hinzugefügt, 9.370 Zeilen entfernt.
+- Die Aufteilung von `storyboard.tsx` ist nicht als Ersparnis gezählt. Sie verschiebt nur Code (+13 Zeilen für Importe und Exporte).
 
-**Einordnung:** Die entfernten Dateien wurden nirgends importiert und waren deshalb nie im ausgelieferten JavaScript-Bundle. Das Repo ist kleiner und übersichtlicher, das JS-Bundle bleibt unverändert. Das CSS kann minimal schrumpfen, weil Tailwind die entfernten Dateien nicht mehr nach Klassen durchsucht. Das wurde nicht gemessen. Es wurde keine Datei nur aufgeteilt und dann als Ersparnis gezählt.
+**Einordnung:** Die entfernten Dateien waren nie im ausgelieferten JavaScript-Bundle, weil niemand sie importiert hat. Das Repo und die Installation sind kleiner, das JS-Bundle für Spieler bleibt gleich. Das CSS schrumpft minimal, weil vier tote Regeln wegfallen und Tailwind weniger Dateien durchsucht. Das wurde nicht gemessen.
+
+---
+
+# Runde 1
+
+Dieser Teil beschreibt den Stand nach Runde 1. Einzelne Aussagen hat Runde 2 überholt, zum Beispiel zum Prototyp, zu den Lint-Fehlern, zur Testzahl und zu den Rollentests. Maßgeblich sind die Abschnitte zu Runde 2 und die Abnahme am Ende.
 
 ## Phase 0: Baseline (vor jeder Änderung)
 
@@ -136,62 +152,146 @@ Gesamtdiff gegenüber `fc7b340` ohne diese Übergabe: 81 Dateien, 83 Zeilen hinz
 2. **`docs/PROJECT_STATUS.md`:** neuer Abschnitt „Testumfang“ mit frisch gezählten Werten. Historische Angaben sind unverändert.
 3. **Neue Rollen-Tests:** keine nötig. Siehe Phase 1, Punkt 4: Es wurde kein Rechtefehler gefunden und keine neue Route angelegt.
 
-## Abnahme mit beobachtetem Ergebnis (Stand `455958c`)
+---
 
-| Prüfung | vorher | nachher |
+# Runde 2: Punkte 1 bis 7
+
+## 1. Erster CI-Lauf unter Linux, Node 22 und pnpm
+
+- Der Branch wird gepusht und ein PR geöffnet, damit die CI läuft. Pano hat das mit „Punkt 1 bis 7 abarbeiten“ beauftragt.
+- Ergebnis des CI-Laufs: siehe PR. Hier wird es nicht vorweggenommen.
+
+## 2. 11 ungenutzte npm-Pakete entfernt (`66a035d`)
+
+- **Entfernte Pakete:**
+  - `@base-ui/react`, `@hookform/resolvers`, `@shadcn/react`, `cmdk`, `date-fns`
+  - `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-hook-form`, `recharts`, `vaul`
+- **`package-lock.json`:** per `npm uninstall`.
+- **`pnpm-lock.yaml`:** per `pnpm@11.25.0 install --lockfile-only`. pnpm lief über `npx`, in genau der Version aus `packageManager`.
+- **Kontrolle:** Beide Lockfiles wurden in einer sauberen Kopie geprüft. `pnpm install --frozen-lockfile --lockfile-only` und `npm ci --dry-run` liefen jeweils fehlerfrei durch, die Lieferketten-Prüfung von pnpm ebenfalls.
+- Danach liefen typecheck, build und `npm test` (955/955) grün.
+
+## 3. Prototyp `prototypes/spieltisch-2` archiviert (`e12c463`)
+
+- **Befund:** Das Produkt importierte nichts aus dem Prototyp. Seine Dateien waren ältere, inzwischen abweichende Kopien der Produktdateien.
+- **Übernommen nach `tests/`:**
+  - `w10-rules.test.mjs`, prüft `domain/w10.ts`.
+  - `dice-geometry.test.mjs` und `dice-physics.test.mjs`, jetzt gegen die **Produkt**-Dateien in `app/spielbereich/modules/spieltisch/` umgestellt. 13/13 grün. Das Produkt hatte dafür bisher keine eigenen Tests.
+- **Entfallen:** der übrige Prototyp-Code samt den Tests `shared-dice`, `stage` und `sticky-notes`.
+  - Diese 26 Tests prüften nur die prototypeigene Serverlogik, die es im Produkt so nicht gibt.
+  - Daher sinkt die Testzahl von 955 auf 929.
+- **Abnahmenotizen:** liegen jetzt unter `docs/archiv/prototyp-spieltisch-2/`, mit einer README, die alles erklärt.
+- **Folge:** Alle 12 ESLint-Fehler des Repos sind weg.
+
+## 4. CI lintet das ganze Repo (`e12c463`)
+
+- **`ci.yml`:** „Basis · ESLint (ganzes Repo)“ ruft jetzt `pnpm run lint` auf statt die Dateiliste mit rund 60 Einträgen. Neue Fehler werden damit überall rot, Warnungen nicht.
+- **Windows-Job entfernt.** Er prüfte nur den Prototyp-Würfeltest auf Windows-Pfade. `main` hat laut GitHub-API keine Pflichtprüfungen, ein fehlender Job blockiert also keinen Merge.
+- **Pfad angepasst:** Der Schritt „W10-Kern“ zeigt jetzt auf `tests/w10-rules.test.mjs`.
+- **`docs/CI.md`** ist nachgezogen: eine Prüfung, Lint ganz, neue Tests ins Skript `test`.
+- Die YAML-Struktur wurde mit `js-yaml` geprüft: ein Job, alle Schritte vorhanden.
+
+## 5. Geheimnistests für die elf Spieler-Routen (`9bba0a1`)
+
+**Korrektur zu Runde 1:** Die meisten dieser Routen hatten schon gründliche Tests für Spieler, SL und Gast in eigenen Integrationsdateien:
+- `character-profile-integration`, `feedback-integration`, `live-figures-integration`, `live-voice-integration`
+- `live-deliveries-integration`, `milestone-integration`, `account-access-integration`, `inventory-integration`, `material-3-integration`
+
+Meine Liste in Runde 1 hatte nur gezählt, in wie vielen Dateien eine Route vorkommt.
+
+**Echte Lücken waren:**
+- Gast-Prüfungen für `display-assets` (GET, POST, DELETE), `profile/style-reviews` (GET, PATCH) und `inventory/material`
+- Spieler-Prüfungen für das Schreiben in `display-assets`
+
+**Neu: `tests/role-matrix-integration.mjs`** mit 33 Prüfungen für alle elf Routen, eingehängt in `tests/integration.mjs` (CI: „Server · Projekt-Integration“):
+- **Gast:** Lesen und Schreiben ergeben 401.
+- **Spieler:** SL-Werkzeuge ergeben 403.
+- **SL:** behält den Zugriff (200).
+
+**Erster Lauf:** Eine Prüfung schlug fehl, weil die Matrix nach `account-access-integration` lief. Dieser Test widerruft absichtlich alle Sitzungen von Spieler `a` (dort Zeile 137), deshalb kam 401 statt 403. Die Matrix läuft jetzt direkt nach dem Feedback-Test.
+
+**Zweiter Lauf:** **2.788 Integrationsprüfungen bestanden**, alle 33 `ROLES` grün. Es wurde kein neuer Rechtefehler gefunden.
+
+## 6. Große Dateien (`9bba0a1`)
+
+**`storyboard.tsx`:** 1003 → 905 Zeilen. Die eigenständigen Darstellungsteile wandern nach `storyboard-parts.tsx`:
+- `BoardPanel`, `EditableTitle`, `TitleArea`, `ProgressBar`, `EveningShelf`, `IdeaTray`, `statusTone`
+
+Der Code ist unverändert, kein Test liest diese Teile aus dem Quelltext.
+
+**Browserprüfung** im lokalen Storyboard-Demo, synthetische SL `command-gm`, Port 8866:
+- Buchansicht mit Abend-Regalen, Fortschrittsleiste (`2/2 spielbereit`, `1/4 spielbereit · 1 In Ausarbeitung · 2 Idee`) und Ideenablage.
+- Abendtitel als wachsendes Textfeld (`TitleArea`, Höhe 41 px).
+- Szene → Überblick → `BoardPanel` mit Typ, Vorbereitungsstatus „Automatisch · Spielbereit“ und aufklappbaren weiteren Angaben.
+- Priorität auf „hoch“ gesetzt: gespeichert, Zusammenfassung „1 ausgefüllt“. Danach zurückgesetzt und per API als leer bestätigt.
+- Handybreite 375 px: kein waagerechter Überlauf.
+- Keine Konsolenfehler.
+
+Der lokale Demo-Store `.local-test/storyboard` und die temporären Test-Datenbanken dieser Läufe sind danach gelöscht.
+
+**Bewusst nicht aufgeteilt:** `story-workspace.tsx` (988), `world-experience.tsx` (715) und `workspace.tsx` (608).
+- Sie bestehen jeweils fast vollständig aus *einer* großen Komponente mit gemeinsamem Zustand.
+- Eine Aufteilung hieße, Zustand und Effekte in neue Hooks zu zerlegen, also einen echten Umbau.
+- Er spart nichts und ist nur mit gezielten Browser-Abläufen pro Bereich sicher. Siehe offene Punkte.
+
+## 7. Kleinkram (`9bba0a1`)
+
+- **`app/globals.css`:** vier `[data-sidebar]`-Regeln entfernt. Sie griffen seit dem Entfernen von `sidebar.tsx` ins Leere. `tests/design-tokens.test.mjs` ist grün.
+- **Altlasten im Hauptordner** nach `docs/archiv/hauptordner/` verschoben, mit README:
+  - `PHASE2A-LOCAL-HANDOVER.md`, `PHASE2A-CHANGED-FILES.txt`, `CLOUDFLARE_PR_PREVIEW_ISOLATION_REVIEW.md`
+  - Den einen Verweis darauf in `docs/w10-hybrid/GE-01C-LIVE-ALPHA-KONZEPT.md` habe ich angepasst.
+- **`Start-*.cmd`/`.ps1` bleiben.** Es sind Doppelklick-Starter, alle zeigen auf gültige Flags von `scripts/test-local.mjs`.
+- **`table-materials`:** nicht geändert. Das ist eine fachliche Frage an Pano (siehe offene Punkte).
+- **Zwei überflüssige `eslint-disable`-Zeilen** in `protected-image-gallery.tsx` und `table-material-library.tsx` entfernt.
+
+---
+
+## Abnahme mit beobachtetem Ergebnis (Endstand `9bba0a1`)
+
+| Prüfung | vorher (`fc7b340`) | Endstand |
 | --- | --- | --- |
 | `npm run typecheck` | 0 Fehler | 0 Fehler |
-| `tsc --noUnusedLocals --noUnusedParameters` | 7 | 0 |
-| Alle Tests (`find tests prototypes -name '*.test.mjs'`) | 141 Dateien, 952/952 | 142 Dateien, 955/955 |
-| `npm test` | 108 Dateien | 142 Dateien, 955/955 |
-| ESLint gesamt | 12 Fehler, 19 Warnungen | 12 Fehler (alle Prototyp), 16 Warnungen |
+| `tsc --noUnusedLocals` | 7 | 0 |
+| Alle Unit-Tests (`find tests prototypes -name '*.test.mjs'`) | 141 Dateien, 952/952 | 139 Dateien, 929/929 |
+| `npm test` | 108 Dateien | 139 Dateien (alle), 929/929 |
+| `npm run lint` (ganzes Repo) | 12 Fehler, 19 Warnungen | **0 Fehler**, 9 Warnungen |
 | `npm run build` | läuft durch | läuft durch |
+| Integration `npm run test:integration` | nicht ausgeführt | **2.788 Prüfungen bestanden** |
+| Lockfiles | – | `pnpm --frozen-lockfile` und `npm ci` in sauberer Kopie fehlerfrei |
 
-Die drei zusätzlichen Tests stammen aus `tests/route-error-mapping.test.mjs`. Drei Warnungen sind weg (`MousePointer2`, `DicePresentation`, `room`), per Diff der ESLint-Ausgabe bestätigt.
+**Zu den Tests:**
+- +3 aus `route-error-mapping`.
+- −26, weil die prototypeigenen Tests mit dem Prototyp entfallen sind.
+- Die beiden umgestellten Würfeltests (13) prüfen jetzt Produktcode.
+
+**Zu den Lint-Warnungen:** Die 9 übrigen Warnungen stehen in Testdateien, meist bewusstes Weglassen von Feldern beim Destrukturieren.
 
 ## Prüfgrenzen
 
-- Nur Windows, Node 26.13.1. Die CI und `engines` nutzen Node 22.13 bzw. 22.16. Ein Node 22 war lokal nicht vorhanden. Der erste CI-Lauf dieses PRs ist also der erste Lauf der 34 ergänzten Testdateien unter Node 22 und Linux.
-  - Zur Risikominderung statisch geprüft:
-    - **Importgraph:** Der Importgraph der 34 Dateien (116 Module) nutzt nur deklarierte Pakete (`three`, `@dimforge/rapier3d-compat`, `zod`, `parse5`). Das ist wichtig für pnpm, das keine undeklarierten Pakete auflöst.
-    - **Groß- und Kleinschreibung:** Alle relativen Pfade stimmen exakt mit `git ls-files` überein, also kein Problem unter Linux.
-    - **Plattform:** Kein `'\\'`, `win32` oder `process.platform` in den Testdateien.
-    - **`node:sqlite`:** Läuft bereits mit `foundation.test.mjs` und `account-access.test.mjs` in der CI auf Node 22.16.
-- Installation mit `npm ci` statt `pnpm install --frozen-lockfile`. Die Lockfiles sind unverändert, da keine Abhängigkeit geändert wurde.
-- Keine Browserprüfung, kein Mobilgerät, keine Integrationsläufe (`tests/*-integration.mjs`, `tests/*-browser.mjs`). Die entfernten Dateien waren nie importiert, typecheck und build bestätigen das.
-- Prototypen nicht funktional geprüft, nur ihre Unit-Tests.
-- Die Zugriffsprüfung ist ein Code-Review der Routen und Service-Einstiege, kein Penetrationstest.
+- **Rechner:** lokal nur Windows mit Node 26.13.1. Die CI nutzt Linux und Node 22.16. Das Ergebnis des PR-Laufs ist die eigentliche Probe dafür.
+- **Statische Vorprüfung** der in Runde 1 ergänzten Tests:
+  - Importgraph nur mit deklarierten Paketen.
+  - Pfade mit exakter Groß- und Kleinschreibung.
+  - Kein Windows-Sonderfall.
+  - `node:sqlite` läuft bereits in der CI.
+- **Installation lokal:** `npm ci`. pnpm lief nur über `npx` für die Lockfile-Erzeugung und -Prüfung.
+- **Browserprüfung:** nur für den Storyboard-Teil, im eingebauten Browser, Desktop und 375-px-Emulation. Kein echtes Mobilgerät.
+- **Nicht im Browser geprüft:** die übrigen Bereiche. Die entfernten Dateien waren nie importiert, typecheck, build und Integration bestätigen das.
+- **Zugriffsprüfung:** Code-Review plus Integrationsmatrix, kein Penetrationstest.
 
-## Offene Punkte und Vorschläge (nicht umgesetzt)
+## Offene Punkte
 
-1. **11 npm-Abhängigkeiten werden nirgends mehr importiert:**
-   - `@base-ui/react`, `@hookform/resolvers`, `@shadcn/react`, `cmdk`, `date-fns`
-   - `embla-carousel-react`, `input-otp`, `react-day-picker`, `react-hook-form`, `recharts`, `vaul`
-
-   Gegengeprüft mit einer Suche nach dem Paketnamen im ganzen Repo, auch CSS, Konfiguration und `components.json` (ohne Lockfiles und Doku): kein Treffer.
-
-   Vorschlag: entfernen, mit beiden Lockfiles. Das ändert die Abhängigkeiten, deshalb nur nach Rücksprache.
-2. **Prototyp `prototypes/spieltisch-2`** (34 Dateien): enthält alle 12 ESLint-Fehler und die doppelte `dice-effect.tsx`.
-   - Die CI nutzt daraus `w10-rules.test.mjs` und `shared-dice.test.mjs`.
-   - Vorschlag: entweder die noch gebrauchten Regeln und Tests nach `domain/` bzw. `tests/` übernehmen und den Prototyp archivieren, oder ihn bewusst behalten und in ESLint ausnehmen.
-3. **CI-Vorschlag** (nicht umgesetzt):
-   - Durch Phase 3 laufen alle Unit-Tests schon über `pnpm test`.
-   - Zusätzlich sinnvoll:
-     - `eslint .` ganz statt der Dateiliste, nach Klärung von Punkt 2
-     - einen Schritt `tsc --noUnusedLocals --noUnusedParameters`
-   - Der Windows-Job für `shared-dice` kann bleiben. Er prüft weiterhin echte Windows-Pfade.
-4. **`table-materials`** (POST und DELETE) hat keine SL-Prüfung, ist aber streng an den Eigentümer gebunden (`owner_id = a.id`, `visibility = 'private'`).
-   - Ein Spieler kann sich damit eigene private Vorbereitungen anlegen.
-   - Es ist kein Datenleck, aber bitte bestätigen, ob das gewollt ist.
-5. **Große Dateien:** `storyboard.tsx`, `story-workspace.tsx`, `world-experience.tsx` und `workspace.tsx` nur zusammen mit einer Browserprüfung aufteilen.
-6. **Doku-Drift:**
-   - Der Skill `chroniplay-arbeitsregeln` nennt `project-ci.yml` und 66/34 Testdateien.
-   - Die Wurzel enthält Altlasten: `PHASE2A-*`, `CLOUDFLARE_PR_PREVIEW_ISOLATION_REVIEW.md` und sechs `Start-*.cmd/.ps1`.
-   - Vorschlag: aufräumen bzw. nach `docs/` verschieben.
-7. **Geheimnistests für Spieler-Routen:** Für die elf in Phase 1, Punkt 7 genannten Routen gezielt Tests für Spieler, SL und nicht angemeldet ergänzen. Danach die übrigen Routen auf ausdrückliche Prüfung der Schwärzung durchgehen.
-8. **Toter CSS-Code:** In `app/globals.css` gibt es noch `[data-sidebar]`-Regeln. Seit `sidebar.tsx` entfernt ist, greifen sie ins Leere.
-9. **Ungenutzte Exporte** innerhalb genutzter Module wurden nicht systematisch untersucht. Dafür wäre ein Werkzeug wie `knip` nötig, also eine neue Abhängigkeit.
+1. **`table-materials`** (POST und DELETE): keine SL-Prüfung, aber streng an den Eigentümer gebunden. Spieler können sich eigene private Vorbereitungen anlegen. Ist das gewollt?
+2. **`story-workspace.tsx`, `world-experience.tsx`, `workspace.tsx`:** nur als eigener Auftrag aufteilen, mit Browser-Ablauf je Bereich.
+3. **9 Lint-Warnungen in Testdateien.** Sie lassen sich bei Gelegenheit bereinigen.
+4. **Skill `chroniplay-arbeitsregeln`** nennt noch `project-ci.yml`, „66/34 Testdateien“ und „die CI lintet nur ausgewählte Dateien“. Das sollte nachgezogen werden. Der Skill liegt außerhalb dieses Repos.
+5. **Ungenutzte Exporte** in genutzten Modulen wurden nicht systematisch untersucht. Dafür bräuchte es ein Werkzeug wie `knip`, also eine neue Abhängigkeit.
+6. **Temporäre Test-Datenbanken:** In `%TEMP%` liegen 107 ältere Ordner `cvk-phase-c-tests-*` aus früheren Läufen vor dem 29.11. Sie sind nicht aus dieser Sitzung und deshalb nicht angefasst.
 
 ## Ausdrücklich nicht getan
 
-Kein Push, kein Tag, kein Deploy (`wrangler`), keine Migration, keine Remote-D1-Befehle, keine Daten-, Konten-, Medien- oder Freigabeänderung. `recovery/`, `drizzle/`, `db/schema.ts` und beide Lockfiles sind unverändert. Keine neue Abhängigkeit.
+- Kein Tag, kein Deploy (`wrangler`), keine Migration, keine Remote-D1-Befehle.
+- Keine Daten-, Konten-, Medien- oder Freigabeänderung.
+- `recovery/`, `drizzle/` und `db/schema.ts` sind unverändert.
+- Keine neue Abhängigkeit, nur Entfernungen.
+- Kein Push auf `main`. Gepusht wird nur der eigene Branch für den PR.
