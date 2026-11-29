@@ -7,6 +7,7 @@
 - **Zwei Runden:**
   - **Runde 1:** Auftrag Phasen 0–3.
   - **Runde 2:** Pano: „Punkt 1 bis 7 abarbeiten“, also die offenen Baustellen aus Runde 1.
+  - **Runde 3:** Pano: „weiter mit deinen Punkten 1 bis 7“, also die offenen Punkte nach Runde 2. Siehe Abschnitt „Runde 3“ am Ende.
 
 ## Commits
 
@@ -20,9 +21,13 @@
 | `66a035d` | 2 | 11 ungenutzte npm-Pakete entfernt, beide Lockfiles konsistent |
 | `e12c463` | 2 | Prototyp `spieltisch-2` archiviert, CI lintet das ganze Repo |
 | `9bba0a1` | 2 | Rollen-Matrix für Spieler-Routen, Storyboard-Teile ausgelagert, Altlasten aufgeräumt |
-| (dieser) | 2 | Übergabe aktualisiert |
+| `3a28ee6` | 2 | Übergabe aktualisiert |
+| `5529859` | 3 | Lint ohne Warnungen, `table-materials` geklärt |
+| (folgende) | 3 | Ungenutzte Exporte entfernt, Weltansicht-Beschriftungen ausgelagert, Skill-Vorschlag, Übergabe |
 
-## Ergebnis in Zahlen (Endstand)
+## Ergebnis in Zahlen
+
+Die Endstand-Zahlen nach Runde 3 stehen im Abschnitt „Runde 3“. Diese Tabelle zeigt den Stand nach Runde 2.
 
 Gemessen wurde versionierter Quellcode ohne Tests: `app`, `server`, `domain`, `components`, `lib`, `hooks`, `prototypes`, `db` und `middleware.ts`, jeweils `.ts`, `.tsx`, `.js`, `.mjs` und `.css`.
 
@@ -295,3 +300,93 @@ Der lokale Demo-Store `.local-test/storyboard` und die temporären Test-Datenban
 - `recovery/`, `drizzle/` und `db/schema.ts` sind unverändert.
 - Keine neue Abhängigkeit, nur Entfernungen.
 - Kein Push auf `main`. Gepusht wird nur der eigene Branch für den PR.
+
+---
+
+# Runde 3: offene Punkte nach Runde 2
+
+## 1. Erster CI-Lauf: grün
+PR #130, Lauf für `3a28ee6`: **alle Schritte erfolgreich**. Damit ist unter Linux, Node 22.16 und pnpm beobachtet:
+- gesperrte Installation mit pnpm
+- TypeScript
+- ESLint über das ganze Repo
+- `pnpm test`
+- W10-Kern, C1-Proben, Tagebuch-Brücke
+- Build
+- npm-Lockfile
+- W10-Integration
+- Projekt-Integration
+- Browser-Rundgang SL (Desktop, Handy, Vorbereitungsführung)
+
+## 2. `table-materials`: gewollt, keine Änderung
+Die Route ist die Spielerfunktion „Deine Spielabendvorbereitung“: Archiv → Reiter „Vorbereitung“ (`player-archive.tsx`). Spieler bereiten dort Briefe, Dokumente und Bilder vor und legen sie erst am Tisch auf. Die Bindung an den Eigentümer ist also richtig, eine SL-Prüfung wäre falsch.
+
+## 3. Große Dateien
+- **`world-experience.tsx`:** 715 → 698 Zeilen. Die reinen Beschriftungshelfer (`discoveryLabel`, `noteKindIcon`, `noteKindIcons`, `noteKindLabel`, `stateLabel`) liegen jetzt in `world-experience-labels.ts`, inhaltlich unverändert. Fünf Icon-Importe sind dadurch in `world-experience.tsx` überflüssig geworden.
+  - Browserprüfung in der lokalen Area-Demo als Spieler und als SL: Weltansicht, Bereiche und Wissensstand („Bekannt“), keine Konsolenfehler, kein Überlauf.
+  - **Grenze:** Die Demo-Daten enthalten keine bekannten Erkenntnisse, deshalb wurden die Erkenntnis-Karten selbst nicht sichtbar geprüft. Abgesichert ist das nur durch TypeScript und die Quelltext-Tests (`location-area-rich-text`, `world-map`: 34/34).
+- **`story-workspace.tsx` (988) und `workspace.tsx` (608): bewusst nicht aufgeteilt.**
+  - `workspace.tsx` ist schon eine reine Verteilerkomponente, die alle Bereiche aus Modulen einbindet.
+  - `story-workspace.tsx` ist eine einzige Komponente, deren Teile über gemeinsamen Zustand verbunden sind. Eine Aufteilung wäre ein Umbau ohne Einsparung.
+  - **Vorschlag:** `story-workspace.tsx` ist die „Klassische Vorbereitungsansicht“, die neben dem Storyboard weiterlebt. Statt sie aufzuteilen, sollte entschieden werden, ob sie abgelöst werden kann. Das ist eine Produktentscheidung.
+
+## 4. Lint ohne Warnungen (`5529859`)
+- Ungenutzte Variablen in drei Testdateien entfernt. Keine Prüfung wurde geändert.
+- `eslint.config.mjs`: `no-unused-vars` mit `ignoreRestSiblings`, weil `({feld, ...rest})` bewusst Felder weglässt.
+- Ergebnis: `pnpm run lint` meldet **0 Fehler und 0 Warnungen**.
+
+## 5. Skill `chroniplay-arbeitsregeln`
+- Der Skill liegt nur im Plugin-Cache der Claude-App. Es gibt keine Quelle im Repo oder auf dem Rechner, eine lokale Änderung würde überschrieben.
+- Die aktualisierte Fassung steht in `docs/vorschlag-skill-chroniplay-arbeitsregeln.md`. Pano muss sie in der Plugin-Verwaltung einspielen.
+
+## 6. Ungenutzte Exporte entfernt
+- **Werkzeug:** eigenes Analyse-Skript auf Basis des vorhandenen TypeScript-Compilers, keine neue Abhängigkeit. Es findet Exporte, deren Name in keiner anderen versionierten Datei vorkommt, auch nicht in Tests, Skripten, CSS oder Konfiguration.
+- **Entfernt:** 34 tote Deklarationen sowie alles, was danach nur noch von ihnen benutzt wurde, schrittweise mit `tsc --noUnusedLocals` bis zum Fixpunkt.
+  - Größere Stücke:
+    - `LegacyCharacterFields`, `ListEditor`, `ClanDisciplineEditor`, `healthLevels`, `projectionToCharacterBody` (`character.tsx`)
+    - `RegieTiles` und `Tile` (alte Kachel-Regie, `regie-tiles.tsx`)
+    - `CassettePlayer` (`media-objects.tsx`)
+    - `quickActions` (`vitals.tsx`)
+    - `validateCredentials` (`server/platform-auth.ts`, Registrierung ist deaktiviert)
+  - Dazu ungenutzte Typen und Konstanten in `domain/`.
+- **`app/spielbereich/modules/dashboard-scene.tsx` entfernt:** Die Komponente war nirgends eingebunden.
+  - Der einzige Test darauf prüfte, dass die Szenen aus der Spielerprojektion kommen. Diese Schutzprüfung zeigt jetzt auf den lebenden Nachfolger `command-player-session.tsx`: `/api/session-scenes` ja, `/api/command-center` nein.
+  - Die zwei Detailprüfungen zur toten Komponente (`run.status`, `result.key`) entfallen mit ihr.
+- **Nicht entfernt:**
+  - Seitenkomponenten (`export default`).
+  - Die Tabellen in `db/schema.ts`: Schema, keine Änderung ohne Rücksprache.
+  - Rund 300 Exporte, die nur innerhalb ihrer eigenen Datei genutzt werden. Hier wäre nur das Wort `export` überflüssig, das spart nichts.
+
+## 7. Alte Temp-Testdatenbanken gelöscht
+- 107 Ordner `%TEMP%\cvk-phase-c-tests-*` aus früheren Integrationsläufen gelöscht. Sie enthielten nur lokale Miniflare-Speicher und `wrangler.log`.
+- Die Speicher der Läufe dieser Runde sind ebenfalls entfernt.
+
+## Abnahme Runde 3 (beobachtet)
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm run typecheck`, `tsc --noUnusedLocals` | 0 |
+| `npm run lint` | 0 Fehler, 0 Warnungen |
+| `npm test` | 139 Dateien, 929/929 |
+| `npm run test:integration` (inkl. Build) | Build grün; die Integration brach lokal zweimal mit `ECONNRESET` zum lokalen Worker ab (nach ~2.010 bzw. 456 Prüfungen, an verschiedenen Stellen, keine fehlgeschlagene Prüfung, kein Absturzhinweis im Protokoll; parallel liefen Codex und zwei Playwright-Server). Maßgeblich ist der CI-Lauf auf PR #130 für diesen Stand. |
+| CI PR #130 (Stand `3a28ee6`) | alle Schritte grün |
+
+## Zahlen Endstand Runde 3
+
+Quellcode ohne Tests, gleiche Messung wie oben.
+
+| Messgröße | vorher (`fc7b340`) | Endstand | Ersparnis |
+| --- | --- | --- | --- |
+| Dateien | 758 | 682 | −76 (−10,0 %) |
+| Zeilen | 69.024 | 61.257 | −7.767 (−11,3 %) |
+| Bytes | 5.438.218 | 5.089.630 | −348.588 (−6,4 %) |
+| npm-Abhängigkeiten | 31 | 20 | −11 |
+
+Die Lockfiles sind zusätzlich um 1.334 Zeilen kürzer. Das JS-Bundle für Spieler bleibt praktisch gleich, weil der entfernte Code nicht eingebunden war.
+
+## Offen nach Runde 3
+
+1. **Klassische Vorbereitungsansicht** (`story-workspace.tsx`): ablösen oder behalten? Produktentscheidung.
+2. **Skill-Fassung** in der Plugin-Verwaltung einspielen: `docs/vorschlag-skill-chroniplay-arbeitsregeln.md`.
+3. **Erkenntnis-Karten** der Weltansicht mit Demo-Daten sichtbar prüfen. Optional, denn der Code ist unverändert verschoben.
+4. **Rund 23 Doku-Verweise** auf den archivierten Pfad `prototypes/spieltisch-2`. Nur kosmetisch, in historischen Übergaben.
