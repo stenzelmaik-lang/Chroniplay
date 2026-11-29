@@ -107,7 +107,6 @@ export type SceneMood = z.infer<typeof sceneMoodSchema>;
  * a scene note and whether they can be unlocked here. The old fields `npcIds` and `placeId` stay as mirrors. */
 export const sceneCastLimits = { cast: 30, places: 20, field: 1000, dialogue: 3000, cardNote: 1000, placeNote: 2000 } as const;
 const castField = (max: number) => z.string().max(max).default('');
-export const sceneCastRoleKeys = ['why', 'wants', 'knows', 'hides', 'reacts', 'intervenes', 'leaves'] as const;
 const roleField = castField(sceneCastLimits.field);
 export const sceneCastRoleSchema = z.object({ why: roleField, wants: roleField, knows: roleField, hides: roleField, reacts: roleField, intervenes: roleField, leaves: roleField }).strict();
 export type SceneCastRole = z.infer<typeof sceneCastRoleSchema>;
@@ -281,7 +280,6 @@ export const scenePublicationSchema = z.object({
   target: sceneTargetSchema, title: z.string().min(1).max(200), narration: text,
   placeId: optionalId, npcIds: ids, clueIds: ids, publishedAt: z.string().datetime(), sourceVersion: z.number().int().min(1),
 }).strict();
-export type ScenePublication = z.infer<typeof scenePublicationSchema>;
 export const sceneStateSchema = z.object({
   documentKind: z.literal('story_scene'), runs: z.array(sceneRunSchema).max(500), publications: z.array(scenePublicationSchema).max(101),
 }).strict().superRefine((s, ctx) => {

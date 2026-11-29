@@ -77,7 +77,6 @@ export const materialEffectSchema=z.object({
  open:z.enum(materialEffectIds).default('fade'),close:z.enum(materialCloseEffects).default('fade'),speed:z.enum(materialSpeeds).default('normal'),
  soundFileId:z.string().max(160).default(''),afterClose:z.enum(materialAfterClose).default('closed'),
 }).strict();
-export type MaterialEffect=z.infer<typeof materialEffectSchema>;
 /** Optional block on a scene element. `files` is the ordered media list; the element's own fileId mirrors the first file. */
 export const sceneMaterialSchema=z.object({
  type:z.enum(materialTypes),
@@ -90,7 +89,6 @@ export const sceneMaterialSchema=z.object({
  takeable:z.literal(false).optional(),
 }).strict();
 export type SceneMaterial=z.infer<typeof sceneMaterialSchema>;
-export type MaterialFile=SceneMaterial['files'][number];
 
 type ElementLike={kind:string;title:string;text:string;fileId:string;referenceId?:string;material?:SceneMaterial};
 /** Material types the overview shows; other scene building blocks (checks, clues, dialogues …) keep their own editor. */

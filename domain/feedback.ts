@@ -46,7 +46,6 @@ export const feedbackCreateSchema=z.object({
  /** The person confirmed that version, page and browser class may be attached. */
  consentContext:z.boolean().default(false),
 }).strict();
-export type FeedbackCreate=z.infer<typeof feedbackCreateSchema>;
 
 export const feedbackUpdateSchema=z.object({
  id:z.string().uuid(),

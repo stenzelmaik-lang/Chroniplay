@@ -16,7 +16,6 @@ export const VISION_PRESETS = [
   { id: 'echo', label: 'Erinnerung / Echo', mood: 'Vergangenheit, Verlust, Verdrängtes', description: 'Verblasste Farben, Sepia und kaltes Grau, Körnung, wiederkehrende Satzfragmente.', enterMs: 3000, baseMs: 3000, perCharMs: 52, imageMotion: 'fade' },
 ] as const;
 export type VisionPresetId = typeof VISION_PRESETS[number]['id'];
-export const VISION_PRESET_IDS = VISION_PRESETS.map(p => p.id) as unknown as readonly [VisionPresetId, ...VisionPresetId[]];
 export const presetById = (id: string | undefined) => VISION_PRESETS.find(p => p.id === id) ?? VISION_PRESETS[0];
 
 /** Message layouts. Fax is the first full design; the letter keeps the existing paper look. Further layouts follow. */
@@ -25,7 +24,6 @@ export const MESSAGE_LAYOUTS = [
   { id: 'letter', label: 'Vertraulicher Brief', description: 'Briefpapier mit ruhiger Serifenschrift, gleitet von der Seite herein.' },
 ] as const;
 export type MessageLayoutId = typeof MESSAGE_LAYOUTS[number]['id'];
-export const MESSAGE_LAYOUT_IDS = MESSAGE_LAYOUTS.map(l => l.id) as unknown as readonly [MessageLayoutId, ...MessageLayoutId[]];
 /** Planned, not yet available: listed so the editor can say what comes next. */
 export const PLANNED_LAYOUTS = ['Telegramm', 'Digitale Nachricht', 'Pager-Meldung', 'Verschlüsselte Mitteilung'] as const;
 
@@ -36,7 +34,6 @@ export const VISION_TEMPOS = [
   { id: 'brisk', label: 'Zügig', factor: 0.72 },
 ] as const;
 export type VisionTempoId = typeof VISION_TEMPOS[number]['id'];
-export const VISION_TEMPO_IDS = VISION_TEMPOS.map(t => t.id) as unknown as readonly [VisionTempoId, ...VisionTempoId[]];
 export const tempoById = (id: string | undefined) => VISION_TEMPOS.find(t => t.id === id) ?? VISION_TEMPOS[1];
 
 /** Built-in arrival sound of a message: the typical fax handshake or a letter being handed in. */

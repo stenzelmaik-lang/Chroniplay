@@ -46,12 +46,12 @@ test('player in-context dice reuse the existing raw-roll tool without preview ex
   assert.ok(player.includes('!preview && <SceneToolDrawer'));
   assert.ok(player.includes('Rohwurf ohne Buchung'));
 });
-test('overview current scene comes from the authenticated player projection',()=>{
-  const scene=readFileSync(new URL('../app/spielbereich/modules/dashboard-scene.tsx',import.meta.url),'utf8');
-  assert.ok(scene.includes('/api/session-scenes'));
-  assert.ok(!scene.includes('/api/command-center'));
-  assert.ok(scene.includes("run.status === 'active'"));
-  assert.ok(scene.includes('result.key === key'));
+test('player session scenes come from the authenticated player projection',()=>{
+  // The former dashboard-scene.tsx was never mounted any more and was removed on 29.11.2026; the same guard now covers
+  // the live player view: scenes only from /api/session-scenes, never from the SL command-center API.
+  const player=readFileSync(new URL('../app/spielbereich/modules/command-player-session.tsx',import.meta.url),'utf8');
+  assert.ok(player.includes('/api/session-scenes'));
+  assert.ok(!player.includes('/api/command-center'));
 });
 test('layout resizing is only available in the explicit arrangement mode',()=>{
   const board=readFileSync(new URL('../app/spielbereich/modules/command-board.tsx',import.meta.url),'utf8');

@@ -1,4 +1,4 @@
-import type { Actor, JsonValue, Visibility } from "./types";
+import type {Actor,Visibility} from "./types";
 export type Transaction = {
   id: string;
   description: string;
@@ -96,4 +96,3 @@ export type ApiResult = {
   id: string;
   version: number;
 };
-export type BodyValue = JsonValue | undefined;

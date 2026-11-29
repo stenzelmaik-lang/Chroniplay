@@ -52,7 +52,6 @@ export const resetInput = z.object({
   confirmation: z.string().min(12).max(200),
 }).strict().refine(v => v.password === v.confirmation, { message: "Die Passwörter stimmen nicht überein." });
 export const accessEnvironment = z.enum(["local-test", "closed-alpha-production"]);
-export type AccessEnvironment = z.infer<typeof accessEnvironment>;
 export function canInvite(role: string, status: string) {
   return status === "active" && ["campaign_owner", "campaign_gm"].includes(role);
 }

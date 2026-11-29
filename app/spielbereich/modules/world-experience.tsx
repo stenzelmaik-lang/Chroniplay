@@ -27,11 +27,6 @@ import {
   X,
   ZoomIn,
   ZoomOut,
-  Lightbulb,
-  StickyNote,
-  ListChecks,
-  History,
-  Waypoints,
   Pin,
 } from "lucide-react";
 import { type ComponentType, type MouseEvent, useEffect, useMemo, useRef, useState } from "react";
@@ -54,6 +49,7 @@ import {
   readPlayerData,
   requestPlayerData,
 } from "./player-data-cache";
+import { discoveryLabel, noteKindIcon, noteKindIcons, noteKindLabel, stateLabel } from "./world-experience-labels";
 import styles from "./world-experience.module.css";
 
 const NOTES_KEY = "/api/records?kind=notizen";
@@ -694,22 +690,4 @@ export function WorldExperience({
       </dialog>
     </>}
   </div>;
-}
-
-function discoveryLabel(value: string) {
-  const labels: Record<string, string> = { hidden: "Verborgen", rumored: "Gerücht", known: "Bekannt", visited: "Besucht", investigated: "Untersucht" };
-  return labels[value] ?? "Bekannt";
-}
-
-/** Each kind of Erkenntnis gets its own sign and accent (CSS: [data-kind]); unknown kinds read as Erkenntnis. */
-const noteKindIcons: Record<string, typeof Sparkles> = { note: StickyNote, suspicion: Eye, insight: Lightbulb, question: CircleHelp, task: ListChecks, memory: History, theory: Waypoints };
-function noteKindIcon(kind: string) { return noteKindIcons[kind] ?? Lightbulb; }
-function noteKindLabel(kind: string) {
-  const labels: Record<string, string> = { note: "Hinweis", suspicion: "Verdacht", insight: "Erkenntnis", question: "Frage", task: "Aufgabe", memory: "Erinnerung", theory: "Theorie" };
-  return labels[kind] ?? "Erkenntnis";
-}
-
-function stateLabel(value: string) {
-  const labels: Record<string, string> = { active: "Aktiv", changed: "Verändert", inaccessible: "Nicht zugänglich", destroyed: "Zerstört", abandoned: "Verlassen" };
-  return labels[value] ?? "Unbekannt";
 }

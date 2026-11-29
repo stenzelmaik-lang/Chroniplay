@@ -25,7 +25,6 @@ export type PreparationRecipient={id:string;name:string;role:string;character:{i
  */
 export type MailBox='in'|'out';
 export type MailFolder='inbox'|'sent'|'archive'|'trash';
-export const mailFolders:MailFolder[]=['inbox','sent','archive','trash'];
 export const mailActions=['read','unread','archive','unarchive','trash','restore','remove'] as const;
 export type MailAction=typeof mailActions[number];
 export const mailFields={

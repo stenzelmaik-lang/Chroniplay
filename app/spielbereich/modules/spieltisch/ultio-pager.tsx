@@ -45,11 +45,6 @@ const defaultDisplays:Record<string,PagerDisplay>={
   <Footer left="SPIELNETZ" right="MENU = WEITER"/></div>},
 };
 const displays=new Map<string,PagerDisplay>(Object.entries(defaultDisplays));
-/** Adds or replaces an LCD view (like registerDisplay in the delivered prototype). With menu:true, MENU reaches it. */
-export function registerPagerDisplay(name:string,display:PagerDisplay){
- if(!/^[a-z][a-z\d_-]{1,39}$/i.test(name))throw new TypeError('Display-Name ungültig.');
- displays.set(name,display);
-}
 const menuViews=()=>[...pagerBaseMenu.filter(v=>displays.get(v)?.menu),...[...displays.entries()].filter(([name,d])=>d.menu&&!pagerBaseMenu.includes(name)).map(([name])=>name)];
 
 const keyLabels:Record<PagerKey,string>={menu:'Menü: Ansicht wechseln',up:'Nach oben',down:'Nach unten',ok:'OK: öffnen oder quittieren',back:'Zurück'};
