@@ -392,3 +392,97 @@ Die Lockfiles sind zusätzlich um 1.334 Zeilen kürzer. Das JS-Bundle für Spiel
 2. **Skill-Fassung** in der Plugin-Verwaltung einspielen: `docs/vorschlag-skill-chroniplay-arbeitsregeln.md`.
 3. **Erkenntnis-Karten** der Weltansicht mit Demo-Daten sichtbar prüfen. Optional, denn der Code ist unverändert verschoben.
 4. **Rund 23 Doku-Verweise** auf den archivierten Pfad `prototypes/spieltisch-2`. Nur kosmetisch, in historischen Übergaben.
+
+---
+
+# Runde 4: klassische Vorbereitungsansicht abgelöst
+
+Auftrag Pano: „Ja, ablösen“.
+
+**Branch:** `claude/klassische-vorbereitung-abloesen`. Er setzt auf `1bf1f38` auf (Kopf von `claude/slim-bugfix-runde-3`, PR #131) und hat einen eigenen PR. Nach dem Merge von #131 wird er mit `git rebase --onto origin/main 1bf1f38` auf `main` gesetzt.
+
+## Bestandsaufnahme vor dem Löschen
+
+Erfasst wurden alle Aktionen und Felder, die nur die klassische Ansicht (`story-workspace.tsx`) bot. Jede Lücke ist zuerst im Storyboard geschlossen worden (Commit `0361d9b`, die klassische Ansicht war da noch vorhanden):
+
+| nur klassisch | jetzt im Storyboard |
+| --- | --- |
+| EP-Abrechnung und Engagement-EP | `xp-access.tsx`, Chronik-Ebene, eingeklappt wie bisher |
+| Buch: Kurzbeschreibung und sechs Abschnitte (Geschichte, Roter Faden, Geheimnisse, Hinweise, Mögliche Folgen, SL-Notizen) | Buch-Akte `storyboard-book-file.tsx`, Buch-Ebene, eingeklappt. Gleiche Labels, gleiche Speicherform (`cvk-rich-v1`), versionsgeschützt |
+| Buch: Originalakten verknüpfen, Stand ändern | Buch-Akte |
+| Buch archivieren | Buch-Akte |
+| Spielabend archivieren | ⋯-Menü des Abends |
+| Archivierte Bücher, Abende und Szenen anzeigen, wiederherstellen, endgültig löschen | Archiv auf der Chronik (`storyboard-archive.tsx`). Löschen nur nach Bestätigung, mit dem bisherigen Wortlaut |
+| Zentrale Orte des Abends | Abend-Ebene unter „Für diesen Abend geplant“ |
+
+**Bewusst nicht übernommen:**
+- Favorit und Angeheftet sowie Filter und Suche der alten Aktenliste. Die Daten bleiben gespeichert, das Storyboard zeigt sie nicht.
+- Der 4-Schritte-Leitfaden für Abende und der 8-Schritte-Leitfaden für Szenen. Das Storyboard hat eine eigene Führung und die Szenen-Werkstatt.
+
+## Entfernt (Commit `1acb482`)
+
+- `story-workspace.tsx` (988 Zeilen) und der Umschalter in `command-center.tsx`. Alte Links mit `?ansicht=klassisch` öffnen das Storyboard.
+- Im Storyboard der Menüpunkt „Klassische Ansicht“ und der Link „Klassische Vorbereitungsansicht öffnen“.
+- Mit verwaist und entfernt:
+  - `preparation-guide.tsx`
+  - `SessionOverview`, `SessionList`
+  - `sessionGuideSteps`, `sessionStep`, `sceneStep`
+  - die CSS-Regeln `.classic` und `.classicScene`
+- **Bleiben:**
+  - alle Server-APIs
+  - `story-workspace.module.css`, weil acht Module sie nutzen
+  - `work:story`, `--story-workspace` und `Start-StoryWorkspace.cmd`, weil sie nur eine lokale Umgebung starten
+  - „Klassisches Material bearbeiten“ in der Szenen-Werkstatt, denn das führt in den Materialbereich, nicht in die alte Ansicht
+
+## Dabei gefundene und behobene Fehler
+
+Alle drei gab es schon vor dieser Runde.
+
+1. **„Zurück“ während des Ladens der nächsten Szene.** Die Adresse blieb auf Szene B, geöffnet und bearbeitet wurde aber Szene A. Aktionen wie „Aus dem Spielabend nehmen“ trafen dadurch die falsche Szene.
+   - Lokal reproduziert: 5 von 5.
+   - Behebung: Das Storyboard vergleicht jetzt mit der zuletzt angeforderten Szene und verwirft verspätete Antworten. Danach: 0 von 5.
+   - Im Rundgang gibt es dafür eine Schutzprüfung.
+2. **Buch-Ebene auf dem Handy.** Die Storyboard-Spalte wuchs auf die Breite des breitesten Inhalts: 417 statt 351 px bei 375 px Bildschirmbreite, Inhalte wurden abgeschnitten. Behebung: `.board{grid-template-columns:minmax(0,1fr)}`.
+3. **Handlungsstrang-Kopf.** „Handlungsstränge in diesem Buch“ ragte bei 390 px 22 px über den Rand. Der Kopf bricht jetzt um, und die Spalte bleibt im Kasten.
+
+## Browsertests der CI (Commit `22274d5`)
+
+Die CI-Schritte „Browser · Rundgang SL“ liefen bisher nur über die klassische Ansicht (`story-browser-smoke.mjs`, `preparation-guide-browser.mjs`). Beide sind ersetzt durch **`tests/storyboard-browser-smoke.mjs`**:
+
+- **Ablauf:** Module → EP-Abrechnung → alter Link → neues Buch mit Titel → Buch-Akte (Kurzbeschreibung, Geheimnisse als HTML) → neuer Abend (Titel, Kurzüberblick, Stand, zentrale Orte) → zwei Szenen über die Ideenkarte → Reihenfolge → Szene öffnen und blättern → Zurück/Vor samt Schutzprüfung → Szene aus dem Abend nehmen (Inhalt bleibt, landet in der Ideenablage).
+- **Ausspielung:** Die Vorbereitung startet keinen Lauf und gibt nichts frei.
+- **Breiten:** 1440 px, CSS-Zoom 125 % und 390 px auf Chronik, Buch, Abend und Szene.
+- **Zugriff:** Gäste und Spieler haben keinen Zugriff auf Abend, Szene und Buch, die Spielerprojektion ohne Vorbereitungsinhalte.
+- **Archiv:** Abend archivieren → Archiv → Löschen abbrechen → wiederherstellen → erneut archivieren → endgültig löschen.
+
+**Lokal mit Edge gegen `--spieltisch-release`:** zweimal hintereinander bestanden. Playwright 1.58.2 lag dabei in einem Scratch-Ordner, eingebunden über `CVK_PLAYWRIGHT_MODULE`; das Repo ist unverändert.
+
+**Entfallene Prüfungen**, weil sie an der klassischen Ansicht hingen:
+- 8-Schritte-Leitfaden mit „Speichern & weiter“, Fehlermeldung bei leerem Titel, Rücksprung „Speichern & zum Spielabend“, Deep-Link `section=` und `returnGuide`.
+- Kopfleisten-Dialoge „Wechseln“ und „Aktenaktionen“ samt Fokusrückgabe unter CPU-Drosselung.
+- Galerie-Einfügen in die Erzählung, NPC-Auswahl-Dialog im Leitfaden.
+- Zustellung einer persönlichen Botschaft über den Visionen-Schritt.
+- Textgrenze von 20.000 Zeichen und Konfliktschutz des lokalen Entwurfs im Leitfaden.
+- Favorit-Schalter.
+- Vollbild-Editor und HTML-Vorschau der alten Szenenmaske.
+
+Für einige dieser Abläufe gibt es eigene Browsertests (`scene-whispers-browser.mjs`, `table-materials-browser.mjs`), die aber nicht in der CI laufen.
+
+## Prüfungen (beobachtet, Stand `22274d5`)
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| `npm run typecheck`, `tsc --noUnusedLocals` | 0 |
+| `npm run lint` | 0 Fehler, 0 Warnungen |
+| `npm test` | 929/929 |
+| `npm run build` | grün |
+| `tests/storyboard-browser-smoke.mjs` (Edge, lokal) | 2× bestanden |
+| Browserprüfung von Hand (eingebauter Browser) | EP-Pult, Buch-Akte (Speichern im alten Format, Neuladen), Buch, Abend und Szene archivieren und wiederherstellen, endgültig löschen, zentrale Orte setzen und lösen, Handy 375 px |
+| `npm run test:integration` (inkl. Build, allein gelaufen) | 2.788 Integrationsprüfungen + 46 Rollen-/Migrationsprüfungen bestanden, darunter die 33 Prüfungen der Rollen-Matrix |
+
+**Quellcode:** 61.257 → 60.387 Zeilen (−870). Gegenüber `fc7b340` damit insgesamt −8.637 Zeilen (−12,5 %).
+
+## Prüfgrenzen
+- Nur Windows mit Edge, kein echtes Mobilgerät. Die 390 px sind Emulation.
+- Den CI-Lauf auf Linux mit Chromium ersetzt das nicht.
+- Testdaten lagen nur in lokalen synthetischen Speichern. `.local-test/storyboard` und die Temp-Speicher dieser Läufe sind gelöscht.
