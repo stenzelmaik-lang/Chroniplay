@@ -135,3 +135,18 @@ export function assignEveningBook(storyIds: readonly string[], bookIds: readonly
   const kept = storyIds.filter(id => !bookIds.includes(id));
   return [...new Set(bookId ? [bookId, ...kept] : kept)];
 }
+
+/** Chronik "Als Nächstes" (29.11.2026). Evening dates are timezone-less datetime-local values; compare them with the local clock in the same form. */
+export function localNow() {
+  const d = new Date(), pad = (n: number) => String(n).padStart(2, "0");
+  return `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}T${pad(d.getHours())}:${pad(d.getMinutes())}`;
+}
+/** Next evening: the earliest one dated now or later; otherwise the most recently changed one that is still open. */
+export function nextEvening(sessions: PreparedSession[], now = localNow()): { session: PreparedSession; upcoming: boolean } | null {
+  const open = sessions.filter(item => item.document.status !== "archived" && item.document.status !== "completed");
+  const upcoming = open.filter(item => item.document.date && item.document.date >= now).sort((a, b) => a.document.date.localeCompare(b.document.date));
+  if (upcoming.length) return { session: upcoming[0], upcoming: true };
+  const latest = [...open].sort((a, b) => (b.updatedAt || "").localeCompare(a.updatedAt || ""));
+  return latest.length ? { session: latest[0], upcoming: false } : null;
+}
+

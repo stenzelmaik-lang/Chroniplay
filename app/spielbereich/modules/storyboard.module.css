@@ -716,3 +716,14 @@
 /* Phones: section heads wrap, and the thread shelf column stays inside its box (heads overflowed at 390 px). */
 .planHead{flex-wrap:wrap}
 .threadShelf{grid-template-columns:minmax(0,1fr)}
+/* Chronik (Seite 1, 29.11.2026): one gap between all sections; "Als Nächstes" with the next evening and the last scene. */
+.chronicle{display:grid;grid-template-columns:minmax(0,1fr);gap:24px}
+.chronicle>*{margin-top:0;margin-bottom:0}
+.nextUp{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:12px}
+.nextMain,.nextResume{display:grid;gap:10px;align-content:start;padding:16px 20px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-panel)}
+.nextMain{border-left:3px solid var(--sb-gold)}
+.nextMain h3{margin:0;font:normal 22px/1.25 'Spectral',Georgia,serif;color:var(--sb-title)}
+.nextResume strong{font:normal 17px/1.3 'Spectral',Georgia,serif;color:var(--sb-title);overflow-wrap:anywhere}
+.nextMeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:13px;color:var(--sb-mute)}
+.nextMeta span{display:inline-flex;align-items:center;gap:6px}
+@media (max-width:720px){.nextUp{grid-template-columns:minmax(0,1fr)}}

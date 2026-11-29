@@ -37,6 +37,7 @@ import { LegacyText, CastEditor, ContextEditor, MoodsEditor, PassagesEditor, Pla
 import { primaryWorkshopAreas, takeOverDialogue, takeOverPerson, takeOverPlace, takeoverElements, toWorkshop, withWorkshopMirrors, workshopFill, type WorkshopArea } from "@/domain/scene-workshop";
 import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, ProgressBar, TitleArea, statusTone } from "./storyboard-parts";
 import { BookFile } from "./storyboard-book-file";
+import { NextUp } from "./storyboard-next";
 import { ArchiveShelf, type ArchiveItem } from "./storyboard-archive";
 import { PreparationPicker } from "./preparation-picker";
 import type { StoryDocument } from "@/domain/command-workspace";
@@ -45,6 +46,8 @@ import s from "./storyboard.module.css";
 type Book = { id: string; title: string; status: string; updatedAt: string };
 type MediaFile = { id: string; name: string; mime: string };
 type OpenScene = { id: string; version: number; document: SceneDocument };
+/** Resting text of the status line: it says nothing new, so the slim header leaves it out (real messages stay). */
+const restingMessage = "Nur für die Spielleitung · Änderungen werden automatisch gespeichert.";
 const eveningStatuses = ["draft", "ready", "active", "completed"] as const;
 type SceneArea = typeof sceneGuideSteps[number]["id"];
 const areaPlaceholder: Record<SceneArea, string> = {
@@ -100,7 +103,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   const [message, setMessage] = useState("Lade deine Geschichte …");
   const [busy, setBusy] = useState(false);
   const [loaded, setLoaded] = useState(false);
-  const [guideHidden, setGuideHidden] = useState(false);
+  const [guideHidden, setGuideHidden] = useState(true);
   const [resume, setResume] = useState<{ book: string; evening: string; scene: string; title: string } | null>(null);
   const [ideaTitle, setIdeaTitle] = useState(""), [ideaText, setIdeaText] = useState("");
   const [dragId, setDragId] = useState(""), [dropIndex, setDropIndex] = useState(-1);
@@ -153,12 +156,12 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
 
   useEffect(() => {
     Promise.resolve().then(async () => {
-      try { setGuideHidden(localStorage.getItem(guideKey) === "aus"); const r = JSON.parse(localStorage.getItem(resumeKey) || "null"); if (r && typeof r.scene === "string") setResume(r); } catch { /* per-viewer convenience only */ }
+      try { setGuideHidden(localStorage.getItem(guideKey) !== "an"); const r = JSON.parse(localStorage.getItem(resumeKey) || "null"); if (r && typeof r.scene === "string") setResume(r); } catch { /* per-viewer convenience only */ }
       try {
         await refresh();
         const r = readRoute(); setRoute(r); setViewState(readView());
         if (r.scene) await loadScene(r.scene);
-        setMessage("Nur für die Spielleitung · Änderungen werden automatisch gespeichert.");
+        setMessage(restingMessage);
       } catch (error) { setMessage((error as Error).message); }
       setLoaded(true);
     });
@@ -712,8 +715,8 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         : <><ChevronRight size={14} aria-hidden="true" /><span aria-current="page"><Clapperboard size={15} aria-hidden="true" />{open.document.title}</span></>)}
       {level === "thread" && <><ChevronRight size={14} aria-hidden="true" /><span aria-current="page"><GitBranch size={15} aria-hidden="true" />{threads.find(item => item.id === route.thread)?.document.title || "Handlungsstrang"}</span></>}
       <span className={s.pathTools}>
-        {level !== "scene" && <span className={s.pathStatus} role="status">{busy ? "Speichert …" : message}</span>}
-        {resume && resume.scene !== route.scene && <button type="button" className={s.pathTool} onClick={() => void go({ book: resume.book, evening: resume.evening, scene: resume.scene })} title={"Zuletzt geöffnet: " + resume.title}><RotateCcw size={14} aria-hidden="true" />Weiterarbeiten</button>}
+        {level !== "scene" && <span className={s.pathStatus} role="status">{busy ? "Speichert …" : message === restingMessage ? "" : message}</span>}
+        {resume && level !== "chronicle" && resume.scene !== route.scene && <button type="button" className={s.pathTool} onClick={() => void go({ book: resume.book, evening: resume.evening, scene: resume.scene })} title={"Zuletzt geöffnet: " + resume.title}><RotateCcw size={14} aria-hidden="true" />Weiterarbeiten</button>}
         {level !== "scene" && <button type="button" className={s.pathTool} aria-pressed={!guideHidden} onClick={() => hideGuide(!guideHidden)}><Compass size={14} aria-hidden="true" />Führung</button>}
       </span>
     </nav>
@@ -727,8 +730,9 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       <li className={s.guideHint}><span>{storyboardGuide.find(step => step.id === nextStep)?.hint}</span></li>
     </ol>}
 
-    {!loaded ? <p className={s.empty}>Lade …</p> : level === "chronicle" ? <section aria-labelledby="sb-books">
+    {!loaded ? <p className={s.empty}>Lade …</p> : level === "chronicle" ? <section aria-labelledby="sb-books" className={s.chronicle}>
       <header className={s.levelHead}><div><p className={s.eyebrow}>Chronik</p><h2 id="sb-books">Bücher und Kampagnen</h2><p>Wähle die Geschichte, an der du weiterarbeiten willst.</p></div><button type="button" className={s.primary} disabled={busy} onClick={() => void createBook()}><Plus size={16} aria-hidden="true" />Neues Buch</button></header>
+      <NextUp sessions={sessions} scenes={scenes} books={books} resume={resume} onOpenEvening={(session, bookId) => void go({ book: bookId, evening: session.id, scene: "" })} onResume={() => { if (resume) void go({ book: resume.book, evening: resume.evening, scene: resume.scene }); }} />
       {chronicleTools}
       <ul className={s.bookGrid}>{books.map(item => {
         const evenings = bookEvenings(item.id, sessions, scenes), count = scenes.filter(scene => !scene.archived && scene.storyId === item.id).length;
