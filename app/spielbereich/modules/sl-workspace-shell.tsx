@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- Crossing player and SL surfaces deliberately clears client context. */
 import { useEffect, useState } from 'react';
-import {Clapperboard, Users, MapPin, Play, Images, FolderOpen, Download, UserRoundPlus, BookOpen, House, HeartHandshake, ArrowLeft, Palette, RotateCcw } from 'lucide-react';
+import {ClipboardList, Clapperboard, Users, MapPin, Play, Images, FolderOpen, Download, UserRoundPlus, BookOpen, House, HeartHandshake, ArrowLeft, Palette, RotateCcw } from 'lucide-react';
 import type { Actor } from '@/domain/types';
 import { Toaster } from '@/components/ui/sonner';
 import {MessageCenter} from './message-center';
@@ -12,6 +12,7 @@ import { storyboardThemes, type StoryboardTheme } from './storyboard-themes';
 /** The modules of the Command Center. `description` is the short line, `explain` what you do there (overview only). */
 const preparationTools = [
   { name: 'Spielabende & Szenen', description: 'Abende planen und Geschichten vorbereiten', explain: 'Bücher, Spielabende und Szenen in der Werkbank vorbereiten – alles, was du am Tisch erzählst, zeigst und auslöst.', section: 'sitzung', icon: Clapperboard },
+  { name: 'EP-Abrechnung', description: 'Erfahrungspunkte nach Spielabenden', explain: 'Nach dem Abend: Anwesenheit eintragen, Belohnungen buchen und Engagement-EP prüfen. Wird noch ausgebaut.', section: 'ep', icon: ClipboardList },
   { name: 'Spieler & Charaktere', description: 'Charaktere einsehen und Spieler einladen', explain: 'Die Charakterbögen deiner Runde prüfen, Spieler einladen und Zugänge verwalten.', section: 'charaktere', icon: Users },
   { name: 'Galerie', description: 'Bilder und Dateien finden, sortieren und verwalten', explain: 'Alle Bilder und Dateien der Kampagne an einem Ort: hochladen, sortieren, wiederfinden.', section: 'galerie', icon: Images },
   { name: 'Material', description: 'Dokumente und Unterlagen zum Ausspielen vorbereiten', explain: 'Briefe, Akten, Fotos und Ton als Material vorbereiten, das du am Tisch ausspielst.', section: 'vorbereitung', icon: FolderOpen },

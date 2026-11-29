@@ -52,11 +52,11 @@ try {
   await page.getByRole("heading", { name: "Bücher und Kampagnen", exact: true }).waitFor();
   assert.equal(await page.getByText(/Klassische (Ansicht|Vorbereitungsansicht)/).count(), 0, "The classic view is gone");
 
-  phase = "EP-Abrechnung on the Chronik level";
-  const xp = page.getByRole("region", { name: "Erfahrungspunkte nach Spielabenden" });
-  await xp.getByRole("button", { name: /EP-Abrechnung/ }).click();
-  await xp.getByRole("heading", { name: "Erfahrungspunkte abrechnen" }).waitFor();
-  await xp.getByRole("button", { name: /EP-Abrechnung/ }).click();
+  phase = "EP-Abrechnung is its own module, not on the Chronik";
+  assert.equal(await page.getByRole("region", { name: "Erfahrungspunkte nach Spielabenden" }).count(), 0, "No EP block on the Chronik");
+  await page.getByRole("navigation", { name: "Modul" }).getByRole("button", { name: "Übersicht" }).click();
+  await modules.getByRole("button", { name: /EP-Abrechnung/ }).click();
+  await page.getByRole("heading", { name: "Erfahrungspunkte abrechnen" }).waitFor();
 
   phase = "old classic link opens the Storyboard";
   await page.goto(base + "/sl/command-center?bereich=sitzung&ansicht=klassisch", { waitUntil: "domcontentloaded" });
@@ -225,7 +225,7 @@ try {
   await confirm();
   await until("deleted evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.status === 404);
 
-  console.log("PASS: Storyboard tour → EP-Abrechnung → Buch-Akte → evening plan/status/places → scenes, order, step, take out → responsive (1440, CSS 125%, 390) → privacy → archive/restore/delete.");
+  console.log("PASS: Storyboard tour → EP module → Buch-Akte → evening plan/status/places → scenes, order, step, take out → responsive (1440, CSS 125%, 390) → privacy → archive/restore/delete.");
   console.log("NOTE: 125% simulated using CSS zoom, not native browser zoom.");
 } catch (error) {
   console.error("FAIL storyboard browser tour at phase: " + phase, error);

@@ -34,7 +34,7 @@ function pathFor(section: string, inspection = false) {
   const kind =
     section === "weltkarte"
       ? "schauplaetze"
-      : section === "sitzung"
+      : section === "sitzung" || section === "ep"
         ? "sitzungen"
         : section;
   return `/api/records?kind=${encodeURIComponent(kind)}${inspection ? "&view=sl" : ""}`;
