@@ -16,6 +16,13 @@ Stand der Dokumentation: **26. Oktober 2026**. Dieser Stand ersetzt die veraltet
 
 Die vollständige Commit-Historie ist maßgeblich. Die Tabelle bündelt Funktionsbereiche und behauptet keine zusätzliche Abnahme nicht geprüfter Funktionen.
 
+## Testumfang (frisch gezählt am 29.11.2026, Branch `claude/slim-bugfix-2026-11-29`)
+
+- `tests/` und `prototypes/` enthalten **142** Dateien `*.test.mjs` (135 in `tests/`, 7 in `prototypes/`).
+- `pnpm test` führt jetzt **alle 142** aus (vorher 108; 34 ergänzt). Lokal beobachtet: 955 Tests, 955 bestanden, 0 fehlgeschlagen (Windows, Node 26.13.1; die CI nutzt Node 22.16).
+- Integrations- und Browserprüfungen (`tests/*-integration.mjs`, `tests/*-browser.mjs`) laufen weiterhin über eigene Skripte und sind darin nicht enthalten.
+- Ältere Zahlen in diesem Dokument und in der Skill-Beschreibung (66 Dateien, 34 in `pnpm test`) sind überholt. Details: `docs/UEBERGABE-2026-11-29-slim-bugfix.md`.
+
 ## GitHub und Live-Stand
 
 Vor dieser Zusammenführung lag `main` bei `c8c16483a8acaa927f5a669ddcbd7fd0b9b19c33` vom 3. Oktober 2026. `codex/m1-kernmodell` lag ohne divergierende Hauptbranch-Commits 24 Commits voraus. Diese bereits gesicherten Entwicklungsstände werden zusammen mit dem geprüften Ortsdossier erhalten und auf `main` zusammengeführt; kein Squash und kein Umschreiben bestehender Commit-IDs.
