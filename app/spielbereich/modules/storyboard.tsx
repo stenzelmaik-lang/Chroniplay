@@ -604,7 +604,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     if (await saveEvening(target, { status: "archived" }, "Spielabend archiviert. Im Archiv der Chronik wiederherstellbar.")) { await refresh(); await go({ book: route.book, evening: "", scene: "" }); }
   }
 
-  const archiveEndpoint = (kind: ArchiveItem["kind"]) => "/api/command-center/" + (kind === "session" ? "preparation" : kind === "scene" ? "scenes" : "story");
+  const archiveEndpoint = (kind: ArchiveItem["kind"]) => "/api/command-center/" + (kind === "session" ? "preparation" : kind === "scene" ? "scenes" : kind === "thread" ? "threads" : "story");
   /** Restores an archived book (status Entwurf), evening (status Entwurf) or scene (no longer archived). */
   async function restoreItem(item: ArchiveItem) {
     if (busy) return;
@@ -612,11 +612,14 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     try {
       const endpoint = archiveEndpoint(item.kind), data = await call<Record<string, { id: string; version: number; document?: Record<string, unknown> } & Record<string, unknown>>>(endpoint + "?id=" + encodeURIComponent(item.id));
       if (item.kind === "story") {
-        const v = data.story as unknown as StoryView;
-        await call(endpoint, { action: "save", id: v.id, version: v.version, document: { title: v.title, summary: v.summary, status: "draft", favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities } });
+        const { id, version, updatedAt: _updated, ...document } = data.story as unknown as StoryView; void _updated;
+        await call(endpoint, { action: "save", id, version, document: { ...document, status: "draft" } });
       } else if (item.kind === "session") {
         const v = data.session as unknown as PreparedSession;
         await call(endpoint, { action: "save", id: v.id, version: v.version, document: { ...v.document, status: "draft" } });
+      } else if (item.kind === "thread") {
+        const v = data.thread as unknown as ThreadView;
+        await call(endpoint, { action: "save", id: v.id, version: v.version, document: { ...v.document, archived: false } });
       } else {
         const v = data.scene as unknown as SceneView;
         await call(endpoint, { action: "save", id: v.id, version: v.version, document: { ...v.document, archived: false } });
@@ -629,14 +632,26 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   /** Deletes an archived entry for good, after an explicit confirmation (same wording as the classic view). */
   async function deleteItem(item: ArchiveItem) {
     if (busy) return;
-    const name = item.kind === "session" ? "Spielabend" : item.kind === "scene" ? "Szene" : "Buch";
+    const name = item.kind === "session" ? "Spielabend" : item.kind === "scene" ? "Szene" : item.kind === "thread" ? "Handlungsstrang" : "Buch";
     if (!(await confirmation.ask(`${name} „${item.title}“ endgültig löschen? Das lässt sich nicht rückgängig machen. Verknüpfungen zu diesem Eintrag und seine Freigaben werden entfernt; andere Einträge und Dateien bleiben erhalten.${item.kind === "session" ? " Ein laufender Spielabend wird beendet." : ""} Interne Protokolle bleiben erhalten und können ältere Inhalte enthalten.`))) return;
     setBusy(true);
     try {
-      const endpoint = archiveEndpoint(item.kind), key = item.kind === "story" ? "story" : item.kind === "session" ? "session" : "scene";
+      const endpoint = archiveEndpoint(item.kind), key = item.kind === "story" ? "story" : item.kind === "session" ? "session" : item.kind === "thread" ? "thread" : "scene";
       const data = await call<Record<string, { id: string; version: number }>>(endpoint + "?id=" + encodeURIComponent(item.id));
       await call(endpoint, { action: "delete", id: data[key].id, version: data[key].version });
       await refresh(); setMessage(name + " „" + item.title + "“ gelöscht.");
+    } catch (error) { setMessage((error as Error).message); }
+    finally { setBusy(false); }
+  }
+
+  /** Thread card tools on the Chronik and book level (29.11.2026): archive (restorable in the Archiv) or delete for good. */
+  async function archiveThread(thread: ThreadView) {
+    if (busy || !(await confirmation.ask("Handlungsstrang „" + thread.document.title + "“ archivieren? Fäden und Verknüpfungen bleiben erhalten. Im Archiv der Chronik kannst du ihn wiederherstellen."))) return;
+    setBusy(true);
+    try {
+      const v = (await call<{ thread: ThreadView }>("/api/command-center/threads?id=" + encodeURIComponent(thread.id))).thread;
+      await call("/api/command-center/threads", { action: "save", id: v.id, version: v.version, document: { ...v.document, archived: true } });
+      await refresh(); setMessage("Handlungsstrang archiviert. Im Archiv der Chronik wiederherstellbar.");
     } catch (error) { setMessage((error as Error).message); }
     finally { setBusy(false); }
   }
@@ -745,11 +760,12 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       })}</ul>
       {!books.length && <p className={s.empty}>Noch kein Buch angelegt. Beginne mit „Neues Buch“ – oder lege direkt einen Spielabend ohne Buch an.</p>}
       <EveningShelf title="Spielabende ohne Buch" sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
-      <ThreadShelf threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
+      <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
       <ArchiveShelf busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={[
         ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title })),
         ...sessions.filter(item => item.document.status === "archived").map(item => ({ kind: "session" as const, id: item.id, title: item.document.title })),
         ...scenes.filter(item => item.archived).map(item => ({ kind: "scene" as const, id: item.id, title: item.title })),
+        ...threads.filter(item => item.document.archived).map(item => ({ kind: "thread" as const, id: item.id, title: item.document.title })),
       ]} />
     </section> : level === "thread" && route.thread ? <ThreadPage key={route.thread} threadId={route.thread} threads={threads} scenes={scenes} books={books} refs={refs} knowledge={knowledge} sceneOrder={sceneOrder}
       onOpenScene={id => void openLinked(id)} onOpenThread={openThread} onSaved={threadSaved} onBack={() => window.history.length > 1 ? window.history.back() : void go({ book: route.book, evening: "", scene: "" })} onMessage={setMessage} />
@@ -769,7 +785,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         <ul className={s.legacyList}>{bookStory.possibilities.map(item => <li key={item.id}><span><strong>{item.title}</strong>{item.text && <small>{item.text}</small>}</span><small>{item.status === "used" ? "genutzt" : item.status === "discarded" ? "verworfen" : "offen"}</small></li>)}</ul>
         <div><button type="button" className={s.primary} disabled={busy} onClick={() => void convertBookPossibilities()}>Alle {bookStory.possibilities.length} in Szenenideen umwandeln</button></div>
       </section>}
-      {view === "cards" && <ThreadShelf threads={threads} scenes={scenes} books={books} bookId={book.id} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread(book.id)} />}
+      {view === "cards" && <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} bookId={book.id} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread(book.id)} />}
     </section> : level === "evening" && evening ? <section aria-labelledby="sb-evening" className={s.evening}>
       <header className={s.eveningHead}>
         <div className={s.eveningTitle}>

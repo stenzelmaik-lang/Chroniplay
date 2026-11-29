@@ -1,6 +1,6 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { BookOpen, ChevronRight, Clock, Eye, GitBranch, Lock, Plus, Trash2, X } from "lucide-react";
+import { Archive, BookOpen, ChevronRight, Clock, Eye, GitBranch, Lock, Plus, Trash2, X } from "lucide-react";
 import type { SceneSummary } from "@/domain/story-scene";
 import type { CommandReference } from "@/domain/command-workspace";
 import { boardThreadMax } from "@/domain/storyboard-blocks";
@@ -41,8 +41,9 @@ function OpenStrandList({ items, sceneTitle, onOpenThread, onOpenScene, limit = 
 }
 
 /** Chronicle and book level: thread cards plus the open strands, most pressing first. */
-export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, onOpenThread, onOpenScene, onCreate }: { threads: ThreadView[]; scenes: SceneSummary[]; books: Book[]; bookId?: string; sceneOrder: ReadonlyMap<string, number>; busy: boolean; onOpenThread: (id: string) => void; onOpenScene: (id: string) => void; onCreate: () => void }) {
-  const list = bookId ? threads.filter(thread => thread.document.bookIds.includes(bookId) || scenes.some(scene => scene.storyId === bookId && scene.board?.threads?.includes(thread.id))) : threads;
+export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, onOpenThread, onOpenScene, onCreate, onArchive, onDelete }: { threads: ThreadView[]; scenes: SceneSummary[]; books: Book[]; bookId?: string; sceneOrder: ReadonlyMap<string, number>; busy: boolean; onOpenThread: (id: string) => void; onOpenScene: (id: string) => void; onCreate: () => void; onArchive?: (thread: ThreadView) => void; onDelete?: (thread: ThreadView) => void }) {
+  const current = threads.filter(thread => !thread.document.archived);
+  const list = bookId ? current.filter(thread => thread.document.bookIds.includes(bookId) || scenes.some(scene => scene.storyId === bookId && scene.board?.threads?.includes(thread.id))) : current;
   const active = list.filter(thread => thread.document.status !== "resolved" && thread.document.status !== "dropped"), closed = list.length - active.length;
   const sceneTitle = (id: string) => scenes.find(scene => scene.id === id)?.title || "Szene nicht verfügbar";
   return <section className={s.threadShelf} aria-labelledby={"sb-threads-" + (bookId || "all")}>
@@ -52,11 +53,14 @@ export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, 
     </div>
     {list.length ? <ul className={s.threadGrid}>{list.map(thread => {
       const counts = threadCounts(thread.document), sceneCount = scenes.filter(scene => !scene.archived && scene.board?.threads?.includes(thread.id)).length;
-      return <li key={thread.id}><button type="button" className={s.threadCard} data-status={thread.document.status} onClick={() => onOpenThread(thread.id)}>
+      return <li key={thread.id} className={s.cardWithTools}><button type="button" className={s.threadCard} data-status={thread.document.status} onClick={() => onOpenThread(thread.id)}>
         <span className={s.eyebrow}>{threadKindNames[thread.document.kind]} · {threadStatusNames[thread.document.status]}</span>
         <strong>{thread.document.title}</strong>
         <small>{sceneCount} {sceneCount === 1 ? "Szene" : "Szenen"} · {counts.open} offen{thread.document.bookIds.length > 1 ? ` · ${thread.document.bookIds.length} Bücher` : thread.document.bookIds.length === 1 && !bookId ? " · " + (books.find(book => book.id === thread.document.bookIds[0])?.title || "Buch") : ""}</small>
-      </button></li>;
+      </button>{(onArchive || onDelete) && <span className={s.cardTools}>
+        {onArchive && <button type="button" disabled={busy} aria-label={"Archivieren: " + thread.document.title} title="Archivieren" onClick={() => onArchive(thread)}><Archive size={15} aria-hidden="true" /></button>}
+        {onDelete && <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + thread.document.title} title="Endgültig löschen" onClick={() => onDelete(thread)}><Trash2 size={15} aria-hidden="true" /></button>}
+      </span>}</li>;
     })}</ul> : <p className={s.planBlank}>Noch kein Handlungsstrang. Ein Strang verbindet Szenen über Abende und Bücher hinweg und sammelt Hinweise, Geheimnisse, Entscheidungen, Versprechen, Konsequenzen und Ereignisse.</p>}
     {active.length > 0 && <>
       <h4 className={s.openHead}>Offene Fäden</h4>
@@ -69,7 +73,7 @@ export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, 
 export function SceneThreads({ sceneId, joined, threads, onJoin, onOpenThread, onCreate, onStrandChanged, busy }: { sceneId: string; joined: string[]; threads: ThreadView[]; onJoin: (ids: string[]) => void; onOpenThread: (id: string) => void; onCreate: (title: string) => void; onStrandChanged: (thread: ThreadView) => void; busy: boolean }) {
   const [pick, setPick] = useState(""), [title, setTitle] = useState(""), [message, setMessage] = useState("");
   const pending = threads.flatMap(thread => thread.document.strands.filter(strand => strand.sceneId === sceneId && isStrandOpen(strand)).map(strand => ({ thread, strand })));
-  const free = threads.filter(thread => !joined.includes(thread.id) && thread.document.status !== "dropped");
+  const free = threads.filter(thread => !joined.includes(thread.id) && thread.document.status !== "dropped" && !thread.document.archived);
   async function setState(thread: ThreadView, strand: Strand, state: string) {
     setMessage("Speichert …");
     try { onStrandChanged(await patchStrand(thread.id, strand.id, { state })); setMessage(""); }

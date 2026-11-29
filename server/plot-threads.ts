@@ -56,7 +56,23 @@ async function validate(db: D1Database, a: Actor, d: ThreadDocument, before: Thr
   }
 }
 
-export async function executeThread(db: D1Database, a: Actor, command: ThreadCommand): Promise<ThreadView> {
+/** Deletes a thread for good (29.11.2026). Version protected, with an audit event holding the last document in the same
+ * batch. Scenes keep their board.threads entry and show "Strang nicht verfügbar" until the SL removes it there. */
+export async function deleteThread(db: D1Database, a: Actor, id: string, version: number) {
+  gmOnly(a);
+  const before = await readThread(db, a, id);
+  if (before.version !== version) throw new HttpError(409, 'Dieser Handlungsstrang wurde inzwischen verändert. Bitte neu laden.');
+  const now = new Date().toISOString();
+  const [result] = await db.batch([
+    db.prepare(`DELETE FROM entities WHERE campaign_id=? AND id=? AND version=? AND ${predicate}`).bind(a.campaignId, id, version),
+    db.prepare("INSERT INTO world_events(id,campaign_id,entity_id,actor_id,type,payload,created_at) SELECT ?,?,?,?,'command.thread.deleted',?,? WHERE changes()=1")
+      .bind(crypto.randomUUID(), a.campaignId, id, a.id, JSON.stringify({ version, document: before.document }), now),
+  ]);
+  if (result.meta.changes !== 1) throw new HttpError(409, 'Dieser Handlungsstrang wurde inzwischen verändert. Bitte neu laden.');
+  return { deleted: id };
+}
+
+export async function executeThread(db: D1Database, a: Actor, command: Exclude<ThreadCommand, { action: 'delete' }>): Promise<ThreadView> {
   gmOnly(a);
   const create = command.action === 'create', id = create ? 'thread-' + command.clientRequestId : command.id;
   const before = create ? null : await readThread(db, a, id);

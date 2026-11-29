@@ -4,12 +4,13 @@
 import { Archive, RotateCcw, Trash2 } from "lucide-react";
 import s from "./storyboard.module.css";
 
-export type ArchiveKind = "story" | "session" | "scene";
+export type ArchiveKind = "story" | "session" | "scene" | "thread";
 export type ArchiveItem = { kind: ArchiveKind; id: string; title: string };
 const groups: { kind: ArchiveKind; label: string }[] = [
   { kind: "story", label: "Bücher" },
   { kind: "session", label: "Spielabende" },
   { kind: "scene", label: "Szenen" },
+  { kind: "thread", label: "Handlungsstränge" },
 ];
 
 export function ArchiveShelf({ items, busy, onRestore, onDelete }: {

@@ -58,4 +58,17 @@ export async function roleMatrixIntegration({req,check,base}){
   // Players see their own feedback list but no SL fields of other people.
   const mine=await req('/api/feedback','a');
   check(mine.s===200&&Array.isArray(mine.d.reports),'ROLES player: GET /api/feedback lists only the own reports');
+  // Plot threads (29.11.2026): delete only for the SL, version protected; archive is a saved flag.
+  const created=await req('/api/command-center/threads','gm','POST',{action:'create',clientRequestId:randomUUID(),document:{title:'SYNTHETISCH – Strang zum Löschen',kind:'side',status:'open',summary:'',bookIds:[],strands:[]}},same);
+  check(created.s===201&&created.d.thread?.document.archived===false,'THREADS SL creates a thread, archived defaults to false (got '+created.s+')');
+  const tid=created.d.thread.id;
+  check((await req('/api/command-center/threads',undefined,'POST',{action:'delete',id:tid,version:1},same)).s===401,'ROLES not signed in: delete thread -> 401');
+  check((await req('/api/command-center/threads','a','POST',{action:'delete',id:tid,version:1},same)).s===403,'ROLES player: delete thread -> 403');
+  const archivedThread=await req('/api/command-center/threads','gm','POST',{action:'save',id:tid,version:1,document:{...created.d.thread.document,archived:true}},same);
+  check(archivedThread.s===200&&archivedThread.d.thread.document.archived===true&&archivedThread.d.thread.version===2,'THREADS archive is stored as a flag');
+  check((await req('/api/command-center/threads','gm','POST',{action:'delete',id:tid,version:1},same)).s===409,'THREADS delete with a stale version -> 409');
+  check((await req('/api/command-center/threads?id='+tid,'gm')).s===200,'THREADS a refused delete keeps the thread');
+  const removed=await req('/api/command-center/threads','gm','POST',{action:'delete',id:tid,version:2},same);
+  check(removed.s===200&&removed.d.deleted===tid,'THREADS SL deletes with the current version');
+  check((await req('/api/command-center/threads?id='+tid,'gm')).s===404,'THREADS deleted thread is gone');
 }

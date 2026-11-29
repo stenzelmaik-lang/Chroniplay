@@ -727,3 +727,10 @@
 .nextMeta{display:flex;flex-wrap:wrap;gap:6px 16px;margin:0;font-size:13px;color:var(--sb-mute)}
 .nextMeta span{display:inline-flex;align-items:center;gap:6px}
 @media (max-width:720px){.nextUp{grid-template-columns:minmax(0,1fr)}}
+/* Card tools (archive / delete) sit next to the card's open button, never inside it. */
+.cardWithTools{position:relative}
+.cardTools{position:absolute;top:8px;right:8px;display:flex;gap:4px}
+.cardTools button{display:grid;place-items:center;width:30px;height:30px;padding:0;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-panel);color:var(--sb-mute)}
+.cardTools button:hover:not(:disabled){border-color:var(--sb-silver);color:var(--sb-ink)}
+.cardTools button.danger:hover:not(:disabled){border-color:#e3a197;color:#e3a197}
+.cardWithTools>button:first-child{padding-right:84px}
