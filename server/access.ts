@@ -75,7 +75,7 @@ export async function failure(e: unknown, req?: Request) {
           break;
         }
       }
-    } catch {}
+    } catch { /* Draining the unread body only frees the connection; the original error is answered below. */ }
   }
   if (e instanceof HttpError) return json({ error: e.message }, e.status);
   console.error("CVK request failed", e);

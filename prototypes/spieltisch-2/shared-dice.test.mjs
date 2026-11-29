@@ -1,7 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {mkdtempSync,mkdirSync,readFileSync,rmSync,writeFileSync} from 'node:fs';
-import {join,resolve} from 'node:path';
+import {join,resolve,sep} from 'node:path';
 import {createStage,changeStage,projectStage} from './stage-state.mjs';
 import {readStage,writeStage} from './stage-storage.mjs';
 import {changeDice,projectDice,validateDiceJournal,DICE_SESSION} from './shared-dice.mjs';
@@ -73,7 +73,7 @@ test('journal persistence reuses the existing snapshot without touching scenes, 
     writeStage(path,s);const original=readFileSync(path);assert.equal(readStage(path).diceJournal,undefined);assert.deepEqual(readFileSync(path),original);
     changeDice(s,'gm',command(),options);writeStage(path,s);const restored=readStage(path);assert.deepEqual(restored,s);assert.equal(JSON.stringify(restored.objects),objects);assert.equal(JSON.stringify(restored.board),board);
     restored.diceJournal.events[0].result.netSuccesses=99;assert.equal(validateDiceJournal(restored.diceJournal),false);writeFileSync(path,JSON.stringify({format:1,state:restored}));const corrupt=readFileSync(path);assert.throws(()=>readStage(path));assert.deepEqual(readFileSync(path),corrupt);
-  }finally{assert.ok(resolve(dir).startsWith(root+'\\'));rmSync(dir,{recursive:true,force:true});}
+  }finally{assert.ok(resolve(dir).startsWith(root+sep));rmSync(dir,{recursive:true,force:true});}
 });
 test('rate limits reject additional requests without evicting the session history',()=>{
   const s=createStage();for(let i=0;i<30;i++)changeDice(s,'a',command(),options);const before=JSON.stringify(s);assert.throws(()=>changeDice(s,'a',command(),options),{status:429});assert.equal(JSON.stringify(s),before);

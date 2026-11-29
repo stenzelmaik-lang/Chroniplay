@@ -1,4 +1,4 @@
-import React,{useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState} from 'react';
 import {FastForward,X,Users} from 'lucide-react';
 import {v20OutcomeLabel,type V20Report} from '../../domain/w10';
 import styles from './stage.module.css';

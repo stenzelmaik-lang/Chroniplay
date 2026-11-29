@@ -93,7 +93,7 @@ export function useNavigation(
           { signal: lifecycle.signal },
         ),
       ).catch(() => {});
-    } catch {}
+    } catch { /* Browser without WebMCP support: navigation works without registration. */ }
     return () => lifecycle.abort();
   }, [navigate, canOpen, gm, canManageLocations]);
   return { section, navigate };

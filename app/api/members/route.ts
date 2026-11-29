@@ -40,7 +40,7 @@ export async function GET(req:Request) {
       const characters=(await db.prepare("SELECT id,title,owner_id,body,version FROM records WHERE campaign_id=? AND kind='charaktere' AND NOT EXISTS(SELECT 1 FROM entities e WHERE e.id=records.id AND e.campaign_id=records.campaign_id AND e.canon_status='GM_SECRET') ORDER BY title,id").bind(a.campaignId).all<{id:string;title:string;owner_id:string;body:string;version:number}>()).results;
       const campaign=await db.prepare('SELECT name FROM campaigns WHERE id=?').bind(a.campaignId).first<{name:string}>();
       return json({campaign:{id:a.campaignId,name:campaign?.name||a.campaignId},players:members.map(member=>{
-        let active:string|null=null;try{active=JSON.parse(member.preferences||'{}').activeCharacters?.[a.campaignId]??null;}catch{}
+        let active:string|null=null;try{active=JSON.parse(member.preferences||'{}').activeCharacters?.[a.campaignId]??null;}catch{/* Damaged preferences: no active character, same as an empty profile. */}
         const owned=characters.filter(row=>row.owner_id===member.id).flatMap(row=>{const summary=commandCharacterSummary(row);if(!summary)return[];const body=JSON.parse(row.body);return [{...summary,archived:body.archived===true||body.lifecycleStatus==='ARCHIVED',permissions:characterPermissions(body),clan:typeof body.clan==='string'?body.clan:'',xpAvailable:characterXpSummary(body).available,catchUpReady:typeof body.catchUpReadyAt==='string'}];});
         return {id:member.id,name:member.name,status:member.status,role:member.role,activeCharacterId:owned.some(row=>row.id===active&&!row.archived)?active:null,characters:owned};
       })});

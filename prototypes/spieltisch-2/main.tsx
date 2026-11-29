@@ -4,7 +4,7 @@ import React,{useCallback,useEffect,useId,useLayoutEffect,useRef,useState,type P
 
 import {createRoot} from 'react-dom/client';
 
-import {Clapperboard,Users,Files,PenLine,NotebookPen,Dices,Map,Mail,X,Plus,Minus,Eye,EyeOff,ArrowLeft,ArrowRight,ArrowUp,ArrowDown,GripVertical,Expand,RotateCcw,Info,ChevronRight,Shield,FlaskConical,Maximize2,Check,AlertTriangle,MousePointer2} from 'lucide-react';
+import {Clapperboard,Users,Files,PenLine,NotebookPen,Dices,Map,Mail,X,Plus,Minus,Eye,EyeOff,ArrowLeft,ArrowRight,ArrowUp,ArrowDown,GripVertical,Expand,RotateCcw,Info,ChevronRight,Shield,FlaskConical,Maximize2,Check,AlertTriangle} from 'lucide-react';
 
 import {BoardEditor} from '../../app/spielbereich/modules/board-editor';
 
@@ -22,7 +22,7 @@ import {StickyNote,noteAuthor} from './sticky-note';
 
 import {StickyNote as StickyIcon} from 'lucide-react';
 
-import {DiceEffect,type DicePresentation} from './dice-effect';
+import {DiceEffect} from './dice-effect';
 
 import {useSharedDice} from './use-shared-dice';
 

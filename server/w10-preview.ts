@@ -29,7 +29,7 @@ function playable(body: Record<string, unknown>) {
  * Player: only the character explicitly selected in the profile, never an owner-based fallback.
  * SL: any player character at this evening's table. Foreign, secret, archived, missing → 404. */
 export async function previewCharacter(a: Actor, userId: string, sessionId: string, id: string): Promise<{ row: LegacyRecordRow; body: Record<string, unknown> }> {
-  const { room } = await stageRoom(a, sessionId);
+  await stageRoom(a, sessionId); // Checks that the evening exists, is open and visible to the actor; the room itself is not needed here.
   if (a.gm) {
     const { row, body } = await editableCharacter(a, id);
     const participants = (await liveMembers(a)).map(m => m.id);

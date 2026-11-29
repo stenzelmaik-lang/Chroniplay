@@ -23,7 +23,7 @@ export async function POST(req: Request) {
     const historicActions = await db.prepare("SELECT payload FROM world_events WHERE campaign_id=? AND entity_id=? AND type=?").bind(a.campaignId, ELECTRIC_TABERNA_ID, "location.action.triggered").all<{payload:string}>();
     const historicActionIds = new Set<string>();
     for (const event of historicActions.results) {
-      try { const data = JSON.parse(event.payload) as {actionId?: unknown}; if (typeof data.actionId === "string") historicActionIds.add(data.actionId); } catch {}
+      try { const data = JSON.parse(event.payload) as {actionId?: unknown}; if (typeof data.actionId === "string") historicActionIds.add(data.actionId); } catch { /* Unreadable historic event payload: skip it; it cannot name an action. */ }
     }
     for (const action of payload.actions) if (historicActionIds.has(action.id)) action.status = "triggered";
     const statements = [

@@ -31,7 +31,7 @@ export async function POST(req: Request) {
     const row = await db.prepare("SELECT id,target_id,definition,status,revision FROM location_actions WHERE campaign_id=? AND location_id=? AND id=?").bind(a.campaignId, parsed.data.placeId, parsed.data.actionId).first<{id:string;target_id:string;definition:string;status:string;revision:number}>();
     if (!row) throw new HttpError(404, "Ortsaktion nicht gefunden.");
     let definition: { target?: string } = {};
-    try { definition = JSON.parse(row.definition) as { target?: string }; } catch {}
+    try { definition = JSON.parse(row.definition) as { target?: string }; } catch { /* Damaged action definition: continue without a target, as before. */ }
     const existing = await db
       .prepare(
         "SELECT id FROM world_events WHERE campaign_id=? AND entity_id=? AND type=? AND payload LIKE ? LIMIT 1",
