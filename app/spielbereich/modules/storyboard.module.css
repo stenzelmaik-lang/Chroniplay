@@ -713,3 +713,6 @@
 .ghost.danger{color:#e3a197}
 /* The board column never grows past the board (phones): grid items otherwise keep their widest content. */
 .board{grid-template-columns:minmax(0,1fr)}
+/* Phones: section heads wrap, and the thread shelf column stays inside its box (heads overflowed at 390 px). */
+.planHead{flex-wrap:wrap}
+.threadShelf{grid-template-columns:minmax(0,1fr)}
