@@ -399,7 +399,10 @@ Die Lockfiles sind zusätzlich um 1.334 Zeilen kürzer. Das JS-Bundle für Spiel
 
 Auftrag Pano: „Ja, ablösen“.
 
-**Branch:** `claude/klassische-vorbereitung-abloesen`. Er setzt auf `1bf1f38` auf (Kopf von `claude/slim-bugfix-runde-3`, PR #131) und hat einen eigenen PR. Nach dem Merge von #131 wird er mit `git rebase --onto origin/main 1bf1f38` auf `main` gesetzt.
+**Branch:** `claude/klassische-vorbereitung`, aufgesetzt auf `main` @ `36f5854` (Squash-Merge von #131).
+- Entwickelt und getestet wurde auf `claude/klassische-vorbereitung-abloesen` mit der Basis `1bf1f38`.
+- `36f5854` hat denselben Dateistand wie `1bf1f38`. Deshalb wurden die vier Commits unverändert übernommen; dass das Ergebnis denselben Dateistand hat wie der getestete Branch, wurde geprüft.
+- Der alte Branch auf GitHub kann gelöscht werden.
 
 ## Bestandsaufnahme vor dem Löschen
 
