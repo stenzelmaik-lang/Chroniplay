@@ -8,7 +8,6 @@ import { boardStatus, boardStatuses, type BoardStatus } from './storyboard-block
  * scene content the SL already wrote and is only a hint, never a gate. */
 
 export type SceneReadiness = 'idea' | 'draft' | 'ready';
-export const sceneReadinessNames: Record<SceneReadiness, string> = { idea: 'Idee', draft: 'Im Entwurf', ready: 'Spielbereit' };
 
 /** idea: no read-aloud text yet · draft: read-aloud text, but no private notes or people/media · ready: text plus SL preparation. */
 export function sceneReadiness(scene: Pick<SceneSummary, 'preparation'>): SceneReadiness {

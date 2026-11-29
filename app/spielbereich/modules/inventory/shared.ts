@@ -1,4 +1,4 @@
-import type { BodySlot, InventoryCategory, InventoryItem, ItemLocation } from "@/domain/inventory";
+import type {BodySlot,InventoryItem,ItemLocation} from "@/domain/inventory";
 import type { Visibility } from "@/domain/types";
 import { bodySlotLabels, statusForLocation } from "@/domain/inventory-rules";
 import { Archive, FileText, KeyRound, Laptop, Package, Pill, Shield, Shirt, Sword, Wrench } from "lucide-react";
@@ -13,4 +13,3 @@ export function itemDraft(item: InventoryItem): ItemDraft {
 }
 export function itemImage(item: Pick<InventoryItem, "id" | "revision">) { return `/api/inventory/media?itemId=${encodeURIComponent(item.id)}&revision=${item.revision}`; }
 export function placementText(item: Pick<InventoryItem, "location" | "bodySlot">) { return item.location === "BODY" ? item.bodySlot ? bodySlotLabels[item.bodySlot] : "Am Körper" : item.location === "STORED" ? "Im Lager" : "Im Rucksack"; }
-export function categoryText(category: InventoryCategory) { return category === "Schutz / Rüstung" ? "Schutz" : category; }

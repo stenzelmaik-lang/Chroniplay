@@ -88,18 +88,6 @@ export type Entity = {
   createdAt: string;
   updatedAt: string;
 };
-export type KnowledgeGrant = {
-  id: string;
-  campaignId: string;
-  entityId: string;
-  audience: "group" | "player" | "character";
-  // Group is the set of active members of this campaign. No new group UI.
-  subjectId: string;
-  state: KnowledgeState;
-  grantedBy: string;
-  createdAt: string;
-  updatedAt: string;
-};
 export type Relationship = {
   id: string;
   campaignId: string;

@@ -6,7 +6,6 @@ import {noteColors} from '@/domain/live-stage';
 const colorNames:Record<typeof noteColors[number],string>={gelb:'Gelb',rosa:'Rosa',blau:'Blau',gruen:'Grün',orange:'Orange',lila:'Lila'};
 import styles from './stage.module.css';
 
-export const noteAuthor=(name:string)=>name;
 export function StickyNote({note,viewer,busy,editing,onEdit,onFinish,onAction,onStart,onMove,onEnd,onCancel,onKey}:{
   note:NoteObject;viewer:Viewer;busy:boolean;editing:boolean;onEdit:()=>void;onFinish:()=>void;
   onAction:(body:Record<string,unknown>,message?:string)=>Promise<boolean>;
