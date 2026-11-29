@@ -1,4 +1,3 @@
-/* eslint-disable @next/next/no-img-element -- Protected existing file endpoints. */
 "use client";
 import {useState,type MouseEvent} from 'react';
 import {Images,Check} from 'lucide-react';

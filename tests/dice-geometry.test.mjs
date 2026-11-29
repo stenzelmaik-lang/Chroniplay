@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {d10,dot,orient,spin,makeDicePresentation} from './dice-geometry.mjs';
+import {d10,dot,orient,spin,makeDicePresentation} from '../app/spielbereich/modules/spieltisch/dice-geometry.mjs';
 const near=(a,b)=>assert.ok(Math.abs(a-b)<1e-9,`${a} != ${b}`);
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 

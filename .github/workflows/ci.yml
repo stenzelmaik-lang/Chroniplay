@@ -1,6 +1,6 @@
-# ChroniPlay-Prüfung (ab 2.5): zwei Prüfungen statt fünf.
-#  1. "ChroniPlay · Prüfung" – Basis immer; Server, Browser und npm-Lockfile nur, wenn ihr Bereich geändert wurde.
-#  2. "ChroniPlay · Windows" – nur, wenn Würfel-Dateien geändert wurden (eigener Windows-Rechner).
+# ChroniPlay-Prüfung (ab 2.5, seit 29.11.2026 eine Prüfung):
+#  "ChroniPlay · Prüfung" – Basis immer; Server, Browser und npm-Lockfile nur, wenn ihr Bereich geändert wurde.
+#  Der frühere Windows-Würfeljob entfiel mit dem archivierten Prototyp prototypes/spieltisch-2.
 # Push auf main und manueller Start prüfen immer alles. Reine Doku-PRs starten keine Prüfung.
 # Beschreibung und lokales Nachstellen: docs/CI.md
 name: ChroniPlay
@@ -25,8 +25,6 @@ jobs:
     # (mit "ubuntu-latest" scheiterte "Browser · Chromium vorbereiten").
     runs-on: ubuntu-24.04
     timeout-minutes: 75
-    outputs:
-      windows: ${{ steps.bereiche.outputs.windows }}
     steps:
       - uses: actions/checkout@v5
       - name: Geänderte Bereiche erkennen
@@ -38,7 +36,7 @@ jobs:
         run: |
           set -euo pipefail
           if [[ "$EVENT" != "pull_request" ]]; then
-            for b in server browser lockfile windows; do echo "$b=true" >> "$GITHUB_OUTPUT"; done
+            for b in server browser lockfile; do echo "$b=true" >> "$GITHUB_OUTPUT"; done
             echo "Push auf main oder manueller Start: alle Bereiche werden geprüft."
             exit 0
           fi
@@ -50,7 +48,6 @@ jobs:
           bereich server  "$gemeinsam|^(server/|app/api/|domain/|db/|drizzle/|tests/.*integration|tests/fixtures/)"
           bereich browser "$gemeinsam|^(app/|components/|tests/.*browser|public/)"
           bereich lockfile '^(package\.json|package-lock\.json|\.github/workflows/ci\.yml)$'
-          bereich windows '^(prototypes/spieltisch-2/(shared-dice|dice-)|app/spielbereich/modules/spieltisch/(use-shared-dice|dice-)|\.github/workflows/ci\.yml)'
 
       # ---------- Basis: läuft immer ----------
       - uses: pnpm/action-setup@v5
@@ -65,46 +62,12 @@ jobs:
         run: pnpm install --frozen-lockfile
       - name: "Basis · TypeScript"
         run: pnpm run typecheck
-      - name: "Basis · ESLint"
-        shell: bash
-        run: |
-          files=(
-            domain/w10.ts domain/w10-core.ts domain/w10-hybrid-draft.ts
-            domain/w10-selection.ts domain/character-vitals.ts
-            domain/character-specialties.ts domain/trait-ids.ts
-            tests/w10-hybrid.test.mjs tests/w10-selection.test.mjs
-            tests/character-vitals.test.mjs
-            prototypes/spieltisch-2/w10-rules.test.mjs
-            prototypes/spieltisch-2/shared-dice.test.mjs
-            domain/live-checks.ts domain/w10-modifier-register.ts server/live-checks.ts
-            tests/ge-01c-check-lifecycle.test.mjs tests/ge-02-check-desk.test.mjs tests/ge-02-release.test.mjs
-            tests/ge-02-rollback.test.mjs scripts/ge02-rollback-scene-checks.mjs
-            domain/live-voice.ts server/live-voice.ts app/api/live-voice/route.ts
-            app/spielbereich/modules/spieltisch/use-voice.ts app/spielbereich/modules/spieltisch/voice-control.tsx tests/live-voice.test.mjs tests/live-voice-integration.mjs
-            middleware.ts tests/security-headers.test.mjs
-            domain/feedback.ts server/feedback.ts app/api/feedback/route.ts app/profil/feedback-ui.tsx tests/feedback.test.mjs tests/feedback-integration.mjs
-            domain/spielpause.ts server/spielpause.ts app/api/spielpause/route.ts app/spielbereich/modules/spieltisch/spielpause/cube-moves.js
-            app/spielbereich/modules/spieltisch/spielpause/confetti.js tests/spielpause-cube-moves.test.mjs tests/spielpause-results.test.mjs
-            domain/spielpause-watch.ts server/spielpause-watch.ts app/api/spielpause/watch/route.ts app/spielbereich/modules/spieltisch/spielpause/watch-runtime.js
-            tests/spielpause-watch.test.mjs tests/spielpause-watch-integration.mjs
-            app/spielbox/page.tsx app/spielbox/spielbox.tsx app/spielbox/local-results.js app/spielbox/katalog.js tests/spielbox.test.mjs
-            app/spielbereich/modules/story-workspace.tsx app/spielbereich/modules/preparation-guide.tsx app/spielbereich/modules/preparation-materials.tsx
-            app/spielbereich/modules/preparation-npcs.tsx app/spielbereich/modules/preparation-catalog.ts app/spielbereich/modules/protected-image-gallery.tsx
-            app/spielbereich/modules/rich-text.tsx app/spielbereich/modules/session-overview.tsx app/spielbereich/modules/preparation-panel.tsx
-            app/spielbereich/modules/preparation-whispers.tsx app/spielbereich/modules/message-center.tsx app/spielbereich/modules/personal-message-body.tsx
-            app/api/messages/route.ts app/api/files/route.ts domain/personal-message.ts server/personal-message-files.ts
-            server/preparation-recipients.ts domain/preparation-guide.ts tests/story-preparation.test.mjs tests/preparation-guide-browser.mjs
-            domain/public-world.ts server/public-world.ts app/api/public-world/route.ts app/api/cms/location-website/route.ts app/kampagne/welt/page.tsx
-            app/kampagne/welt/public-rich-text.tsx app/spielbereich/modules/website-release.tsx tests/public-world.test.mjs tests/public-world-integration.mjs
-            app/api/public-world/image/route.ts app/api/cms/public-world/route.ts app/kampagne/welt/content.ts app/spielbereich/modules/public-world-desk.tsx tests/public-world-showcase-integration.mjs app/api/cms/public-world/release/route.ts
-          )
-          if [[ -f domain/w10-c1-ordinary.ts ]]; then files+=(domain/w10-c1-ordinary.ts); fi
-          if [[ -f tests/w10-c1-ordinary.test.mjs ]]; then files+=(tests/w10-c1-ordinary.test.mjs); fi
-          ./node_modules/.bin/eslint "${files[@]}"
+      - name: "Basis · ESLint (ganzes Repo)"
+        run: pnpm run lint
       - name: "Basis · Tests"
         run: pnpm test
       - name: "Basis · W10-Kern und Charakterbogen"
-        run: node --experimental-strip-types --test tests/w10-hybrid.test.mjs tests/w10-selection.test.mjs prototypes/spieltisch-2/w10-rules.test.mjs tests/character-vitals.test.mjs
+        run: node --experimental-strip-types --test tests/w10-hybrid.test.mjs tests/w10-selection.test.mjs tests/w10-rules.test.mjs tests/character-vitals.test.mjs
       - name: "Basis · C1-Proben (falls vorhanden)"
         shell: bash
         run: |
@@ -187,20 +150,3 @@ jobs:
             artifacts/story-browser-smoke/*.png
             artifacts/preparation-guide/*.png
           if-no-files-found: ignore
-
-  windows:
-    name: "ChroniPlay · Windows"
-    needs: pruefung
-    if: needs.pruefung.outputs.windows == 'true'
-    runs-on: windows-latest
-    timeout-minutes: 10
-    steps:
-      - uses: actions/checkout@v5
-      - uses: actions/setup-node@v5
-        with:
-          node-version: "22.16.0"
-          # setup-node@v5 würde wegen "packageManager" in package.json den pnpm-Cache einrichten;
-          # der Würfeltest braucht keine Abhängigkeiten und kein pnpm.
-          package-manager-cache: false
-      - name: "Würfel · Windows-Pfade"
-        run: node --experimental-strip-types --test prototypes/spieltisch-2/shared-dice.test.mjs

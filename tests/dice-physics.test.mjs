@@ -1,8 +1,8 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import {Quaternion,Vector3,Matrix4} from 'three';
-import {prepareThrow,motionRandom,trayLayout} from './dice-physics.mjs';
-import {d10,labelRotation,applyMatrix,upwardValue,bevelledSurface} from './dice-geometry.mjs';
+import {prepareThrow,motionRandom,trayLayout} from '../app/spielbereich/modules/spieltisch/dice-physics.mjs';
+import {d10,labelRotation,applyMatrix,upwardValue,bevelledSurface} from '../app/spielbereich/modules/spieltisch/dice-geometry.mjs';
 const distance=(a,b)=>Math.hypot(...a.map((v,i)=>v-b[i]));
 
 test('a single physics pass drops bounded W10 bodies, collides and naturally sleeps for 1/5/30 dice',async()=>{
