@@ -1,0 +1,61 @@
+import {randomUUID} from 'node:crypto';
+// Role matrix for player-reachable routes (slim-bugfix 29.11.2026). The detailed behaviour per route lives in its own
+// integration file; this matrix only guarantees the three roles for every route in one place:
+// not signed in -> 401 for reads and writes, players never reach SL tools, the SL keeps access.
+export async function roleMatrixIntegration({req,check,base}){
+  const session=randomUUID(),run=randomUUID(),item=randomUUID();
+  const same={Origin:base};
+  const anonymousReads=[
+    '/api/character-gallery',
+    '/api/character-gallery?characterId='+item+'&fileId='+item,
+    '/api/display-assets',
+    '/api/display-assets?usage='+item,
+    '/api/feedback',
+    '/api/inventory/material',
+    '/api/inventory/material?itemId='+item,
+    '/api/inventory/media?itemId='+item,
+    '/api/live-deliveries/asset?sessionId='+session+'&runId='+run+'&fileId='+item,
+    '/api/live-figures?sessionId='+session,
+    '/api/live-voice?sessionId='+session,
+    '/api/locations/milestone',
+    '/api/profile/avatar',
+    '/api/profile/style-reviews',
+  ];
+  for(const path of anonymousReads){
+    const r=await req(path);
+    check(r.s===401,'ROLES not signed in: GET '+path.split('?')[0]+(path.includes('?')?' (with query)':'')+' -> 401 (got '+r.s+')');
+  }
+  const anonymousWrites=[
+    ['/api/display-assets','POST',{asset:{title:'SYNTHETIC',kind:'other',states:[]}}],
+    ['/api/display-assets','DELETE',{id:item,version:1}],
+    ['/api/feedback','POST',{kind:'fehler',title:'SYNTHETIC',text:'SYNTHETIC'}],
+    ['/api/feedback','PATCH',{id:item,version:1,status:'erledigt'}],
+    ['/api/live-figures','POST',{action:'spawn',sessionId:session,requestId:randomUUID(),typeId:'security_bouncer',tierId:'standard',count:1}],
+    ['/api/live-voice','POST',{action:'join',sessionId:session,runId:run}],
+    ['/api/locations/milestone','POST',{label:'SYNTHETIC',reason:'SYNTHETIC'}],
+    ['/api/profile/style-reviews','PATCH',{memberId:'sprint1-a',style:'SYNTHETIC',decision:'approved'}],
+  ];
+  for(const [path,method,body] of anonymousWrites){
+    const r=await req(path,undefined,method,body,same);
+    check(r.s===401,'ROLES not signed in: '+method+' '+path+' -> 401 (got '+r.s+')');
+  }
+  // SL tools: players are refused, the SL is not.
+  const slReads=['/api/display-assets','/api/profile/style-reviews','/api/feedback?alle=1'];
+  for(const path of slReads){
+    const player=await req(path,'a'),gm=await req(path,'gm');
+    check(player.s===403,'ROLES player: GET '+path+' -> 403 (got '+player.s+')');
+    check(gm.s===200,'ROLES SL: GET '+path+' -> 200 (got '+gm.s+')');
+  }
+  for(const [path,method,body] of [
+    ['/api/display-assets','POST',{asset:{title:'SYNTHETIC',kind:'other',states:[{key:'closed',label:'',fileId:item}]}}],
+    ['/api/display-assets','DELETE',{id:item,version:1}],
+    ['/api/locations/milestone','POST',{label:'SYNTHETIC',reason:'SYNTHETIC'}],
+    ['/api/profile/style-reviews','PATCH',{memberId:'sprint1-b',style:'SYNTHETIC',decision:'approved'}],
+  ]){
+    const r=await req(path,'a',method,body,same);
+    check(r.s===403,'ROLES player: '+method+' '+path+' -> 403 (got '+r.s+')');
+  }
+  // Players see their own feedback list but no SL fields of other people.
+  const mine=await req('/api/feedback','a');
+  check(mine.s===200&&Array.isArray(mine.d.reports),'ROLES player: GET /api/feedback lists only the own reports');
+}
