@@ -214,7 +214,7 @@ try {
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
   await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
   await page.getByRole("tab", { name: /Spielabende/ }).click();
-  const archived = page.getByRole("region", { name: "Archivierte Spielabende" }).getByRole("listitem").filter({ hasText: eveningTitle });
+  const archived = page.getByRole("tabpanel", { name: "Archivierte Spielabende" }).getByRole("listitem").filter({ hasText: eveningTitle });
   await archived.waitFor();
   await archived.getByRole("button", { name: "Endgültig löschen" }).click();
   const dialog = page.getByRole("alertdialog");
