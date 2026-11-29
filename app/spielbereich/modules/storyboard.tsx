@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- material thumbnails come from the protected /api/files endpoint. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { MoreHorizontal, ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clapperboard, Archive, Clock, Compass, GitBranch, FileText, Link2, Undo2, Film, GripVertical, LayoutGrid, Lightbulb, MapPin, PencilLine, Plus, RotateCcw, ScrollText, Users } from "lucide-react";
+import { MoreHorizontal, Trash2, ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clapperboard, Archive, Clock, Compass, GitBranch, FileText, Link2, Undo2, Film, GripVertical, LayoutGrid, Lightbulb, MapPin, PencilLine, Plus, RotateCcw, ScrollText, Users } from "lucide-react";
 import type { PreparationRecipient } from "@/domain/personal-message";
 import { sceneGuideSteps } from "@/domain/preparation-guide";
 import { richTextToPlainText } from "@/domain/location-rich-text";
@@ -43,7 +43,7 @@ import { PreparationPicker } from "./preparation-picker";
 import type { StoryDocument } from "@/domain/command-workspace";
 import s from "./storyboard.module.css";
 
-type Book = { id: string; title: string; status: string; updatedAt: string };
+type Book = { id: string; title: string; status: string; updatedAt: string; summary?: string; coverFileId?: string };
 type MediaFile = { id: string; name: string; mime: string };
 type OpenScene = { id: string; version: number; document: SceneDocument };
 /** Resting text of the status line: it says nothing new, so the slim header leaves it out (real messages stay). */
@@ -320,7 +320,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     try {
       if (done.length) {
         const v = (await call<{ story: StoryView }>("/api/command-center/story?id=" + encodeURIComponent(book.id))).story;
-        const document = { title: v.title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities.filter(item => !done.includes(item.id)) };
+        const document = { title: v.title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities.filter(item => !done.includes(item.id)), coverFileId: v.coverFileId };
         const saved = (await call<{ story: StoryView }>("/api/command-center/story", { action: "save", id: v.id, version: v.version, document })).story;
         setBookStory(saved);
         await refresh();
@@ -572,7 +572,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   async function renameBook(target: Book, title: string) {
     try {
       const v = (await call<{ story: StoryView }>("/api/command-center/story?id=" + encodeURIComponent(target.id))).story;
-      const document = { title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities };
+      const document = { title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities, coverFileId: v.coverFileId };
       await call("/api/command-center/story", { action: "save", id: v.id, version: v.version, document });
       await refresh(); setMessage("Titel des Buchs gespeichert.");
     } catch (error) { setMessage((error as Error).message); }
@@ -584,7 +584,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     setBusy(true);
     try {
       const v = (await call<{ story: StoryView }>("/api/command-center/story?id=" + encodeURIComponent(target.id))).story;
-      const document: StoryDocument = { title: v.title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities, ...patch };
+      const document: StoryDocument = { title: v.title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities, coverFileId: v.coverFileId, ...patch };
       const saved = (await call<{ story: StoryView }>("/api/command-center/story", { action: "save", id: v.id, version: v.version, document })).story;
       setBookStory(saved);
       await refresh(); setMessage(success);
@@ -633,7 +633,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   async function deleteItem(item: ArchiveItem) {
     if (busy) return;
     const name = item.kind === "session" ? "Spielabend" : item.kind === "scene" ? "Szene" : item.kind === "thread" ? "Handlungsstrang" : "Buch";
-    if (!(await confirmation.ask(`${name} „${item.title}“ endgültig löschen? Das lässt sich nicht rückgängig machen. Verknüpfungen zu diesem Eintrag und seine Freigaben werden entfernt; andere Einträge und Dateien bleiben erhalten.${item.kind === "session" ? " Ein laufender Spielabend wird beendet." : ""} Interne Protokolle bleiben erhalten und können ältere Inhalte enthalten.`))) return;
+    if (!(await confirmation.ask(`${name} „${item.title}“ endgültig löschen? Das lässt sich nicht rückgängig machen. Verknüpfungen zu diesem Eintrag und seine Freigaben werden entfernt; andere Einträge und Dateien bleiben erhalten.${item.kind === "session" ? " Ein laufender Spielabend wird beendet." : ""}${item.kind === "story" ? " Spielabende und Szenen bleiben erhalten; die Abende stehen danach ohne Buch." : ""} Interne Protokolle bleiben erhalten und können ältere Inhalte enthalten.`))) return;
     setBusy(true);
     try {
       const endpoint = archiveEndpoint(item.kind), key = item.kind === "story" ? "story" : item.kind === "session" ? "session" : item.kind === "thread" ? "thread" : "scene";
@@ -751,15 +751,21 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       {chronicleTools}
       <ul className={s.bookGrid}>{books.map(item => {
         const evenings = bookEvenings(item.id, sessions, scenes), count = scenes.filter(scene => !scene.archived && scene.storyId === item.id).length;
-        return <li key={item.id}><button type="button" className={s.bookCard} onClick={() => void go({ book: item.id, evening: "", scene: "" })}>
-          <span className={s.bookSpine} aria-hidden="true" />
-          <span className={s.eyebrow}>{preparationStatusNames[item.status] || item.status}</span>
-          <strong>{item.title}</strong>
-          <small>{evenings.length} {evenings.length === 1 ? "Spielabend" : "Spielabende"} · {count} {count === 1 ? "Szene" : "Szenen"}</small>
-        </button></li>;
+        return <li key={item.id} className={s.cardWithTools}><button type="button" className={s.bookCard} onClick={() => void go({ book: item.id, evening: "", scene: "" })} aria-label={"Buch öffnen: " + item.title}>
+          <span className={s.bookCover}>{item.coverFileId ? <img src={"/api/files?id=" + encodeURIComponent(item.coverFileId)} alt="" loading="lazy" /> : <BookOpen size={28} aria-hidden="true" />}</span>
+          <span className={s.bookBody}>
+            <span className={s.eyebrow}>{preparationStatusNames[item.status] || item.status}</span>
+            <strong>{item.title}</strong>
+            {item.summary?.trim() ? <span className={s.bookSummary}>{item.summary}</span> : <span className={s.bookSummaryEmpty}>Noch keine Kurzbeschreibung. In der Buch-Akte ergänzen.</span>}
+            <small>{evenings.length} {evenings.length === 1 ? "Spielabend" : "Spielabende"} · {count} {count === 1 ? "Szene" : "Szenen"}</small>
+          </span>
+        </button><span className={s.cardTools}>
+          <button type="button" disabled={busy} aria-label={"Archivieren: " + item.title} title="Archivieren" onClick={() => void archiveBook(item)}><Archive size={15} aria-hidden="true" /></button>
+          <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + item.title} title="Endgültig löschen" onClick={() => void deleteItem({ kind: "story", id: item.id, title: item.title })}><Trash2 size={15} aria-hidden="true" /></button>
+        </span></li>;
       })}</ul>
       {!books.length && <p className={s.empty}>Noch kein Buch angelegt. Beginne mit „Neues Buch“ – oder lege direkt einen Spielabend ohne Buch an.</p>}
-      <EveningShelf title="Spielabende ohne Buch" sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
+      <EveningShelf title="Spielabende ohne Buch" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
       <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
       <ArchiveShelf busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={[
         ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title })),
@@ -771,12 +777,12 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       onOpenScene={id => void openLinked(id)} onOpenThread={openThread} onSaved={threadSaved} onBack={() => window.history.length > 1 ? window.history.back() : void go({ book: route.book, evening: "", scene: "" })} onMessage={setMessage} />
     : level === "book" && book ? <section aria-labelledby="sb-book">
       <header className={s.levelHead}><div><p className={s.eyebrow}>Buch · {preparationStatusNames[book.status] || book.status}</p><h2 id="sb-book"><EditableTitle key={book.id + book.title} value={book.title} label="Titel des Buchs" onCommit={title => void renameBook(book, title)} /></h2><p>Die Spielabende dieses Buchs. Jeder Abend ist ein eigenes Storyboard.</p></div><button type="button" className={s.primary} disabled={busy} onClick={() => void createEvening()}><Plus size={16} aria-hidden="true" />Neuer Spielabend</button></header>
-      {bookStory?.id === book.id && <BookFile key={book.id} story={bookStory} refs={refs} files={files} busy={busy} onSave={(patch, success) => saveBook(book, patch, success)} onArchive={() => void archiveBook(book)} />}
+      {bookStory?.id === book.id && <BookFile key={book.id} story={bookStory} refs={refs} files={files} busy={busy} onSave={(patch, success) => saveBook(book, patch, success)} onArchive={() => void archiveBook(book)} onUploaded={uploaded} />}
       <ViewSwitch value={view} onChange={setView} cardsLabel="Spielabende" />
       {view !== "cards" ? otherView(bookScenes) : <>
           {!bookShelf.all.length && <p className={s.empty}>Dieses Buch hat noch keinen Spielabend. Lege oben den ersten an.</p>}
-          <EveningShelf title="Vorbereitet" sessions={bookShelf.prepared} scenes={scenes} onOpen={openEvening} busy={busy} />
-          <EveningShelf title="In Vorbereitung" sessions={bookShelf.drafting} scenes={scenes} onOpen={openEvening} busy={busy} />
+          <EveningShelf title="Vorbereitet" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={bookShelf.prepared} scenes={scenes} onOpen={openEvening} busy={busy} />
+          <EveningShelf title="In Vorbereitung" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={bookShelf.drafting} scenes={scenes} onOpen={openEvening} busy={busy} />
         </>}
       {view === "cards" && <IdeaTray scenes={unplacedBookScenes(book.id, sessions, scenes)} onOpen={id => void go({ book: book.id, evening: "", scene: id })} />}
       {view === "cards" && bookStory?.id === book.id && bookStory.possibilities.length > 0 && <section className={s.branches} aria-label="Ältere Möglichkeiten des Buchs">

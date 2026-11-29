@@ -1,13 +1,16 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Cover pictures come from the protected /api/files endpoint. */
 // Buch-Akte: the story dossier of a book (summary, the six sections, linked originals, status). Until 29.11.2026 it was
 // only reachable in the classic preparation view; the Storyboard shows it folded on the book level.
 import { useState } from "react";
-import { Archive, PencilLine } from "lucide-react";
+import { Archive, ImageOff, PencilLine } from "lucide-react";
 import { authoringTextMax } from "@/domain/authoring-limits";
 import { richTextToPlainText } from "@/domain/location-rich-text";
 import type { CommandReference, StoryDocument, StoryView } from "@/domain/command-workspace";
 import { RichTextEditor, RichTextView } from "./rich-text";
 import { PreparationPicker } from "./preparation-picker";
+import { ProtectedImageGallery } from "./protected-image-gallery";
+import { PreparationUpload } from "./preparation-upload";
 import { preparationStatusNames } from "./session-overview";
 import s from "./storyboard.module.css";
 
@@ -24,13 +27,14 @@ export const bookSections: { key: SectionKey; label: string; placeholder: string
 ];
 const bookStatuses = ["draft", "ready", "active", "completed"] as const;
 
-export function BookFile({ story, refs, files, busy, onSave, onArchive }: {
+export function BookFile({ story, refs, files, busy, onSave, onArchive, onUploaded }: {
   story: StoryView;
   refs: CommandReference[];
   files: MediaFile[];
   busy: boolean;
   onSave: (patch: Partial<StoryDocument>, success: string) => Promise<boolean>;
   onArchive: () => void;
+  onUploaded: (file: MediaFile) => void;
 }) {
   const [editing, setEditing] = useState<SectionKey | "summary" | null>(null);
   const [draft, setDraft] = useState("");
@@ -54,6 +58,19 @@ export function BookFile({ story, refs, files, busy, onSave, onArchive }: {
         </label>
         <button type="button" className={`${s.ghost} ${s.danger}`} disabled={busy} onClick={onArchive}><Archive size={15} aria-hidden="true" />Buch archivieren</button>
       </div>
+
+      <section className={s.bookFileSection} aria-labelledby="bf-cover">
+        <h4 id="bf-cover">Titelbild</h4>
+        <div className={s.coverPick}>
+          <span className={s.bookCover}>{story.coverFileId ? <img src={"/api/files?id=" + encodeURIComponent(story.coverFileId)} alt={"Titelbild: " + story.title} /> : <ImageOff size={22} aria-label="Noch kein Titelbild" />}</span>
+          <div className={s.coverActions}>
+            <p>Erscheint auf der Buchkarte der Chronik. Nur für die Spielleitung.</p>
+            <ProtectedImageGallery label={story.coverFileId ? "Anderes Bild wählen" : "Vorhandenes Bild wählen"} files={files} selected={story.coverFileId} disabled={busy} onSelect={coverFileId => void onSave({ coverFileId }, "Titelbild gespeichert.")} />
+            <PreparationUpload kind="image" label="Neues Titelbild hochladen" onUploaded={file => { onUploaded(file); void onSave({ coverFileId: file.id }, "Titelbild gespeichert."); }} />
+            {story.coverFileId && <button type="button" className={s.ghost} disabled={busy} onClick={() => void onSave({ coverFileId: "" }, "Titelbild entfernt.")}>Titelbild entfernen</button>}
+          </div>
+        </div>
+      </section>
 
       <section className={s.bookFileSection} aria-labelledby="bf-summary">
         <h4 id="bf-summary">Kurzbeschreibung</h4>

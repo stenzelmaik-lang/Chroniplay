@@ -1,7 +1,7 @@
 "use client";
 // Small presentational parts of the Storyboard (split out of storyboard.tsx on 29.11.2026, behaviour unchanged).
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Lightbulb, Plus } from "lucide-react";
+import { Archive, Lightbulb, Plus, Trash2 } from "lucide-react";
 import type { SceneSummary } from "@/domain/story-scene";
 import type { PreparedSession } from "@/domain/story-preparation";
 import { orderedSessionScenes } from "@/domain/session-overview";
@@ -82,18 +82,21 @@ export function ProgressBar({ progress }: { progress: EveningStatusProgress }) {
   </div>;
 }
 
-export function EveningShelf({ title, sessions, scenes, onOpen, onCreate, busy }: { title: string; sessions: PreparedSession[]; scenes: SceneSummary[]; onOpen: (id: string) => void; onCreate?: () => void; busy: boolean }) {
+export function EveningShelf({ title, sessions, scenes, onOpen, onCreate, busy, onArchive, onDelete }: { title: string; sessions: PreparedSession[]; scenes: SceneSummary[]; onOpen: (id: string) => void; onCreate?: () => void; busy: boolean; onArchive?: (session: PreparedSession) => void; onDelete?: (session: PreparedSession) => void }) {
   if (!sessions.length && !onCreate) return title ? null : <p className={s.empty}>Dieses Buch hat noch keinen Spielabend. Lege oben den ersten an.</p>;
   return <section className={s.shelfBlock}>
     {title && <h3>{title}</h3>}
     <ul className={s.eveningGrid}>{sessions.map(session => {
       const list = orderedSessionScenes(session.id, session.document, scenes), progress = eveningStatusProgress(session.id, session.document, scenes);
-      return <li key={session.id}><button type="button" className={s.eveningCard} onClick={() => onOpen(session.id)}>
+      return <li key={session.id} className={s.cardWithTools}><button type="button" className={s.eveningCard} onClick={() => onOpen(session.id)}>
         <span className={s.eyebrow}>{preparationStatusNames[session.document.status]}{session.document.date ? " · " + session.document.date.slice(0, 10) : ""}</span>
         <strong>{session.document.title}</strong>
         <span className={s.thumbs} aria-hidden="true">{list.slice(0, 8).map(scene => <span key={scene.id} data-readiness={statusTone[sceneStatus(scene)]} />)}{list.length > 8 && <em>+{list.length - 8}</em>}</span>
         <ProgressBar progress={progress} />
-      </button></li>;
+      </button>{(onArchive || onDelete) && <span className={s.cardTools}>
+        {onArchive && <button type="button" disabled={busy} aria-label={"Archivieren: " + session.document.title} title="Archivieren" onClick={() => onArchive(session)}><Archive size={15} aria-hidden="true" /></button>}
+        {onDelete && <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + session.document.title} title="Endgültig löschen" onClick={() => onDelete(session)}><Trash2 size={15} aria-hidden="true" /></button>}
+      </span>}</li>;
     })}</ul>
     {onCreate && <button type="button" className={s.primary} disabled={busy} onClick={onCreate}><Plus size={16} aria-hidden="true" />Spielabend ohne Buch anlegen</button>}
   </section>;
