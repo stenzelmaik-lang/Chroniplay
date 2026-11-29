@@ -1,12 +1,12 @@
 import { z } from 'zod';
-import { actor,database,sameOrigin,input,json,failure,HttpError } from '@/server/access';
+import { actor,database,sameOrigin,input,json,failureWith,HttpError } from '@/server/access';
 import { relationshipInputSchema } from '@/domain/relationships';
 import { RelationshipError,createRelationship,readRelationships,deleteRelationship } from '@/server/relationships';
 import { readViewer } from '@/server/read-view';
 
 export const dynamic='force-dynamic';
 const idSchema=z.string().trim().min(1).max(200);
-const fail=(e:unknown,req:Request)=>failure(e instanceof RelationshipError?new HttpError(e.status,e.message):e,req);
+const fail=failureWith(RelationshipError);
 export async function GET(req:Request) {
   try {
     const q=new URL(req.url).searchParams,entity=idSchema.safeParse(q.get('entityId')),id=q.get('id');

@@ -87,6 +87,16 @@ export async function failure(e: unknown, req?: Request) {
     503,
   );
 }
+/** A service error class whose status and message are written for the user (for example ContentBlockError). */
+type StatusErrorClass = abstract new (...args: never[]) => Error & { status: number };
+/** Turns a known service error into an HttpError with the same status and message; every other value stays unchanged. */
+export function httpFrom(e: unknown, ...known: StatusErrorClass[]): unknown {
+  return known.some(k => e instanceof k) ? new HttpError((e as Error & { status: number }).status, (e as Error).message) : e;
+}
+/** failure() for routes whose services throw their own status errors. Unknown errors keep the generic answer. */
+export function failureWith(...known: StatusErrorClass[]) {
+  return (e: unknown, req?: Request) => failure(httpFrom(e, ...known), req);
+}
 export async function input(req: Request, maximumLength = 150000) {
   if (!(req.headers.get("content-type") || "").includes("application/json"))
     throw new HttpError(415, "JSON erwartet.");

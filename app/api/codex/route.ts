@@ -1,12 +1,13 @@
-import {actor,database,json,failure,HttpError,sameOrigin,input,gmOnly} from '@/server/access';
+import {actor,database,json,failureWith,HttpError,sameOrigin,input,gmOnly} from '@/server/access';
 import {library,contents,readChapter,search,pageAsset,setBookRelease,CodexError} from '@/server/codex';
 import {z} from 'zod';
 import {env} from 'cloudflare:workers';
 import {editions,type Edition} from '@/domain/codex';
 export const dynamic='force-dynamic';
+const fail=failureWith(CodexError);
 export async function PATCH(req:Request){
   try{sameOrigin(req);const a=await actor();gmOnly(a);const d=z.object({book:z.string().min(1).max(200),playerReleased:z.boolean()}).strict().safeParse(await input(req));if(!d.success)throw new HttpError(400,'Ungültige Buchfreigabe.');return json({book:await setBookRelease(database(),a,d.data.book,d.data.playerReleased)});}
-  catch(e){return failure(e instanceof CodexError?new HttpError(e.status,e.message):e,req);}
+  catch(e){return fail(e,req);}
 }
 export async function GET(req:Request){
   try{
@@ -21,5 +22,5 @@ export async function GET(req:Request){
     if(id&&chapter)return json({chapter:await readChapter(db,a,id,chapter,localReview)});
     if(id)return json(await contents(db,a,id,localReview));
     return json({books:await library(db,a,localReview)});
-  }catch(e){return failure(e instanceof CodexError?new HttpError(e.status,e.message):e,req);}
+  }catch(e){return fail(e,req);}
 }

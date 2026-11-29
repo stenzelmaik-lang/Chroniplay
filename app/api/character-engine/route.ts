@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { validateCharacterDraft, applySlAdjustment, applyXpPurchase, type XpPurchase } from "@/domain/character-engine";
 import { availableClanForCampaign } from "@/domain/clan-config";
-import { actor, database, gmOnly, sameOrigin, input, json, failure, HttpError } from "@/server/access";
+import { actor, database, gmOnly, sameOrigin, input, json, failure, HttpError, httpFrom } from "@/server/access";
 import { editableCharacter, engineProjection, saveEngine, characterBody } from "@/server/character-engine-service";
 import { specialtyRatingError } from '@/domain/character-specialties';
 import { bookSessionXpReward, storyRewardOptions, XpRewardServiceError } from "@/server/xp-reward-service";
@@ -81,7 +81,7 @@ export async function GET(req: Request) {
     if (settlement !== null) {
       gmOnly(a);
       try { return json({ settlement: await readSessionSettlement(database(), a.campaignId, settlement) }); }
-      catch (error) { if (error instanceof XpRewardServiceError) throw new HttpError(error.status, error.message); throw error; }
+      catch (error) { throw httpFrom(error, XpRewardServiceError); }
     }
     const id = new URL(req.url).searchParams.get("id"); if (!id) throw new HttpError(400, "Charakter auswählen."); const { db, row, body } = await editableCharacter(a, id); const history = a.gm ? (await db.prepare("SELECT type,payload,created_at FROM world_events WHERE campaign_id=? AND entity_id=? AND type LIKE 'character.%' ORDER BY created_at DESC,id DESC LIMIT 50").bind(a.campaignId,id).all<{type:string;payload:string;created_at:string}>()).results.map(e=>({action:e.type.replace("character.",""),...characterBody(e.payload),createdAt:e.created_at})) : []; return json({...engineProjection(a, row, body), history}); } catch (e) { return failure(e, req); }
 }
@@ -93,7 +93,7 @@ export async function POST(req: Request) {
     if (d.action === "played_session_register") {
       gmOnly(a);
       try { return json(await registerPlayedSession(database(), { campaignId: a.campaignId, actorId: a.id, sessionRecordId: d.sessionRecordId, playedOn: d.playedOn, appointmentId: d.appointmentId })); }
-      catch (error) { if (error instanceof XpRewardServiceError) throw new HttpError(error.status, error.message); throw error; }
+      catch (error) { throw httpFrom(error, XpRewardServiceError); }
     }
     if (d.action === "xp_settlement") {
       gmOnly(a);
@@ -101,7 +101,7 @@ export async function POST(req: Request) {
         const result = await bookSessionSettlement(database(), { campaignId: a.campaignId, actorId: a.id, sessionId: d.sessionId, entries: d.entries });
         // 207: not everything was booked. Only "complete" may be shown as success.
         return json(result, result.complete ? 200 : 207);
-      } catch (error) { if (error instanceof XpRewardServiceError) throw new HttpError(error.status, error.message); throw error; }
+      } catch (error) { throw httpFrom(error, XpRewardServiceError); }
     }
     if (d.action === "xp_reward") {
       gmOnly(a);
@@ -110,7 +110,7 @@ export async function POST(req: Request) {
         const result = await bookSessionXpReward(database(), { campaignId: a.campaignId, characterId: d.id, actorId: a.id, type: d.type, sessionId: d.sessionId, storyId: d.storyId, amount: d.amount, reason: d.reason });
         const view = engineProjection(a, result.row, characterBody(result.row.body));
         return json({ ...view, xpAvailable: view.xp.available, reward: { id: result.entry.id, amount: result.entry.amount, duplicate: result.duplicate, reversed: result.reversed } });
-      } catch (error) { if (error instanceof XpRewardServiceError) throw new HttpError(error.status, error.message); throw error; }
+      } catch (error) { throw httpFrom(error, XpRewardServiceError); }
     }
     const { row, body } = await editableCharacter(a, d.id);
     if(body.archived===true||body.lifecycleStatus==='ARCHIVED')throw new HttpError(409,'Archivierte Charaktere zuerst wiederherstellen.');
