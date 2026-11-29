@@ -167,7 +167,7 @@ export function StoryWorkspace({ a, onDirty }: { a: Actor; onDirty?: (dirty:bool
               )
               .slice(0, 12),
           );
-      } catch {}
+      } catch { /* Storage blocked or damaged: start without recent entries. */ }
       setRecentReady(true);
     });
   }, [recentKey]);
@@ -175,7 +175,7 @@ export function StoryWorkspace({ a, onDirty }: { a: Actor; onDirty?: (dirty:bool
     if (recentReady)
       try {
         localStorage.setItem(recentKey, JSON.stringify(recent));
-      } catch {}
+      } catch { /* Storage blocked or full: recent entries are a convenience only. */ }
   }, [recent, recentKey, recentReady]);
   const confirmation = useCommandConfirmation();
   const refresh = useCallback(async () => {

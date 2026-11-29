@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import {rollD10Pool,sampleD10Pool,evaluateNormalV20,recordNormalV20,reportForStoredV20Roll,W10_ACCEPTED_WORDS} from '../../domain/w10.ts';
+import {rollD10Pool,sampleD10Pool,evaluateNormalV20,recordNormalV20,reportForStoredV20Roll,W10_ACCEPTED_WORDS} from '../domain/w10.ts';
 
 test('stored original interpretation wins over the current normal evaluator',()=>{
   const roll={dice:[10,10],target:6};

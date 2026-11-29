@@ -1,5 +1,4 @@
 "use client";
-/* eslint-disable @next/next/no-img-element -- Private authenticated thumbnails. */
 import { authoringTextMax } from '@/domain/authoring-limits';
 import {useCallback,useEffect,useRef,useState} from 'react';
 import {FilePlus2,FileText,Search,Pencil,Trash2,Eye,EyeOff,Send,Upload,X,NotebookPen,ScrollText,Image as ImageIcon,FileType2,Music,Film} from 'lucide-react';

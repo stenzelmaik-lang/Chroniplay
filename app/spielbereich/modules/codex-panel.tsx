@@ -55,7 +55,7 @@ export function CodexPanel({dataScope}:{dataScope:string}){
   },[query,edition]);
   useEffect(()=>{
     if(!position)return;
-    const save=()=>{try{sessionStorage.setItem(key,JSON.stringify({...position,scroll:window.scrollY}));}catch{}};
+    const save=()=>{try{sessionStorage.setItem(key,JSON.stringify({...position,scroll:window.scrollY}));}catch{/* Storage blocked or full: position is a convenience only. */}};
     const timer=setInterval(save,1500);return ()=>{clearInterval(timer);save();};
   },[key,position]);
   useEffect(()=>{

@@ -46,7 +46,7 @@ GE-01C lässt sich **technisch sicher** für ausgewählte reale Testspieler verf
 | Stufe | Umgebung | Daten | Ziel |
 |---|---|---|---|
 | 0 | lokal `--ge-01` | synthetisch | erledigt (dieser Stand) |
-| 1 | isolierte Vorschau- oder Remote-Testumgebung mit eigener D1 und eigenem R2 (siehe `CLOUDFLARE_PR_PREVIEW_ISOLATION_REVIEW.md`) | synthetisch | Schalter, Rechte und Abschaltung auf echter Cloudflare-Laufzeit |
+| 1 | isolierte Vorschau- oder Remote-Testumgebung mit eigener D1 und eigenem R2 (siehe `docs/archiv/hauptordner/CLOUDFLARE_PR_PREVIEW_ISOLATION_REVIEW.md`) | synthetisch | Schalter, Rechte und Abschaltung auf echter Cloudflare-Laufzeit |
 | 2 | Produktion, Allowlist nur mit einer **synthetischen Testkampagne** | synthetisch in Produktion | Nachweis, dass echte Kampagnen unberührt bleiben |
 | 3 | Produktion, Allowlist mit **einer freigegebenen echten Runde**, SL-Schalter nur für den vereinbarten Abend | echt | Alpha mit ausgewählten Spielern |
 

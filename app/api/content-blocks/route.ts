@@ -1,4 +1,4 @@
-import { actor, database, sameOrigin, input, json, failure, HttpError } from '@/server/access';
+import { actor, database, sameOrigin, input, json, failureWith, HttpError } from '@/server/access';
 import { ContentBlockError, readContentBlocks, writeContentBlock, deleteContentBlock } from '@/server/content-blocks';
 import { contentBlockInputSchema } from '@/domain/content-blocks';
 import { z } from 'zod';
@@ -7,7 +7,7 @@ import { readViewer } from '@/server/read-view';
 export const dynamic = 'force-dynamic';
 const identity = z.object({entityId:z.string().trim().min(1).max(200),id:z.string().trim().min(1).max(200)}).strict();
 const update = contentBlockInputSchema.extend({id:identity.shape.id});
-const fail = (e: unknown, req: Request) => failure(e instanceof ContentBlockError ? new HttpError(e.status,e.message) : e, req);
+const fail = failureWith(ContentBlockError);
 export async function GET(req: Request) {
   try {
     const q=new URL(req.url).searchParams, entityId=q.get('entityId'), id=q.get('id');

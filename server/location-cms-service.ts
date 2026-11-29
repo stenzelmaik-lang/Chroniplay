@@ -126,7 +126,7 @@ export async function createLocationNode(db: D1Database, actor: Actor, input: {
   return {id:entityId,nodeId:entityId,locationId,level:input.level,parentId,revisionId,revisionNo:1,version:1,status:"draft",audienceScope:"group",title};
 }
 
-export async function playerPayloadFromNode(db: D1Database, actor: Actor, row: ExistingLocationNode) {
+export async function playerPayloadFromNode(row: ExistingLocationNode) {
   const data = object(row.attributes);
   const title = String(data.title || row.entity_title || "").slice(0, 160);
   let raw: Record<string, unknown>;
@@ -206,7 +206,7 @@ export async function locationDraftBaseline(db:D1Database,actor:Actor,entityId:s
   if(isGmOnlyLocationInfo(node)&&target.scope!=="gm")throw new HttpError(404,"Der Ortseintrag wurde nicht gefunden.");
   const seed=target.scope==="gm"?null:await effectivePublishedSeed(db,actor,entityId,target);
   return {
-    payload:target.scope==="gm"?{}:seed?object(seed.player_payload_json):await playerPayloadFromNode(db,actor,node),
+    payload:target.scope==="gm"?{}:seed?object(seed.player_payload_json):await playerPayloadFromNode(node),
     geography:node.level==="location"&&seed?object(seed.geography_json):{status:"unknown"},
   };
 }
@@ -233,7 +233,7 @@ export async function createLocationDraft(db: D1Database, actor: Actor, input: {
   const publishedSeed = source||(target.scope === "gm" ? null : await effectivePublishedSeed(db, actor, input.entityId, target));
   const safeDefault = target.scope === "gm" ? {} : publishedSeed
     ? object(publishedSeed.player_payload_json)
-    : await playerPayloadFromNode(db, actor, node);
+    : await playerPayloadFromNode(node);
   const payload = target.scope === "gm" ? {} : parsePlayerPayload(node.level, input.payload ?? safeDefault);
   const gmSource=object(node.entity_content);
   const sourceSecret=node.level==="information"?{text:String(gmSource.text??object(node.attributes).text??"")}:{};

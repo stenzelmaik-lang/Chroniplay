@@ -1,5 +1,5 @@
 import { z } from 'zod';
-import { actor, database, failure, gmOnly, input, json, sameOrigin, HttpError } from '@/server/access';
+import { actor, database, failure, gmOnly, input, json, sameOrigin, HttpError, httpFrom } from '@/server/access';
 import {
   MvpVoteError, finishMvpVote, listOpenMvpVotes, openMvpVote, submitMvpVote, viewMvpVote,
 } from '@/server/mvp-vote-service';
@@ -12,8 +12,7 @@ const actions=z.discriminatedUnion('action',[
   z.object({action:z.literal('vote'),sessionId:id,nomineeId:id}).strict(),
 ]);
 function errorAsHttp(error:unknown):never {
-  if(error instanceof MvpVoteError)throw new HttpError(error.status,error.message);
-  throw error;
+  throw httpFrom(error,MvpVoteError);
 }
 /** Players see only open elections they participated in, no voter identities. */
 export async function GET(req:Request){

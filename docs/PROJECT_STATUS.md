@@ -16,6 +16,15 @@ Stand der Dokumentation: **26. Oktober 2026**. Dieser Stand ersetzt die veraltet
 
 Die vollständige Commit-Historie ist maßgeblich. Die Tabelle bündelt Funktionsbereiche und behauptet keine zusätzliche Abnahme nicht geprüfter Funktionen.
 
+## Testumfang (frisch gezählt am 29.11.2026, Branch `claude/slim-bugfix-2026-11-29`)
+
+- `tests/` und `prototypes/` enthalten **139** Dateien `*.test.mjs` (138 in `tests/`, 1 in `prototypes/vision-engine/`). Der Prototyp `prototypes/spieltisch-2` ist archiviert (`docs/archiv/prototyp-spieltisch-2/`).
+- `pnpm test` führt **alle 139** aus (vorher 108). Lokal beobachtet: 929 Tests, 929 bestanden, 0 fehlgeschlagen (Windows, Node 26.13.1; die CI nutzt Node 22.16).
+- `pnpm run test:integration` (HTTP-Integration gegen einen isolierten lokalen Worker): lokal 2.788 Prüfungen bestanden, einschließlich der Rollen-Matrix `tests/role-matrix-integration.mjs`.
+- Die CI lintet das ganze Repo (`pnpm run lint`): 0 Fehler.
+- Browserprüfungen (`tests/*-browser.mjs`) laufen weiterhin über eigene Skripte.
+- Ältere Zahlen in diesem Dokument und in der Skill-Beschreibung (66 Dateien, 34 in `pnpm test`) sind überholt. Details: `docs/UEBERGABE-2026-11-29-slim-bugfix.md`.
+
 ## GitHub und Live-Stand
 
 Vor dieser Zusammenführung lag `main` bei `c8c16483a8acaa927f5a669ddcbd7fd0b9b19c33` vom 3. Oktober 2026. `codex/m1-kernmodell` lag ohne divergierende Hauptbranch-Commits 24 Commits voraus. Diese bereits gesicherten Entwicklungsstände werden zusammen mit dem geprüften Ortsdossier erhalten und auf `main` zusammengeführt; kein Squash und kein Umschreiben bestehender Commit-IDs.
