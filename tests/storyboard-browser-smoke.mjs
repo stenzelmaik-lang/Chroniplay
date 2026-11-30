@@ -120,6 +120,15 @@ try {
   const threadShelf = page.getByRole("region", { name: /Handlungsstränge in diesem Buch/ });
   await threadShelf.getByRole("button", { name: "Hauptstrang" }).waitFor();
   await threadShelf.getByRole("button", { name: "Nebenstrang" }).waitFor();
+  phase = "Szene 00: welcome at the table";
+  await page.getByRole("button", { name: "Szene 00 öffnen: Begrüßung am Tisch" }).click();
+  const welcomeDialog = page.getByRole("dialog", { name: "Begrüßung am Tisch" });
+  await welcomeDialog.getByText("Erscheint am Tisch für alle Mitspielenden").waitFor();
+  await welcomeDialog.getByLabel("Überschrift").fill("Willkommen " + tag);
+  await welcomeDialog.getByRole("button", { name: "Speichern" }).click();
+  await welcomeDialog.waitFor({ state: "hidden" });
+  await until("welcome saved", () => api("/api/command-center/welcome?sessionId=" + eveningId), r => r.body.welcome?.document.title === "Willkommen " + tag);
+  await page.getByRole("button", { name: "Szene 00 öffnen: Begrüßung am Tisch" }).getByText("Willkommen " + tag).waitFor();
   const plan = page.getByRole("region", { name: "Für diesen Abend geplant" });
   await plan.getByRole("button", { name: "Ergänzen" }).click();
   await plan.getByLabel("Für diesen Abend geplant").fill("Ankunft und Gespräch " + tag);

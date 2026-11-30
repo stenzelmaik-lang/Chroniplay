@@ -38,6 +38,7 @@ import { LegacyText, CastEditor, ContextEditor, MoodsEditor, PassagesEditor, Pla
 import { primaryWorkshopAreas, takeOverDialogue, takeOverPerson, takeOverPlace, takeoverElements, toWorkshop, withWorkshopMirrors, workshopFill, type WorkshopArea } from "@/domain/scene-workshop";
 import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, ProgressBar, TitleArea, statusTone } from "./storyboard-parts";
 import { BookDialog, BookHead } from "./storyboard-book-file";
+import { WelcomeCard } from "./storyboard-welcome";
 import { NextUp } from "./storyboard-next";
 import { ArchiveShelf, type ArchiveItem } from "./storyboard-archive";
 import { PreparationPicker } from "./preparation-picker";
@@ -862,6 +863,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       {missingLinks > 0 && <p role="alert" className={s.alert}>{missingLinks} verknüpfte {missingLinks === 1 ? "Szene ist" : "Szenen sind"} nicht verfügbar. Die Verknüpfungen bleiben erhalten, bis du sie bereinigst. <button type="button" className={s.ghost} disabled={busy} onClick={() => void saveEvening(evening, { sceneIds: evening.document.sceneIds.filter(id => scenes.some(scene => scene.id === id)) }, "Nicht verfügbare Verknüpfungen entfernt.")}>Bereinigen</button></p>}
 
       <ol className={s.strip} onDragOver={event => dragId && event.preventDefault()} onDrop={onDrop} onDragLeave={event => { if (event.currentTarget === event.target) setDropIndex(-1); }}>
+        <WelcomeCard key={"welcome:" + evening.id} sessionId={evening.id} eveningTitle={evening.document.title} files={files} container={null} onUploaded={uploaded} />
         {eveningScenes.map((scene, index) => {
           const status = sceneStatus(scene), readiness = statusTone[status], kind = boardKind(scene.board), excerpt = scene.preparation?.narrationExcerpt, sections = scene.preparation?.sections || [];
           const { people, materials } = sceneResources(scene, nameOf, fileNameOf);

@@ -1,11 +1,11 @@
 /* Storyboard – Kommandozentrum → Spielabend vorbereiten. Eine Kopfleiste, kein Seitenmenü; die Fläche gehört dem Inhalt. */
 /* Werkbank-Farbmodelle (ADR-001): gleiche Struktur, vier ruhige Grundtöne; Gold = kommt am Tisch an, Silber = nur für die SL. */
-.board{--sb-ink:#e9e6df;--sb-mute:#a7aeb0;--sb-faint:#8b9496;--sb-title:#f3eee4;--sb-line:#2b3a40;--sb-line-2:#26343a;--sb-line-strong:#3e5359;--sb-panel:#111b1f;--sb-panel-2:#16242a;--sb-card:#132026;--sb-field:#0c1417;--sb-strip:#0f181cf2;
+.board,.welcomePortal{--sb-ink:#e9e6df;--sb-mute:#a7aeb0;--sb-faint:#8b9496;--sb-title:#f3eee4;--sb-line:#2b3a40;--sb-line-2:#26343a;--sb-line-strong:#3e5359;--sb-panel:#111b1f;--sb-panel-2:#16242a;--sb-card:#132026;--sb-field:#0c1417;--sb-strip:#0f181cf2;
   --sb-gold:#d6b36f;--sb-gold-soft:#d6b36f2b;--sb-silver:#c6cfd2;--sb-silver-2:#a9b4b8;--sb-silver-wash:#c6cfd20f;--sb-silver-line:#c6cfd255;--sb-blood:#8f2a36;--sb-idea:#7c8a96;--sb-draft:#c9a35c;--sb-ready:#6fae8c;
   display:grid;gap:18px;color:var(--sb-ink);min-width:0}
-:global([data-cp-theme=mitternacht]) .board{--sb-ink:#e6e8ee;--sb-mute:#a4acbc;--sb-faint:#8891a3;--sb-title:#f1f2f6;--sb-line:#26344b;--sb-line-2:#223046;--sb-line-strong:#3a4b66;--sb-panel:#0f1726;--sb-panel-2:#141f33;--sb-card:#111b2c;--sb-field:#0a111d;--sb-strip:#0d1522f2;--sb-silver:#c5cedd;--sb-silver-2:#a7b1c4;--sb-silver-wash:#c5cedd0f;--sb-silver-line:#c5cedd55}
-:global([data-cp-theme=graphit]) .board{--sb-ink:#e8e8e6;--sb-mute:#a9aaad;--sb-faint:#8d8f93;--sb-title:#f3f3f1;--sb-line:#303236;--sb-line-2:#2a2c30;--sb-line-strong:#45484d;--sb-panel:#161719;--sb-panel-2:#1d1f22;--sb-card:#191a1d;--sb-field:#0f1012;--sb-strip:#141517f2;--sb-silver:#d0d2d5;--sb-silver-2:#b0b3b7;--sb-silver-wash:#d0d2d50f;--sb-silver-line:#d0d2d555}
-:global([data-cp-theme=bordeaux]) .board{--sb-ink:#ece4e2;--sb-mute:#b3a6a6;--sb-faint:#968888;--sb-title:#f5eeec;--sb-line:#3a2a2e;--sb-line-2:#33252a;--sb-line-strong:#55393f;--sb-panel:#1a1214;--sb-panel-2:#22171a;--sb-card:#1d1416;--sb-field:#120c0e;--sb-strip:#180f11f2;--sb-silver:#d6cbca;--sb-silver-2:#b9abab;--sb-silver-wash:#d6cbca0f;--sb-silver-line:#d6cbca55}
+:global([data-cp-theme=mitternacht]) .board,:global([data-cp-theme=mitternacht]) .welcomePortal{--sb-ink:#e6e8ee;--sb-mute:#a4acbc;--sb-faint:#8891a3;--sb-title:#f1f2f6;--sb-line:#26344b;--sb-line-2:#223046;--sb-line-strong:#3a4b66;--sb-panel:#0f1726;--sb-panel-2:#141f33;--sb-card:#111b2c;--sb-field:#0a111d;--sb-strip:#0d1522f2;--sb-silver:#c5cedd;--sb-silver-2:#a7b1c4;--sb-silver-wash:#c5cedd0f;--sb-silver-line:#c5cedd55}
+:global([data-cp-theme=graphit]) .board,:global([data-cp-theme=graphit]) .welcomePortal{--sb-ink:#e8e8e6;--sb-mute:#a9aaad;--sb-faint:#8d8f93;--sb-title:#f3f3f1;--sb-line:#303236;--sb-line-2:#2a2c30;--sb-line-strong:#45484d;--sb-panel:#161719;--sb-panel-2:#1d1f22;--sb-card:#191a1d;--sb-field:#0f1012;--sb-strip:#141517f2;--sb-silver:#d0d2d5;--sb-silver-2:#b0b3b7;--sb-silver-wash:#d0d2d50f;--sb-silver-line:#d0d2d555}
+:global([data-cp-theme=bordeaux]) .board,:global([data-cp-theme=bordeaux]) .welcomePortal{--sb-ink:#ece4e2;--sb-mute:#b3a6a6;--sb-faint:#968888;--sb-title:#f5eeec;--sb-line:#3a2a2e;--sb-line-2:#33252a;--sb-line-strong:#55393f;--sb-panel:#1a1214;--sb-panel-2:#22171a;--sb-card:#1d1416;--sb-field:#120c0e;--sb-strip:#180f11f2;--sb-silver:#d6cbca;--sb-silver-2:#b9abab;--sb-silver-wash:#d6cbca0f;--sb-silver-line:#d6cbca55}
 
 .board button{font:inherit;color:inherit;cursor:pointer}
 .board button:disabled{cursor:not-allowed;opacity:.5}
@@ -828,3 +828,26 @@
 .nodeHandle:hover{background:var(--sb-gold)}
 .unlink{position:absolute;z-index:4;display:inline-flex;align-items:center;gap:6px;transform:translate(-50%,-50%);padding:6px 10px;border:1px solid #e3a197;border-radius:999px;background:var(--sb-panel);color:#e3a197;font-size:12.5px;white-space:nowrap}
 .networkSpot{position:absolute;display:grid;place-items:center;border:2px dashed var(--sb-gold);border-radius:4px;color:var(--sb-gold);font-size:12.5px;pointer-events:none}
+/* Szene 00 · Begrüßung (30.11.2026): erste Karte jedes Abends und ihr Fenster. Gold = kommt am Tisch an. */
+.welcomeCard{border-color:var(--sb-gold-soft);background:linear-gradient(160deg,#211d14,var(--sb-card))}
+.welcomeCard .cardKind b{display:inline-flex;align-items:center;gap:4px;color:var(--sb-gold)}
+.welcomeThumb{display:block;height:64px;overflow:hidden;border-radius:3px;border:1px solid var(--sb-line)}
+.welcomeThumb img{width:100%;height:100%;object-fit:cover}
+.welcomePortal{display:contents}
+.welcomeShade{position:fixed;inset:0;z-index:60;background:#05090bcc;backdrop-filter:blur(2px)}
+.welcomeDialog{position:fixed;z-index:61;inset:50% auto auto 50%;transform:translate(-50%,-50%);display:grid;grid-template-rows:auto minmax(0,1fr) auto;width:min(680px,calc(100vw - 32px));max-height:calc(100dvh - 40px);border:1px solid var(--sb-line-strong);border-top:3px solid var(--sb-gold);border-radius:6px;background:var(--sb-panel);color:var(--sb-ink);box-shadow:0 30px 80px #000c;outline:none}
+.welcomeDialog button{font:inherit;color:inherit;cursor:pointer}
+.welcomeDialog button:disabled{cursor:not-allowed;opacity:.5}
+.welcomeDialog :focus-visible{outline:2px solid var(--sb-gold);outline-offset:2px}
+.welcomeHead{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;padding:16px 20px;border-bottom:1px solid var(--sb-line)}
+.welcomeTitle{margin:2px 0 0;font:normal 24px/1.2 'Spectral',Georgia,serif;color:var(--sb-title)}
+.welcomeClose{display:grid;place-items:center;width:36px;height:36px;padding:0;border:1px solid var(--sb-line);border-radius:4px;background:transparent}
+.welcomeBody{display:grid;gap:14px;padding:18px 20px;overflow:auto}
+.welcomeNote{margin:0;padding:10px 12px;border-left:3px solid var(--sb-gold);background:var(--sb-gold-soft);font-size:13.5px;line-height:1.5;color:var(--sb-ink)}
+.welcomeBody .field small{float:right;color:var(--sb-faint)}
+.welcomeImageRow{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start}
+.welcomePreview{display:grid;place-items:center;width:200px;max-width:100%;aspect-ratio:16/10;overflow:hidden;border:1px solid var(--sb-line-strong);border-radius:4px;background:var(--sb-field);color:var(--sb-mute)}
+.welcomePreview img{width:100%;height:100%;object-fit:cover}
+.welcomeFoot{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex-wrap:wrap;padding:12px 20px;border-top:1px solid var(--sb-line)}
+.welcomeFoot small{margin-right:auto;font-size:12.5px;color:var(--sb-mute)}
+@media (max-width:640px){.welcomeDialog{inset:0;transform:none;width:100%;max-height:none;height:100dvh;border-radius:0}}

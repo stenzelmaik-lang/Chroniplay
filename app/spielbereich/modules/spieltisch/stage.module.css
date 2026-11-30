@@ -221,7 +221,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .notebookHead{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}.notebookHead>p{margin:0}
 /* Etappe 4a · ChroniPlay-Way: frame level for rail, dock and drawers; visible labels; one rail width for all layers. */
 .app{--rail-w:86px}
-.stage:has([data-spielpause]) .idle{display:none}
+.stage:has([data-spielpause]) .idle,.stage:has([data-spielpause]) .welcome{display:none}
 .rail{width:var(--rail-w);gap:2px;padding:10px 6px;background:var(--cp-surface-1);border-right-color:var(--cp-line)}
 .stage,.hud{left:var(--rail-w)}
 .rail .iconWrap{width:100%}
@@ -284,3 +284,13 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
  .simulation>button{justify-content:center;min-width:44px;min-height:44px;padding:0;gap:0}
  .simulation>button>svg{display:block;width:18px;height:18px}
 }
+/* Szene 00 · Begrüßung (30.11.2026): a framed welcome on the empty stage; the image stays inside the frame, never a stage backdrop. */
+.welcome{position:absolute;left:50%;top:48%;transform:translate(-50%,-50%);z-index:1;display:grid;gap:12px;justify-items:center;text-align:center;width:min(640px,86%);max-height:86%;overflow:auto;padding:26px 30px 24px;border:1px solid #c5a46a55;border-top:2px solid #c5a46a;border-radius:6px;background:linear-gradient(180deg,#0d1419ee,#090e12f2);box-shadow:0 30px 80px #000a;color:#e6dece;pointer-events:none;animation:welcomeIn .9s ease-out both}
+.welcome small{font:11px Arial,sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#c5a46a}
+.welcome h2{margin:0;font:normal clamp(26px,3.4vw,40px)/1.15 Georgia,serif;color:#f4ecdc;overflow-wrap:anywhere}
+.welcomeImage{display:block;width:100%;max-height:42vh;object-fit:cover;border-radius:4px;border:1px solid #c5a46a40;box-shadow:0 12px 30px #0009}
+.welcomeText{margin:0;font:18px/1.55 Georgia,serif;color:#e6dece;white-space:pre-line;overflow-wrap:anywhere}
+.welcomeHint{margin:4px 0 0;font:13px/1.45 Arial,sans-serif;color:#a9a294}
+@keyframes welcomeIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
+@media (prefers-reduced-motion:reduce){.welcome{animation:none}}
+@media (max-width:640px){.welcome{width:92%;padding:18px 16px}.welcomeText{font-size:16px}}
