@@ -19,7 +19,7 @@ const page = await context.newPage();
 page.setDefaultTimeout(20000);
 const tag = crypto.randomUUID().slice(0, 8);
 const bookTitle = "SYNTHETISCH – Buch " + tag, eveningTitle = "SYNTHETISCH – Abend " + tag;
-const sceneA = "SYNTHETISCH – Kaserne " + tag, sceneB = "SYNTHETISCH – Taberna " + tag;
+const sceneA = "SYNTHETISCH – Kaserne " + tag, sceneB = "SYNTHETISCH – Taberna " + tag, sceneC = "SYNTHETISCH – Netzknoten " + tag;
 let phase = "login";
 const screenshot = async name => page.screenshot({ path: dir + "/" + name + ".png", fullPage: true });
 const api = async (path, method = "GET", data) => {
@@ -154,6 +154,35 @@ try {
   await page.getByRole("button", { name: sceneA + " nach hinten", exact: true }).click();
   await until("order", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.sceneIds[0] === idB);
   await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneB }).waitFor();
+
+  phase = "interactive network: drag, connect, unlink, new node";
+  const viewTabs = page.getByRole("tablist", { name: /Ansicht wählen/ });
+  await viewTabs.getByRole("tab", { name: "Handlungsnetz" }).click();
+  const net = page.getByRole("region", { name: "Handlungsnetz" });
+  const nodeA = net.locator(`[data-node="${idA}"]`), nodeB = net.locator(`[data-node="${idB}"]`);
+  await nodeA.waitFor();
+  await page.waitForTimeout(800);
+  const boxA = await nodeA.boundingBox();
+  await page.mouse.move(boxA.x + 60, boxA.y + 40); await page.mouse.down();
+  await page.mouse.move(boxA.x + 60, boxA.y + 260, { steps: 10 }); await page.mouse.up();
+  await until("Netzplan saved", () => api("/api/command-center/layout?scope=" + bookId), r => (r.body.layout?.nodes?.[idA]?.y || 0) >= 150);
+  // The mouse does not scroll while dragging: bring the whole net into view first, like a person would.
+  await net.locator("[aria-label='Netz – seitlich verschiebbar']").evaluate(el => el.scrollIntoView({ block: "start" }));
+  const handle = await nodeB.locator("[data-handle]").boundingBox(), target = await nodeA.boundingBox();
+  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2); await page.mouse.down();
+  await page.mouse.move(target.x + 90, target.y + 50, { steps: 12 }); await page.mouse.up();
+  await until("connection drawn", () => api("/api/command-center/scenes?id=" + idB), r => !!r.body.scene?.document.board?.links?.some(link => link.to === idA));
+  await net.locator("path[class*='edgeHit']").first().dispatchEvent("click");
+  await net.getByRole("button", { name: "Verbindung lösen" }).click();
+  await until("connection removed", () => api("/api/command-center/scenes?id=" + idB), r => !(r.body.scene?.document.board?.links || []).length);
+  await net.getByLabel("Neuer Knoten").fill(sceneC);
+  await net.getByRole("button", { name: "Knoten anlegen" }).click();
+  const withNode = await until("node joins the evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.sceneIds.length === 3);
+  const idC = withNode.body.session.document.sceneIds[2];
+  await until("new node placed", () => api("/api/command-center/layout?scope=" + bookId), r => !!r.body.layout?.nodes?.[idC]);
+  await screenshot("netz-desktop");
+  await viewTabs.getByRole("tab", { name: "Karten" }).click();
   await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneB }).waitFor();
 
   phase = "open scene, step through, back to the evening";

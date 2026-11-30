@@ -79,5 +79,22 @@ export async function roleMatrixIntegration({req,check,base}){
   check(badCover.s>=400&&badCover.s<500,'COVER an unknown file is refused (got '+badCover.s+')');
   const listed=(await req('/api/command-center','gm')).d.stories.find(item=>item.id===book.d.story.id);
   check(listed&&listed.coverFileId==='','COVER the book list carries the cover field');
+  // Netzplan (30.11.2026): SL-only positions of the plot network, one plan per book or evening, version protected.
+  const scope=book.d.story.id, plan={action:'save',scope,version:0,nodes:{'scene-a':{x:40,y:80}}};
+  check((await req('/api/command-center/layout?scope='+scope,undefined)).s===401,'ROLES not signed in: read Netzplan -> 401');
+  check((await req('/api/command-center/layout?scope='+scope,'a')).s===403,'ROLES player: read Netzplan -> 403');
+  check((await req('/api/command-center/layout',undefined,'POST',plan,same)).s===401,'ROLES not signed in: save Netzplan -> 401');
+  check((await req('/api/command-center/layout','a','POST',plan,same)).s===403,'ROLES player: save Netzplan -> 403');
+  const emptyPlan=await req('/api/command-center/layout?scope='+scope,'gm');
+  check(emptyPlan.s===200&&emptyPlan.d.layout.version===0&&Object.keys(emptyPlan.d.layout.nodes).length===0,'LAYOUT a book without plan reads as empty version 0');
+  check((await req('/api/command-center/layout','gm','POST',{...plan,scope:'plot-does-not-exist'},same)).s===404,'LAYOUT a plan for an unknown book is refused');
+  check((await req('/api/command-center/layout','gm','POST',{...plan,nodes:{'scene-a':{x:1e9,y:0}}},same)).s===400,'LAYOUT coordinates out of range are refused');
+  const firstPlan=await req('/api/command-center/layout','gm','POST',plan,same);
+  check(firstPlan.s===200&&firstPlan.d.layout.version===1,'LAYOUT SL saves the first plan (got '+firstPlan.s+')');
+  check((await req('/api/command-center/layout','gm','POST',plan,same)).s===409,'LAYOUT a stale version -> 409');
+  const moved=await req('/api/command-center/layout','gm','POST',{...plan,version:1,nodes:{'scene-a':{x:120,y:80},'scene-b':{x:400,y:80}}},same);
+  check(moved.s===200&&moved.d.layout.version===2,'LAYOUT SL moves nodes with the current version');
+  const reread=await req('/api/command-center/layout?scope='+scope,'gm');
+  check(reread.d.layout.nodes['scene-a'].x===120&&reread.d.layout.nodes['scene-b'].x===400,'LAYOUT positions are stored');
   check((await req('/api/command-center/story','gm','POST',{action:'delete',id:book.d.story.id,version:book.d.story.version},same)).s===200,'COVER test book removed again');
 }

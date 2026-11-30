@@ -19,7 +19,8 @@ import { RichTextEditor, RichTextView } from "./rich-text";
 import { PreparationFigures } from "./preparation-figures";
 import { preparationStatusNames } from "./session-overview";
 import { useCommandConfirmation } from "./command-confirmation";
-import { BoardLinks, PlotList, PlotNetwork, ViewSwitch, type BoardView } from "./storyboard-views";
+import { BoardLinks, PlotList, ViewSwitch, type BoardView } from "./storyboard-views";
+import { PlotNetwork } from "./storyboard-network";
 import { linkedOutside, nextScenes } from "@/domain/storyboard-views";
 import { SceneThreads, ThreadPage, ThreadShelf, createThread } from "./storyboard-threads";
 import { bookPossibilityAsScene, emptyThread, type ClueKnowledge, type ThreadKind, type ThreadView } from "@/domain/plot-threads";
@@ -482,7 +483,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   }
   function otherView(list: SceneSummary[], sequence?: string[]) {
     const openScene = (id: string) => void openLinked(id);
-    if (view === "network") return <PlotNetwork scenes={list} ghosts={linkedOutside(list, scenes)} sequence={sequence} onOpen={openScene} />;
+    if (view === "network") return <PlotNetwork key={book?.id || evening?.id || ""} scope={book?.id || evening?.id || ""} scenes={list} ghosts={linkedOutside(list, scenes)} sequence={sequence} busy={busy || !!patching} onOpen={openScene} onCreate={createNetworkNode} onLinks={(id, links) => patchSceneBoard(id, { links: links.length ? links : undefined })} />;
     return <PlotList scenes={list} eveningOf={eveningTitleOf} busyId={patching} onOpen={openScene} onPatch={(id, patch) => void patchSceneBoard(id, patch)} />;
   }
 
@@ -560,6 +561,24 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       await refresh();
       setMessage(intoEvening ? (ideaKind === "scene" ? "Szenenidee" : boardBlockTypes[ideaKind].label) + " ans Ende des Abends gelegt. Öffne sie, wenn du sie ausarbeiten willst." : "Szenenidee in der Ideenablage des Buchs gespeichert.");
     } catch (error) { setMessage((error as Error).message + " Deine Eingabe bleibt im Feld."); }
+    finally { setBusy(false); }
+  }
+
+  /** Interactive network: a new node is a scene idea of the book; on the evening level it joins the end of the evening. */
+  async function createNetworkNode(title: string): Promise<string | null> {
+    if (busy) return null;
+    setBusy(true); setMessage("Legt den Knoten an …");
+    try {
+      const document: SceneDocument = { ...emptyScene(book?.id || ""), title: title.slice(0, 200), sessionIds: evening ? [evening.id] : [] };
+      const created = await call<{ scene: SceneView }>("/api/command-center/scenes", { action: "create", clientRequestId: crypto.randomUUID(), document });
+      if (evening) {
+        const fresh = (await call<{ session: PreparedSession }>("/api/command-center/preparation?id=" + encodeURIComponent(evening.id))).session;
+        if (!fresh.document.sceneIds.includes(created.scene.id)) await call("/api/command-center/preparation", { action: "save", id: fresh.id, version: fresh.version, document: { ...fresh.document, sceneIds: [...fresh.document.sceneIds, created.scene.id] } });
+      }
+      await refresh();
+      setMessage(evening ? "Knoten angelegt und ans Ende des Abends gelegt." : "Knoten als Szenenidee des Buchs angelegt.");
+      return created.scene.id;
+    } catch (error) { setMessage((error as Error).message); return null; }
     finally { setBusy(false); }
   }
 

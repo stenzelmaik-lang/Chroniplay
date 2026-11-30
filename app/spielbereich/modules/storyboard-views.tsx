@@ -3,15 +3,13 @@ import { Fragment, useState } from "react";
 import { ArrowRight, CornerDownLeft, Plus, Trash2 } from "lucide-react";
 import type { SceneSummary } from "@/domain/story-scene";
 import { sceneStatus } from "@/domain/storyboard";
-import { boardBlockKinds, boardBlockTypes, boardKind, boardLaneMax, boardLinkKindNames, boardLinkKinds, boardLinkMax, boardLinkTextMax, boardMinutesMax, boardPriorities, boardPriorityNames, boardStatuses, boardStatusNames, boardTimeLabelMax, formatMinutes, isOptionalBlock, type BoardBlockKind, type BoardLink, type BoardLinkKind, type BoardStatus, type SceneBoard } from "@/domain/storyboard-blocks";
-import { plotGraph } from "@/domain/storyboard-views";
+import { boardBlockKinds, boardBlockTypes, boardKind, boardLaneMax, boardLinkKindNames, boardLinkKinds, boardLinkMax, boardLinkTextMax, boardMinutesMax, boardPriorities, boardPriorityNames, boardStatuses, boardStatusNames, boardTimeLabelMax, formatMinutes, type BoardBlockKind, type BoardLink, type BoardLinkKind, type BoardStatus, type SceneBoard } from "@/domain/storyboard-blocks";
 import s from "./storyboard.module.css";
 
-/** Storyboard 2.0, Phase 2: the network and list views (the timeline was removed on 30.11.2026: the network shows the same order). All read the same scenes; edits go through the normal scene save. */
+/** Storyboard 2.0, Phase 2: view switch, list view and scene connections; the interactive network lives in storyboard-network.tsx (the timeline was removed on 30.11.2026: the network shows the same order). All read the same scenes; edits go through the normal scene save. */
 
 export type BoardView = "cards" | "network" | "list";
 export const boardViewNames: Record<BoardView, string> = { cards: "Karten", network: "Handlungsnetz", list: "Liste" };
-const tone: Record<BoardStatus, string> = { idea: "idea", working: "draft", review: "draft", ready: "ready", deferred: "idea" };
 
 export function ViewSwitch({ value, onChange, cardsLabel = "Karten" }: { value: BoardView; onChange: (view: BoardView) => void; cardsLabel?: string }) {
   return <div className={s.viewSwitch} role="tablist" aria-label="Ansicht wählen – alle Ansichten zeigen dieselben Szenen">
@@ -19,62 +17,7 @@ export function ViewSwitch({ value, onChange, cardsLabel = "Karten" }: { value: 
   </div>;
 }
 
-function StatusPill({ scene }: { scene: SceneSummary }) {
-  const status = sceneStatus(scene);
-  return <span className={s.pill} data-readiness={tone[status]} data-status={status}>{boardStatusNames[status]}</span>;
-}
-
-const colWidth = 236, colGap = 120, rowHeight = 120, rowGap = 26, nodeHeight = 112;
-
-export function PlotNetwork({ scenes: inView, ghosts = [], sequence, onOpen }: { scenes: SceneSummary[]; ghosts?: SceneSummary[]; sequence?: string[]; onOpen: (id: string) => void }) {
-  const scenes = [...inView, ...ghosts], ghostIds = new Set(ghosts.map(scene => scene.id));
-  const graph = plotGraph(scenes, { sequence });
-  if (!inView.length) return <p className={s.empty}>Noch keine Szenen in dieser Ansicht.</p>;
-  const pos = new Map(graph.nodes.map(node => [node.id, { x: node.layer * (colWidth + colGap), y: node.row * (rowHeight + rowGap) }]));
-  const width = graph.layers * (colWidth + colGap) - colGap + 8, height = Math.max(1, graph.rows) * (rowHeight + rowGap) + 40;
-  const byId = new Map(scenes.map(scene => [scene.id, scene]));
-  const linked = graph.edges.filter(edge => !edge.implicit).length, implicit = graph.edges.length - linked;
-  return <section className={s.network} aria-label="Handlungsnetz">
-    <p className={s.viewHint}>{linked ? `${linked} ${linked === 1 ? "Verbindung" : "Verbindungen"}. Sie dienen der Orientierung – du entscheidest am Tisch frei.` : "Noch keine Verbindungen. Öffne eine Szene und lege unter „Verbindungen und Zeit“ fest, wohin es weitergehen kann."}
-      {ghosts.length > 0 && ` Blasse Karten liegen außerhalb dieser Ansicht.`}{graph.outside.length > 0 && ` ${graph.outside.length} ${graph.outside.length === 1 ? "Verbindung führt" : "Verbindungen führen"} zu nicht verfügbaren Szenen.`}</p>
-    <ul className={s.legend} aria-label="Arten von Verbindungen">{boardLinkKinds.map(kind => <li key={kind} data-kind={kind}><i aria-hidden="true" />{boardLinkKindNames[kind]}</li>)}{implicit > 0 && <li data-kind="implicit"><i aria-hidden="true" />Abendfolge (ohne Verbindung)</li>}</ul>
-    <div className={s.networkScroll} tabIndex={0} aria-label="Netz – seitlich verschiebbar">
-      <div className={s.networkCanvas} style={{ width, height }}>
-        <svg className={s.networkEdges} width={width} height={height} aria-hidden="true">
-          <defs>{boardLinkKinds.map(kind => <marker key={kind} id={"sb-arrow-" + kind} viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" data-kind={kind} /></marker>)}</defs>
-          {graph.edges.map((edge, i) => {
-            const a = pos.get(edge.from)!, b = pos.get(edge.to)!;
-            let d: string, mx: number, my: number;
-            if (edge.back) {
-              const x1 = a.x + colWidth / 2, y1 = a.y + nodeHeight, x2 = b.x + colWidth / 2, y2 = b.y + nodeHeight, drop = Math.max(y1, y2) + 34;
-              d = `M${x1} ${y1} C ${x1} ${drop}, ${x2} ${drop}, ${x2} ${y2 + 2}`; mx = (x1 + x2) / 2; my = drop - 6;
-            } else {
-              const x1 = a.x + colWidth, y1 = a.y + nodeHeight / 2, x2 = b.x - 2, y2 = b.y + nodeHeight / 2, c = Math.max(30, (x2 - x1) / 2);
-              d = `M${x1} ${y1} C ${x1 + c} ${y1}, ${x2 - c} ${y2}, ${x2} ${y2}`; mx = (x1 + x2) / 2; my = (y1 + y2) / 2 - 6;
-            }
-            return <g key={i} data-kind={edge.kind} data-back={edge.back || undefined} data-implicit={edge.implicit || undefined}>
-              <path d={d} markerEnd={edge.implicit ? undefined : `url(#sb-arrow-${edge.kind})`} />
-              {(edge.label || edge.condition) && <text x={mx} y={my} textAnchor="middle">{(edge.label || "wenn: " + edge.condition).slice(0, 34)}</text>}
-            </g>;
-          })}
-        </svg>
-        {graph.nodes.map(node => {
-          const scene = byId.get(node.id)!, p = pos.get(node.id)!, kind = boardKind(scene.board);
-          const into = graph.edges.filter(edge => edge.to === node.id && !edge.back && !edge.implicit).length;
-          return <button key={node.id} type="button" className={s.node} data-ghost={ghostIds.has(node.id) || undefined} data-readiness={tone[sceneStatus(scene)]} data-status={sceneStatus(scene)} style={{ left: p.x, top: p.y, width: colWidth, height: nodeHeight }} onClick={() => onOpen(node.id)}
-            aria-label={`${scene.title} öffnen · ${boardStatusNames[sceneStatus(scene)]}${into > 1 ? " · Zusammenführung" : ""}`}>
-            <span className={s.nodeTop}><small>{ghostIds.has(node.id) ? "Außerhalb · " : ""}{kind === "scene" ? "Szene" : boardBlockTypes[kind].label}{isOptionalBlock(scene.board) && kind !== "optional" ? " · optional" : ""}{into > 1 ? " · Zusammenführung" : ""}</small><StatusPill scene={scene} /></span>
-            <strong>{scene.title}</strong>
-            {(scene.board?.lane || scene.board?.timeLabel) && <small className={s.nodeMeta}>{[scene.board?.lane, scene.board?.timeLabel].filter(Boolean).join(" · ")}</small>}
-          </button>;
-        })}
-      </div>
-    </div>
-  </section>;
-}
-
 export function PlotList({ scenes, eveningOf, busyId, onOpen, onPatch }: { scenes: SceneSummary[]; eveningOf: (id: string) => string; busyId: string; onOpen: (id: string) => void; onPatch: (id: string, patch: Partial<SceneBoard>) => void }) {
-  if (!scenes.length) return <p className={s.empty}>Noch keine Szenen in dieser Ansicht.</p>;
   const ready = scenes.filter(scene => sceneStatus(scene) === "ready").length, timed = scenes.filter(scene => scene.board?.minutes);
   const minutes = timed.reduce((sum, scene) => sum + (scene.board?.minutes || 0), 0);
   const groups = new Set(scenes.map(scene => eveningOf(scene.id))).size;
@@ -82,14 +25,14 @@ export function PlotList({ scenes, eveningOf, busyId, onOpen, onPatch }: { scene
     <div className={s.listHead}>
       <div><h3>Alle Szenen auf einen Blick</h3>
         <p>Zum schnellen Pflegen, ohne jede Szene zu öffnen: Typ, Status, Priorität, Spieldauer und Spielergruppe änderst du direkt hier. Jede Änderung wird sofort gespeichert. Texte, Beteiligte und Material bearbeitest du in der Szene.</p></div>
-      <ul className={s.listStats} aria-label="Bilanz">
+      {scenes.length > 0 && <ul className={s.listStats} aria-label="Bilanz">
         <li><strong>{scenes.length}</strong>{scenes.length === 1 ? "Szene" : "Szenen"}</li>
         <li data-tone="ready"><strong>{ready}</strong>spielbereit</li>
         <li><strong>{minutes ? formatMinutes(minutes) : "–"}</strong>geschätzte Spielzeit</li>
         {timed.length < scenes.length && <li data-tone="open"><strong>{scenes.length - timed.length}</strong>ohne Dauer</li>}
-      </ul>
+      </ul>}
     </div>
-    <div className={s.listScroll}>
+    {!scenes.length ? <p className={s.empty}>Noch keine Szenen. Lege einen Spielabend an oder sammle Szenenideen – sie erscheinen dann hier.</p> : <div className={s.listScroll}>
       <table className={s.listTable}>
         <thead><tr><th scope="col">Nr.</th><th scope="col">Szene</th><th scope="col">Typ</th><th scope="col">Status</th><th scope="col">Priorität</th><th scope="col">Dauer (Min.)</th><th scope="col" title="Leer = ganze Runde. Für getrennte Gruppen am selben Abend.">Spielergruppe</th></tr></thead>
         <tbody>{scenes.map((scene, index) => {
@@ -111,7 +54,7 @@ export function PlotList({ scenes, eveningOf, busyId, onOpen, onPatch }: { scene
           </tr></Fragment>;
         })}</tbody>
       </table>
-    </div>
+    </div>}
   </section>;
 }
 
