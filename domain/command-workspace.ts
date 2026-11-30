@@ -43,13 +43,15 @@ export const storyDocumentSchema = z.object({
   sections: z.object({ core: storyText, background: storyText, secrets: storyText, clues: storyText, consequences: storyText, notes: storyText }).strict(),
   references: z.array(contextId.min(1)).max(30),
   possibilities: z.array(z.object({ id: z.string().uuid(), title: z.string().trim().min(1).max(200), text: z.string().max(3000), status: z.enum(['open', 'used', 'discarded']) }).strict()).max(50),
+  /** Cover picture of the book on the Chronik (29.11.2026): an SL image from the private file store, empty = none. */
+  coverFileId: contextId.default(''),
 }).strict().superRefine((value, ctx) => {
   if (new Set(value.references).size !== value.references.length || new Set(value.possibilities.map(p => p.id)).size !== value.possibilities.length) ctx.addIssue({ code: 'custom', message: 'Verknüpfungen und Möglichkeiten dürfen nicht doppelt sein.' });
 });
 export type StoryDocument = z.infer<typeof storyDocumentSchema>;
 export type StoryView = StoryDocument & { id: string; version: number; updatedAt: string };
 export type StoryHistory = { id: string; version: number; createdAt: string; document: StoryDocument };
-export const emptyStory = (): StoryDocument => ({ title: 'Neuer Handlungsstrang', summary:'',status:'draft',favorite:false,pinned:false, sections: { core: '', background: '', secrets: '', clues: '', consequences: '', notes: '' }, references: [], possibilities: [] });
+export const emptyStory = (): StoryDocument => ({ title: 'Neuer Handlungsstrang', summary:'',status:'draft',favorite:false,pinned:false, sections: { core: '', background: '', secrets: '', clues: '', consequences: '', notes: '' }, references: [], possibilities: [], coverFileId: '' });
 export type CommandReference = { id: string; title: string; type: string; summary: string; imagePrimary?: string };
 /** Storyboard 2.0, Phase 4: what a moment records. `note` is the classic free note; `decision` a decision of the round;
  * `skipped` marks a planned scene that was left out this evening (no run). Older moments are notes. */

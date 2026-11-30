@@ -48,3 +48,10 @@ test('Multi-window synchronization accepts references only, never secrets or ses
   assert.equal(commandSyncSchema.safeParse({ type: 'request-focus', token: 'private' }).success, false);
   for (const value of [{ type: 'focus', secret: 'GM' }, { type: 'invalidate', token: 'private' }, { type: 'publish' }, { type: 'focus', storyId: ['bad'] }]) assert.equal(commandSyncSchema.safeParse(value).success, false);
 });
+
+test('book cover is optional: older stories without coverFileId stay readable and default to none (29.11.2026)', () => {
+  const { coverFileId: _none, ...older } = emptyStory();
+  assert.equal(storyDocumentSchema.parse(older).coverFileId, '');
+  assert.equal(storyDocumentSchema.parse({ ...older, coverFileId: 'file-1' }).coverFileId, 'file-1');
+  assert.equal(storyDocumentSchema.safeParse({ ...older, coverFileId: 'x'.repeat(101) }).success, false, 'cover id is bounded');
+});

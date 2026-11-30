@@ -69,3 +69,12 @@ test('Old book possibilities become scene ideas with a matching status, lossless
   assert.match(long.gmNotes, /^<p>&lt;y+<\/p>$/);
   assert.equal(sceneDocumentSchema.safeParse({ ...emptyScene(), title: long.title, gmNotes: long.gmNotes, board: long.board }).success, true);
 });
+
+test('archived defaults to false for older threads; delete is its own version-protected command (29.11.2026)', () => {
+  const { archived: _ignored, ...older } = emptyThread('plot-1');
+  assert.equal(threadDocumentSchema.parse(older).archived, false, 'stored threads without the field stay readable');
+  assert.equal(threadDocumentSchema.parse({ ...older, archived: true }).archived, true);
+  assert.equal(threadCommandSchema.safeParse({ action: 'delete', id: 'thread-1', version: 3 }).success, true);
+  assert.equal(threadCommandSchema.safeParse({ action: 'delete', id: 'thread-1' }).success, false, 'delete needs the version');
+  assert.equal(threadCommandSchema.safeParse({ action: 'delete', id: 'thread-1', version: 3, document: older }).success, false, 'delete carries no document');
+});

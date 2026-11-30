@@ -63,12 +63,14 @@ export const threadDocumentSchema = z.object({
   bookIds: uniqueIds(threadLimits.books).default([]),
   strands: z.array(strandSchema).max(threadLimits.strands).default([])
     .refine(v => new Set(v.map(s => s.id)).size === v.length, 'Fäden benötigen eindeutige IDs.'),
+  /** Archived threads leave the shelves and the scene picker; they stay restorable in the Archiv (29.11.2026). */
+  archived: z.boolean().default(false),
 }).strict();
 export type ThreadDocument = z.infer<typeof threadDocumentSchema>;
 export type ThreadView = { id: string; version: number; updatedAt: string; document: ThreadDocument };
 export type ThreadHistory = { id: string; version: number; createdAt: string; document: ThreadDocument };
 
-export const emptyThread = (bookId = ''): ThreadDocument => ({ title: 'Neuer Handlungsstrang', kind: 'side', status: 'open', summary: '', bookIds: bookId ? [bookId] : [], strands: [] });
+export const emptyThread = (bookId = ''): ThreadDocument => ({ title: 'Neuer Handlungsstrang', kind: 'side', status: 'open', summary: '', bookIds: bookId ? [bookId] : [], strands: [], archived: false });
 export function newStrand(kind: StrandKind, title: string, sceneId = ''): Strand {
   return { id: crypto.randomUUID(), kind, title: title.trim().slice(0, threadLimits.strandTitle) || strandKinds[kind].label, text: '', state: Object.keys(strandKinds[kind].states)[0], refIds: [], sceneId, deadline: '' };
 }
@@ -78,6 +80,7 @@ export const threadCommandSchema = z.discriminatedUnion('action', [
   z.object({ action: z.literal('create'), clientRequestId: z.string().uuid(), document: threadDocumentSchema }).strict(),
   z.object({ action: z.literal('save'), id, version: revision, document: threadDocumentSchema }).strict(),
   z.object({ action: z.literal('restore'), id, version: revision, historyId: z.string().uuid() }).strict(),
+  z.object({ action: z.literal('delete'), id, version: revision }).strict(),
 ]);
 export type ThreadCommand = z.infer<typeof threadCommandSchema>;
 

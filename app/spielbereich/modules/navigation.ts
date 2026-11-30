@@ -2,6 +2,7 @@
 import {
   BookOpen,
   CalendarDays,
+  ClipboardList,
   Coins,
   Compass,
   Dices,
@@ -65,6 +66,8 @@ export const sections: Section[] = [
   // Weiter per Link erreichbar, aber nicht im Menü
   { id: "weltkarte", name: "Orte", icon: Compass, desc: "Entdecke Kleve und seine verborgenen Wege.", mainNav: false },
   { id: "wuerfel", name: "Würfel", icon: Dices, desc: "Lass das Schicksal entscheiden. Gewürfelt wird am Spieltisch.", mainNav: false },
+  // Command-Center-Modul der Spielleitung (seit 29.11.2026, vorher in der klassischen Vorbereitung)
+  { id: "ep", name: "EP-Abrechnung", icon: ClipboardList, desc: "Erfahrungspunkte nach Spielabenden: Anwesenheit, Belohnungen und Engagement.", gmOnly: true, mainNav: false },
 ];
 
 

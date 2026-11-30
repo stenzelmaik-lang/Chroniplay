@@ -57,7 +57,7 @@ export async function readStory(db: D1Database, a: Actor, id: string) {
 export async function listStories(db: D1Database, a: Actor) {
   gmOnly(a);
   const rows = await db.prepare(`SELECT * FROM entities WHERE campaign_id=? AND ${storyPredicate} ORDER BY updated_at DESC,id DESC LIMIT 200`).bind(a.campaignId).all<EntityRow>();
-  return rows.results.map(r => {const s=projectStory(r);return {id:s.id,title:s.title,version:s.version,updatedAt:s.updatedAt,summary:s.summary,status:s.status,favorite:s.favorite,pinned:s.pinned,searchText:Object.values(s.sections).map(richTextToPlainText).join(' ').slice(0,20000)};});
+  return rows.results.map(r => {const s=projectStory(r);return {id:s.id,title:s.title,version:s.version,updatedAt:s.updatedAt,summary:s.summary,coverFileId:s.coverFileId,status:s.status,favorite:s.favorite,pinned:s.pinned,searchText:Object.values(s.sections).map(richTextToPlainText).join(' ').slice(0,20000)};});
 }
 export async function storyHistory(db: D1Database, a: Actor, id: string): Promise<StoryHistory[]> {
   await readStory(db, a, id);
@@ -67,7 +67,7 @@ export async function storyHistory(db: D1Database, a: Actor, id: string): Promis
 export async function writeStory(db: D1Database, a: Actor, args: { id: string; version: number; document: import('@/domain/command-workspace').StoryDocument; create?: boolean; restored?: boolean }) {
   gmOnly(a);
   await validateCommandReferences(db, a, args.document.references);
-  await validatePreparationMedia(db,a,Object.values(args.document.sections));
+  await validatePreparationMedia(db,a,Object.values(args.document.sections),args.document.coverFileId?[{id:args.document.coverFileId,kind:'image'}]:[]);
   if (!args.create) await readStory(db, a, args.id);
   const { title, ...document } = args.document;
   const content = JSON.stringify({ documentKind: 'plot_dossier', canonStatus: 'GM_SECRET', document });

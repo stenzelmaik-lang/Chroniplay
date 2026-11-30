@@ -58,4 +58,26 @@ export async function roleMatrixIntegration({req,check,base}){
   // Players see their own feedback list but no SL fields of other people.
   const mine=await req('/api/feedback','a');
   check(mine.s===200&&Array.isArray(mine.d.reports),'ROLES player: GET /api/feedback lists only the own reports');
+  // Plot threads (29.11.2026): delete only for the SL, version protected; archive is a saved flag.
+  const created=await req('/api/command-center/threads','gm','POST',{action:'create',clientRequestId:randomUUID(),document:{title:'SYNTHETISCH – Strang zum Löschen',kind:'side',status:'open',summary:'',bookIds:[],strands:[]}},same);
+  check(created.s===201&&created.d.thread?.document.archived===false,'THREADS SL creates a thread, archived defaults to false (got '+created.s+')');
+  const tid=created.d.thread.id;
+  check((await req('/api/command-center/threads',undefined,'POST',{action:'delete',id:tid,version:1},same)).s===401,'ROLES not signed in: delete thread -> 401');
+  check((await req('/api/command-center/threads','a','POST',{action:'delete',id:tid,version:1},same)).s===403,'ROLES player: delete thread -> 403');
+  const archivedThread=await req('/api/command-center/threads','gm','POST',{action:'save',id:tid,version:1,document:{...created.d.thread.document,archived:true}},same);
+  check(archivedThread.s===200&&archivedThread.d.thread.document.archived===true&&archivedThread.d.thread.version===2,'THREADS archive is stored as a flag');
+  check((await req('/api/command-center/threads','gm','POST',{action:'delete',id:tid,version:1},same)).s===409,'THREADS delete with a stale version -> 409');
+  check((await req('/api/command-center/threads?id='+tid,'gm')).s===200,'THREADS a refused delete keeps the thread');
+  const removed=await req('/api/command-center/threads','gm','POST',{action:'delete',id:tid,version:2},same);
+  check(removed.s===200&&removed.d.deleted===tid,'THREADS SL deletes with the current version');
+  check((await req('/api/command-center/threads?id='+tid,'gm')).s===404,'THREADS deleted thread is gone');
+  // Book cover (29.11.2026): only an existing SL image of this campaign may become the cover.
+  const book=await req('/api/command-center/story','gm','POST',{action:'create',clientRequestId:randomUUID(),document:{title:'SYNTHETISCH – Buch mit Titelbild',summary:'',status:'draft',favorite:false,pinned:false,sections:{core:'',background:'',secrets:'',clues:'',consequences:'',notes:''},references:[],possibilities:[]}},same);
+  check(book.s===201&&book.d.story?.coverFileId==='','COVER new book has no cover (got '+book.s+')');
+  const bookDoc=({id:_id,version:_v,updatedAt:_u,...doc})=>doc;
+  const badCover=await req('/api/command-center/story','gm','POST',{action:'save',id:book.d.story.id,version:book.d.story.version,document:{...bookDoc(book.d.story),coverFileId:'file-does-not-exist'}},same);
+  check(badCover.s>=400&&badCover.s<500,'COVER an unknown file is refused (got '+badCover.s+')');
+  const listed=(await req('/api/command-center','gm')).d.stories.find(item=>item.id===book.d.story.id);
+  check(listed&&listed.coverFileId==='','COVER the book list carries the cover field');
+  check((await req('/api/command-center/story','gm','POST',{action:'delete',id:book.d.story.id,version:book.d.story.version},same)).s===200,'COVER test book removed again');
 }

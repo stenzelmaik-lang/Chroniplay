@@ -52,11 +52,11 @@ try {
   await page.getByRole("heading", { name: "Bücher und Kampagnen", exact: true }).waitFor();
   assert.equal(await page.getByText(/Klassische (Ansicht|Vorbereitungsansicht)/).count(), 0, "The classic view is gone");
 
-  phase = "EP-Abrechnung on the Chronik level";
-  const xp = page.getByRole("region", { name: "Erfahrungspunkte nach Spielabenden" });
-  await xp.getByRole("button", { name: /EP-Abrechnung/ }).click();
-  await xp.getByRole("heading", { name: "Erfahrungspunkte abrechnen" }).waitFor();
-  await xp.getByRole("button", { name: /EP-Abrechnung/ }).click();
+  phase = "EP-Abrechnung is its own module, not on the Chronik";
+  assert.equal(await page.getByRole("region", { name: "Erfahrungspunkte nach Spielabenden" }).count(), 0, "No EP block on the Chronik");
+  await page.getByRole("navigation", { name: "Modul" }).getByRole("button", { name: "Übersicht" }).click();
+  await modules.getByRole("button", { name: /EP-Abrechnung/ }).click();
+  await page.getByRole("heading", { name: "Erfahrungspunkte abrechnen" }).waitFor();
 
   phase = "old classic link opens the Storyboard";
   await page.goto(base + "/sl/command-center?bereich=sitzung&ansicht=klassisch", { waitUntil: "domcontentloaded" });
@@ -84,6 +84,16 @@ try {
   const story = await until("Buch-Akte", () => api("/api/command-center/story?id=" + bookId), r => r.body.story?.summary === "Kurzbeschreibung " + tag && r.body.story.sections.secrets.includes("PRIVATE_BOOK_SECRET"));
   assert.equal(story.body.story.status, "draft");
   await screenshot("buch-akte-desktop");
+
+  phase = "Chronik: book card with summary, next evening, card tools";
+  await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
+  const card = page.getByRole("button", { name: "Buch öffnen: " + bookTitle });
+  await card.getByText("Kurzbeschreibung " + tag).waitFor();
+  await page.getByRole("button", { name: "Archivieren: " + bookTitle }).waitFor();
+  await page.getByRole("button", { name: "Löschen: " + bookTitle }).waitFor();
+  assert.equal(await page.locator("ol[aria-label^='Geführte Vorbereitung']").count(), 0, "The guide is folded by default");
+  await card.click();
+  await page.waitForFunction(id => new URLSearchParams(location.search).get("buch") === id, bookId);
 
   phase = "new evening, plan, status and central places";
   await page.getByRole("button", { name: "Neuer Spielabend", exact: true }).click();
@@ -203,7 +213,8 @@ try {
   await until("archived evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.status === "archived");
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
   await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
-  const archived = page.getByRole("region", { name: "Archivierte Spielabende" }).getByRole("listitem").filter({ hasText: eveningTitle });
+  await page.getByRole("tab", { name: /Spielabende/ }).click();
+  const archived = page.getByRole("tabpanel", { name: "Archivierte Spielabende" }).getByRole("listitem").filter({ hasText: eveningTitle });
   await archived.waitFor();
   await archived.getByRole("button", { name: "Endgültig löschen" }).click();
   const dialog = page.getByRole("alertdialog");
@@ -221,11 +232,12 @@ try {
   await until("archived again", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.status === "archived");
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
   await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
+  await page.getByRole("tab", { name: /Spielabende/ }).click();
   await archived.getByRole("button", { name: "Endgültig löschen" }).click();
   await confirm();
   await until("deleted evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.status === 404);
 
-  console.log("PASS: Storyboard tour → EP-Abrechnung → Buch-Akte → evening plan/status/places → scenes, order, step, take out → responsive (1440, CSS 125%, 390) → privacy → archive/restore/delete.");
+  console.log("PASS: Storyboard tour → EP module → Buch-Akte → evening plan/status/places → scenes, order, step, take out → responsive (1440, CSS 125%, 390) → privacy → archive/restore/delete.");
   console.log("NOTE: 125% simulated using CSS zoom, not native browser zoom.");
 } catch (error) {
   console.error("FAIL storyboard browser tour at phase: " + phase, error);
