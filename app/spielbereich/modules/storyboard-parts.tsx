@@ -1,14 +1,21 @@
 "use client";
 // Small presentational parts of the Storyboard (split out of storyboard.tsx on 29.11.2026, behaviour unchanged).
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
-import { Archive, Lightbulb, Plus, Trash2 } from "lucide-react";
+import { Archive, CalendarDays, Clock, Film, Lightbulb, MapPin, Plus, Trash2 } from "lucide-react";
 import type { SceneSummary } from "@/domain/story-scene";
 import type { PreparedSession } from "@/domain/story-preparation";
 import { orderedSessionScenes } from "@/domain/session-overview";
 import { eveningStatusProgress, sceneStatus, type EveningStatusProgress } from "@/domain/storyboard";
-import { boardBlockKinds, boardBlockTypes, boardKind, boardMinutesMax, boardPlotNames, boardPriorities, boardPriorityNames, boardStatuses, boardStatusNames, boardTextMax, type BoardBlockKind, type BoardStatus, type SceneBoard } from "@/domain/storyboard-blocks";
+import { boardBlockKinds, boardBlockTypes, boardDuration, boardKind, boardMinutesMax, formatMinutes, boardPlotNames, boardPriorities, boardPriorityNames, boardStatuses, boardStatusNames, boardTextMax, type BoardBlockKind, type BoardStatus, type SceneBoard } from "@/domain/storyboard-blocks";
 import { preparationStatusNames } from "./session-overview";
 import s from "./storyboard.module.css";
+
+/** Date of an evening in German, with weekday and – when set – the time. */
+export function formatDate(value: string) {
+  const date = new Date(value);
+  if (Number.isNaN(date.getTime())) return value;
+  return date.toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", ...(value.length > 10 ? { hour: "2-digit", minute: "2-digit" } : {}) });
+}
 
 /** Colour family of a status for the existing card, bar and tray styles; review and deferred get their own accents via data-status. */
 export const statusTone: Record<BoardStatus, "idea" | "draft" | "ready"> = { idea: "idea", working: "draft", review: "draft", ready: "ready", deferred: "idea" };
@@ -82,16 +89,29 @@ export function ProgressBar({ progress }: { progress: EveningStatusProgress }) {
   </div>;
 }
 
-export function EveningShelf({ title, sessions, scenes, onOpen, onCreate, busy, onArchive, onDelete }: { title: string; sessions: PreparedSession[]; scenes: SceneSummary[]; onOpen: (id: string) => void; onCreate?: () => void; busy: boolean; onArchive?: (session: PreparedSession) => void; onDelete?: (session: PreparedSession) => void }) {
+/** Shelf of evening cards (30.11.2026: larger cards with date, scene count, play time, summary and places). The status shows only where it differs from the shelf title. */
+export function EveningShelf({ title, sessions, scenes, onOpen, onCreate, busy, onArchive, onDelete, nextId = "", placeName }: { title: string; sessions: PreparedSession[]; scenes: SceneSummary[]; onOpen: (id: string) => void; onCreate?: () => void; busy: boolean; onArchive?: (session: PreparedSession) => void; onDelete?: (session: PreparedSession) => void; nextId?: string; placeName?: (id: string) => string | undefined }) {
   if (!sessions.length && !onCreate) return title ? null : <p className={s.empty}>Dieses Buch hat noch keinen Spielabend. Lege oben den ersten an.</p>;
   return <section className={s.shelfBlock}>
     {title && <h3>{title}</h3>}
     <ul className={s.eveningGrid}>{sessions.map(session => {
       const list = orderedSessionScenes(session.id, session.document, scenes), progress = eveningStatusProgress(session.id, session.document, scenes);
-      return <li key={session.id} className={s.cardWithTools}><button type="button" className={s.eveningCard} onClick={() => onOpen(session.id)}>
-        <span className={s.eyebrow}>{preparationStatusNames[session.document.status]}{session.document.date ? " · " + session.document.date.slice(0, 10) : ""}</span>
-        <strong>{session.document.title}</strong>
-        <span className={s.thumbs} aria-hidden="true">{list.slice(0, 8).map(scene => <span key={scene.id} data-readiness={statusTone[sceneStatus(scene)]} />)}{list.length > 8 && <em>+{list.length - 8}</em>}</span>
+      const doc = session.document, status = preparationStatusNames[doc.status], duration = boardDuration(list.map(scene => scene.board));
+      const places = doc.placeIds.map(id => placeName?.(id)).filter((name): name is string => !!name);
+      return <li key={session.id} className={s.cardWithTools}><button type="button" className={s.eveningCard} data-next={session.id === nextId || undefined} onClick={() => onOpen(session.id)}>
+        <span className={s.eveningTop}>
+          <span className={s.eveningDate}><CalendarDays size={13} aria-hidden="true" />{doc.date ? formatDate(doc.date) : "Noch kein Termin"}</span>
+          {session.id === nextId && <span className={s.nextBadge}>Als Nächstes</span>}
+          {status !== title && <span className={s.eveningStatus}>{status}</span>}
+        </span>
+        <strong>{doc.title}</strong>
+        {doc.summary.trim() ? <span className={s.eveningSummary}>{doc.summary}</span> : <span className={s.eveningBlank}>Noch kein Kurzüberblick.</span>}
+        <span className={s.eveningFacts}>
+          <span><Film size={13} aria-hidden="true" />{list.length} {list.length === 1 ? "Szene" : "Szenen"}</span>
+          {duration.estimated > 0 && <span><Clock size={13} aria-hidden="true" />ca. {formatMinutes(duration.minutes)}</span>}
+          {doc.placeIds.length > 0 && <span><MapPin size={13} aria-hidden="true" />{places.length ? places.slice(0, 2).join(", ") + (doc.placeIds.length > 2 ? ` +${doc.placeIds.length - 2}` : "") : doc.placeIds.length + (doc.placeIds.length === 1 ? " Ort" : " Orte")}</span>}
+        </span>
+        <span className={s.thumbs} aria-hidden="true">{list.slice(0, 12).map(scene => <span key={scene.id} data-readiness={statusTone[sceneStatus(scene)]} />)}{list.length > 12 && <em>+{list.length - 12}</em>}</span>
         <ProgressBar progress={progress} />
       </button>{(onArchive || onDelete) && <span className={s.cardTools}>
         {onArchive && <button type="button" disabled={busy} aria-label={"Archivieren: " + session.document.title} title="Archivieren" onClick={() => onArchive(session)}><Archive size={15} aria-hidden="true" /></button>}

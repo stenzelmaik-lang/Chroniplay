@@ -1,16 +1,16 @@
 "use client";
-import { useState } from "react";
-import { ArrowRight, Clock, CornerDownLeft, Plus, Trash2 } from "lucide-react";
+import { Fragment, useState } from "react";
+import { ArrowRight, CornerDownLeft, Plus, Trash2 } from "lucide-react";
 import type { SceneSummary } from "@/domain/story-scene";
 import { sceneStatus } from "@/domain/storyboard";
 import { boardBlockKinds, boardBlockTypes, boardKind, boardLaneMax, boardLinkKindNames, boardLinkKinds, boardLinkMax, boardLinkTextMax, boardMinutesMax, boardPriorities, boardPriorityNames, boardStatuses, boardStatusNames, boardTimeLabelMax, formatMinutes, isOptionalBlock, type BoardBlockKind, type BoardLink, type BoardLinkKind, type BoardStatus, type SceneBoard } from "@/domain/storyboard-blocks";
-import { plotGraph, plotTimeline } from "@/domain/storyboard-views";
+import { plotGraph } from "@/domain/storyboard-views";
 import s from "./storyboard.module.css";
 
-/** Storyboard 2.0, Phase 2: the network, list and timeline views. All read the same scenes; edits go through the normal scene save. */
+/** Storyboard 2.0, Phase 2: the network and list views (the timeline was removed on 30.11.2026: the network shows the same order). All read the same scenes; edits go through the normal scene save. */
 
-export type BoardView = "cards" | "network" | "list" | "timeline";
-export const boardViewNames: Record<BoardView, string> = { cards: "Karten", network: "Handlungsnetz", list: "Liste", timeline: "Zeitlinie" };
+export type BoardView = "cards" | "network" | "list";
+export const boardViewNames: Record<BoardView, string> = { cards: "Karten", network: "Handlungsnetz", list: "Liste" };
 const tone: Record<BoardStatus, string> = { idea: "idea", working: "draft", review: "draft", ready: "ready", deferred: "idea" };
 
 export function ViewSwitch({ value, onChange, cardsLabel = "Karten" }: { value: BoardView; onChange: (view: BoardView) => void; cardsLabel?: string }) {
@@ -75,14 +75,27 @@ export function PlotNetwork({ scenes: inView, ghosts = [], sequence, onOpen }: {
 
 export function PlotList({ scenes, eveningOf, busyId, onOpen, onPatch }: { scenes: SceneSummary[]; eveningOf: (id: string) => string; busyId: string; onOpen: (id: string) => void; onPatch: (id: string, patch: Partial<SceneBoard>) => void }) {
   if (!scenes.length) return <p className={s.empty}>Noch keine Szenen in dieser Ansicht.</p>;
+  const ready = scenes.filter(scene => sceneStatus(scene) === "ready").length, timed = scenes.filter(scene => scene.board?.minutes);
+  const minutes = timed.reduce((sum, scene) => sum + (scene.board?.minutes || 0), 0);
+  const groups = new Set(scenes.map(scene => eveningOf(scene.id))).size;
   return <section className={s.listView} aria-label="Listenansicht">
-    <p className={s.viewHint}>Schnell bearbeiten: Änderungen werden sofort gespeichert. Texte bearbeitest du in der Szene.</p>
+    <div className={s.listHead}>
+      <div><h3>Alle Szenen auf einen Blick</h3>
+        <p>Zum schnellen Pflegen, ohne jede Szene zu öffnen: Typ, Status, Priorität, Spieldauer und Spielergruppe änderst du direkt hier. Jede Änderung wird sofort gespeichert. Texte, Beteiligte und Material bearbeitest du in der Szene.</p></div>
+      <ul className={s.listStats} aria-label="Bilanz">
+        <li><strong>{scenes.length}</strong>{scenes.length === 1 ? "Szene" : "Szenen"}</li>
+        <li data-tone="ready"><strong>{ready}</strong>spielbereit</li>
+        <li><strong>{minutes ? formatMinutes(minutes) : "–"}</strong>geschätzte Spielzeit</li>
+        {timed.length < scenes.length && <li data-tone="open"><strong>{scenes.length - timed.length}</strong>ohne Dauer</li>}
+      </ul>
+    </div>
     <div className={s.listScroll}>
       <table className={s.listTable}>
-        <thead><tr><th scope="col">Nr.</th><th scope="col">Szene</th><th scope="col">Typ</th><th scope="col">Status</th><th scope="col">Priorität</th><th scope="col">Dauer (Min.)</th><th scope="col">Spur</th><th scope="col">Spielabend</th></tr></thead>
+        <thead><tr><th scope="col">Nr.</th><th scope="col">Szene</th><th scope="col">Typ</th><th scope="col">Status</th><th scope="col">Priorität</th><th scope="col">Dauer (Min.)</th><th scope="col" title="Leer = ganze Runde. Für getrennte Gruppen am selben Abend.">Spielergruppe</th></tr></thead>
         <tbody>{scenes.map((scene, index) => {
           const b = scene.board || {}, busy = busyId === scene.id, title = scene.title;
-          return <tr key={scene.id} data-status={sceneStatus(scene)} aria-busy={busy || undefined}>
+          const group = eveningOf(scene.id) || "Ideenablage · noch keinem Spielabend zugeordnet", startsGroup = groups > 1 && (index === 0 || (eveningOf(scenes[index - 1].id) || "Ideenablage · noch keinem Spielabend zugeordnet") !== group);
+          return <Fragment key={scene.id}>{startsGroup && <tr className={s.listGroup}><th scope="colgroup" colSpan={7}>{group}</th></tr>}<tr data-status={sceneStatus(scene)} aria-busy={busy || undefined}>
             <td data-label="Nr.">{String(index + 1).padStart(2, "0")}</td>
             <td data-label="Szene"><button type="button" className={s.linkButton} onClick={() => onOpen(scene.id)}>{title}</button></td>
             <td data-label="Typ"><select aria-label={"Typ: " + title} value={boardKind(scene.board)} disabled={busy} onChange={event => onPatch(scene.id, { kind: event.target.value as BoardBlockKind })}>{boardBlockKinds.map(key => <option key={key} value={key}>{boardBlockTypes[key].label}</option>)}</select></td>
@@ -94,9 +107,8 @@ export function PlotList({ scenes, eveningOf, busyId, onOpen, onPatch }: { scene
               <option value="">–</option>{boardPriorities.map(key => <option key={key} value={key}>{boardPriorityNames[key]}</option>)}
             </select></td>
             <td data-label="Dauer (Min.)"><NumberCell label={"Dauer: " + title} value={b.minutes} max={boardMinutesMax} disabled={busy} onCommit={minutes => onPatch(scene.id, { minutes })} /></td>
-            <td data-label="Spur"><TextCell label={"Spur: " + title} value={b.lane || ""} max={boardLaneMax} disabled={busy} onCommit={lane => onPatch(scene.id, { lane: lane || undefined })} /></td>
-            <td data-label="Spielabend">{eveningOf(scene.id) || <em>Ideenablage</em>}</td>
-          </tr>;
+            <td data-label="Spielergruppe"><TextCell label={"Spielergruppe: " + title} value={b.lane || ""} max={boardLaneMax} disabled={busy} onCommit={lane => onPatch(scene.id, { lane: lane || undefined })} /></td>
+          </tr></Fragment>;
         })}</tbody>
       </table>
     </div>
@@ -118,40 +130,6 @@ function NumberCell({ label, value, max, disabled, onCommit }: { label: string; 
   return <input aria-label={label} type="number" inputMode="numeric" min={1} max={max} step={5} value={draft} disabled={disabled} onChange={event => setDraft(event.target.value)} onBlur={commit} onKeyDown={event => { if (event.key === "Enter") event.currentTarget.blur(); }} placeholder="–" />;
 }
 
-/** Rows by player group (lane) or by plot thread (Phase 3). A scene in several threads appears in its first one. */
-export function PlotTimeline({ scenes, onOpen, threadTitles = new Map() }: { scenes: SceneSummary[]; onOpen: (id: string) => void; threadTitles?: ReadonlyMap<string, string> }) {
-  const [byThread, setByThread] = useState(false);
-  if (!scenes.length) return <p className={s.empty}>Noch keine Szenen in dieser Ansicht.</p>;
-  const t = byThread
-    ? plotTimeline(scenes, { laneOf: scene => scene.board?.threads?.map(id => threadTitles.get(id)).find(Boolean) || "", sharedName: "Ohne Handlungsstrang" })
-    : plotTimeline(scenes), byId = new Map(scenes.map(scene => [scene.id, scene]));
-  const unordered = t.columns.filter(column => !column.ordered).length;
-  return <section className={s.timeline} aria-label="Zeitlinie">
-    <div className={s.viewSwitch} role="group" aria-label="Zeilen der Zeitlinie">
-      <button type="button" aria-pressed={!byThread} onClick={() => setByThread(false)}>Nach Spielergruppe</button>
-      <button type="button" aria-pressed={byThread} onClick={() => setByThread(true)}>Nach Handlungsstrang</button>
-    </div>
-    <p className={s.viewHint}>Spalten folgen der Zeitfolge, Zeilen den Spuren. Gleiche Zeitfolge heißt: gleichzeitig.{unordered ? ` ${unordered} ${unordered === 1 ? "Szene hat" : "Szenen haben"} noch keine Zeitfolge und ${unordered === 1 ? "steht" : "stehen"} hinten.` : ""} Zeit und Spur legst du in der Szene unter „Verbindungen und Zeit“ fest.</p>
-    <div className={s.timelineScroll} tabIndex={0} aria-label="Zeitlinie – seitlich verschiebbar">
-      <div className={s.timelineGrid} style={{ gridTemplateColumns: `minmax(120px,160px) repeat(${t.columns.length}, minmax(190px,1fr))` }}>
-        <span className={s.timelineCorner}>Spur</span>
-        {t.columns.map(column => <span key={column.key} className={s.timelineHead} data-ordered={column.ordered || undefined}><Clock size={12} aria-hidden="true" />{column.label}</span>)}
-        {t.lanes.map((lane, laneIndex) => <div key={lane} className={s.timelineRow} style={{ display: "contents" }}>
-          <span className={s.timelineLane}>{lane}</span>
-          {t.columns.map((column, columnIndex) => <div key={column.key} className={s.timelineCell}>
-            {t.cells.filter(cell => cell.lane === laneIndex && cell.column === columnIndex).map(cell => {
-              const scene = byId.get(cell.id)!;
-              return <button key={cell.id} type="button" className={s.timelineItem} data-readiness={tone[sceneStatus(scene)]} onClick={() => onOpen(cell.id)}>
-                <strong>{scene.title}</strong><span><StatusPill scene={scene} />{scene.board?.minutes ? <small>{formatMinutes(scene.board.minutes)}</small> : null}</span>
-              </button>;
-            })}
-          </div>)}
-        </div>)}
-      </div>
-    </div>
-  </section>;
-}
-
 type Candidate = { id: string; title: string; group: string };
 
 /** Scene editor: outgoing connections, incoming ones read-only, in-world time and lane. */
@@ -161,7 +139,7 @@ export function BoardLinks({ sceneId, board, candidates, incoming, onChange, onO
   const free = candidates.filter(c => c.id !== sceneId && c.group !== "Archiv" && !links.some(link => link.to === c.id));
   const [target, setTarget] = useState("");
   const [newTitle, setNewTitle] = useState(""), [newKind, setNewKind] = useState<BoardBlockKind>("scene");
-  const [startOpen] = useState(() => links.length > 0 || !!board?.lane || !!board?.timeLabel || typeof board?.timeOrder === "number" || incoming.length > 0);
+  const [startOpen] = useState(() => links.length > 0 || !!board?.lane || !!board?.timeLabel || incoming.length > 0);
   const groups = [...new Set(free.map(c => c.group))];
   const setLinks = (next: BoardLink[]) => onChange({ links: next.length ? next : undefined });
   const update = (id: string, patch: Partial<BoardLink>) => setLinks(links.map(link => link.id === id ? { ...link, ...patch } : link));
@@ -193,8 +171,7 @@ export function BoardLinks({ sceneId, board, candidates, incoming, onChange, onO
       {incoming.length > 0 && <p className={s.incoming}><CornerDownLeft size={14} aria-hidden="true" />Hierher führen: {incoming.map((item, i) => <span key={item.id}>{i ? ", " : ""}<button type="button" className={s.linkButton} onClick={() => onOpen(item.id)}>{item.title}</button> <small>({boardLinkKindNames[item.kind]})</small></span>)}</p>}
       <div className={s.boardGrid}>
         <label className={s.field}><span>Zeitpunkt in der Spielwelt</span><input maxLength={boardTimeLabelMax} value={board?.timeLabel || ""} onChange={event => onChange({ timeLabel: event.target.value || undefined })} placeholder="z. B. Nacht 1, 23 Uhr" /></label>
-        <label className={s.field}><span>Zeitfolge (Zahl, gleich = gleichzeitig)</span><input type="number" inputMode="numeric" step={1} value={board?.timeOrder ?? ""} onChange={event => { const n = Math.trunc(Number(event.target.value)); onChange({ timeOrder: event.target.value.trim() && Number.isFinite(n) ? Math.max(-100000, Math.min(100000, n)) : undefined }); }} placeholder="z. B. 10" /></label>
-        <label className={s.field}><span>Spur (Spielergruppe)</span><input maxLength={boardLaneMax} value={board?.lane || ""} onChange={event => onChange({ lane: event.target.value || undefined })} placeholder="leer = ganze Runde" /></label>
+        <label className={s.field}><span>Spielergruppe</span><input maxLength={boardLaneMax} value={board?.lane || ""} onChange={event => onChange({ lane: event.target.value || undefined })} placeholder="leer = ganze Runde" /></label>
       </div>
     </div>
   </details>;

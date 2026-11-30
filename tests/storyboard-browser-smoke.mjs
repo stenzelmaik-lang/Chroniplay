@@ -62,21 +62,22 @@ try {
   await page.goto(base + "/sl/command-center?bereich=sitzung&ansicht=klassisch", { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "Bücher und Kampagnen", exact: true }).waitFor();
 
-  phase = "new book and title";
+  phase = "new book opens the Buch-Akte dialog with the title";
   await page.getByRole("button", { name: "Neues Buch", exact: true }).click();
   await page.waitForFunction(() => new URLSearchParams(location.search).has("buch"));
   const bookId = param("buch");
-  const bookTitleField = page.getByRole("textbox", { name: "Titel des Buchs" });
+  const bookDialog = page.getByRole("dialog", { name: "Buch bearbeiten" });
+  await bookDialog.waitFor();
+  const bookTitleField = bookDialog.getByRole("textbox", { name: "Titel des Buchs" });
   await bookTitleField.fill(bookTitle); await bookTitleField.press("Enter");
   await until("book title", () => api("/api/command-center/story?id=" + bookId), r => r.body.story?.title === bookTitle);
 
   phase = "Buch-Akte: summary and secrets";
-  await page.locator("summary").filter({ hasText: "Buch-Akte" }).click();
-  const summary = page.getByRole("region", { name: "Kurzbeschreibung" });
+  const summary = bookDialog.getByRole("region", { name: "Kurzbeschreibung" });
   await summary.getByRole("button", { name: "Ergänzen" }).click();
   await summary.getByLabel("Kurzbeschreibung").fill("Kurzbeschreibung " + tag);
   await summary.getByRole("button", { name: "Speichern" }).click();
-  const secrets = page.getByRole("region", { name: "Geheimnisse" });
+  const secrets = bookDialog.getByRole("region", { name: "Geheimnisse" });
   await secrets.getByRole("button", { name: "Schreiben" }).click();
   await secrets.getByRole("button", { name: "HTML-Quelltext", exact: true }).click();
   await secrets.getByRole("textbox", { name: "Geheimnisse HTML" }).fill("<p>PRIVATE_BOOK_SECRET " + tag + "</p>");
@@ -84,6 +85,18 @@ try {
   const story = await until("Buch-Akte", () => api("/api/command-center/story?id=" + bookId), r => r.body.story?.summary === "Kurzbeschreibung " + tag && r.body.story.sections.secrets.includes("PRIVATE_BOOK_SECRET"));
   assert.equal(story.body.story.status, "draft");
   await screenshot("buch-akte-desktop");
+  await bookDialog.getByRole("button", { name: "Fertig" }).click();
+  await bookDialog.waitFor({ state: "hidden" });
+  await page.locator("header").filter({ has: page.locator("#sb-book") }).getByText("Kurzbeschreibung " + tag).waitFor();
+  await page.getByRole("button", { name: "Buch bearbeiten" }).waitFor();
+
+  phase = "book level: no timeline, explained list, no threads";
+  const views = page.getByRole("tablist", { name: /Ansicht wählen/ });
+  assert.equal(await views.getByRole("tab", { name: "Zeitlinie" }).count(), 0, "The timeline is gone");
+  await views.getByRole("tab", { name: "Liste" }).click();
+  await page.getByRole("heading", { name: "Alle Szenen auf einen Blick" }).waitFor();
+  await views.getByRole("tab", { name: "Spielabende" }).click();
+  assert.equal(await page.getByRole("heading", { name: /Handlungsstränge in diesem Buch/ }).count(), 0, "Threads moved to the evening");
 
   phase = "Chronik: book card with summary, next evening, card tools";
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
@@ -104,6 +117,9 @@ try {
   const saved = text => page.getByRole("status").filter({ hasText: text }).first().waitFor();
   await eveningTitleField.fill(eveningTitle); await eveningTitleField.press("Enter");
   await saved("Titel des Spielabends gespeichert.");
+  const threadShelf = page.getByRole("region", { name: /Handlungsstränge in diesem Buch/ });
+  await threadShelf.getByRole("button", { name: "Hauptstrang" }).waitFor();
+  await threadShelf.getByRole("button", { name: "Nebenstrang" }).waitFor();
   const plan = page.getByRole("region", { name: "Für diesen Abend geplant" });
   await plan.getByRole("button", { name: "Ergänzen" }).click();
   await plan.getByLabel("Für diesen Abend geplant").fill("Ankunft und Gespräch " + tag);
