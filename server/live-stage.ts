@@ -1,3 +1,5 @@
+import {storedWelcome} from '@/server/table-welcome';
+import {tableWelcome} from '@/domain/table-welcome';
 import {richTextFileIds,richTextToPlainText} from '@/domain/location-rich-text';
 import {validatePreparationMedia} from './preparation-media';
 import {readMaterial} from './table-materials';
@@ -132,11 +134,15 @@ export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=fals
   scenes=split.session.map(card);moreScenes=split.more.map(card);
  }
  const version=stage.version,diceRevision=rolls.length+rolls.reduce((n,e)=>n+(e.revision||1),0);
- return {principal:{id:a.id,gm:a.gm,role:a.role},version,catalogIncluded:includeCatalog,cursor:row.version+':'+diceRevision+':'+checks.length+':'+(checks.at(-1)?.id||'')+':'+(scene?.id||'')+':'+(media?.id||'')+':'+(media?.index||0),sessionId,runId:room.runId,title:room.title||'Spielabend',scene:scene?.scene?.id||'',sharedScene:scene?.scene?.id||'',preview:false,sceneInfo:scene?.scene,sceneEventId:scene?.id,media,checks,checksEnabled:checksOn,
+ // Szene 00 · Begrüßung: shown on the empty stage. Players get title, text and an image key, never the file id.
+ const welcomeRow=await storedWelcome(database(),a.campaignId,sessionId),welcomeView=tableWelcome(welcomeRow?.document||null,room.title||'');
+ const welcome={title:welcomeView.title,text:welcomeView.text,prepared:welcomeView.prepared,image:welcomeView.image?'w'+(welcomeRow?.version||0):null};
+ return {principal:{id:a.id,gm:a.gm,role:a.role},version,catalogIncluded:includeCatalog,cursor:row.version+':'+(welcomeRow?.version||0)+':'+diceRevision+':'+checks.length+':'+(checks.at(-1)?.id||'')+':'+(scene?.id||'')+':'+(media?.id||'')+':'+(media?.index||0),sessionId,runId:room.runId,title:room.title||'Spielabend',scene:scene?.scene?.id||'',sharedScene:scene?.scene?.id||'',preview:false,sceneInfo:scene?.scene,sceneEventId:scene?.id,media,checks,checksEnabled:checksOn,
   // GM only: the release switch of this evening; players never learn whether a campaign is in the alpha.
   ...(a.gm&&checksAvailable(env as unknown as ChecksGateEnv,a.campaignId)?{checksSwitch:{on:checksOn}}:{}),
   // The backdrop belongs to the whole round; its file is only served through the stage asset route.
   // The key only changes with the image, so moving table objects never reloads or re-animates the backdrop.
+  welcome,
   backdrop:stage.backdrop?{title:stage.backdrop.title,key:stage.backdrop.fileId.slice(0,12),...(stage.backdrop.transition?{transition:stage.backdrop.transition}:{}),...(a.gm?{fileId:stage.backdrop.fileId}:{})}:null,stageSceneId:a.gm?stage.sceneId||'':undefined,
   objects:stage.objects.filter(o=>stageVisible(o,a)),board:room.elements,boardEpoch:room.epoch,boardLocked:!!room.boardLocked,
   ...(a.gm?{campaignCrew:members.map(m=>({id:m.id,name:m.name,gm:isGmMembership(m.membershipRole),presence:participantPresence(m.id,room.peers,room.away)}))}:{}),
@@ -245,6 +251,8 @@ async function pocketMutation(a:Actor,row:StageRow,runId:string,state:StageState
 export async function stageAsset(a:Actor,sessionId:string,objectId:string,catalogId?:string,page?:number,extra:{state?:string;sound?:boolean}={}):Promise<{fileId?:string;path?:string;text?:string;title:string;pages?:{title:string}[]}>{
  const {room}=await stageRoom(a,sessionId);let o:Exclude<StageObject,{kind:'note'}>|undefined;
  if(objectId==='backdrop'&&!catalogId){const b=storedStage(room).backdrop;if(!b)throw new HttpError(404,'Kein Szenenbild aktiv.');return {fileId:b.fileId,title:b.title};}
+ // Szene 00 · Begrüßung: its image belongs to the whole round while the stage is empty; never a stage backdrop.
+ if(objectId==='welcome'&&!catalogId){const w=await storedWelcome(database(),a.campaignId,room.sessionId);if(!w?.document.imageFileId)throw new HttpError(404,'Kein Begrüßungsbild hinterlegt.');const f=await database().prepare('SELECT id,mime FROM files WHERE id=? AND campaign_id=?').bind(w.document.imageFileId,a.campaignId).first<{id:string;mime:string}>();if(!f||!f.mime.startsWith('image/'))throw new HttpError(404,'Begrüßungsbild nicht verfügbar.');return {fileId:f.id,title:w.document.title||'Begrüßung'};}
  // Background music belongs to the whole round, like the backdrop.
  if(objectId==='music'&&!catalogId){const m=storedStage(room).music;if(!m)throw new HttpError(404,'Keine Hintergrundmusik aktiv.');return {fileId:m.fileId,title:m.title};}
  if(catalogId){gmOnly(a);const s=await stageSource(a,catalogId,'entity');o={id:'preview',...s,rect:{x:0,y:0,w:.2,h:.4},visibility:'sl',recipients:null};}
