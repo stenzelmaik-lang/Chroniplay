@@ -166,7 +166,7 @@ try {
   const boxA = await nodeA.boundingBox();
   await page.mouse.move(boxA.x + 60, boxA.y + 40); await page.mouse.down();
   await page.mouse.move(boxA.x + 60, boxA.y + 260, { steps: 10 }); await page.mouse.up();
-  await until("Netzplan saved", () => api("/api/command-center/layout?scope=" + bookId), r => (r.body.layout?.nodes?.[idA]?.y || 0) >= 150);
+  await until("Netzplan saved", () => api("/api/command-center/layout?scope=" + eveningId), r => (r.body.layout?.nodes?.[idA]?.y || 0) >= 150);
   // The mouse does not scroll while dragging: bring the whole net into view first, like a person would.
   await net.locator("[aria-label='Netz – seitlich verschiebbar']").evaluate(el => el.scrollIntoView({ block: "start" }));
   const handle = await nodeB.locator("[data-handle]").boundingBox(), target = await nodeA.boundingBox();
@@ -180,7 +180,7 @@ try {
   await net.getByRole("button", { name: "Knoten anlegen" }).click();
   const withNode = await until("node joins the evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.sceneIds.length === 3);
   const idC = withNode.body.session.document.sceneIds[2];
-  await until("new node placed", () => api("/api/command-center/layout?scope=" + bookId), r => !!r.body.layout?.nodes?.[idC]);
+  await until("new node placed", () => api("/api/command-center/layout?scope=" + eveningId), r => !!r.body.layout?.nodes?.[idC]);
   await screenshot("netz-desktop");
   await viewTabs.getByRole("tab", { name: "Karten" }).click();
   await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneB }).waitFor();

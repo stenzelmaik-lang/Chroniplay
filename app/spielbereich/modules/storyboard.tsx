@@ -482,8 +482,10 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       .sort((x, y) => candidateGroups.indexOf(x.group) - candidateGroups.indexOf(y.group) || orderOf(x.id) - orderOf(y.id) || x.title.localeCompare(y.title, "de"));
   }
   function otherView(list: SceneSummary[], sequence?: string[]) {
+    /** Each book and each evening has its own Netzplan: the evening view passes its play order, the book view none. */
+    const netScope = sequence && evening ? evening.id : book?.id || "";
     const openScene = (id: string) => void openLinked(id);
-    if (view === "network") return <PlotNetwork key={book?.id || evening?.id || ""} scope={book?.id || evening?.id || ""} scenes={list} ghosts={linkedOutside(list, scenes)} sequence={sequence} busy={busy || !!patching} onOpen={openScene} onCreate={createNetworkNode} onLinks={(id, links) => patchSceneBoard(id, { links: links.length ? links : undefined })} />;
+    if (view === "network") return <PlotNetwork key={netScope} scope={netScope} scenes={list} ghosts={linkedOutside(list, scenes)} sequence={sequence} busy={busy || !!patching} onOpen={openScene} onCreate={createNetworkNode} onLinks={(id, links) => patchSceneBoard(id, { links: links.length ? links : undefined })} />;
     return <PlotList scenes={list} eveningOf={eveningTitleOf} busyId={patching} onOpen={openScene} onPatch={(id, patch) => void patchSceneBoard(id, patch)} />;
   }
 
