@@ -5,17 +5,11 @@ import { CalendarDays, Film, RotateCcw } from "lucide-react";
 import type { SceneSummary } from "@/domain/story-scene";
 import type { PreparedSession } from "@/domain/story-preparation";
 import { eveningStatusProgress, nextEvening } from "@/domain/storyboard";
-import { ProgressBar } from "./storyboard-parts";
+import { ProgressBar, formatDate } from "./storyboard-parts";
 import s from "./storyboard.module.css";
 
 type Book = { id: string; title: string };
 type Resume = { book: string; evening: string; scene: string; title: string };
-
-function formatDate(value: string) {
-  const date = new Date(value);
-  if (Number.isNaN(date.getTime())) return value;
-  return date.toLocaleString("de-DE", { weekday: "short", day: "2-digit", month: "2-digit", year: "numeric", ...(value.length > 10 ? { hour: "2-digit", minute: "2-digit" } : {}) });
-}
 
 export function NextUp({ sessions, scenes, books, resume, onOpenEvening, onResume }: {
   sessions: PreparedSession[];

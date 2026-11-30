@@ -4,7 +4,7 @@ import { Archive, BookOpen, ChevronRight, Clock, Eye, GitBranch, Lock, Plus, Tra
 import type { SceneSummary } from "@/domain/story-scene";
 import type { CommandReference } from "@/domain/command-workspace";
 import { boardThreadMax } from "@/domain/storyboard-blocks";
-import { effectiveClueFound, isStrandOpen, newStrand, openStrands, stateName, strandHints, strandKindList, strandKinds, threadCounts, threadKindNames, threadKinds, threadLimits, threadStatusNames, threadStatuses, type ClueKnowledge, type OpenStrand, type Strand, type StrandKind, type ThreadDocument, type ThreadView } from "@/domain/plot-threads";
+import { effectiveClueFound, isStrandOpen, newStrand, openStrands, stateName, strandHints, strandKindList, strandKinds, threadCounts, threadKindNames, threadKinds, threadLimits, threadStatusNames, threadStatuses, type ClueKnowledge, type ThreadKind, type OpenStrand, type Strand, type StrandKind, type ThreadDocument, type ThreadView } from "@/domain/plot-threads";
 import s from "./storyboard.module.css";
 
 /** Storyboard 2.0, Phase 3: plot threads in the storyboard. SL only. Nothing here reveals anything to players. */
@@ -40,8 +40,9 @@ function OpenStrandList({ items, sceneTitle, onOpenThread, onOpenScene, limit = 
   </li>)}{items.length > limit && <li className={s.openMore}>und {items.length - limit} weitere in den Handlungssträngen</li>}</ul>;
 }
 
-/** Chronicle and book level: thread cards plus the open strands, most pressing first. */
-export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, onOpenThread, onOpenScene, onCreate, onArchive, onDelete }: { threads: ThreadView[]; scenes: SceneSummary[]; books: Book[]; bookId?: string; sceneOrder: ReadonlyMap<string, number>; busy: boolean; onOpenThread: (id: string) => void; onOpenScene: (id: string) => void; onCreate: () => void; onArchive?: (thread: ThreadView) => void; onDelete?: (thread: ThreadView) => void }) {
+/** Chronicle and evening level (since 30.11.2026 no longer on the book level): thread cards plus the open strands, most pressing first.
+ * With `pickKind` (evening, step "Szenen skizzieren") the SL chooses main or side plot right when creating. */
+export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, onOpenThread, onOpenScene, onCreate, onArchive, onDelete, pickKind = false, hint }: { threads: ThreadView[]; scenes: SceneSummary[]; books: Book[]; bookId?: string; sceneOrder: ReadonlyMap<string, number>; busy: boolean; onOpenThread: (id: string) => void; onOpenScene: (id: string) => void; onCreate: (kind?: ThreadKind) => void; onArchive?: (thread: ThreadView) => void; onDelete?: (thread: ThreadView) => void; pickKind?: boolean; hint?: string }) {
   const current = threads.filter(thread => !thread.document.archived);
   const list = bookId ? current.filter(thread => thread.document.bookIds.includes(bookId) || scenes.some(scene => scene.storyId === bookId && scene.board?.threads?.includes(thread.id))) : current;
   const active = list.filter(thread => thread.document.status !== "resolved" && thread.document.status !== "dropped"), closed = list.length - active.length;
@@ -49,8 +50,12 @@ export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, 
   return <section className={s.threadShelf} aria-labelledby={"sb-threads-" + (bookId || "all")}>
     <div className={s.planHead}>
       <h3 id={"sb-threads-" + (bookId || "all")}><GitBranch size={16} aria-hidden="true" /> Handlungsstränge{bookId ? " in diesem Buch" : ""} <small>{active.length}{closed ? ` · ${closed} abgeschlossen` : ""}</small></h3>
-      <button type="button" className={s.ghost} disabled={busy} onClick={onCreate}><Plus size={15} aria-hidden="true" />Neuer Handlungsstrang</button>
+      {pickKind ? <div className={s.threadCreate} role="group" aria-label="Neuen Handlungsstrang anlegen">
+        <button type="button" className={s.ghost} disabled={busy} onClick={() => onCreate("main")}><Plus size={15} aria-hidden="true" />Hauptstrang</button>
+        <button type="button" className={s.ghost} disabled={busy} onClick={() => onCreate("side")}><Plus size={15} aria-hidden="true" />Nebenstrang</button>
+      </div> : <button type="button" className={s.ghost} disabled={busy} onClick={() => onCreate()}><Plus size={15} aria-hidden="true" />Neuer Handlungsstrang</button>}
     </div>
+    {hint && <p className={s.viewHint}>{hint}</p>}
     {list.length ? <ul className={s.threadGrid}>{list.map(thread => {
       const counts = threadCounts(thread.document), sceneCount = scenes.filter(scene => !scene.archived && scene.board?.threads?.includes(thread.id)).length;
       return <li key={thread.id} className={s.cardWithTools}><button type="button" className={s.threadCard} data-status={thread.document.status} onClick={() => onOpenThread(thread.id)}>

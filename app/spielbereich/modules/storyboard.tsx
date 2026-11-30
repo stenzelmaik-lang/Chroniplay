@@ -13,16 +13,17 @@ import { emptyStory, type CommandReference, type StoryView } from "@/domain/comm
 import { emptyScene, type SceneDocument, type SceneSummary, type SceneView } from "@/domain/story-scene";
 import { sessionPreparationSchema, type PreparedSession } from "@/domain/story-preparation";
 import { orderedSessionScenes, preparationSections, scenePreparation } from "@/domain/session-overview";
-import { assignEveningBook, bookEvenings, eveningStatusProgress, guideState, looseEvenings, reorderedSessionSceneIds, sceneResources, sceneStatus, sortEvenings, storyboardGuide, unplacedBookScenes, type GuideStepId } from "@/domain/storyboard";
+import { assignEveningBook, bookEvenings, eveningStatusProgress, guideState, looseEvenings, nextEvening, reorderedSessionSceneIds, sceneResources, sceneStatus, sortEvenings, storyboardGuide, unplacedBookScenes, type GuideStepId } from "@/domain/storyboard";
 import { boardBlockKinds, boardBlockTypes, boardLinkKindNames, boardLinkMax, possibilityAsScene, boardDuration, boardKind, boardStatusNames, boardTextMax, compactBoard, formatMinutes, isOptionalBlock, type BoardBlockKind, type SceneBoard } from "@/domain/storyboard-blocks";
 import { RichTextEditor, RichTextView } from "./rich-text";
 import { PreparationFigures } from "./preparation-figures";
 import { preparationStatusNames } from "./session-overview";
 import { useCommandConfirmation } from "./command-confirmation";
-import { BoardLinks, PlotList, PlotNetwork, PlotTimeline, ViewSwitch, type BoardView } from "./storyboard-views";
+import { BoardLinks, PlotList, ViewSwitch, type BoardView } from "./storyboard-views";
+import { PlotNetwork } from "./storyboard-network";
 import { linkedOutside, nextScenes } from "@/domain/storyboard-views";
 import { SceneThreads, ThreadPage, ThreadShelf, createThread } from "./storyboard-threads";
-import { bookPossibilityAsScene, emptyThread, type ClueKnowledge, type ThreadView } from "@/domain/plot-threads";
+import { bookPossibilityAsScene, emptyThread, type ClueKnowledge, type ThreadKind, type ThreadView } from "@/domain/plot-threads";
 import { EveningPlay, RegieLink } from "./storyboard-play";
 import { eveningPlayLog, moveScenesBetweenEvenings, playStatusNames } from "@/domain/play-log";
 import type { MomentView } from "@/domain/command-workspace";
@@ -36,7 +37,7 @@ import { isMaterialElement } from "@/domain/material-system";
 import { LegacyText, CastEditor, ContextEditor, MoodsEditor, PassagesEditor, PlacesEditor, WorkshopHead, WorkshopNav } from "./storyboard-workshop";
 import { primaryWorkshopAreas, takeOverDialogue, takeOverPerson, takeOverPlace, takeoverElements, toWorkshop, withWorkshopMirrors, workshopFill, type WorkshopArea } from "@/domain/scene-workshop";
 import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, ProgressBar, TitleArea, statusTone } from "./storyboard-parts";
-import { BookFile } from "./storyboard-book-file";
+import { BookDialog, BookHead } from "./storyboard-book-file";
 import { NextUp } from "./storyboard-next";
 import { ArchiveShelf, type ArchiveItem } from "./storyboard-archive";
 import { PreparationPicker } from "./preparation-picker";
@@ -68,7 +69,7 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   return d;
 }
 
-const boardViews: BoardView[] = ["cards", "network", "list", "timeline"];
+const boardViews: BoardView[] = ["cards", "network", "list"];
 function readView(): BoardView { const v = new URLSearchParams(window.location.search).get("sicht") as BoardView | null; return v && boardViews.includes(v) ? v : "cards"; }
 function writeView(view: BoardView) { const url = new URL(window.location.href); if (view === "cards") url.searchParams.delete("sicht"); else url.searchParams.set("sicht", view); window.history.replaceState(window.history.state, "", url); }
 type Route = { book: string; evening: string; scene: string; thread?: string };
@@ -94,6 +95,8 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   const [threads, setThreads] = useState<ThreadView[]>([]);
   const [knowledge, setKnowledge] = useState<ClueKnowledge>({});
   const [bookStory, setBookStory] = useState<StoryView | null>(null);
+  /** Id of the book whose Buch-Akte dialog is open (empty = closed); the board element hosts the dialog so its colours apply. */
+  const [editBook, setEditBook] = useState(""), [boardEl, setBoardEl] = useState<HTMLDivElement | null>(null);
   const [eveningMoments, setEveningMoments] = useState<{ id: string; moments: MomentView[] }>({ id: "", moments: [] });
   const [open, setOpen] = useState<OpenScene | null>(null);
   const [saved, setSaved] = useState("");
@@ -270,19 +273,19 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       void call<{ knowledge: ClueKnowledge }>("/api/command-center/threads?id=" + encodeURIComponent(thread.id)).then(data => setKnowledge(value => ({ ...value, ...data.knowledge }))).catch(() => undefined);
   }
   function openThread(id: string) {
-    if (!id) return void go({ book: route.book, evening: "", scene: "" });
-    return void go({ book: route.book, evening: "", scene: "", thread: id });
+    if (!id) return void go({ book: route.book, evening: route.evening, scene: "" });
+    return void go({ book: route.book, evening: route.evening, scene: "", thread: id });
   }
   /** New thread: from the shelf (opens it) or from a scene (the scene joins it and stays open). */
-  async function newThread(bookId: string, title = "", joinSceneId = "") {
+  async function newThread(bookId: string, title = "", joinSceneId = "", kind: ThreadKind = "side") {
     if (busy) return;
     setBusy(true); setMessage("Legt einen Handlungsstrang an …");
     try {
-      const thread = await createThread({ ...emptyThread(bookId), title: title.trim().slice(0, 200) || "Neuer Handlungsstrang" });
+      const thread = await createThread({ ...emptyThread(bookId), kind, title: title.trim().slice(0, 200) || (kind === "main" ? "Neuer Hauptstrang" : "Neuer Handlungsstrang") });
       setThreads(list => [...list, thread]);
       setBusy(false);
       if (joinSceneId && open?.id === joinSceneId) { changeBoard({ threads: [...(open.document.board?.threads || []), thread.id] }); setMessage("Handlungsstrang „" + thread.document.title + "“ angelegt und zugeordnet."); }
-      else { await go({ book: route.book, evening: "", scene: "", thread: thread.id }); setMessage("Handlungsstrang angelegt. Gib ihm einen Titel und sammle seine Fäden."); }
+      else { await go({ book: route.book, evening: route.evening, scene: "", thread: thread.id }); setMessage("Handlungsstrang angelegt. Gib ihm einen Titel und sammle seine Fäden."); }
     } catch (error) { setMessage((error as Error).message); setBusy(false); }
   }
   /** Old plot-dossier possibilities into scene ideas of the book; the dossier keeps everything else. */
@@ -462,7 +465,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   const guide = guideState({ bookId: book?.id || "", eveningId: evening?.id || "", progress });
   const nextStep = storyboardGuide.find(step => !guide[step.id])?.id || "ready";
   const sceneIndex = open ? eveningScenes.findIndex(scene => scene.id === open.id) : -1;
-  /** Book scope for the network, list and timeline: evenings in play order, then the idea tray. */
+  /** Book scope for the network and the list: evenings in play order, then the idea tray. */
   const bookScenes: SceneSummary[] = [];
   if (book) {
     const seen = new Set<string>();
@@ -479,10 +482,11 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       .sort((x, y) => candidateGroups.indexOf(x.group) - candidateGroups.indexOf(y.group) || orderOf(x.id) - orderOf(y.id) || x.title.localeCompare(y.title, "de"));
   }
   function otherView(list: SceneSummary[], sequence?: string[]) {
+    /** Each book and each evening has its own Netzplan: the evening view passes its play order, the book view none. */
+    const netScope = sequence && evening ? evening.id : book?.id || "";
     const openScene = (id: string) => void openLinked(id);
-    if (view === "network") return <PlotNetwork scenes={list} ghosts={linkedOutside(list, scenes)} sequence={sequence} onOpen={openScene} />;
-    if (view === "list") return <PlotList scenes={list} eveningOf={eveningTitleOf} busyId={patching} onOpen={openScene} onPatch={(id, patch) => void patchSceneBoard(id, patch)} />;
-    return <PlotTimeline scenes={list} onOpen={openScene} threadTitles={new Map(threads.map(thread => [thread.id, thread.document.title]))} />;
+    if (view === "network") return <PlotNetwork key={netScope} scope={netScope} scenes={list} ghosts={linkedOutside(list, scenes)} sequence={sequence} busy={busy || !!patching} onOpen={openScene} onCreate={createNetworkNode} onLinks={(id, links) => patchSceneBoard(id, { links: links.length ? links : undefined })} />;
+    return <PlotList scenes={list} eveningOf={eveningTitleOf} busyId={patching} onOpen={openScene} onPatch={(id, patch) => void patchSceneBoard(id, patch)} />;
   }
 
   async function createBook() {
@@ -492,7 +496,8 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       const data = await call<{ story: { id: string } }>("/api/command-center/story", { action: "create", clientRequestId: crypto.randomUUID(), document: { ...emptyStory(), title: "Neues Buch" } });
       await refresh(); setBusy(false);
       await go({ book: data.story.id, evening: "", scene: "" });
-      setMessage("Buch angelegt. Klicke auf den Titel, um ihn zu ändern.");
+      setEditBook(data.story.id);
+      setMessage("Buch angelegt. Gib ihm einen Titel und halte fest, worum es geht.");
     } catch (error) { setMessage((error as Error).message); setBusy(false); }
   }
 
@@ -561,6 +566,24 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     finally { setBusy(false); }
   }
 
+  /** Interactive network: a new node is a scene idea of the book; on the evening level it joins the end of the evening. */
+  async function createNetworkNode(title: string): Promise<string | null> {
+    if (busy) return null;
+    setBusy(true); setMessage("Legt den Knoten an …");
+    try {
+      const document: SceneDocument = { ...emptyScene(book?.id || ""), title: title.slice(0, 200), sessionIds: evening ? [evening.id] : [] };
+      const created = await call<{ scene: SceneView }>("/api/command-center/scenes", { action: "create", clientRequestId: crypto.randomUUID(), document });
+      if (evening) {
+        const fresh = (await call<{ session: PreparedSession }>("/api/command-center/preparation?id=" + encodeURIComponent(evening.id))).session;
+        if (!fresh.document.sceneIds.includes(created.scene.id)) await call("/api/command-center/preparation", { action: "save", id: fresh.id, version: fresh.version, document: { ...fresh.document, sceneIds: [...fresh.document.sceneIds, created.scene.id] } });
+      }
+      await refresh();
+      setMessage(evening ? "Knoten angelegt und ans Ende des Abends gelegt." : "Knoten als Szenenidee des Buchs angelegt.");
+      return created.scene.id;
+    } catch (error) { setMessage((error as Error).message); return null; }
+    finally { setBusy(false); }
+  }
+
   async function placeScene(id: string) {
     if (!evening || busy) return;
     setBusy(true);
@@ -569,16 +592,6 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     setBusy(false);
   }
 
-  async function renameBook(target: Book, title: string) {
-    try {
-      const v = (await call<{ story: StoryView }>("/api/command-center/story?id=" + encodeURIComponent(target.id))).story;
-      const document = { title, summary: v.summary, status: v.status, favorite: v.favorite, pinned: v.pinned, sections: v.sections, references: v.references, possibilities: v.possibilities, coverFileId: v.coverFileId };
-      await call("/api/command-center/story", { action: "save", id: v.id, version: v.version, document });
-      await refresh(); setMessage("Titel des Buchs gespeichert.");
-    } catch (error) { setMessage((error as Error).message); }
-  }
-
-  /** Buch-Akte: loads the latest version, merges the change, saves version-protected (same path as the book title). */
   async function saveBook(target: Book, patch: Partial<StoryDocument>, success: string) {
     if (busy) return false;
     setBusy(true);
@@ -678,7 +691,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
 
   const level = route.thread ? "thread" : open && route.scene ? "scene" : evening ? "evening" : book ? "book" : "chronicle";
   const bookShelfAll = book ? sortEvenings(bookEvenings(book.id, sessions, scenes)) : [];
-  const bookShelf = { all: bookShelfAll, prepared: bookShelfAll.filter(item => item.document.status !== "draft"), drafting: bookShelfAll.filter(item => item.document.status === "draft") };
+  const bookShelf = { all: bookShelfAll };
   function openEvening(id: string) { void go({ book: book?.id || "", evening: id, scene: "" }); }
   /** The book's plot dossier is only needed for its old possibilities; loaded when a book is opened. */
   /** Actual play of the open evening (Phase 4): moments of this evening; runs come with the scene list. */
@@ -719,7 +732,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   const missingLinks = evening ? evening.document.sceneIds.filter(id => !scenes.some(scene => scene.id === id)).length : 0;
 
   // The colour scheme comes from the Command Center header (data-cp-theme on the shell, ADR-002).
-  return <div className={s.board} data-level={level}>
+  return <div ref={setBoardEl} className={s.board} data-level={level}>
     {confirmation.dialog}
     <nav className={s.path} aria-label="Gliederung der Geschichte">
       <button type="button" onClick={() => void go({ book: "", evening: "", scene: "" })} aria-current={level === "chronicle" ? "page" : undefined}><ScrollText size={15} aria-hidden="true" />Chronik</button>
@@ -765,7 +778,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         </span></li>;
       })}</ul>
       {!books.length && <p className={s.empty}>Noch kein Buch angelegt. Beginne mit „Neues Buch“ – oder lege direkt einen Spielabend ohne Buch an.</p>}
-      <EveningShelf title="Spielabende ohne Buch" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
+      <EveningShelf title="Spielabende ohne Buch" nextId={nextEvening(sessions)?.session.id} placeName={id => nameOf.get(id)} onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
       <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
       <ArchiveShelf busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={[
         ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title, coverFileId: item.coverFileId, meta: item.summary?.slice(0, 90) })),
@@ -774,15 +787,13 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         ...threads.filter(item => item.document.archived).map(item => ({ kind: "thread" as const, id: item.id, title: item.document.title })),
       ]} />
     </section> : level === "thread" && route.thread ? <ThreadPage key={route.thread} threadId={route.thread} threads={threads} scenes={scenes} books={books} refs={refs} knowledge={knowledge} sceneOrder={sceneOrder}
-      onOpenScene={id => void openLinked(id)} onOpenThread={openThread} onSaved={threadSaved} onBack={() => window.history.length > 1 ? window.history.back() : void go({ book: route.book, evening: "", scene: "" })} onMessage={setMessage} />
+      onOpenScene={id => void openLinked(id)} onOpenThread={openThread} onSaved={threadSaved} onBack={() => window.history.length > 1 ? window.history.back() : void go({ book: route.book, evening: route.evening, scene: "" })} onMessage={setMessage} />
     : level === "book" && book ? <section aria-labelledby="sb-book">
-      <header className={s.levelHead}><div><p className={s.eyebrow}>Buch · {preparationStatusNames[book.status] || book.status}</p><h2 id="sb-book"><EditableTitle key={book.id + book.title} value={book.title} label="Titel des Buchs" onCommit={title => void renameBook(book, title)} /></h2><p>Die Spielabende dieses Buchs. Jeder Abend ist ein eigenes Storyboard.</p></div><button type="button" className={s.primary} disabled={busy} onClick={() => void createEvening()}><Plus size={16} aria-hidden="true" />Neuer Spielabend</button></header>
-      {bookStory?.id === book.id && <BookFile key={book.id} story={bookStory} refs={refs} files={files} busy={busy} onSave={(patch, success) => saveBook(book, patch, success)} onArchive={() => void archiveBook(book)} onUploaded={uploaded} />}
+      <BookHead story={bookStory?.id === book.id ? bookStory : null} title={book.title} status={preparationStatusNames[book.status] || book.status} evenings={bookShelf.all.length} busy={busy} onEdit={() => setEditBook(book.id)} onCreateEvening={() => void createEvening()} />
+      {bookStory?.id === book.id && <BookDialog key={book.id} open={editBook === book.id} onOpenChange={next => setEditBook(next ? book.id : "")} container={boardEl} story={bookStory} refs={refs} files={files} busy={busy} onSave={(patch, success) => saveBook(book, patch, success)} onRename={title => void saveBook(book, { title }, "Titel des Buchs gespeichert.")} onArchive={() => void archiveBook(book)} onUploaded={uploaded} />}
       <ViewSwitch value={view} onChange={setView} cardsLabel="Spielabende" />
       {view !== "cards" ? otherView(bookScenes) : <>
-          {!bookShelf.all.length && <p className={s.empty}>Dieses Buch hat noch keinen Spielabend. Lege oben den ersten an.</p>}
-          <EveningShelf title="Vorbereitet" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={bookShelf.prepared} scenes={scenes} onOpen={openEvening} busy={busy} />
-          <EveningShelf title="In Vorbereitung" onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={bookShelf.drafting} scenes={scenes} onOpen={openEvening} busy={busy} />
+          <EveningShelf title="" nextId={nextEvening(bookShelf.all)?.session.id} placeName={id => nameOf.get(id)} onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={bookShelf.all} scenes={scenes} onOpen={openEvening} busy={busy} />
         </>}
       {view === "cards" && <IdeaTray scenes={unplacedBookScenes(book.id, sessions, scenes)} onOpen={id => void go({ book: book.id, evening: "", scene: id })} />}
       {view === "cards" && bookStory?.id === book.id && bookStory.possibilities.length > 0 && <section className={s.branches} aria-label="Ältere Möglichkeiten des Buchs">
@@ -791,7 +802,6 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         <ul className={s.legacyList}>{bookStory.possibilities.map(item => <li key={item.id}><span><strong>{item.title}</strong>{item.text && <small>{item.text}</small>}</span><small>{item.status === "used" ? "genutzt" : item.status === "discarded" ? "verworfen" : "offen"}</small></li>)}</ul>
         <div><button type="button" className={s.primary} disabled={busy} onClick={() => void convertBookPossibilities()}>Alle {bookStory.possibilities.length} in Szenenideen umwandeln</button></div>
       </section>}
-      {view === "cards" && <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} bookId={book.id} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread(book.id)} />}
     </section> : level === "evening" && evening ? <section aria-labelledby="sb-evening" className={s.evening}>
       <header className={s.eveningHead}>
         <div className={s.eveningTitle}>
@@ -891,6 +901,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       </ol>
       {playLog && <EveningPlay log={playLog} planned={eveningScenes} scenes={scenes} evenings={sortEvenings(sessions.filter(item => item.id !== evening.id && item.document.status !== "archived" && item.document.status !== "completed"))} busy={busy} onOpenScene={id => void openLinked(id)} onMove={(ids, targetId) => void moveUnplayed(ids, targetId)} />}
       {book && <IdeaTray scenes={unplacedBookScenes(book.id, sessions, scenes)} onOpen={id => void go({ ...route, scene: id })} onPlace={id => void placeScene(id)} busy={busy} />}
+      <ThreadShelf pickKind hint="Der Hauptstrang trägt die Geschichte, Nebenstränge laufen daneben. In jeder Szene ordnest du sie unter „Handlungsstränge“ zu." onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} bookId={book?.id} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={kind => void newThread(book?.id || "", "", "", kind)} />
       </>}
     </section> : level === "scene" && open ? <section className={s.stage} aria-labelledby="sb-scene">
       <header className={s.stageHead}>

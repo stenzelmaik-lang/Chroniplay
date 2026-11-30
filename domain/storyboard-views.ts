@@ -85,33 +85,3 @@ export function nextScenes<T extends ViewScene>(scene: ViewScene | undefined, al
   const byId = new Map(all.map(item => [item.id, item]));
   return (scene?.board?.links || []).map(link => ({ link, scene: byId.get(link.to) }));
 }
-
-export const sharedLane = 'Gemeinsam';
-export type TimelineLayout = {
-  lanes: string[];
-  columns: { key: string; label: string; ordered: boolean }[];
-  cells: { id: string; lane: number; column: number }[];
-};
-
-/** Timeline: one lane per group (empty lane = the whole round), one column per point in time.
- * Scenes with the same time order share a column (parallel action). Scenes without a time order follow in the given order. */
-export function plotTimeline(scenes: readonly ViewScene[], options: { laneOf?: (scene: ViewScene) => string; sharedName?: string } = {}): TimelineLayout {
-  const lanes: string[] = [], shared = options.sharedName || sharedLane;
-  const laneOf = (scene: ViewScene) => (options.laneOf ? options.laneOf(scene) : scene.board?.lane)?.trim() || shared;
-  for (const scene of scenes) if (!lanes.includes(laneOf(scene))) lanes.push(laneOf(scene));
-  if (lanes.includes(shared) && lanes[0] !== shared) { lanes.splice(lanes.indexOf(shared), 1); lanes.unshift(shared); }
-  const ordered = [...new Set(scenes.map(scene => scene.board?.timeOrder).filter((v): v is number => typeof v === 'number'))].sort((a, b) => a - b);
-  const columns: TimelineLayout['columns'] = ordered.map(value => {
-    const label = scenes.find(scene => scene.board?.timeOrder === value && scene.board?.timeLabel)?.board?.timeLabel || 'Zeitpunkt ' + value;
-    return { key: 't' + value, label, ordered: true };
-  });
-  const cells: TimelineLayout['cells'] = [];
-  for (const scene of scenes) {
-    const t = scene.board?.timeOrder;
-    let column: number;
-    if (typeof t === 'number') column = ordered.indexOf(t);
-    else { column = columns.length; columns.push({ key: 'u' + scene.id, label: scene.board?.timeLabel || 'Ohne Zeitangabe', ordered: false }); }
-    cells.push({ id: scene.id, lane: lanes.indexOf(laneOf(scene)), column });
-  }
-  return { lanes, columns, cells };
-}

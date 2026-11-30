@@ -2,7 +2,7 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { sceneDocumentSchema, emptyScene } from '../domain/story-scene.ts';
 import { compactBoard, sceneWithoutBoard } from '../domain/storyboard-blocks.ts';
-import { plotGraph, plotTimeline, sharedLane } from '../domain/storyboard-views.ts';
+import { plotGraph } from '../domain/storyboard-views.ts';
 
 const uuid = () => crypto.randomUUID();
 const link = (to, kind = 'next', over = {}) => ({ id: uuid(), to, kind, label: '', condition: '', ...over });
@@ -56,23 +56,6 @@ test('Plot network: cycles and returns never loop; missing targets are reported,
   assert.deepEqual(g.edges.filter(e => e.back).map(e => e.from + '>' + e.to).sort(), ['y>x', 'z>x']);
   assert.deepEqual(g.outside, [{ from: 'y', to: 'elsewhere' }]);
   assert.deepEqual(plotGraph([]), { nodes: [], edges: [], outside: [], layers: 0, rows: 0 });
-});
-
-test('Timeline: lanes per group, shared lane first, equal time order means parallel', () => {
-  const t = plotTimeline([
-    s('a', { timeOrder: 2, lane: 'Gruppe A', timeLabel: 'Mitternacht' }),
-    s('b', { timeOrder: 2, lane: 'Gruppe B' }),
-    s('c', { timeOrder: 1, timeLabel: 'Abend' }),
-    s('d'),
-  ]);
-  assert.deepEqual(t.lanes, [sharedLane, 'Gruppe A', 'Gruppe B']);
-  assert.deepEqual(t.columns.map(c => c.label), ['Abend', 'Mitternacht', 'Ohne Zeitangabe']);
-  const at = id => t.cells.find(c => c.id === id);
-  assert.equal(at('a').column, at('b').column, 'parallel');
-  assert.notEqual(at('a').lane, at('b').lane);
-  assert.equal(at('c').column, 0);
-  assert.equal(at('d').column, 2);
-  assert.equal(at('d').lane, 0);
 });
 
 test('Evening order fills gaps faintly; real connections always win', () => {

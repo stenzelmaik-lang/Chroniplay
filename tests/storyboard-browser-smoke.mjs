@@ -19,7 +19,7 @@ const page = await context.newPage();
 page.setDefaultTimeout(20000);
 const tag = crypto.randomUUID().slice(0, 8);
 const bookTitle = "SYNTHETISCH – Buch " + tag, eveningTitle = "SYNTHETISCH – Abend " + tag;
-const sceneA = "SYNTHETISCH – Kaserne " + tag, sceneB = "SYNTHETISCH – Taberna " + tag;
+const sceneA = "SYNTHETISCH – Kaserne " + tag, sceneB = "SYNTHETISCH – Taberna " + tag, sceneC = "SYNTHETISCH – Netzknoten " + tag;
 let phase = "login";
 const screenshot = async name => page.screenshot({ path: dir + "/" + name + ".png", fullPage: true });
 const api = async (path, method = "GET", data) => {
@@ -62,21 +62,22 @@ try {
   await page.goto(base + "/sl/command-center?bereich=sitzung&ansicht=klassisch", { waitUntil: "domcontentloaded" });
   await page.getByRole("heading", { name: "Bücher und Kampagnen", exact: true }).waitFor();
 
-  phase = "new book and title";
+  phase = "new book opens the Buch-Akte dialog with the title";
   await page.getByRole("button", { name: "Neues Buch", exact: true }).click();
   await page.waitForFunction(() => new URLSearchParams(location.search).has("buch"));
   const bookId = param("buch");
-  const bookTitleField = page.getByRole("textbox", { name: "Titel des Buchs" });
+  const bookDialog = page.getByRole("dialog", { name: "Buch bearbeiten" });
+  await bookDialog.waitFor();
+  const bookTitleField = bookDialog.getByRole("textbox", { name: "Titel des Buchs" });
   await bookTitleField.fill(bookTitle); await bookTitleField.press("Enter");
   await until("book title", () => api("/api/command-center/story?id=" + bookId), r => r.body.story?.title === bookTitle);
 
   phase = "Buch-Akte: summary and secrets";
-  await page.locator("summary").filter({ hasText: "Buch-Akte" }).click();
-  const summary = page.getByRole("region", { name: "Kurzbeschreibung" });
+  const summary = bookDialog.getByRole("region", { name: "Kurzbeschreibung" });
   await summary.getByRole("button", { name: "Ergänzen" }).click();
   await summary.getByLabel("Kurzbeschreibung").fill("Kurzbeschreibung " + tag);
   await summary.getByRole("button", { name: "Speichern" }).click();
-  const secrets = page.getByRole("region", { name: "Geheimnisse" });
+  const secrets = bookDialog.getByRole("region", { name: "Geheimnisse" });
   await secrets.getByRole("button", { name: "Schreiben" }).click();
   await secrets.getByRole("button", { name: "HTML-Quelltext", exact: true }).click();
   await secrets.getByRole("textbox", { name: "Geheimnisse HTML" }).fill("<p>PRIVATE_BOOK_SECRET " + tag + "</p>");
@@ -84,6 +85,18 @@ try {
   const story = await until("Buch-Akte", () => api("/api/command-center/story?id=" + bookId), r => r.body.story?.summary === "Kurzbeschreibung " + tag && r.body.story.sections.secrets.includes("PRIVATE_BOOK_SECRET"));
   assert.equal(story.body.story.status, "draft");
   await screenshot("buch-akte-desktop");
+  await bookDialog.getByRole("button", { name: "Fertig" }).click();
+  await bookDialog.waitFor({ state: "hidden" });
+  await page.locator("header").filter({ has: page.locator("#sb-book") }).getByText("Kurzbeschreibung " + tag).waitFor();
+  await page.getByRole("button", { name: "Buch bearbeiten" }).waitFor();
+
+  phase = "book level: no timeline, explained list, no threads";
+  const views = page.getByRole("tablist", { name: /Ansicht wählen/ });
+  assert.equal(await views.getByRole("tab", { name: "Zeitlinie" }).count(), 0, "The timeline is gone");
+  await views.getByRole("tab", { name: "Liste" }).click();
+  await page.getByRole("heading", { name: "Alle Szenen auf einen Blick" }).waitFor();
+  await views.getByRole("tab", { name: "Spielabende" }).click();
+  assert.equal(await page.getByRole("heading", { name: /Handlungsstränge in diesem Buch/ }).count(), 0, "Threads moved to the evening");
 
   phase = "Chronik: book card with summary, next evening, card tools";
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
@@ -104,6 +117,9 @@ try {
   const saved = text => page.getByRole("status").filter({ hasText: text }).first().waitFor();
   await eveningTitleField.fill(eveningTitle); await eveningTitleField.press("Enter");
   await saved("Titel des Spielabends gespeichert.");
+  const threadShelf = page.getByRole("region", { name: /Handlungsstränge in diesem Buch/ });
+  await threadShelf.getByRole("button", { name: "Hauptstrang" }).waitFor();
+  await threadShelf.getByRole("button", { name: "Nebenstrang" }).waitFor();
   const plan = page.getByRole("region", { name: "Für diesen Abend geplant" });
   await plan.getByRole("button", { name: "Ergänzen" }).click();
   await plan.getByLabel("Für diesen Abend geplant").fill("Ankunft und Gespräch " + tag);
@@ -138,6 +154,35 @@ try {
   await page.getByRole("button", { name: sceneA + " nach hinten", exact: true }).click();
   await until("order", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.sceneIds[0] === idB);
   await page.reload({ waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneB }).waitFor();
+
+  phase = "interactive network: drag, connect, unlink, new node";
+  const viewTabs = page.getByRole("tablist", { name: /Ansicht wählen/ });
+  await viewTabs.getByRole("tab", { name: "Handlungsnetz" }).click();
+  const net = page.getByRole("region", { name: "Handlungsnetz" });
+  const nodeA = net.locator(`[data-node="${idA}"]`), nodeB = net.locator(`[data-node="${idB}"]`);
+  await nodeA.waitFor();
+  await page.waitForTimeout(800);
+  const boxA = await nodeA.boundingBox();
+  await page.mouse.move(boxA.x + 60, boxA.y + 40); await page.mouse.down();
+  await page.mouse.move(boxA.x + 60, boxA.y + 260, { steps: 10 }); await page.mouse.up();
+  await until("Netzplan saved", () => api("/api/command-center/layout?scope=" + eveningId), r => (r.body.layout?.nodes?.[idA]?.y || 0) >= 150);
+  // The mouse does not scroll while dragging: bring the whole net into view first, like a person would.
+  await net.locator("[aria-label='Netz – seitlich verschiebbar']").evaluate(el => el.scrollIntoView({ block: "start" }));
+  const handle = await nodeB.locator("[data-handle]").boundingBox(), target = await nodeA.boundingBox();
+  await page.mouse.move(handle.x + handle.width / 2, handle.y + handle.height / 2); await page.mouse.down();
+  await page.mouse.move(target.x + 90, target.y + 50, { steps: 12 }); await page.mouse.up();
+  await until("connection drawn", () => api("/api/command-center/scenes?id=" + idB), r => !!r.body.scene?.document.board?.links?.some(link => link.to === idA));
+  await net.locator("path[class*='edgeHit']").first().dispatchEvent("click");
+  await net.getByRole("button", { name: "Verbindung lösen" }).click();
+  await until("connection removed", () => api("/api/command-center/scenes?id=" + idB), r => !(r.body.scene?.document.board?.links || []).length);
+  await net.getByLabel("Neuer Knoten").fill(sceneC);
+  await net.getByRole("button", { name: "Knoten anlegen" }).click();
+  const withNode = await until("node joins the evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.sceneIds.length === 3);
+  const idC = withNode.body.session.document.sceneIds[2];
+  await until("new node placed", () => api("/api/command-center/layout?scope=" + eveningId), r => !!r.body.layout?.nodes?.[idC]);
+  await screenshot("netz-desktop");
+  await viewTabs.getByRole("tab", { name: "Karten" }).click();
   await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneB }).waitFor();
 
   phase = "open scene, step through, back to the evening";
