@@ -40,6 +40,20 @@ export async function liveStageIntegration({req,check,base,ids}){
  const originalEntity=(await req('/api/entities?id='+npc,'gm')).d.entities[0];
  check((await req('/api/entities','gm','PATCH',{id:npc,expectedVersion:originalEntity.version,canonStatus:'open'})).s===200&&(await fetch(assetURL,{headers:ids.a})).status===409,'STAGE later private original edits require renewed explicit publication');
  await post('gm',{action:'visibility',id:o.id,visible:false});check((await fetch(assetURL,{headers:ids.a})).status===404,'STAGE revocation blocks subsequent asset reads');
+ // Szene 00 · Begrüßung (30.11.2026): the empty stage welcomes everyone; players get title, text and an image key, never the file id.
+ const welcomeURL=base+'/api/live-stage/asset?sessionId='+sessionId+'&objectId=welcome';
+ const plain=(await get('a')).d.welcome;
+ check(plain&&plain.title==='SYNTHETIC stage integration'&&plain.prepared===false&&plain.image===null,'WELCOME without preparation the table shows the evening title');
+ check((await fetch(welcomeURL,{headers:ids.a})).status===404,'WELCOME no image before one is prepared');
+ const savedWelcome=await req('/api/command-center/welcome','gm','POST',{action:'save',sessionId,version:0,document:{title:'SYNTHETIC Willkommen',text:'Ankommen im Regen.',imageFileId:image}},{Origin:base});
+ check(savedWelcome.s===200&&savedWelcome.d.welcome.version===1,'WELCOME SL prepares title, text and image (got '+savedWelcome.s+')');
+ const seen=(await get('b')).d;
+ check(seen.welcome.title==='SYNTHETIC Willkommen'&&seen.welcome.text==='Ankommen im Regen.'&&seen.welcome.prepared===true&&!!seen.welcome.image,'WELCOME players see the prepared welcome');
+ check(!JSON.stringify(seen).includes(image),'WELCOME player snapshot never carries the image file id');
+ const welcomeImage=await fetch(welcomeURL,{headers:ids.b});check(welcomeImage.status===200&&Buffer.from(await welcomeImage.arrayBuffer()).equals(png),'WELCOME participants read the welcome image through the room');
+ const outsiders=await Promise.all(['blockedPlayer','otherCampaign','editor'].map(who=>req('/api/live-stage/asset?sessionId='+sessionId+'&objectId=welcome',who)));
+ check(outsiders.every(r=>r.s>=400),'WELCOME non-participants cannot read the welcome image: '+outsiders.map(r=>r.s).join('/'));
+ check((await fetch(base+'/api/files?id='+image,{headers:ids.b})).status===404,'WELCOME the welcome grants no direct file access');
  check((await post('a',{action:'remove',id:o.id})).s===403,'STAGE player cannot remove shared original');
  const eventId=randomUUID(),roll=await req('/api/live-table','a','POST',{action:'roll',sessionId,runId,eventId,pool:30,target:6,audience:{scope:'all'}});
  check(roll.s===200,'STAGE server creates shared 30-die roll');
@@ -52,4 +66,5 @@ export async function liveStageIntegration({req,check,base,ids}){
  check((await get('a')).d.dice.events.find(e=>e.id===eventId).roll.dice.join(',')===x.roll.dice.join(','),'STAGE reconnect and close preserve original result');
  const after=(await req('/api/command-center','gm')).d;check(JSON.stringify(original.characters)===JSON.stringify(after.characters),'STAGE existing character values unchanged');
  await req('/api/live-table','gm','POST',{action:'end',sessionId,runId});check((await get('a')).s===409,'STAGE closed room denies stage and original assets');
+ check((await fetch(welcomeURL,{headers:ids.b})).status===409,'WELCOME a closed room serves no welcome image');
 }

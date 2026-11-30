@@ -80,4 +80,22 @@ export async function roleMatrixIntegration({req,check,base}){
   const listed=(await req('/api/command-center','gm')).d.stories.find(item=>item.id===book.d.story.id);
   check(listed&&listed.coverFileId==='','COVER the book list carries the cover field');
   check((await req('/api/command-center/story','gm','POST',{action:'delete',id:book.d.story.id,version:book.d.story.version},same)).s===200,'COVER test book removed again');
+  // Szene 00 · Begrüßung (30.11.2026): prepared by the SL only, version protected, image must exist.
+  const evening=await req('/api/command-center/preparation','gm','POST',{action:'create',clientRequestId:randomUUID(),document:{title:'SYNTHETISCH – Abend mit Begrüßung',summary:'',date:'',notes:'',storyIds:[],sceneIds:[],placeIds:[],status:'draft',favorite:false,pinned:false}},same);
+  check(evening.s===201||evening.s===200,'WELCOME test evening created (got '+evening.s+')');
+  const sid=evening.d.session.id, hello={action:'save',sessionId:sid,version:0,document:{title:'SYNTHETISCH – Willkommen',text:'Hallo',imageFileId:''}};
+  check((await req('/api/command-center/welcome?sessionId='+sid,undefined)).s===401,'ROLES not signed in: read welcome -> 401');
+  check((await req('/api/command-center/welcome?sessionId='+sid,'a')).s===403,'ROLES player: read welcome -> 403');
+  check((await req('/api/command-center/welcome',undefined,'POST',hello,same)).s===401,'ROLES not signed in: save welcome -> 401');
+  check((await req('/api/command-center/welcome','a','POST',hello,same)).s===403,'ROLES player: save welcome -> 403');
+  const none=await req('/api/command-center/welcome?sessionId='+sid,'gm');
+  check(none.s===200&&none.d.welcome.version===0&&none.d.welcome.document.title==='','WELCOME an evening without welcome reads as empty version 0');
+  check((await req('/api/command-center/welcome','gm','POST',{...hello,sessionId:'session-does-not-exist'},same)).s===404,'WELCOME unknown evening is refused');
+  check((await req('/api/command-center/welcome','gm','POST',{...hello,document:{...hello.document,imageFileId:'file-does-not-exist'}},same)).s===404,'WELCOME unknown image is refused');
+  check((await req('/api/command-center/welcome','gm','POST',{...hello,document:{...hello.document,text:'x'.repeat(801)}},same)).s===400,'WELCOME overlong text is refused');
+  const first=await req('/api/command-center/welcome','gm','POST',hello,same);
+  check(first.s===200&&first.d.welcome.version===1,'WELCOME SL saves the welcome');
+  check((await req('/api/command-center/welcome','gm','POST',hello,same)).s===409,'WELCOME a stale version -> 409');
+  check((await req('/api/command-center/welcome?sessionId='+sid,'gm')).d.welcome.document.text==='Hallo','WELCOME text is stored');
+  check((await req('/api/command-center/preparation','gm','POST',{action:'delete',id:sid,version:evening.d.session.version},same)).s===200,'WELCOME test evening removed again');
 }
