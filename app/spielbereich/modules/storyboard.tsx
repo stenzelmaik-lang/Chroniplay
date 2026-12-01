@@ -13,7 +13,7 @@ import { emptyStory, type CommandReference, type StoryView } from "@/domain/comm
 import { emptyScene, type SceneDocument, type SceneSummary, type SceneView } from "@/domain/story-scene";
 import { sessionPreparationSchema, type PreparedSession } from "@/domain/story-preparation";
 import { orderedSessionScenes, preparationSections, scenePreparation } from "@/domain/session-overview";
-import { assignEveningBook, bookEvenings, eveningStatusProgress, guideState, looseEvenings, nextEvening, reorderedSessionSceneIds, sceneResources, sceneStatus, sortEvenings, storyboardGuide, unplacedBookScenes, type GuideStepId } from "@/domain/storyboard";
+import { assignEveningBook, bookEvenings, bookOverview, eveningStatusProgress, guideState, looseEvenings, nextEvening, reorderedSessionSceneIds, sceneResources, sceneStatus, sortEvenings, storyboardGuide, unplacedBookScenes, type GuideStepId } from "@/domain/storyboard";
 import { boardBlockKinds, boardBlockTypes, boardLinkKindNames, boardLinkMax, possibilityAsScene, boardDuration, boardKind, boardStatusNames, boardTextMax, compactBoard, formatMinutes, isOptionalBlock, type BoardBlockKind, type SceneBoard } from "@/domain/storyboard-blocks";
 import { RichTextEditor, RichTextView } from "./rich-text";
 import { PreparationFigures } from "./preparation-figures";
@@ -36,7 +36,7 @@ import { withoutDanglingCardRefs } from "@/domain/scene-possibilities";
 import { isMaterialElement } from "@/domain/material-system";
 import { LegacyText, CastEditor, ContextEditor, MoodsEditor, PassagesEditor, PlacesEditor, WorkshopHead, WorkshopNav } from "./storyboard-workshop";
 import { primaryWorkshopAreas, takeOverDialogue, takeOverPerson, takeOverPlace, takeoverElements, toWorkshop, withWorkshopMirrors, workshopFill, type WorkshopArea } from "@/domain/scene-workshop";
-import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, ProgressBar, TitleArea, statusTone } from "./storyboard-parts";
+import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, LiteText, ProgressBar, TitleArea, formatDate, statusTone } from "./storyboard-parts";
 import { BookDialog, BookHead } from "./storyboard-book-file";
 import { WelcomeCard } from "./storyboard-welcome";
 import { NextUp } from "./storyboard-next";
@@ -764,14 +764,21 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       <NextUp sessions={sessions} scenes={scenes} books={books} resume={resume} onOpenEvening={(session, bookId) => void go({ book: bookId, evening: session.id, scene: "" })} onResume={() => { if (resume) void go({ book: resume.book, evening: resume.evening, scene: resume.scene }); }} />
       {chronicleTools}
       <ul className={s.bookGrid}>{books.map(item => {
-        const evenings = bookEvenings(item.id, sessions, scenes), count = scenes.filter(scene => !scene.archived && scene.storyId === item.id).length;
+        const o = bookOverview(item.id, sessions, scenes), threadCount = threads.filter(thread => !thread.document.archived && thread.document.bookIds.includes(item.id)).length;
         return <li key={item.id} className={s.cardWithTools}><button type="button" className={s.bookCard} onClick={() => void go({ book: item.id, evening: "", scene: "" })} aria-label={"Buch öffnen: " + item.title}>
-          <span className={s.bookCover}>{item.coverFileId ? <img src={"/api/files?id=" + encodeURIComponent(item.coverFileId)} alt="" loading="lazy" /> : <BookOpen size={28} aria-hidden="true" />}</span>
+          <span className={s.bookCover}>{item.coverFileId ? <img src={"/api/files?id=" + encodeURIComponent(item.coverFileId)} alt="" loading="lazy" /> : <BookOpen size={30} aria-hidden="true" />}</span>
           <span className={s.bookBody}>
-            <span className={s.eyebrow}>{preparationStatusNames[item.status] || item.status}</span>
+            <span className={s.cardBadges}><span className={s.badge}>{preparationStatusNames[item.status] || item.status}</span>{o.next?.upcoming && <span className={s.badge} data-tone="gold">Abend geplant</span>}</span>
             <strong>{item.title}</strong>
-            {item.summary?.trim() ? <span className={s.bookSummary}>{item.summary}</span> : <span className={s.bookSummaryEmpty}>Noch keine Kurzbeschreibung. In der Buch-Akte ergänzen.</span>}
-            <small>{evenings.length} {evenings.length === 1 ? "Spielabend" : "Spielabende"} · {count} {count === 1 ? "Szene" : "Szenen"}</small>
+            {item.summary?.trim() ? <LiteText className={s.bookSummary} value={item.summary} maxLines={10} /> : <span className={s.bookSummaryEmpty}>Noch keine Kurzbeschreibung. Über „Buch bearbeiten“ hältst du fest, worum es geht.</span>}
+            <span className={s.factRow}>
+              <span><Film size={13} aria-hidden="true" /><b>{o.evenings}</b> {o.evenings === 1 ? "Spielabend" : "Spielabende"}</span>
+              <span><Clapperboard size={13} aria-hidden="true" /><b>{o.scenes}</b> {o.scenes === 1 ? "Szene" : "Szenen"}</span>
+              <span><GitBranch size={13} aria-hidden="true" /><b>{threadCount}</b> {threadCount === 1 ? "Handlungsstrang" : "Handlungsstränge"}</span>
+              {o.ideas > 0 && <span><Lightbulb size={13} aria-hidden="true" /><b>{o.ideas}</b> in der Ideenablage</span>}
+            </span>
+            {o.scenes > 0 && <span className={s.progress} aria-label={`${o.ready} von ${o.scenes} Szenen spielbereit`}><span className={s.progressBar}><span data-readiness="ready" style={{ flexGrow: o.ready }} />{o.scenes - o.ready > 0 && <span data-readiness="idea" style={{ flexGrow: o.scenes - o.ready }} />}</span><small>{o.ready} von {o.scenes} {o.scenes === 1 ? "Szene" : "Szenen"} spielbereit{o.deferred ? ` · ${o.deferred} zurückgestellt` : ""}</small></span>}
+            {o.next && <span className={s.cardNext}>{o.next.upcoming ? "Als Nächstes:" : "Zuletzt in Arbeit:"} <b>{o.next.session.document.title}</b>{o.next.session.document.date ? " · " + formatDate(o.next.session.document.date) : " · noch kein Termin"}</span>}
           </span>
         </button><span className={s.cardTools}>
           <button type="button" disabled={busy} aria-label={"Archivieren: " + item.title} title="Archivieren" onClick={() => void archiveBook(item)}><Archive size={15} aria-hidden="true" /></button>
@@ -779,8 +786,8 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         </span></li>;
       })}</ul>
       {!books.length && <p className={s.empty}>Noch kein Buch angelegt. Beginne mit „Neues Buch“ – oder lege direkt einen Spielabend ohne Buch an.</p>}
-      <EveningShelf title="Spielabende ohne Buch" nextId={nextEvening(sessions)?.session.id} placeName={id => nameOf.get(id)} onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
       <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
+      <EveningShelf title="Spielabende ohne Buch" nextId={nextEvening(sessions)?.session.id} placeName={id => nameOf.get(id)} onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
       <ArchiveShelf busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={[
         ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title, coverFileId: item.coverFileId, meta: item.summary?.slice(0, 90) })),
         ...sessions.filter(item => item.document.status === "archived").map(item => ({ kind: "session" as const, id: item.id, title: item.document.title, meta: item.document.date ? "Termin " + item.document.date.slice(0, 10).split("-").reverse().join(".") : "Ohne Termin" })),
@@ -842,7 +849,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
           {planDraft === null && <button type="button" className={s.ghost} onClick={() => setPlanDraft(evening.document.summary)}><PencilLine size={15} aria-hidden="true" />{evening.document.summary.trim() ? "Bearbeiten" : "Ergänzen"}</button>}
         </div>
         {planDraft === null
-          ? evening.document.summary.trim() ? <p className={s.planText}>{evening.document.summary}</p> : <p className={s.planBlank}>Noch kein Kurzüberblick. Halte fest, worum es an diesem Abend gehen soll – Ziel, Stimmung, offene Fäden.</p>
+          ? evening.document.summary.trim() ? <p className={s.planText}><LiteText value={evening.document.summary} /></p> : <p className={s.planBlank}>Noch kein Kurzüberblick. Halte fest, worum es an diesem Abend gehen soll – Ziel, Stimmung, offene Fäden.</p>
           : <form className={s.planForm} onSubmit={event => { event.preventDefault(); void saveEvening(evening, { summary: planDraft.trim() }, "Kurzüberblick gespeichert.").then(ok => { if (ok) setPlanDraft(null); }); }}>
             <label><span className={s.srOnly}>Für diesen Abend geplant</span><textarea autoFocus value={planDraft} maxLength={2000} rows={7} onChange={event => setPlanDraft(event.target.value)} placeholder="Worum geht es an diesem Abend? …" /></label>
             <div className={s.planActions}><small>{planDraft.length}/2000</small><button type="button" className={s.ghost} onClick={() => setPlanDraft(null)}>Abbrechen</button><button type="submit" className={s.primary} disabled={busy}>Speichern</button></div>

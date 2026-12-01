@@ -150,3 +150,42 @@ export function nextEvening(sessions: PreparedSession[], now = localNow()): { se
   return latest.length ? { session: latest[0], upcoming: false } : null;
 }
 
+/** Card figures of a book (01.12.2026): its evenings, every scene of those evenings plus the idea tray (each once),
+ * how many are ready or deferred, and the evening to work on next. Counts what the SL actually planned, not only
+ * scenes that carry the book id. */
+export function bookOverview(storyId: string, sessions: PreparedSession[], scenes: SceneSummary[], now = localNow()) {
+  const evenings = bookEvenings(storyId, sessions, scenes), seen = new Set<string>(), list: SceneSummary[] = [];
+  for (const evening of evenings) for (const scene of orderedSessionScenes(evening.id, evening.document, scenes)) if (!scene.archived && !seen.has(scene.id)) { seen.add(scene.id); list.push(scene); }
+  for (const scene of unplacedBookScenes(storyId, sessions, scenes)) if (!seen.has(scene.id)) { seen.add(scene.id); list.push(scene); }
+  const statuses = list.map(sceneStatus);
+  return {
+    evenings: evenings.length,
+    scenes: list.length,
+    ready: statuses.filter(status => status === 'ready').length,
+    deferred: statuses.filter(status => status === 'deferred').length,
+    ideas: unplacedBookScenes(storyId, sessions, scenes).length,
+    next: nextEvening(evenings, now),
+  };
+}
+
+export type LiteSegment = { text: string; bold?: true; italic?: true };
+export type LiteLine = { bullet: boolean; segments: LiteSegment[] };
+/** Short SL texts are often typed with a little Markdown (**fett**, *kursiv*, "- " lists, "# " headings). Cards show
+ * them as text with emphasis instead of raw asterisks. Never HTML: the result is rendered as plain text nodes. */
+export function liteText(value: string, maxLines = 40): LiteLine[] {
+  const lines = value.replace(/\r\n?/g, '\n').split('\n').map(line => line.trim()).filter(Boolean).slice(0, maxLines);
+  return lines.map(line => {
+    const bullet = /^([-*•]|\d+[.)])\s+/.test(line);
+    const body = line.replace(/^#{1,6}\s+/, '').replace(/^([-*•]|\d+[.)])\s+/, '').replace(/^>\s?/, '');
+    const segments: LiteSegment[] = [];
+    const pattern = /(\*\*|__)(.+?)\1|(\*|_)(?=\S)(.+?)(?<=\S)\3/g;
+    let last = 0;
+    for (const match of body.matchAll(pattern)) {
+      if (match.index > last) segments.push({ text: body.slice(last, match.index) });
+      segments.push(match[2] !== undefined ? { text: match[2], bold: true } : { text: match[4], italic: true });
+      last = match.index + match[0].length;
+    }
+    if (last < body.length) segments.push({ text: body.slice(last) });
+    return { bullet, segments: segments.map(segment => ({ ...segment, text: segment.text.replace(/\*\*|__/g, '') })).filter(segment => segment.text) };
+  }).filter(line => line.segments.length);
+}
