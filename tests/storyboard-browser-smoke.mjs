@@ -123,6 +123,22 @@ try {
   const threadShelf = page.getByRole("region", { name: /Handlungsstränge in diesem Buch/ });
   await threadShelf.getByRole("button", { name: "Hauptstrang" }).waitFor();
   await threadShelf.getByRole("button", { name: "Nebenstrang" }).waitFor();
+
+  phase = "thread page: profile, strand menu and creation form";
+  await threadShelf.getByRole("button", { name: "Nebenstrang" }).click();
+  await page.waitForFunction(() => new URLSearchParams(location.search).has("strang"));
+  const threadId = param("strang");
+  const profile = page.getByRole("region", { name: "Steckbrief des Strangs" });
+  await profile.getByText("Eine Nebenquest für Abwechslung").waitFor();
+  await page.getByRole("textbox", { name: "Titel des Handlungsstrangs" }).fill("Strang " + tag);
+  await page.getByRole("button", { name: "Faden hinzufügen" }).or(page.locator("summary[aria-label='Faden hinzufügen']")).first().click();
+  await page.getByRole("menuitem", { name: /^Hinweis/ }).click();
+  const strandForm = page.getByRole("form", { name: "Neu: Hinweis" });
+  await strandForm.getByLabel("Titel").fill("Blutspur " + tag);
+  await strandForm.getByRole("button", { name: "Anlegen" }).click();
+  await until("thread with clue", () => api("/api/command-center/threads?id=" + threadId), r => r.body.thread?.document.title === "Strang " + tag && r.body.thread.document.strands.some(strand => strand.kind === "clue" && strand.title === "Blutspur " + tag));
+  await page.goto(base + "/sl/command-center?bereich=sitzung&buch=" + bookId + "&abend=" + eveningId, { waitUntil: "domcontentloaded" });
+  await page.getByRole("textbox", { name: "Titel des Spielabends" }).waitFor();
   phase = "Szene 00: welcome at the table";
   await page.getByRole("button", { name: "Szene 00 öffnen: Begrüßung am Tisch" }).click();
   const welcomeDialog = page.getByRole("dialog", { name: "Begrüßung am Tisch" });
@@ -161,6 +177,14 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneA }).waitFor();
   await screenshot("abend-desktop");
+
+  phase = "thread page: assign a scene by menu";
+  await page.goto(base + "/sl/command-center?bereich=sitzung&buch=" + bookId + "&abend=" + eveningId + "&strang=" + threadId, { waitUntil: "domcontentloaded" });
+  await page.getByLabel("Szene zuordnen").selectOption({ label: sceneB });
+  await until("scene joins thread", () => api("/api/command-center/scenes?id=" + idB), r => !!r.body.scene?.document.board?.threads?.includes(threadId));
+  await page.getByRole("region", { name: /Szenen in diesem Strang/ }).getByRole("button", { name: sceneB, exact: true }).waitFor();
+  await page.goto(base + "/sl/command-center?bereich=sitzung&buch=" + bookId + "&abend=" + eveningId, { waitUntil: "domcontentloaded" });
+  await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneA }).waitFor();
 
   phase = "reorder scenes";
   await page.getByRole("button", { name: sceneA + " nach hinten", exact: true }).click();

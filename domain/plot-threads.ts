@@ -11,9 +11,20 @@ export const threadKinds = ['main', 'side', 'personal', 'secret', 'conflict', 'l
 export type ThreadKind = typeof threadKinds[number];
 export const threadKindNames: Record<ThreadKind, string> = { main: 'Hauptgeschichte', side: 'Nebenhandlung', personal: 'Persönliche Geschichte', secret: 'Geheimnis', conflict: 'Konflikt', longterm: 'Langzeitereignis' };
 
+/** What each kind means, in one line for people new to ChroniPlay (01.12.2026). A plot thread is a side story or quest
+ * next to the main story: variety for the round that need not move the main plot forward. */
+export const threadKindHints: Record<ThreadKind, string> = {
+  main: 'Der wichtigste Nebenstrang dieses Buchs – kehrt oft wieder und bekommt die meiste Bühne.',
+  side: 'Eine Nebenquest für Abwechslung, die du jederzeit einstreuen kannst.',
+  personal: 'Gehört zu einer Spielerfigur: Herkunft, Ziel, Vergangenheit.',
+  secret: 'Etwas Verborgenes, das die Runde nach und nach aufdecken kann.',
+  conflict: 'Ein Streit zwischen Figuren oder Fraktionen, der sich zuspitzt.',
+  longterm: 'Läuft im Hintergrund über viele Abende und meldet sich ab und zu.',
+};
 export const threadStatuses = ['open', 'active', 'resolved', 'dropped'] as const;
 export type ThreadStatus = typeof threadStatuses[number];
 export const threadStatusNames: Record<ThreadStatus, string> = { open: 'Offen', active: 'Läuft', resolved: 'Aufgelöst', dropped: 'Fallen gelassen' };
+export const threadStatusHints: Record<ThreadStatus, string> = { open: 'Vorbereitet, aber noch nicht am Tisch angespielt.', active: 'Die Runde ist mittendrin.', resolved: 'Abgeschlossen – erscheint nur noch blass.', dropped: 'Nicht weiter verfolgt; Fäden und Szenen bleiben erhalten.' };
 
 /** Strand kinds and their states. The first state is the start, `done` lists the states that close a strand. */
 export const strandKinds = {

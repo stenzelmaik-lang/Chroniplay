@@ -915,3 +915,28 @@
 .archiveDialog{width:min(900px,calc(100vw - 32px))}
 .archiveBody{display:grid;gap:14px;padding:18px 20px;overflow:auto}
 .archiveBody>p{margin:0}
+
+/* Strang-Seite (01.12.2026): Steckbrief mit Erklärungen, Szenen und Fäden per Auswahlmenü. */
+.threadProfile{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 18px;padding:16px 18px;border:1px solid var(--sb-line);border-left:3px solid var(--sb-gold);border-radius:4px;background:var(--sb-panel)}
+.threadProfile .field small{font-size:12px;line-height:1.45;color:var(--sb-faint)}
+.threadProfileWide{grid-column:1/-1}
+.threadProfileFacts{grid-column:1/-1;margin:0;font-size:12.5px;color:var(--sb-mute)}
+.threadMenu select{padding:8px 12px;border:1px solid var(--sb-line);border-radius:4px;background:var(--sb-panel);color:var(--sb-ink);font:inherit;font-size:13.5px}
+.threadSceneList{display:grid;gap:6px;margin:0;padding:0;list-style:none}
+.threadSceneList li{display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--sb-line-2);border-radius:4px;background:var(--sb-card)}
+.threadSceneList em{font-style:normal;font-size:11.5px;color:var(--sb-faint)}
+.threadSceneList .linkButton{flex:1;text-align:left}
+.iconLink{display:grid;place-items:center;width:26px;height:26px;padding:0;border:1px solid var(--sb-line);border-radius:4px;background:transparent;color:var(--sb-mute)}
+.iconLink:hover{border-color:#e3a197;color:#e3a197}
+.threadStrands{display:grid;gap:12px}
+.threadStrands h3{margin:0;font:normal 19px/1.2 'Spectral',Georgia,serif}
+.threadStrands h3 small{font-family:inherit;font-size:12px;color:var(--sb-mute)}
+.moreMenu summary.threadAdd{display:inline-flex;width:auto;height:auto;gap:7px;padding:8px 13px;font-size:14px;color:var(--sb-ink)}
+.threadAddMenu{min-width:min(420px,86vw)!important}
+.moreMenu>div.threadAddMenu>button{display:grid;justify-items:start;align-items:start;gap:2px;padding:9px 10px;border:0;border-radius:4px;background:none;text-align:left;white-space:normal}
+.moreMenu>div.threadAddMenu>button:hover:not(:disabled){background:var(--sb-panel)}
+.threadAddMenu strong{font:normal 15px 'Spectral',Georgia,serif;color:var(--sb-title)}
+.threadAddMenu small{font-size:12px;line-height:1.4;color:var(--sb-mute)}
+.strandCreate{display:grid;gap:10px;padding:14px 16px;border:1px solid var(--sb-gold);border-radius:4px;background:var(--sb-panel-2)}
+.strandCreate h4{margin:0;font:normal 17px 'Spectral',Georgia,serif;color:var(--sb-title)}
+@media (max-width:860px){.threadProfile{grid-template-columns:minmax(0,1fr)}}
