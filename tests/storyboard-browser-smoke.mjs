@@ -105,6 +105,9 @@ try {
   await page.getByRole("button", { name: "Archivieren: " + bookTitle }).waitFor();
   await page.getByRole("button", { name: "Löschen: " + bookTitle }).waitFor();
   assert.equal(await page.locator("ol[aria-label^='Geführte Vorbereitung']").count(), 0, "The guide is folded by default");
+  const workRow = page.getByRole("region", { name: "Arbeitsebene" });
+  await workRow.getByRole("button", { name: "Neuer Handlungsstrang" }).waitFor();
+  assert.equal(await page.locator("summary").filter({ hasText: /^Archiv/ }).count(), 0, "The archive sits behind the menu");
   await card.click();
   await page.waitForFunction(id => new URLSearchParams(location.search).get("buch") === id, bookId);
 
@@ -266,7 +269,9 @@ try {
   await confirm();
   await until("archived evening", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.status === "archived");
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
-  await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
+  await page.locator("summary[aria-label='Weitere Aktionen zur Chronik']").click();
+  await page.getByRole("menuitem", { name: /Archiv öffnen/ }).click();
+  await page.getByRole("dialog", { name: "Archiv" }).waitFor();
   await page.getByRole("tab", { name: /Spielabende/ }).click();
   const archived = page.getByRole("tabpanel", { name: "Archivierte Spielabende" }).getByRole("listitem").filter({ hasText: eveningTitle });
   await archived.waitFor();
@@ -285,7 +290,9 @@ try {
   await confirm();
   await until("archived again", () => api("/api/command-center/preparation?id=" + eveningId), r => r.body.session?.document.status === "archived");
   await page.getByRole("navigation", { name: "Gliederung der Geschichte" }).getByRole("button", { name: "Chronik" }).click();
-  await page.locator("summary").filter({ hasText: /^Archiv/ }).click();
+  await page.locator("summary[aria-label='Weitere Aktionen zur Chronik']").click();
+  await page.getByRole("menuitem", { name: /Archiv öffnen/ }).click();
+  await page.getByRole("dialog", { name: "Archiv" }).waitFor();
   await page.getByRole("tab", { name: /Spielabende/ }).click();
   await archived.getByRole("button", { name: "Endgültig löschen" }).click();
   await confirm();

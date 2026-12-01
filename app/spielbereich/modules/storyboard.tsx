@@ -22,7 +22,7 @@ import { useCommandConfirmation } from "./command-confirmation";
 import { BoardLinks, PlotList, ViewSwitch, type BoardView } from "./storyboard-views";
 import { PlotNetwork } from "./storyboard-network";
 import { linkedOutside, nextScenes } from "@/domain/storyboard-views";
-import { SceneThreads, ThreadPage, ThreadShelf, createThread } from "./storyboard-threads";
+import { SceneThreads, ThreadPage, ThreadPanel, ThreadShelf, createThread } from "./storyboard-threads";
 import { bookPossibilityAsScene, emptyThread, type ClueKnowledge, type ThreadKind, type ThreadView } from "@/domain/plot-threads";
 import { EveningPlay, RegieLink } from "./storyboard-play";
 import { eveningPlayLog, moveScenesBetweenEvenings, playStatusNames } from "@/domain/play-log";
@@ -40,7 +40,7 @@ import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, LiteText, ProgressBa
 import { BookDialog, BookHead } from "./storyboard-book-file";
 import { WelcomeCard } from "./storyboard-welcome";
 import { NextUp } from "./storyboard-next";
-import { ArchiveShelf, type ArchiveItem } from "./storyboard-archive";
+import { ArchiveDialog, type ArchiveItem } from "./storyboard-archive";
 import { PreparationPicker } from "./preparation-picker";
 import type { StoryDocument } from "@/domain/command-workspace";
 import s from "./storyboard.module.css";
@@ -97,6 +97,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
   const [knowledge, setKnowledge] = useState<ClueKnowledge>({});
   const [bookStory, setBookStory] = useState<StoryView | null>(null);
   /** Id of the book whose Buch-Akte dialog is open (empty = closed); the board element hosts the dialog so its colours apply. */
+  const [archiveOpen, setArchiveOpen] = useState(false);
   const [editBook, setEditBook] = useState(""), [boardEl, setBoardEl] = useState<HTMLDivElement | null>(null);
   const [eveningMoments, setEveningMoments] = useState<{ id: string; moments: MomentView[] }>({ id: "", moments: [] });
   const [open, setOpen] = useState<OpenScene | null>(null);
@@ -712,6 +713,12 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     return () => { live = false; };
   }, [bookId]);
   const nameOf = new Map(refs.map(ref => [ref.id, ref.title]));
+  const archivedItems: ArchiveItem[] = [
+    ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title, coverFileId: item.coverFileId, meta: item.summary?.slice(0, 90) })),
+    ...sessions.filter(item => item.document.status === "archived").map(item => ({ kind: "session" as const, id: item.id, title: item.document.title, meta: item.document.date ? "Termin " + item.document.date.slice(0, 10).split("-").reverse().join(".") : "Ohne Termin" })),
+    ...scenes.filter(item => item.archived).map(item => ({ kind: "scene" as const, id: item.id, title: item.title })),
+    ...threads.filter(item => item.document.archived).map(item => ({ kind: "thread" as const, id: item.id, title: item.document.title })),
+    ];
   // Szene 2.0, Etappe 2: classic person, dialogue and place elements the workshop can take over on request.
   const offers = open ? takeoverElements(open.document, new Set(refs.filter(ref => ref.type === "NPC").map(ref => ref.id)), new Set(refs.filter(ref => ref.type === "PLACE").map(ref => ref.id))) : { persons: [], dialogues: [], places: [] };
   const fileNameOf = new Map(files.map(file => [file.id, file.name]));
@@ -760,8 +767,15 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
     </ol>}
 
     {!loaded ? <p className={s.empty}>Lade …</p> : level === "chronicle" ? <section aria-labelledby="sb-books" className={s.chronicle}>
-      <header className={s.levelHead}><div><p className={s.eyebrow}>Chronik</p><h2 id="sb-books">Bücher und Kampagnen</h2><p>Wähle die Geschichte, an der du weiterarbeiten willst.</p></div><button type="button" className={s.primary} disabled={busy} onClick={() => void createBook()}><Plus size={16} aria-hidden="true" />Neues Buch</button></header>
-      <NextUp sessions={sessions} scenes={scenes} books={books} resume={resume} onOpenEvening={(session, bookId) => void go({ book: bookId, evening: session.id, scene: "" })} onResume={() => { if (resume) void go({ book: resume.book, evening: resume.evening, scene: resume.scene }); }} />
+      <header className={s.levelHead}><div><p className={s.eyebrow}>Chronik</p><h2 id="sb-books">Bücher und Kampagnen</h2><p>Wähle die Geschichte, an der du weiterarbeiten willst.</p></div><div className={s.headTools}><button type="button" className={s.primary} disabled={busy} onClick={() => void createBook()}><Plus size={16} aria-hidden="true" />Neues Buch</button>
+        <details className={s.moreMenu}>
+          <summary aria-label="Weitere Aktionen zur Chronik"><MoreHorizontal size={18} aria-hidden="true" /></summary>
+          <div role="menu" onClick={event => { (event.currentTarget.parentElement as HTMLDetailsElement).open = false; }}>
+            <button type="button" role="menuitem" onClick={() => setArchiveOpen(true)}><Archive size={14} aria-hidden="true" />Archiv öffnen{archivedItems.length ? ` · ${archivedItems.length}` : " · leer"}</button>
+          </div>
+        </details></div></header>
+      <NextUp sessions={sessions} scenes={scenes} books={books} resume={resume} onOpenEvening={(session, bookId) => void go({ book: bookId, evening: session.id, scene: "" })} onResume={() => { if (resume) void go({ book: resume.book, evening: resume.evening, scene: resume.scene }); }}
+        middle={<ThreadPanel threads={threads} scenes={scenes} busy={busy} onOpenThread={openThread} onCreate={() => void newThread("")} onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} />} />
       {chronicleTools}
       <ul className={s.bookGrid}>{books.map(item => {
         const o = bookOverview(item.id, sessions, scenes), threadCount = threads.filter(thread => !thread.document.archived && thread.document.bookIds.includes(item.id)).length;
@@ -786,14 +800,8 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
         </span></li>;
       })}</ul>
       {!books.length && <p className={s.empty}>Noch kein Buch angelegt. Beginne mit „Neues Buch“ – oder lege direkt einen Spielabend ohne Buch an.</p>}
-      <ThreadShelf onArchive={thread => void archiveThread(thread)} onDelete={thread => void deleteItem({ kind: "thread", id: thread.id, title: thread.document.title })} threads={threads} scenes={scenes} books={books} sceneOrder={sceneOrder} busy={busy} onOpenThread={openThread} onOpenScene={id => void openLinked(id)} onCreate={() => void newThread("")} />
       <EveningShelf title="Spielabende ohne Buch" nextId={nextEvening(sessions)?.session.id} placeName={id => nameOf.get(id)} onArchive={session => void archiveEvening(session)} onDelete={session => void deleteItem({ kind: "session", id: session.id, title: session.document.title })} sessions={looseEvenings(books.map(item => item.id), sessions, scenes)} scenes={scenes} onOpen={id => void go({ book: "", evening: id, scene: "" })} onCreate={books.length ? undefined : () => void createEvening()} busy={busy} />
-      <ArchiveShelf busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={[
-        ...allStories.filter(item => item.status === "archived").map(item => ({ kind: "story" as const, id: item.id, title: item.title, coverFileId: item.coverFileId, meta: item.summary?.slice(0, 90) })),
-        ...sessions.filter(item => item.document.status === "archived").map(item => ({ kind: "session" as const, id: item.id, title: item.document.title, meta: item.document.date ? "Termin " + item.document.date.slice(0, 10).split("-").reverse().join(".") : "Ohne Termin" })),
-        ...scenes.filter(item => item.archived).map(item => ({ kind: "scene" as const, id: item.id, title: item.title })),
-        ...threads.filter(item => item.document.archived).map(item => ({ kind: "thread" as const, id: item.id, title: item.document.title })),
-      ]} />
+      <ArchiveDialog open={archiveOpen} onOpenChange={setArchiveOpen} container={boardEl} busy={busy} onRestore={item => void restoreItem(item)} onDelete={item => void deleteItem(item)} items={archivedItems} />
     </section> : level === "thread" && route.thread ? <ThreadPage key={route.thread} threadId={route.thread} threads={threads} scenes={scenes} books={books} refs={refs} knowledge={knowledge} sceneOrder={sceneOrder}
       onOpenScene={id => void openLinked(id)} onOpenThread={openThread} onSaved={threadSaved} onBack={() => window.history.length > 1 ? window.history.back() : void go({ book: route.book, evening: route.evening, scene: "" })} onMessage={setMessage} />
     : level === "book" && book ? <section aria-labelledby="sb-book">
