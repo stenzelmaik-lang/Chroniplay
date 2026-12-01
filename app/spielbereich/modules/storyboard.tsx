@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- material thumbnails come from the protected /api/files endpoint. */
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type DragEvent, type ReactNode } from "react";
-import { MoreHorizontal, Trash2, ArrowLeft, ArrowRight, BookOpen, ChevronLeft, ChevronRight, Clapperboard, Archive, Clock, Compass, GitBranch, FileText, Link2, Undo2, Film, GripVertical, LayoutGrid, Lightbulb, MapPin, PencilLine, Plus, RotateCcw, ScrollText, Users } from "lucide-react";
+import { MoreHorizontal, Trash2, BookOpen, ChevronLeft, ChevronRight, Clapperboard, Archive, Clock, Compass, GitBranch, FileText, Undo2, Film, GripVertical, LayoutGrid, Lightbulb, PencilLine, Plus, RotateCcw, ScrollText } from "lucide-react";
 import type { PreparationRecipient } from "@/domain/personal-message";
 import { sceneGuideSteps } from "@/domain/preparation-guide";
 import { richTextToPlainText } from "@/domain/location-rich-text";
@@ -12,9 +12,9 @@ import { authoringTextMax } from "@/domain/authoring-limits";
 import { emptyStory, type CommandReference, type StoryView } from "@/domain/command-workspace";
 import { emptyScene, type SceneDocument, type SceneSummary, type SceneView } from "@/domain/story-scene";
 import { sessionPreparationSchema, type PreparedSession } from "@/domain/story-preparation";
-import { orderedSessionScenes, preparationSections, scenePreparation } from "@/domain/session-overview";
+import { orderedSessionScenes, scenePreparation } from "@/domain/session-overview";
 import { assignEveningBook, bookEvenings, bookOverview, eveningStatusProgress, guideState, looseEvenings, nextEvening, reorderedSessionSceneIds, sceneResources, sceneStatus, sortEvenings, storyboardGuide, unplacedBookScenes, type GuideStepId } from "@/domain/storyboard";
-import { boardBlockKinds, boardBlockTypes, boardLinkKindNames, boardLinkMax, possibilityAsScene, boardDuration, boardKind, boardStatusNames, boardTextMax, compactBoard, formatMinutes, isOptionalBlock, type BoardBlockKind, type SceneBoard } from "@/domain/storyboard-blocks";
+import { boardBlockKinds, boardBlockTypes, boardLinkKindNames, boardLinkMax, possibilityAsScene, boardDuration, boardKind, boardStatusNames, boardTextMax, compactBoard, formatMinutes, type BoardBlockKind, type SceneBoard } from "@/domain/storyboard-blocks";
 import { RichTextEditor, RichTextView } from "./rich-text";
 import { PreparationFigures } from "./preparation-figures";
 import { preparationStatusNames } from "./session-overview";
@@ -39,6 +39,7 @@ import { primaryWorkshopAreas, takeOverDialogue, takeOverPerson, takeOverPlace, 
 import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, LiteText, ProgressBar, TitleArea, formatDate, statusTone } from "./storyboard-parts";
 import { BookDialog, BookHead } from "./storyboard-book-file";
 import { WelcomeCard } from "./storyboard-welcome";
+import { SceneCard } from "./storyboard-scene-card";
 import { NextUp } from "./storyboard-next";
 import { ArchiveDialog, type ArchiveItem } from "./storyboard-archive";
 import { PreparationPicker } from "./preparation-picker";
@@ -60,7 +61,6 @@ const areaPlaceholder: Record<SceneArea, string> = {
 };
 /** The protected gallery is offered only where pictures belong: the material plan of the scene. NPC pictures come from the NPC dossiers. */
 const galleryAreas = new Set<SceneArea>(["interactions"]);
-const cardAreaShort: Record<SceneArea, string> = { narration: "Erzählung", atmosphere: "Atmosphäre", dialogueNotes: "NPCs", interactions: "Interaktion", secrets: "Geheimnis", visions: "Visionen", possibleConsequences: "Folgen", gmNotes: "Notizen" };
 const elementKindNames: Record<string, string> = { text: "Text", "sl-note": "SL-Notiz", description: "Beschreibung", object: "Gegenstand", clue: "Hinweis", check: "Probe", dialogue: "Dialog", encounter: "Begegnung", place: "Ort", person: "Person", image: "Bild", audio: "Audio", video: "Video", handout: "Handout", puzzle: "Rätsel", pager: "Pager" };
 
 async function call<T>(path: string, body?: unknown): Promise<T> {
@@ -389,6 +389,20 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       if (done.length === items.length) setMessage(done.length + (done.length === 1 ? " Abzweigung ist" : " Abzweigungen sind") + " jetzt eigene Szenen in der Ideenablage und mit dieser Szene verbunden.");
     }
     setBusy(false);
+  }
+
+  /** Scene card ⋯ menu: takes a scene out of this evening without opening it; the scene stays in the idea tray. */
+  async function takeOutScene(id: string, title: string) {
+    if (!evening || busy) return;
+    if (!(await confirmation.ask("„" + title + "“ aus diesem Spielabend nehmen? Die Szene bleibt mit allen Inhalten erhalten und liegt danach in der Ideenablage."))) return;
+    setBusy(true);
+    try {
+      const fresh = (await call<{ session: PreparedSession }>("/api/command-center/preparation?id=" + encodeURIComponent(evening.id))).session;
+      await call("/api/command-center/preparation", { action: "save", id: fresh.id, version: fresh.version, document: { ...fresh.document, sceneIds: fresh.document.sceneIds.filter(item => item !== id) }, unlinkSceneIds: [id] });
+      await refresh();
+      setMessage("Szene aus dem Spielabend genommen. Du findest sie in der Ideenablage.");
+    } catch (error) { setMessage((error as Error).message); }
+    finally { setBusy(false); }
   }
 
   /** Takes the open scene out of this evening (both link directions); the scene itself stays and moves to the idea tray. */
@@ -880,30 +894,16 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       <ol className={s.strip} onDragOver={event => dragId && event.preventDefault()} onDrop={onDrop} onDragLeave={event => { if (event.currentTarget === event.target) setDropIndex(-1); }}>
         <WelcomeCard key={"welcome:" + evening.id} sessionId={evening.id} eveningTitle={evening.document.title} files={files} container={null} onUploaded={uploaded} />
         {eveningScenes.map((scene, index) => {
-          const status = sceneStatus(scene), readiness = statusTone[status], kind = boardKind(scene.board), excerpt = scene.preparation?.narrationExcerpt, sections = scene.preparation?.sections || [];
+          const status = sceneStatus(scene), readiness = statusTone[status], kind = boardKind(scene.board);
           const { people, materials } = sceneResources(scene, nameOf, fileNameOf);
           return <li key={scene.id} className={s.card} data-readiness={readiness} data-status={status} data-kind={kind} data-dragging={dragId === scene.id || undefined} data-drop-before={dropIndex === index || undefined} data-drop-after={dropIndex === index + 1 && index === eveningScenes.length - 1 || undefined}
             draggable={!busy} onDragStart={event => onDragStart(event, scene.id)} onDragEnd={() => { setDragId(""); setDropIndex(-1); }} onDragOver={event => onDragOver(event, index)}>
-            <button type="button" className={s.cardOpen} onClick={() => void go({ ...route, scene: scene.id })} aria-label={`Szene ${index + 1} öffnen: ${scene.title}`}>
-              <span className={s.cardTop}><span className={s.cardNo}>{String(index + 1).padStart(2, "0")}</span>{playLog?.started && playLog.status[scene.id] !== "open" && <span className={s.playBadge} data-play={playLog.status[scene.id]}>{playStatusNames[playLog.status[scene.id]]}</span>}<span className={s.pill} data-readiness={readiness} data-status={status}>{boardStatusNames[status]}</span></span>
-              <span className={s.cardKind}>{kind !== "scene" && <b>{boardBlockTypes[kind].label}</b>}{isOptionalBlock(scene.board) && kind !== "optional" && <i>optional</i>}{scene.board?.plot === "side" && <i>Nebenhandlung</i>}{scene.board?.priority === "high" && <i>Priorität hoch</i>}{scene.board?.minutes && <i><Clock size={11} aria-hidden="true" />{formatMinutes(scene.board.minutes)}</i>}</span>
-              <strong>{scene.title}</strong>
-              <span className={s.cardPlace}><MapPin size={12} aria-hidden="true" />{scene.placeId ? nameOf.get(scene.placeId) || "Schauplatz nicht verfügbar" : "Noch kein Schauplatz"}</span>
-              <span className={s.cardText}>{excerpt || scene.board?.premise || <em>Noch kein Vorlesetext – bisher nur eine Idee.</em>}</span>
-              <span className={s.cardAreas} aria-label={"Vorhandene Inhalte: " + (sections.map(key => preparationSections[key as keyof typeof preparationSections]).join(", ") || "noch keine")}>
-                {(Object.keys(preparationSections) as (keyof typeof preparationSections)[]).map(key => <i key={key} data-on={sections.includes(key) || undefined} title={preparationSections[key]}>{cardAreaShort[key]}</i>)}
-              </span>
-              <span className={s.cardFacts}>
-                <span><Users size={12} aria-hidden="true" />{people.length ? people.slice(0, 2).join(", ") + (people.length > 2 ? ` +${people.length - 2}` : "") : "Keine NPCs"}</span>
-                <span><FileText size={12} aria-hidden="true" />{materials.length ? `${materials.length} ${materials.length === 1 ? "Material" : "Materialien"}` : "Kein Material"}</span>
-                {!!scene.board?.links?.length && <span><Link2 size={12} aria-hidden="true" />{(() => { const next = nextScenes(scene, scenes); return "→ " + (next[0].scene?.title || "nicht verfügbar") + (next[0].scene?.archived ? " (archiviert)" : "") + (next.length > 1 ? ` +${next.length - 1}` : ""); })()}</span>}
-              </span>
-            </button>
-            <span className={s.cardMove}>
-              <button type="button" aria-label={`${scene.title} nach vorne`} disabled={busy || index === 0} onClick={() => void moveScene(scene.id, index - 1)}><ArrowLeft size={15} aria-hidden="true" /></button>
-              <GripVertical size={15} aria-hidden="true" className={s.grip} />
-              <button type="button" aria-label={`${scene.title} nach hinten`} disabled={busy || index === eveningScenes.length - 1} onClick={() => void moveScene(scene.id, index + 1)}><ArrowRight size={15} aria-hidden="true" /></button>
-            </span>
+            <SceneCard scene={scene} number={index + 1} status={status} tone={readiness} busy={busy} first={index === 0} last={index === eveningScenes.length - 1}
+              placeName={scene.placeId ? nameOf.get(scene.placeId) || "Schauplatz nicht verfügbar" : "Noch kein Schauplatz"} people={people} materials={materials}
+              threadNames={(scene.board?.threads || []).map(id => threads.find(thread => thread.id === id)?.document.title).filter((name): name is string => !!name)}
+              next={(() => { const list = nextScenes(scene, scenes); return list.length ? { id: list[0].link.to, title: (list[0].scene?.title || "nicht verfügbar") + (list[0].scene?.archived ? " (archiviert)" : ""), more: list.length - 1 } : null; })()}
+              playBadge={playLog?.started && playLog.status[scene.id] !== "open" ? <span className={s.playBadge} data-play={playLog.status[scene.id]}>{playStatusNames[playLog.status[scene.id]]}</span> : undefined}
+              onOpen={() => void go({ ...route, scene: scene.id })} onOpenScene={id => void openLinked(id)} onMove={direction => void moveScene(scene.id, index + direction)} onTakeOut={() => void takeOutScene(scene.id, scene.title)} />
           </li>;
         })}
         <li className={`${s.card} ${s.ideaCard}`}>
