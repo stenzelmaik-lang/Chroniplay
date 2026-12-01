@@ -12,6 +12,9 @@ export const preparationSections = {
 export function scenePreparation(document: SceneDocument) {
   return {
     narrationExcerpt: richTextToPlainText(document.narration).replace(/\s+/g, " ").trim().slice(0, 280),
+    // Scene card (01.12.2026): the scene picture and the short overview (situation of the scene workshop).
+    imageFileId: document.backdropFileId || "",
+    overview: (document.context?.situation || "").replace(/\s+/g, " ").trim().slice(0, 400),
     sections: Object.entries(preparationSections).filter(([key]) =>
       richTextToPlainText(document[key as keyof typeof preparationSections]).trim().length > 0 || key === 'visions' && !!document.whispers?.length,
     ).map(([key]) => key),

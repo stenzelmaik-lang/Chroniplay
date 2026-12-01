@@ -177,6 +177,13 @@ try {
   await page.reload({ waitUntil: "domcontentloaded" });
   await page.getByRole("button", { name: "Szene 1 öffnen: " + sceneA }).waitFor();
   await screenshot("abend-desktop");
+  phase = "scene card: Kurzinfo window";
+  const firstCard = page.locator("li").filter({ has: page.getByRole("button", { name: "Szene 1 öffnen: " + sceneA }) });
+  await firstCard.getByRole("button", { name: "Kurzinfo" }).click();
+  const info = page.getByRole("dialog", { name: sceneA });
+  await info.getByText("Versiegelte Order").waitFor();
+  await info.getByRole("button", { name: "Schließen", exact: true }).click();
+  await info.waitFor({ state: "hidden" });
 
   phase = "thread page: assign a scene by menu";
   await page.goto(base + "/sl/command-center?bereich=sitzung&buch=" + bookId + "&abend=" + eveningId + "&strang=" + threadId, { waitUntil: "domcontentloaded" });
