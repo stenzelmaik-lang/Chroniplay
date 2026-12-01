@@ -13,6 +13,7 @@ import { PreparationPicker } from "./preparation-picker";
 import { ProtectedImageGallery } from "./protected-image-gallery";
 import { PreparationUpload } from "./preparation-upload";
 import { preparationStatusNames } from "./session-overview";
+import { LiteText } from "./storyboard-parts";
 import s from "./storyboard.module.css";
 
 type SectionKey = keyof StoryDocument["sections"];
@@ -51,7 +52,7 @@ export function BookHead({ story, title, status, evenings, busy, onEdit, onCreat
     <div className={s.bookHeadText}>
       <p className={s.eyebrow}>Buch · {status}</p>
       <h2 id="sb-book">{title}</h2>
-      {story?.summary.trim() ? <p className={s.bookHeadSummary}>{story.summary}</p> : <p className={s.planBlank}>Noch keine Kurzbeschreibung. Über „Buch bearbeiten“ hältst du fest, worum es geht.</p>}
+      {story?.summary.trim() ? <p className={s.bookHeadSummary}><LiteText value={story.summary} /></p> : <p className={s.planBlank}>Noch keine Kurzbeschreibung. Über „Buch bearbeiten“ hältst du fest, worum es geht.</p>}
       <p className={s.bookHeadMeta}>{evenings} {evenings === 1 ? "Spielabend" : "Spielabende"} · Buch-Akte {filled ? `${filled} von 7 ausgefüllt` : "noch leer"}</p>
     </div>
     <div className={s.bookHeadActions}>
@@ -142,7 +143,7 @@ export function BookDialog({ open, onOpenChange, container, story, refs, files, 
                     <RichTextEditor label={labelOf(key)} value={draft} onChange={setDraft} maximumPlainLength={authoringTextMax} placeholder={placeholder} advanced htmlSource compactTools preparationTools files={files} proseClassName={s.prose} />
                     <div className={s.pageActions}><button type="button" className={s.ghost} onClick={() => setEditing(null)}>Abbrechen</button><button type="button" className={s.primary} disabled={busy} onClick={() => void finish()}>Speichern</button></div>
                   </div>
-                  : has ? key === "summary" ? <p className={s.planText}>{value}</p> : <RichTextView value={value} readable flowing className={s.prose} /> : <p className={s.planBlank}>{placeholder}</p>}
+                  : has ? key === "summary" ? <p className={s.planText}><LiteText value={value} /></p> : <RichTextView value={value} readable flowing className={s.prose} /> : <p className={s.planBlank}>{placeholder}</p>}
               </section>;
             })}
             <section className={s.bookDialogSection} aria-label="Originalakten des Buchs">

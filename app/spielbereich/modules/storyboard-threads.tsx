@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
-import { Archive, BookOpen, ChevronRight, Clock, Eye, GitBranch, Lock, Plus, Trash2, X } from "lucide-react";
+import { Archive, BookOpen, ChevronRight, Clapperboard, Clock, Eye, GitBranch, ListChecks, Lock, Plus, Trash2, X } from "lucide-react";
+import { LiteText } from "./storyboard-parts";
 import type { SceneSummary } from "@/domain/story-scene";
 import type { CommandReference } from "@/domain/command-workspace";
 import { boardThreadMax } from "@/domain/storyboard-blocks";
@@ -59,15 +60,20 @@ export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, 
     {list.length ? <ul className={s.threadGrid}>{list.map(thread => {
       const counts = threadCounts(thread.document), sceneCount = scenes.filter(scene => !scene.archived && scene.board?.threads?.includes(thread.id)).length;
       return <li key={thread.id} className={s.cardWithTools}><button type="button" className={s.threadCard} data-status={thread.document.status} onClick={() => onOpenThread(thread.id)}>
-        <span className={s.eyebrow}>{threadKindNames[thread.document.kind]} · {threadStatusNames[thread.document.status]}</span>
+        <span className={s.cardBadges}><span className={s.badge} data-tone={thread.document.kind === "main" ? "gold" : undefined}>{threadKindNames[thread.document.kind]}</span><span className={s.badge}>{threadStatusNames[thread.document.status]}</span></span>
         <strong>{thread.document.title}</strong>
-        <small>{sceneCount} {sceneCount === 1 ? "Szene" : "Szenen"} · {counts.open} offen{thread.document.bookIds.length > 1 ? ` · ${thread.document.bookIds.length} Bücher` : thread.document.bookIds.length === 1 && !bookId ? " · " + (books.find(book => book.id === thread.document.bookIds[0])?.title || "Buch") : ""}</small>
+        {thread.document.summary.trim() ? <LiteText className={s.threadSummary} value={thread.document.summary} maxLines={6} /> : <span className={s.eveningBlank}>Noch keine Beschreibung – im Strang unter „Worum geht es?“ ergänzen.</span>}
+        <span className={s.factRow}>
+          <span><Clapperboard size={13} aria-hidden="true" /><b>{sceneCount}</b> {sceneCount === 1 ? "Szene" : "Szenen"}</span>
+          <span><ListChecks size={13} aria-hidden="true" /><b>{counts.open}</b> {counts.open === 1 ? "offener Faden" : "offene Fäden"}</span>
+          {thread.document.bookIds.length > 1 ? <span><BookOpen size={13} aria-hidden="true" /><b>{thread.document.bookIds.length}</b> Bücher</span> : thread.document.bookIds.length === 1 && !bookId ? <span><BookOpen size={13} aria-hidden="true" />{books.find(book => book.id === thread.document.bookIds[0])?.title || "Buch"}</span> : null}
+        </span>
       </button>{(onArchive || onDelete) && <span className={s.cardTools}>
         {onArchive && <button type="button" disabled={busy} aria-label={"Archivieren: " + thread.document.title} title="Archivieren" onClick={() => onArchive(thread)}><Archive size={15} aria-hidden="true" /></button>}
         {onDelete && <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + thread.document.title} title="Endgültig löschen" onClick={() => onDelete(thread)}><Trash2 size={15} aria-hidden="true" /></button>}
       </span>}</li>;
-    })}</ul> : <p className={s.planBlank}>Noch kein Handlungsstrang. Ein Strang verbindet Szenen über Abende und Bücher hinweg und sammelt Hinweise, Geheimnisse, Entscheidungen, Versprechen, Konsequenzen und Ereignisse.</p>}
-    {active.length > 0 && <>
+    })}</ul> : <p className={s.planBlank}>Noch kein Handlungsstrang. Ein Strang verbindet Szenen über Abende und Bücher hinweg – mit Hinweisen, Geheimnissen, Entscheidungen und Folgen.</p>}
+    {openStrands(active, sceneOrder).length > 0 && <>
       <h4 className={s.openHead}>Offene Fäden</h4>
       <OpenStrandList items={openStrands(active, sceneOrder)} sceneTitle={sceneTitle} onOpenThread={onOpenThread} onOpenScene={onOpenScene} />
     </>}
