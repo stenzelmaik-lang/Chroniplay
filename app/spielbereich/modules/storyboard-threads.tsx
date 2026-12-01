@@ -80,6 +80,32 @@ export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, 
   </section>;
 }
 
+/** Chronik work row (01.12.2026): every plot thread as one compact line, a new one in one click. The full cards live on
+ * the evening level ("Szenen skizzieren"); each line opens the thread page. */
+export function ThreadPanel({ threads, scenes, busy, onOpenThread, onCreate, onArchive, onDelete }: { threads: ThreadView[]; scenes: SceneSummary[]; busy: boolean; onOpenThread: (id: string) => void; onCreate: () => void; onArchive: (thread: ThreadView) => void; onDelete: (thread: ThreadView) => void }) {
+  const list = threads.filter(thread => !thread.document.archived)
+    .sort((a, b) => Number(b.document.kind === "main") - Number(a.document.kind === "main") || a.document.title.localeCompare(b.document.title, "de"));
+  const open = list.reduce((sum, thread) => sum + threadCounts(thread.document).open, 0);
+  return <section className={s.threadPanel} aria-labelledby="sb-thread-panel">
+    <p className={s.eyebrow}><GitBranch size={13} aria-hidden="true" /> Handlungsstränge</p>
+    <h3 id="sb-thread-panel">{list.length ? `${list.length} ${list.length === 1 ? "Strang" : "Stränge"}` : "Noch keine"}{open > 0 && <small> · {open} {open === 1 ? "offener Faden" : "offene Fäden"}</small>}</h3>
+    {list.length ? <ul>{list.map(thread => {
+      const sceneCount = scenes.filter(scene => !scene.archived && scene.board?.threads?.includes(thread.id)).length, counts = threadCounts(thread.document);
+      return <li key={thread.id} data-kind={thread.document.kind} data-status={thread.document.status}>
+        <button type="button" className={s.threadLine} onClick={() => onOpenThread(thread.id)} aria-label={"Handlungsstrang öffnen: " + thread.document.title}>
+          <strong>{thread.document.title}</strong>
+          <small>{threadKindNames[thread.document.kind]} · {threadStatusNames[thread.document.status]} · {sceneCount} {sceneCount === 1 ? "Szene" : "Szenen"}{counts.open ? ` · ${counts.open} offen` : ""}</small>
+        </button>
+        <span className={s.threadLineTools}>
+          <button type="button" disabled={busy} aria-label={"Archivieren: " + thread.document.title} title="Archivieren" onClick={() => onArchive(thread)}><Archive size={14} aria-hidden="true" /></button>
+          <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + thread.document.title} title="Endgültig löschen" onClick={() => onDelete(thread)}><Trash2 size={14} aria-hidden="true" /></button>
+        </span>
+      </li>;
+    })}</ul> : <p className={s.planBlank}>Ein Strang verbindet Szenen über Abende und Bücher hinweg.</p>}
+    <div><button type="button" className={s.ghost} disabled={busy} onClick={onCreate}><Plus size={15} aria-hidden="true" />Neuer Handlungsstrang</button></div>
+  </section>;
+}
+
 /** Scene view: which threads the scene belongs to, and what threads have prepared for exactly this scene. */
 export function SceneThreads({ sceneId, joined, threads, onJoin, onOpenThread, onCreate, onStrandChanged, busy }: { sceneId: string; joined: string[]; threads: ThreadView[]; onJoin: (ids: string[]) => void; onOpenThread: (id: string) => void; onCreate: (title: string) => void; onStrandChanged: (thread: ThreadView) => void; busy: boolean }) {
   const [pick, setPick] = useState(""), [title, setTitle] = useState(""), [message, setMessage] = useState("");
