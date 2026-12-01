@@ -5,7 +5,7 @@ import { LiteText } from "./storyboard-parts";
 import type { SceneSummary } from "@/domain/story-scene";
 import type { CommandReference } from "@/domain/command-workspace";
 import { boardThreadMax } from "@/domain/storyboard-blocks";
-import { effectiveClueFound, isStrandOpen, newStrand, openStrands, stateName, strandHints, strandKindList, strandKinds, threadCounts, threadKindNames, threadKinds, threadLimits, threadStatusNames, threadStatuses, type ClueKnowledge, type ThreadKind, type OpenStrand, type Strand, type StrandKind, type ThreadDocument, type ThreadView } from "@/domain/plot-threads";
+import { effectiveClueFound, isStrandOpen, newStrand, openStrands, stateName, strandHints, strandKindList, strandKinds, threadCounts, threadKindNames, threadKinds, threadLimits, threadKindHints, threadStatusHints, threadStatusNames, threadStatuses, type ClueKnowledge, type ThreadKind, type OpenStrand, type Strand, type StrandKind, type ThreadDocument, type ThreadView } from "@/domain/plot-threads";
 import s from "./storyboard.module.css";
 
 /** Storyboard 2.0, Phase 3: plot threads in the storyboard. SL only. Nothing here reveals anything to players. */
@@ -72,7 +72,7 @@ export function ThreadShelf({ threads, scenes, books, bookId, sceneOrder, busy, 
         {onArchive && <button type="button" disabled={busy} aria-label={"Archivieren: " + thread.document.title} title="Archivieren" onClick={() => onArchive(thread)}><Archive size={15} aria-hidden="true" /></button>}
         {onDelete && <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + thread.document.title} title="Endgültig löschen" onClick={() => onDelete(thread)}><Trash2 size={15} aria-hidden="true" /></button>}
       </span>}</li>;
-    })}</ul> : <p className={s.planBlank}>Noch kein Handlungsstrang. Ein Strang verbindet Szenen über Abende und Bücher hinweg – mit Hinweisen, Geheimnissen, Entscheidungen und Folgen.</p>}
+    })}</ul> : <p className={s.planBlank}>Noch kein Handlungsstrang. Ein Strang ist eine Nebengeschichte oder Quest neben der Hauptstory – mit Hinweisen, Geheimnissen, Entscheidungen und Folgen.</p>}
     {openStrands(active, sceneOrder).length > 0 && <>
       <h4 className={s.openHead}>Offene Fäden</h4>
       <OpenStrandList items={openStrands(active, sceneOrder)} sceneTitle={sceneTitle} onOpenThread={onOpenThread} onOpenScene={onOpenScene} />
@@ -101,7 +101,7 @@ export function ThreadPanel({ threads, scenes, busy, onOpenThread, onCreate, onA
           <button type="button" className={s.danger} disabled={busy} aria-label={"Löschen: " + thread.document.title} title="Endgültig löschen" onClick={() => onDelete(thread)}><Trash2 size={14} aria-hidden="true" /></button>
         </span>
       </li>;
-    })}</ul> : <p className={s.planBlank}>Ein Strang verbindet Szenen über Abende und Bücher hinweg.</p>}
+    })}</ul> : <p className={s.planBlank}>Nebengeschichten und Quests neben der Hauptstory – für Abwechslung am Tisch.</p>}
     <div><button type="button" className={s.ghost} disabled={busy} onClick={onCreate}><Plus size={15} aria-hidden="true" />Neuer Handlungsstrang</button></div>
   </section>;
 }
@@ -148,12 +148,12 @@ export function SceneThreads({ sceneId, joined, threads, onJoin, onOpenThread, o
 }
 
 /** The thread page: everything of one thread, edited in place with autosave (compare-and-set on its version). */
-export function ThreadPage({ threadId, threads, scenes, books, refs, knowledge, sceneOrder, onOpenScene, onOpenThread, onSaved, onBack, onMessage }: { threadId: string; threads: ThreadView[]; scenes: SceneSummary[]; books: Book[]; refs: CommandReference[]; knowledge: ClueKnowledge; sceneOrder: ReadonlyMap<string, number>; onOpenScene: (id: string) => void; onOpenThread: (id: string) => void; onSaved: (thread: ThreadView) => void; onBack: () => void; onMessage: (text: string) => void }) {
+export function ThreadPage({ threadId, threads, scenes, books, refs, knowledge, sceneOrder, onOpenScene, onOpenThread, onSaved, onBack, onMessage, onJoinScene, onLeaveScene }: { threadId: string; threads: ThreadView[]; scenes: SceneSummary[]; books: Book[]; refs: CommandReference[]; knowledge: ClueKnowledge; sceneOrder: ReadonlyMap<string, number>; onOpenScene: (id: string) => void; onOpenThread: (id: string) => void; onSaved: (thread: ThreadView) => void; onBack: () => void; onMessage: (text: string) => void; onJoinScene: (sceneId: string) => void; onLeaveScene: (sceneId: string) => void }) {
   const stored = threads.find(thread => thread.id === threadId);
   const [draft, setDraft] = useState<ThreadDocument | null>(stored?.document || null);
   const [version, setVersion] = useState(stored?.version || 0);
   const [baseline, setBaseline] = useState(stored ? JSON.stringify(stored.document) : "");
-  const [adding, setAdding] = useState<Partial<Record<StrandKind, string>>>({});
+  const [creating, setCreating] = useState<{ kind: StrandKind; title: string; sceneId: string; text: string; deadline: string } | null>(null);
   const saving = useRef(false), latest = useRef({ draft, version, baseline }), callbacks = useRef({ onSaved, onMessage });
   useLayoutEffect(() => { latest.current = { draft, version, baseline }; callbacks.current = { onSaved, onMessage }; });
   // A thread that arrives later (first load) or changes elsewhere while nothing is unsaved is taken over.
@@ -193,39 +193,74 @@ export function ThreadPage({ threadId, threads, scenes, books, refs, knowledge, 
   return <section className={s.threadPage} aria-labelledby="sb-thread">
     <header className={s.levelHead}>
       <div>
-        <p className={s.eyebrow}>Handlungsstrang · {counts.open} offen von {counts.total} Fäden{dirty ? " · ungespeichert" : ""}</p>
+        <p className={s.eyebrow}>Handlungsstrang · Nebengeschichte oder Quest{dirty ? " · ungespeichert" : ""}</p>
         <h2 id="sb-thread"><label><span className={s.srOnly}>Titel des Handlungsstrangs</span><input className={s.titleInput} value={draft.title} maxLength={threadLimits.title} onChange={event => change({ title: event.target.value })} onBlur={() => { if (!draft.title.trim()) change({ title: "Neuer Handlungsstrang" }); }} /></label></h2>
-        <p>Verbindet Szenen über Abende und Bücher hinweg. Nur für dich – nichts wird automatisch an Spieler freigegeben.</p>
+        <p>Eine Nebengeschichte neben der Hauptstory: Abwechslung für die Runde, die die Hauptgeschichte nicht vorantreiben muss. Nur für dich – nichts wird automatisch an Spieler freigegeben.</p>
       </div>
       <button type="button" className={s.ghost} onClick={onBack}>Zurück</button>
     </header>
-    <div className={s.boardPanel}>
-      <div className={s.boardRow}>
-        <label className={s.statusPick}><span>Art</span><select value={draft.kind} onChange={event => change({ kind: event.target.value as ThreadDocument["kind"] })}>{threadKinds.map(key => <option key={key} value={key}>{threadKindNames[key]}</option>)}</select></label>
-        <label className={s.statusPick}><span>Stand</span><select value={draft.status} onChange={event => change({ status: event.target.value as ThreadDocument["status"] })}>{threadStatuses.map(key => <option key={key} value={key}>{threadStatusNames[key]}</option>)}</select></label>
+
+    <section className={s.threadProfile} aria-label="Steckbrief des Strangs">
+      <label className={s.field}><span>Art</span><select value={draft.kind} onChange={event => change({ kind: event.target.value as ThreadDocument["kind"] })}>{threadKinds.map(key => <option key={key} value={key}>{threadKindNames[key]}</option>)}</select><small>{threadKindHints[draft.kind]}</small></label>
+      <label className={s.field}><span>Stand</span><select value={draft.status} onChange={event => change({ status: event.target.value as ThreadDocument["status"] })}>{threadStatuses.map(key => <option key={key} value={key}>{threadStatusNames[key]}</option>)}</select><small>{threadStatusHints[draft.status]}</small></label>
+      <div className={s.field}><span>Gehört zu Buch</span>
         <div className={s.threadChips} aria-label="Bücher dieses Strangs">
-          <span className={s.chipLabel}><BookOpen size={13} aria-hidden="true" /> Bücher</span>
-          {draft.bookIds.map(id => <span key={id} className={s.chip}><span>{books.find(book => book.id === id)?.title || "Buch nicht verfügbar"}</span><button type="button" aria-label="Buch lösen" onClick={() => change({ bookIds: draft.bookIds.filter(item => item !== id) })}><X size={12} aria-hidden="true" /></button></span>)}
-          {draft.bookIds.length < threadLimits.books && <select value="" aria-label="Buch hinzufügen" onChange={event => { if (event.target.value) change({ bookIds: [...draft.bookIds, event.target.value] }); }}>
-            <option value="">+ Buch …</option>{books.filter(book => !draft.bookIds.includes(book.id)).map(book => <option key={book.id} value={book.id}>{book.title}</option>)}
+          {draft.bookIds.map(id => <span key={id} className={s.chip}><BookOpen size={12} aria-hidden="true" /><span>{books.find(book => book.id === id)?.title || "Buch nicht verfügbar"}</span><button type="button" aria-label="Buch lösen" onClick={() => change({ bookIds: draft.bookIds.filter(item => item !== id) })}><X size={12} aria-hidden="true" /></button></span>)}
+          {draft.bookIds.length < threadLimits.books && books.some(book => !draft.bookIds.includes(book.id)) && <select value="" aria-label="Buch hinzufügen" onChange={event => { if (event.target.value) change({ bookIds: [...draft.bookIds, event.target.value] }); }}>
+            <option value="">{draft.bookIds.length ? "+ weiteres Buch …" : "Buch wählen …"}</option>{books.filter(book => !draft.bookIds.includes(book.id)).map(book => <option key={book.id} value={book.id}>{book.title}</option>)}
           </select>}
         </div>
+        <small>{draft.bookIds.length ? "Der Strang erscheint in diesen Büchern unter „Szenen skizzieren“." : "Ohne Buch gilt der Strang für die ganze Chronik."}</small>
       </div>
-      <label className={s.field}><span>Worum geht es?</span><textarea rows={3} maxLength={threadLimits.summary} value={draft.summary} onChange={event => change({ summary: event.target.value })} placeholder="Kern, Ziel und offene Frage des Strangs …" /></label>
-    </div>
+      <label className={`${s.field} ${s.threadProfileWide}`}><span>Worum geht es?</span><textarea rows={3} maxLength={threadLimits.summary} value={draft.summary} onChange={event => change({ summary: event.target.value })} placeholder="Auftakt, Ziel und Belohnung der Nebengeschichte – und welche Frage sie offen lässt …" /></label>
+      <p className={s.threadProfileFacts}>{member.length} {member.length === 1 ? "Szene" : "Szenen"} · {counts.total} {counts.total === 1 ? "Faden" : "Fäden"}, davon {counts.open} offen</p>
+    </section>
 
     <section className={s.threadScenes} aria-labelledby="sb-thread-scenes">
-      <h3 id="sb-thread-scenes">Szenen in diesem Strang <small>{member.length}</small></h3>
-      {member.length ? <ol>{member.map(scene => <li key={scene.id}><button type="button" className={s.linkButton} onClick={() => onOpenScene(scene.id)}>{scene.title}</button></li>)}</ol>
-        : <p className={s.planBlank}>Noch keine Szene. Ordne Szenen in der Szene selbst diesem Strang zu (oben unter „Handlungsstränge“).</p>}
+      <div className={s.planHead}>
+        <h3 id="sb-thread-scenes">Szenen in diesem Strang <small>{member.length}</small></h3>
+        {sceneOptions.some(scene => !member.includes(scene)) && <label className={s.threadMenu}><span className={s.srOnly}>Szene zuordnen</span><select value="" onChange={event => { if (event.target.value) onJoinScene(event.target.value); }}>
+          <option value="">+ Szene zuordnen …</option>
+          {sceneOptions.filter(scene => !member.includes(scene)).map(scene => <option key={scene.id} value={scene.id}>{scene.title}</option>)}
+        </select></label>}
+      </div>
+      {member.length ? <ol className={s.threadSceneList}>{member.map((scene, index) => <li key={scene.id}><em>{String(index + 1).padStart(2, "0")}</em><button type="button" className={s.linkButton} onClick={() => onOpenScene(scene.id)}>{scene.title}</button><button type="button" className={s.iconLink} aria-label={"Aus dem Strang lösen: " + scene.title} title="Aus dem Strang lösen" onClick={() => onLeaveScene(scene.id)}><X size={13} aria-hidden="true" /></button></li>)}</ol>
+        : <p className={s.planBlank}>Noch keine Szene. Wähle oben rechts „Szene zuordnen“ – oder ordne den Strang in einer Szene unter „Handlungsstränge“ zu.</p>}
+    </section>
+
+    <section className={s.threadStrands} aria-labelledby="sb-thread-strands">
+      <div className={s.planHead}>
+        <h3 id="sb-thread-strands">Fäden dieses Strangs <small>{counts.open} offen · {counts.total}</small></h3>
+        <details className={s.moreMenu}>
+          <summary className={s.threadAdd} aria-label="Faden hinzufügen"><Plus size={15} aria-hidden="true" />Faden hinzufügen</summary>
+          <div role="menu" className={s.threadAddMenu} onClick={event => { (event.currentTarget.parentElement as HTMLDetailsElement).open = false; }}>
+            {strandKindList.map(kind => <button key={kind} type="button" role="menuitem" disabled={draft.strands.length >= threadLimits.strands} onClick={() => setCreating({ kind, title: "", sceneId: "", text: "", deadline: "" })}><strong>{strandKinds[kind].label}</strong><small>{strandHints[kind]}</small></button>)}
+          </div>
+        </details>
+      </div>
+      <p className={s.viewHint}>Fäden sind die Bausteine des Strangs: was die Runde finden, lüften, entscheiden, versprechen – und was später eintreten soll.</p>
+      {creating && <form className={s.strandCreate} data-kind={creating.kind} aria-label={"Neu: " + strandKinds[creating.kind].label} onSubmit={event => { event.preventDefault(); if (!creating.title.trim()) return; const strand = { ...newStrand(creating.kind, creating.title, creating.sceneId), text: creating.text.trim().slice(0, threadLimits.strandText), deadline: creating.deadline.trim().slice(0, threadLimits.deadline) }; setDraft(value => value ? { ...value, strands: [...value.strands, strand] } : value); setCreating(null); }}>
+        <h4>Neu: {strandKinds[creating.kind].label}</h4>
+        <p className={s.viewHint}>{strandHints[creating.kind]}</p>
+        <div className={s.strandRow}>
+          <label className={s.field}><span>Titel</span><input autoFocus value={creating.title} maxLength={threadLimits.strandTitle} onChange={event => setCreating({ ...creating, title: event.target.value })} placeholder="Kurz benennen …" /></label>
+          <label className={s.field}><span>{creating.kind === "clue" ? "Zu finden in" : creating.kind === "decision" ? "Getroffen in" : creating.kind === "secret" ? "Lüften in" : "Vorgemerkt für"}</span>
+            <select value={creating.sceneId} onChange={event => setCreating({ ...creating, sceneId: event.target.value })}><option value="">Keine Szene</option>{sceneOptions.map(scene => <option key={scene.id} value={scene.id}>{scene.title}</option>)}</select></label>
+          {(creating.kind === "event" || creating.kind === "promise") && <label className={s.field}><span>Frist</span><input value={creating.deadline} maxLength={threadLimits.deadline} onChange={event => setCreating({ ...creating, deadline: event.target.value })} placeholder="z. B. bis Nacht 3" /></label>}
+        </div>
+        <label className={s.field}><span>Notiz (freiwillig)</span><textarea rows={2} maxLength={threadLimits.strandText} value={creating.text} onChange={event => setCreating({ ...creating, text: event.target.value })} placeholder="Details, Wortlaut, Bedingungen …" /></label>
+        <div className={s.planActions}><button type="button" className={s.ghost} onClick={() => setCreating(null)}>Abbrechen</button><button type="submit" className={s.primary} disabled={!creating.title.trim()}>Anlegen</button></div>
+      </form>}
+      {!draft.strands.length && !creating && <p className={s.planBlank}>Noch keine Fäden. Über „Faden hinzufügen“ wählst du, was du festhalten willst – danach erscheint die passende Eingabe.</p>}
     </section>
 
     {strandKindList.map(kind => {
       const items = draft.strands.filter(strand => strand.kind === kind);
+      if (!items.length) return null;
       return <section key={kind} className={s.strandBlock} data-kind={kind} aria-labelledby={"sb-strands-" + kind}>
         <h3 id={"sb-strands-" + kind}>{strandPlural[kind]} <small>{items.filter(isStrandOpen).length} offen · {items.length}</small></h3>
         <p className={s.viewHint}>{strandHints[kind]}</p>
-        {items.length > 0 && <ul className={s.strandList}>{items.map(strand => {
+        <ul className={s.strandList}>{items.map(strand => {
           const found = effectiveClueFound(strand, knowledge);
           return <li key={strand.id} data-open={isStrandOpen(strand) || undefined}>
             <div className={s.strandRow}>
@@ -253,11 +288,7 @@ export function ThreadPage({ threadId, threads, scenes, books, refs, knowledge, 
               <textarea rows={3} maxLength={threadLimits.strandText} value={strand.text} onChange={event => changeStrand(strand.id, { text: event.target.value })} placeholder="Details, Wortlaut, Bedingungen …" />
             </details>
           </li>;
-        })}</ul>}
-        <form className={s.linkAdd} onSubmit={event => { event.preventDefault(); const text = (adding[kind] || "").trim(); if (!text || draft.strands.length >= threadLimits.strands) return; setDraft(value => value ? { ...value, strands: [...value.strands, newStrand(kind, text)] } : value); setAdding(value => ({ ...value, [kind]: "" })); }}>
-          <label className={s.field}><span>Neu: {strandKinds[kind].label}</span><input value={adding[kind] || ""} maxLength={threadLimits.strandTitle} onChange={event => setAdding(value => ({ ...value, [kind]: event.target.value }))} placeholder="Kurz benennen …" /></label>
-          <button type="submit" className={s.ghost} disabled={!(adding[kind] || "").trim()}><Plus size={14} aria-hidden="true" />Hinzufügen</button>
-        </form>
+        })}</ul>
       </section>;
     })}
     <p className={s.viewHint}><button type="button" className={s.linkButton} onClick={() => onOpenThread("")}>Alle Handlungsstränge <ChevronRight size={12} aria-hidden="true" /></button></p>
