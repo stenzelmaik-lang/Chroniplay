@@ -2,8 +2,16 @@
 
 Was sich auf chroniplay.cc geändert hat, die neueste Version zuerst. Versionsschema `A.M.N` (siehe `docs/VERSIONIERUNG.md`). Technische Nachweise stehen in `docs/releases/`.
 
-## [Unveröffentlicht]
-- README, Changelog und Versionsnummer in `package.json` auf den Live-Stand 2.8.9 nachgezogen.
+## [2.8.11] – 05.12.2026: Regie-Führung
+Nachweis: `docs/releases/2026-12-05-v2.8.11-regie-cp001-cp002.md` · Worker `e8f3013c` · keine Migration
+- Rücksprung aus der Regie in Buch, Abend und Szene; Abendstatus im Regie-Kopf; Materialzustände; Pager und Atmosphäre neben der Erzählung (#154).
+
+## [2.8.10] – 05.12.2026: Schnellere öffentliche Seiten, Regie-Werkbank, Orte-Werkstatt 2
+Nachweis: `docs/releases/2026-12-05-v2.8.10-oeffentliche-seiten-regie-orte.md` · Worker `5274db34` · keine Migration
+- Öffentliche Seiten laden Bilder als WebP (5,6 MB → 0,35 MB), öffentliche Welt nutzt Vorschaubilder (#150).
+- Regie: Werkbank-Inhalte kommen an, 8 Fehler behoben (#151).
+- Orte-Werkstatt 2: flache Gliederung, Löschen mit Rückgängig, Umsortieren (#152).
+- Integrationstests brechen nicht mehr mit „other side closed“ ab (#153).
 
 ## [2.8.9] – 01.12.2026: Szenenkarte
 Nachweis: `docs/releases/2026-12-01-v2.8.9-szenenkarte.md` (PR #147) · Worker `2dfdfcb8` · keine Migration
