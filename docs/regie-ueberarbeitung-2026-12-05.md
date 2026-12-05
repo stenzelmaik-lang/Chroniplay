@@ -71,7 +71,7 @@ Geprüft ohne Befund: Rollentrennung des Regie-Kontexts (Spieler 403, nicht ange
 | `tests/regie-workshop-integration.mjs` gegen `--regie` (Port 8871) | ALL PASS (7 Abschnitte: Lesemodell, Spieler/anonym abgewiesen, Szenenstart mit Grundstimmung, Stimmungsbild erlaubt/fremdes Bild und Spieler abgewiesen, Erzählfreigabe ohne SL-Marker, veraltete Version 409 und frische Version 200) |
 | `tests/regie-workshop-browser.mjs` (Playwright, 1440 px) | ALL PASS: Abschnitt mit Regiehinweis sichtbar, Klick startet Szene plus Stimmung, NSC-Rolle sichtbar, Spielerseite ohne SL-Texte, keine Seitenfehler |
 | Bestehend: `regie-zweitfenster-integration`, `spieltisch-regie-integration`, `regie-zweitfenster-browser` | ALL PASS |
-| Volle Integration `test:integration:run` | bricht **auf `main` und auf diesem Branch identisch** ab: `tests/engagement-integration.mjs` Zeile 80 (nach `ageTicket`, direkter `localSql`-Schreibzugriff auf die laufende lokale D1), „fetch failed / other side closed“. Bis dahin dieselben 1.666 PASS-Zeilen wie auf `main`. Nicht Teil dieses Auftrags, an den Bug-Auftrag gemeldet |
+| Volle Integration `test:integration:run` | bricht **auf `main` und auf diesem Branch identisch** ab: `tests/engagement-integration.mjs` Zeile 80 (nach `ageTicket`, direkter `localSql`-Schreibzugriff auf die laufende lokale D1), „fetch failed / other side closed“. Bis dahin dieselben 1.666 PASS-Zeilen wie auf `main`. Nicht Teil dieses Auftrags, an den Bug-Auftrag gemeldet. **Mit dem Keep-Alive-Fix aus PR #153 lokal angewendet (nicht in diesem PR): 2.833 Integrationsprüfungen bestanden, Rollenprüfungen eingeschlossen 2.880 PASS, inklusive `regieLocationIntegration`, Exit 0** |
 
 ## Prüfgrenzen
 
