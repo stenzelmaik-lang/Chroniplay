@@ -23,3 +23,73 @@
 .campaigns:focus-visible{outline:2px solid #e4c681;outline-offset:2px}
 @media(max-width:700px){.campaigns span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
 .accountLabel{font:normal 13px/1.3 Georgia,serif;color:#e5d8bb;max-width:180px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.accountName{font-size:11px;color:#aab3ad;padding:0 8px;overflow-wrap:anywhere}@media(max-width:700px){.accountLabel{display:none}}
+
+/* The haven fills the viewport. Other workspaces retain their reading widths. */
+:global(.player-shell[data-haven]) {background:#09090b;color:#f2dfbc}
+:global(.player-shell[data-haven] .workspace-main) {width:100%;max-width:none;margin:0;padding:0}
+:global(.player-shell[data-haven] .player-footer) {
+  max-width:none;padding:22px clamp(16px,2.4vw,56px);background:#0b090b;
+  color:#bfb19a;border-top:1px solid #795930;
+}
+:global([data-haven]) .header {
+  --brass:#ddba76;
+  padding:0 clamp(16px,2.4vw,56px);gap:clamp(14px,2vw,38px);min-height:78px;
+  background:linear-gradient(90deg,#211314aa,transparent 29%,#0003 65%,#25141788),
+    repeating-linear-gradient(110deg,#ffffff02 0 1px,transparent 1px 4px),#0a0b0e;
+  border:0;border-bottom:1px solid #c29858;box-shadow:inset 0 -4px #120e0a,inset 0 -5px #70512b,0 6px 24px #0009;
+}
+:global([data-haven]) .brand {
+  width:178px;height:68px;flex:none;overflow:hidden;text-indent:-9999px;
+  background:url('/images/chroniplay-main-logo.webp') center/contain no-repeat;
+}
+:global([data-haven]) .campaign {display:none}
+:global([data-haven]) .campaigns {border-left:1px solid #705335;padding-left:22px;border-radius:0}
+:global([data-haven]) .navigation {margin-inline:auto;gap:clamp(8px,2vw,40px)}
+:global([data-haven]) :is(.campaigns,.navigation>button,.dropdown>summary,.accountLabel) {
+  font:normal 17px/1.3 Georgia,serif;letter-spacing:.025em;color:#efd9af;
+}
+:global([data-haven]) .header svg {color:var(--brass)}
+:global([data-haven]) :is(.navigation>button,.dropdown>summary) {
+  min-height:60px;padding:10px 18px;gap:10px;border:0;border-radius:0;
+}
+:global([data-haven]) :is(.navigation>button[aria-current],.dropdown[open]>summary,.navigation>button:hover,.dropdown>summary:hover) {
+  color:#fff0c5;background:linear-gradient(0deg,#701629aa,transparent 98%);
+  box-shadow:inset 0 -2px #e4b466;
+}
+:global([data-haven]) .navigation>button[aria-current] {position:relative}
+:global([data-haven]) .navigation>button[aria-current]::after {
+  content:"";position:absolute;bottom:-4px;left:calc(50% - 5px);width:10px;height:10px;
+  transform:rotate(45deg);background:#a31832;border:1px solid #ffda88;box-shadow:0 0 8px #d45437;
+}
+:global([data-haven]) .account summary {gap:10px}
+:global([data-haven]) .account summary>span {
+  width:38px;height:38px;color:#ffe1a3;font-size:20px;
+  background:radial-gradient(circle at 40% 25%,#922b39,#30070e);
+  border:1px solid #d7aa61;box-shadow:0 0 0 3px #160e0c,0 0 0 4px #755634;
+}
+:global([data-haven]) :is(.account,.dropdown)>div {
+  background:#121011;border:1px solid #a67c44;border-radius:1px;box-shadow:0 14px 36px #000c,inset 0 0 0 3px #241911;
+  max-height:70dvh;overflow:auto;
+}
+:global([data-haven]) :is(.account,.dropdown)>div :is(button,a):hover {background:#402029;color:#fff3cf}
+@media(max-width:1100px) {
+  :global([data-haven]) .header {gap:10px}
+  :global([data-haven]) .brand {width:145px}
+  :global([data-haven]) .navigation {gap:4px}
+  :global([data-haven]) :is(.navigation>button,.dropdown>summary,.campaigns) {padding-inline:10px;font-size:15px}
+  :global([data-haven]) .accountLabel {max-width:90px}
+}
+@media(max-width:900px) {
+  :global([data-haven]) .header {padding:4px 14px 7px;gap:0 12px}
+  :global([data-haven]) .brand {height:52px;width:136px}
+  :global([data-haven]) .account {margin-left:auto;order:1}
+  :global([data-haven]) .navigation {order:2;flex-basis:100%;justify-content:center;border-top:1px solid #62482d}
+  :global([data-haven]) :is(.navigation>button,.dropdown>summary) {min-height:46px;gap:5px;padding:7px 9px}
+  :global([data-haven]) .dropdown {position:static}
+  :global([data-haven]) .dropdown>div {left:12px;right:12px;top:100%}
+}
+@media(max-width:480px) {
+  :global([data-haven]) :is(.navigation>button,.dropdown>summary) {font-size:14px;padding-inline:6px}
+  :global([data-haven]) .navigation:has(.dropdown+.dropdown) svg:last-child {display:none}
+  :global([data-haven]) .campaigns {min-width:44px;min-height:44px;justify-content:center}
+}
