@@ -210,7 +210,8 @@ export function PagerSelfTest({message,actorId,onClose}:{message:PagerMessage;ac
 /**
  * The GM's mirror of sent pagers on the table: the same ULTIO device, read-only, so the GM sees what went out and
  * who confirmed it. The table may be on a shared screen: messages to the whole round show their text, targeted ones
- * only the recipients (the content stays in the Regie). It never acknowledges anything.
+ * only the recipients (the content stays in the Regie). The text appears only on the device's display, never a second
+ * time as a banner above it (CP-002). It never acknowledges anything.
  */
 export function PagerMirror({pagers,crew,actorId}:{pagers:PagerMessage[];crew:{id:string;name:string}[];actorId:string}){
  const [open,setOpen]=useState(false),[announce,setAnnounce]=useState(''),[device,setDevice]=useState<PagerDeviceState>({...initialPagerDevice(),view:'inbox'});
@@ -251,7 +252,7 @@ export function PagerMirror({pagers,crew,actorId}:{pagers:PagerMessage[];crew:{i
    <button type="button" className={styles.mirrorClose} aria-label="Pager-Spiegel zuklappen" onClick={()=>{window.clearTimeout(fold.current);setOpen(false);}}><X size={14}/></button>
    <button type="button" className={styles.mirrorSound} aria-pressed={sound} aria-label={sound?'Ton für mich ausschalten':'Ton für mich einschalten'} title={sound?'Ton für mich: an':'Ton für mich: aus'} onClick={toggleSound}>{sound?<Volume2 size={14}/>:<VolumeX size={14}/>}</button>
    <div className={styles.mirrorDevice} data-drag-handle=""><UltioPagerDevice messages={messages} device={device} receiver="SL · SPIEGEL" muted theme={device.view==='message'&&selected?.urgent?'red':'green'} onKey={key}/></div>
-   <p style={{order:-1}} className={styles.mirrorStatus} data-mirror-pager={latest.id}><Radio size={12} aria-hidden="true"/>{pagerTime(latest.at)} · {latest.recipients?'an '+latest.recipients.map(name).join(', '):<>an alle · <span className={styles.mirrorText}>{latest.title?latest.title+': ':''}{latest.text}</span></>} · <span className={styles.mirrorAcks}>{readers(latest)}</span></p>
+   <p style={{order:-1}} className={styles.mirrorStatus} data-mirror-pager={latest.id}><Radio size={12} aria-hidden="true"/><span className={styles.mirrorLine} title={pagerTime(latest.at)+' · '+(latest.recipients?'an '+latest.recipients.map(name).join(', '):'an alle')+' · '+readers(latest)}>{pagerTime(latest.at)} · {latest.recipients?'an '+latest.recipients.map(name).join(', '):'an alle'} · <span className={styles.mirrorAcks}>{readers(latest)}</span></span></p>
   </div>:
   <button type="button" className={`${styles.launcher} ${styles.mirrorChip}`} data-drag-handle="" title={'Pager-Spiegel · zuletzt '+pagerTime(latest.at)+(latest.recipients?' gezielt':' an alle')} aria-label={'Pager-Spiegel öffnen, '+list.length+(list.length===1?' gesendete Nachricht':' gesendete Nachrichten')} onClick={()=>setOpen(true)}><img src={ULTIO_ASSETS.shell} alt="" draggable={false}/><span className={styles.badge} data-sent="">{list.length}</span></button>}
  </section>;

@@ -35,6 +35,7 @@ import { freeTextChecks } from "@/domain/scene-checks";
 import { withoutDanglingCardRefs } from "@/domain/scene-possibilities";
 import { isMaterialElement } from "@/domain/material-system";
 import { LegacyText, CastEditor, ContextEditor, MoodsEditor, PassagesEditor, PlacesEditor, WorkshopHead, WorkshopNav } from "./storyboard-workshop";
+import { RegiePreview } from "./storyboard-regie-preview";
 import { primaryWorkshopAreas, takeOverDialogue, takeOverPerson, takeOverPlace, takeoverElements, toWorkshop, withWorkshopMirrors, workshopFill, type WorkshopArea } from "@/domain/scene-workshop";
 import { BoardPanel, EditableTitle, EveningShelf, IdeaTray, LiteText, ProgressBar, TitleArea, formatDate, statusTone } from "./storyboard-parts";
 import { BookDialog, BookHead } from "./storyboard-book-file";
@@ -76,11 +77,13 @@ function writeView(view: BoardView) { const url = new URL(window.location.href);
 type Route = { book: string; evening: string; scene: string; thread?: string };
 function readRoute(): Route {
   const q = new URLSearchParams(window.location.search);
-  return { book: q.get("buch") || "", evening: q.get("abend") || "", scene: q.get("szene") || "", thread: q.get("strang") || "" };
+  // `scene` is the old Regie link (before CP-001); it keeps working and is rewritten to `szene` on the next move.
+  return { book: q.get("buch") || "", evening: q.get("abend") || "", scene: q.get("szene") || q.get("scene") || "", thread: q.get("strang") || "" };
 }
 function writeRoute(next: Route, mode: "push" | "replace" = "push") {
   const url = new URL(window.location.href);
   for (const [key, value] of [["buch", next.book], ["abend", next.evening], ["szene", next.scene], ["strang", next.thread || ""]] as const) { if (value) url.searchParams.set(key, value); else url.searchParams.delete(key); }
+  url.searchParams.delete("scene");
   url.searchParams.set("bereich", "sitzung");
   if (url.pathname + url.search !== window.location.pathname + window.location.search) window.history[mode === "push" ? "pushState" : "replaceState"](null, "", url);
 }
@@ -165,8 +168,11 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
       try {
         await refresh();
         const r = readRoute(); setRoute(r); setViewState(readView());
-        if (r.scene) await loadScene(r.scene);
-        setMessage(restingMessage);
+        let missing = false;
+        if (r.scene) await loadScene(r.scene).catch(() => { missing = true; });
+        // CP-001: a link to a scene without an editable version explains itself and stays on the evening (or book),
+        // never a silent jump to the overview.
+        setMessage(missing ? "Diese Szene ist in der Werkbank nicht verfügbar (gelöscht, archiviert oder ohne Berechtigung). " + (r.evening ? "Du siehst den Spielabend." : "Wähle eine Szene aus der Übersicht.") : restingMessage);
       } catch (error) { setMessage((error as Error).message); }
       setLoaded(true);
     });
@@ -952,6 +958,7 @@ export function Storyboard({ a, onDirty, chronicleTools }: { a: Actor; onDirty?:
               <SceneThreads sceneId={open.id} joined={open.document.board?.threads || []} threads={threads} busy={busy} onJoin={ids => changeBoard({ threads: ids.length ? ids : undefined })} onOpenThread={openThread}
                 onCreate={title => void newThread(open.document.storyId || book?.id || "", title, open.id)} onStrandChanged={thread => setThreads(list => list.map(item => item.id === thread.id ? thread : item))} />
             </BoardPanel>
+            <RegiePreview doc={open.document} />
           </>}
 
           {wsArea === "places" && <PlacesEditor places={open.document.places || []} placesOpen={!!open.document.placesOpen} references={refs} offers={offers.places}

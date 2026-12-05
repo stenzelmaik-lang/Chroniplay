@@ -2,14 +2,26 @@
 
 import {Children,isValidElement,useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
 import {createPortal} from 'react-dom';
-import {ArrowLeft,ArrowRight,BookOpen,ChevronRight,Dices,EyeOff,Layers,LayoutGrid,Maximize2,Minimize2,PanelRightClose,Radio,RotateCcw,StretchHorizontal,Volume2,X,Zap,Keyboard,Pencil,Users,ListOrdered} from 'lucide-react';
+import {ArrowLeft,ArrowRight,BookOpen,ChevronRight,Dices,EyeOff,Layers,LayoutGrid,Maximize2,Minimize2,PanelRightClose,Radio,RotateCcw,StretchHorizontal,Volume2,X,Zap,Keyboard,Pencil,Users,ListOrdered,Image as ImageIcon} from 'lucide-react';
 import {regieGroups,regieAreaLabels,regieAreaOf,regieGroupOf,type RegieGroup} from '@/domain/regie-studio';
+import type {RegieEditTarget} from '@/domain/regie-guide';
 import {Block,type TileProps,type useRegieLayout} from './regie-tiles';
 import styles from './regie-studio.module.css';
 
 const groupIcons={scene:BookOpen,interaction:Layers,mood:Volume2,checks:Dices,players:Users,table:LayoutGrid,evening:ListOrdered};
 const quickTools=[['Szenenmaterial','Material',Layers,'M'],['effects','Effekte',Zap,'E'],['Pager · spontan','Pager',Radio,'P']] as const;
 const readingAreas=regieGroups[0].areas as readonly string[];
+
+/** CP-002: prepared things the GM can reach from the reading area; each opens its existing tool beside the text. */
+export type PreparedTool={id:string;title:string;area:string;kind:'material'|'pager'|'mood'|'backdrop'|'effects';hint?:string};
+const toolIcons={material:Layers,pager:Radio,mood:Volume2,backdrop:ImageIcon,effects:Zap};
+/** In "Atmosphäre" the mood tools come first; elsewhere material and the prepared pager. Nothing is played by this. */
+function contextGroups(items:PreparedTool[],active:string){
+ const play=items.filter(i=>i.kind==='material'||i.kind==='pager'),mood=items.filter(i=>i.kind!=='material'&&i.kind!=='pager');
+ const playGroup={id:'play',title:'Bereit zum Ausspielen',items:play,empty:'Für diese Szene ist noch kein Material und kein Pager vorbereitet.'};
+ const moodGroup={id:'mood',title:'Für die Atmosphäre',items:mood,empty:'Keine vorbereitete Stimmung und kein Ortsbild.'};
+ return active==='atmosphere'?[moodGroup,playGroup]:[playGroup,...(mood.length?[moodGroup]:[])];
+}
 
 /** One mounted instance per existing module: drawers never copy forms or recreate release state. */
 function StudioPane({id,title,children,active,drawer,focus,wide,contextKey,onFocus,onWide,onHide,onClose,move,readingTools}:TileProps&{
@@ -42,9 +54,10 @@ function StudioPane({id,title,children,active,drawer,focus,wide,contextKey,onFoc
  </section>;
 }
 
-export function RegieStudio({children,area,onArea,state,toolbar,contextKey,sceneTitle,place,prepared,status,pending=0,readingTools,editUrl,presence}:{
+export function RegieStudio({children,area,onArea,state,toolbar,contextKey,sceneTitle,place,prepared,status,pending=0,readingTools,edit,presence,headerStatus}:{
  children:ReactNode;area:string;onArea:(area:string)=>void;state:ReturnType<typeof useRegieLayout>;toolbar:HTMLDivElement|null;
- contextKey:string;sceneTitle:string;place?:string;prepared:{id:string;title:string;area:string}[];status:ReactNode;pending?:number;readingTools?:ReactNode;editUrl:string;
+ contextKey:string;sceneTitle:string;place?:string;prepared:PreparedTool[];status:ReactNode;pending?:number;readingTools?:ReactNode;edit:RegieEditTarget;
+ /** CP-002: compact evening status in the work header; details fold open without leaving the reading area. */ headerStatus?:ReactNode;
  /** Always visible: who is at the table and whether they are online. */ presence?:ReactNode;
 }){
  const elements=Children.toArray(children).filter(isValidElement<TileProps>).filter(item=>item.type===Block);
@@ -112,7 +125,8 @@ export function RegieStudio({children,area,onArea,state,toolbar,contextKey,scene
    <button type="button" className={styles.helpButton} aria-expanded={help} onClick={()=>setHelp(value=>!value)}><Keyboard size={18}/><span>Tastenkürzel</span></button>
   </nav>
   <div className={styles.work}>
-   <header className={styles.workHeader}><div><span className={styles.place}>{place||sceneTitle}</span><h2>{regieGroups.find(item=>item.id===group)!.title}</h2></div><div className={styles.workActions}><span className={styles.private}>Privat · nur SL</span><a href={editUrl} target="_blank" rel="noopener noreferrer"><Pencil size={15}/> Vorbereitung bearbeiten</a></div></header>
+   <header className={styles.workHeader}><div><span className={styles.place}>{place||sceneTitle}</span><h2>{regieGroups.find(item=>item.id===group)!.title}</h2></div><div className={styles.workActions}>{headerStatus}<span className={styles.private}>Privat · nur SL</span>{edit.kind==='scene'?<a href={edit.href} target="_blank" rel="noopener noreferrer" data-edit-target="scene"><Pencil size={15}/> {edit.label}</a>:<a href={edit.href} target="_blank" rel="noopener noreferrer" data-edit-target="missing" title={edit.reason}><Pencil size={15}/> {edit.label}</a>}</div></header>
+   {edit.kind==='missing'&&<p className={styles.editMissing} role="note">{edit.reason} Über „{edit.label}“ kommst du zum Spielabend.</p>}
    <nav className={styles.tabs} aria-label={'Werkzeuge: '+regieGroups.find(item=>item.id===group)!.title}>
     {tabs.map(id=><button type="button" key={id} data-area-button={id} data-hidden={state.layout.hidden.includes(id)||undefined} aria-current={active===id?'true':undefined} onClick={()=>select(id)}>{regieAreaLabels[id]||blocks.get(id)!.title}{state.layout.hidden.includes(id)&&<EyeOff size={13}/>}</button>)}
    </nav>
@@ -121,9 +135,9 @@ export function RegieStudio({children,area,onArea,state,toolbar,contextKey,scene
      focus={id===focus} wide={state.layout.wide.includes(id)} onFocus={()=>{if(quick===id)setQuick(null);setFocus(old=>old===id?null:id);}}
      onWide={()=>state.change(old=>({...old,wide:old.wide.includes(id)?old.wide.filter(x=>x!==id):[...old.wide,id]}))} onHide={()=>hide(id)} onClose={closeQuick} move={offset=>move(id,offset)}/>;})}
     <aside className={styles.context} aria-label="Szenenkontext"><h3>{sceneTitle}</h3>{place&&<p>{place}</p>}
-     <div className={styles.prepared}><h4>Bereit zum Ausspielen</h4>{prepared.length?prepared.slice(0,8).map(item=><button type="button" key={item.id} onClick={()=>{openQuick(item.area);requestAnimationFrame(()=>{
-       const pane=document.getElementById('regie-bereich-'+item.area);const target=pane?.querySelector<HTMLElement>('[data-material="'+CSS.escape(item.id)+'"]');target?.scrollIntoView({block:'nearest'});
-      });}}><Layers size={16}/><span>{item.title}</span><ChevronRight size={15}/></button>):<p>Für diese Szene ist noch kein Material vorbereitet.</p>}</div>
+     {contextGroups(prepared,active).map(part=><div key={part.id} className={styles.prepared} data-context-group={part.id}><h4>{part.title}</h4>{part.items.length?part.items.slice(0,8).map(item=>{const Icon=toolIcons[item.kind];return <button type="button" key={item.kind+':'+item.id} data-context-tool={item.kind} onClick={()=>{openQuick(item.area);requestAnimationFrame(()=>{
+       const pane=document.getElementById('regie-bereich-'+item.area);const id=CSS.escape(item.id);const target=pane?.querySelector<HTMLElement>('[data-material="'+id+'"],[data-prepared-pager="'+id+'"],[data-mood="'+id+'"]');target?.scrollIntoView({block:'nearest'});
+      });}}><Icon size={16}/><span>{item.title}{item.hint&&<small>{item.hint}</small>}</span><ChevronRight size={15}/></button>;}):<p>{part.empty}</p>}</div>)}
      <p className={styles.contextHint}><Zap size={17}/> Material und Effekte öffnen sich seitlich. Deine Textstelle bleibt erhalten.</p>
     </aside>
    </div>

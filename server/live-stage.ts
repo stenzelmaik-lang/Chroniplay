@@ -26,6 +26,8 @@ async function sceneLocations(db:D1Database,campaignId:string,ids:string[],main:
 }
 
 import {liveSceneChoice} from '@/domain/session-overview';
+import {eveningStatusProgress} from '@/domain/storyboard';
+import type {RegieEvening} from '@/domain/regie-guide';
 import {stageSchema,emptyStage,stageVisible,pagerVisible,changeStageObjects,stageSourceToken,stageMediaOf,startYoutube,youtubePlaylist,type StageCommand,type StageState,type StageObject,type StageBackdrop,type StageMusic} from '@/domain/live-stage';
 import {reportForStoredV20Roll} from '@/domain/w10';
 import {env} from 'cloudflare:workers';
@@ -134,13 +136,19 @@ export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=fals
   .filter(e=>e.roll).map((e,i)=>({...diceEvent(e,i,room.runId!),journalArchived:true}));
  const scene=events.findLast(e=>e.kind==='scene'&&!e.hidden),media=events.findLast(e=>e.kind==='media'&&!e.hidden);
  const catalog:{id:string;title:string;kind:string;sourceKind:'entity'|'file';image?:string;mime?:string}[]=[];
- let scenes:{id:string;title:string;image:string;version:number}[]=[],moreScenes:typeof scenes=[];
+ let scenes:{id:string;title:string;image:string;version:number;storyId:string}[]=[],moreScenes:typeof scenes=[],evening:RegieEvening|null=null;
  if(a.gm&&includeCatalog){
   const [entities,files,availableScenes,preparation]=await Promise.all([loadEntities(database(),a.campaignId),database().prepare('SELECT id,name,mime FROM files WHERE campaign_id=? AND (owner_id=? OR visibility IN (\'group\',\'sl\')) ORDER BY name LIMIT 300').bind(a.campaignId,a.id).all<{id:string;name:string;mime:string}>(),listScenes(database(),a,{search:false}),preparedSession(database(),a,sessionId).catch(()=>null)]);
   for(const e of entities.filter(e=>['NPC','HANDOUT'].includes(e.type)))catalog.push({id:e.id,title:e.title,kind:e.type==='NPC'?'npc':'document',sourceKind:'entity',...(e.type==='NPC'?{image:'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&catalogId='+encodeURIComponent(e.id)}:{})});
   for(const f of files.results)if(/^(image\/|application\/pdf|audio\/|video\/)/.test(f.mime))catalog.push({id:f.id,title:f.name,kind:'document',sourceKind:'file',mime:f.mime});
-  const split=liveSceneChoice(sessionId,preparation?.view.document.sceneIds||[],availableScenes),card=(s:SceneSummary)=>({id:s.id,title:s.title,image:'',version:s.version});
+  const split=liveSceneChoice(sessionId,preparation?.view.document.sceneIds||[],availableScenes),card=(s:SceneSummary)=>({id:s.id,title:s.title,image:'',version:s.version,storyId:s.storyId});
   scenes=split.session.map(card);moreScenes=split.more.map(card);
+  // CP-001: preparation, calendar and live state are separate statements. A calendar entry only counts when it was
+  // deliberately linked (registration of the played evening); nothing is matched by title or date.
+  const progress=preparation?eveningStatusProgress(sessionId,preparation.view.document,availableScenes.filter(x=>!x.archived)):null;
+  const appointment=await database().prepare("SELECT t.title,COALESCE(json_extract(t.body,'$.date'),'') AS date FROM played_sessions p JOIN records t ON t.id=p.appointment_id AND t.campaign_id=p.campaign_id AND t.kind='termine' WHERE p.campaign_id=? AND p.session_record_id=? ORDER BY p.registered_at DESC LIMIT 1").bind(a.campaignId,sessionId).first<{title:string;date:string}>().catch(()=>null);
+  evening={startedAt:room.startedAt||'',appointment:appointment?{title:appointment.title,date:String(appointment.date||'')}:null,
+   prepared:preparation&&progress?{title:preparation.view.document.title,date:preparation.view.document.date,status:preparation.view.document.status,ready:progress.ready,total:progress.total}:null};
  }
  const version=stage.version,diceRevision=rolls.length+rolls.reduce((n,e)=>n+(e.revision||1),0);
  // Szene 00 · Begrüßung: shown on the empty stage. Players get title, text and an image key, never the file id.
@@ -155,7 +163,7 @@ export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=fals
   backdrop:stage.backdrop?{title:stage.backdrop.title,key:stage.backdrop.fileId.slice(0,12),...(stage.backdrop.transition?{transition:stage.backdrop.transition}:{}),...(a.gm?{fileId:stage.backdrop.fileId}:{})}:null,stageSceneId:a.gm?stage.sceneId||'':undefined,
   objects:stage.objects.filter(o=>stageVisible(o,a)),board:room.elements,boardEpoch:room.epoch,boardLocked:!!room.boardLocked,
   ...(a.gm?{campaignCrew:members.map(m=>({id:m.id,name:m.name,gm:isGmMembership(m.membershipRole),presence:participantPresence(m.id,room.peers,room.away)}))}:{}),
-  crew:roomCrew(room,members).map(({membershipRole,...m})=>({...m,...(a.gm&&isGmMembership(membershipRole)?{gm:true}:{}),avatar:m.hasAvatar?'/api/live-participants?view=avatar&sessionId='+encodeURIComponent(sessionId)+'&memberId='+encodeURIComponent(m.id):null,presence:participantPresence(m.id,room.peers,room.away),initials:m.name.split(/\s+/).map(s=>s[0]).join('').slice(0,2),role:m.id===a.id?(a.gm?'Spielleitung':'Spieler'):'Teilnehmer'})),scenes,moreScenes,catalog,
+  crew:roomCrew(room,members).map(({membershipRole,...m})=>({...m,...(a.gm&&isGmMembership(membershipRole)?{gm:true}:{}),avatar:m.hasAvatar?'/api/live-participants?view=avatar&sessionId='+encodeURIComponent(sessionId)+'&memberId='+encodeURIComponent(m.id):null,presence:participantPresence(m.id,room.peers,room.away),initials:m.name.split(/\s+/).map(s=>s[0]).join('').slice(0,2),role:m.id===a.id?(a.gm?'Spielleitung':'Spieler'):'Teilnehmer'})),scenes,moreScenes,catalog,...(evening?{evening}:{}),
   dice:{sessionId:room.runId!,epoch:room.diceEpoch??0,revision:diceRevision,events:diceEvents},
   ...(archived.length?{archivedCheckRolls:archived}:{}),
   // Character condition values: own and explicitly released characters only; GM sees the whole table.
