@@ -49,7 +49,7 @@ export async function liveFiguresIntegration({req,check,base,testPassword,localS
  check(first.d.figures.map(f=>f.label).join('|')==='Türsteher 1|Türsteher 2|Türsteher 3','FIGURES distinct numbered labels');
  check((await req('/api/live-figures','gm','POST',spawn)).d.figures.length===3,'FIGURES same request id does not duplicate');
  const [one,two,three]=first.d.figures;
- check(two.stats.actions.length>=3&&two.stats.actions.every(a=>a.pool>=1)&&two.stats.status==='entwurf','FIGURES statblock with dice pools, marked as draft');
+ check(two.stats.actions.length>=3&&two.stats.actions.every(a=>a.pool>=1)&&two.stats.status==='v20'&&two.stats.health.length===7&&two.stats.soak.bashing>0,'FIGURES statblock with dice pools, V20 checked, health track and soak');
  // State is per instance.
  const hurt=await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:two.id,patch:{hurt:3,willpower:two.willpower-1,note:'SYNTHETIC note'}});
  const byId=Object.fromEntries(hurt.d.figures.map(f=>[f.id,f]));
@@ -65,6 +65,8 @@ export async function liveFiguresIntegration({req,check,base,testPassword,localS
  check(v.stats.bloodMax>0&&(await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:v.id,patch:{blood:v.stats.bloodMax-2}})).s===200,'FIGURES vampire blood pool is tracked');
  const rat=await req('/api/live-figures','gm','POST',{action:'spawn',sessionId,requestId:randomUUID(),typeId:'animal_rat',tierId:'extreme',count:1});
  check(rat.d.figures.at(-1).stats.encounter===true,'FIGURES extreme rat is flagged as an encounter, not a single super figure');
+ const ratFigure=rat.d.figures.at(-1);
+ check((await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:ratFigure.id,patch:{hurt:5}})).s===400&&(await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:ratFigure.id,patch:{hurt:4}})).s===200,'FIGURES health is limited to the creature’s own V20 track (rat: 4 boxes)');
  // Image binding reuses a gallery file; no new upload path, unlinking never deletes the file.
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'),form=new FormData();
  form.set('file',new Blob([png],{type:'image/png'}),'SYNTHETIC_FIGURE.png');form.set('visibility','sl');

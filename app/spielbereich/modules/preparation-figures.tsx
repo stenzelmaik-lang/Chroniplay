@@ -6,6 +6,7 @@ import {ProtectedImageGallery,type PreparationFile} from './protected-image-gall
 import {PreparationUpload} from './preparation-upload';
 import {ThumbImage} from './file-thumb';
 import {FigureTemplateLibrary} from './figure-template-library';
+import {FigurePreview,figureOptionLabel,groupOptionLabel} from './figure-preview';
 import type {FigureTemplate} from '@/domain/figure-templates';
 import s from './story-workspace.module.css';
 
@@ -19,16 +20,16 @@ export function PreparationFigures({values,onChange,files,onUploaded}:{values:Pr
  const add=()=>{if(values.length>=30)return;onChange([...values,{id:crypto.randomUUID(),typeId,tierId,count,...(template?{templateId:template.id}:{})}]);};
  const setImage=(id:string,imageFileId:string)=>onChange(values.map(x=>x.id===id?{...x,imageFileId:imageFileId||undefined}:x));
  return <fieldset className={s.npcPicker}><legend>Standardfiguren dieser Szene</legend>
-  <p>Namenlose Alltagsfiguren wie Türsteher, Passanten oder Tiere. Die Auswahl erzeugt keine NPC-Akte; eingesetzt wird erst in der Live-Regie, dort spielst du sie wie jeden NPC auf den Tisch. Die Werte sind Entwurfswerte, noch nicht gegen V20 geprüft.</p>
+  <p>Namenlose Gegner und Alltagsfiguren: vom Passanten über Tiere, Jäger und Geister bis zum Ahn. Die Auswahl erzeugt keine NPC-Akte; eingesetzt wird erst in der Live-Regie, dort spielst du sie wie jeden NPC auf den Tisch. Die Punkte hinter dem Namen zeigen die Gefahr der Basisfigur, die Stufe macht sie zusätzlich leichter oder schwerer. Die Werte sind gegen das V20-Grundregelwerk geprüft; jede Figur nennt ihre Grundlage.</p>
   <FigureTemplateLibrary typeId={typeId} tierId={tierId} selected={template} onSelect={selectTemplate} onLoaded={setTemplates}/>
   <div style={{display:'grid',gridTemplateColumns:'repeat(auto-fit,minmax(150px,1fr))',gap:8,alignItems:'end'}}>
-   <label>Gruppe<select value={cat} onChange={e=>{setTemplate(null);setCat(e.target.value);setTypeId(FIGURE_TYPES.find(t=>t.category===e.target.value)!.id);}}>{CATEGORIES.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
-   <label>Figur<select value={typeId} onChange={e=>{setTemplate(null);setTypeId(e.target.value);}}>{types.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+   <label>Gruppe<select value={cat} onChange={e=>{setTemplate(null);setCat(e.target.value);setTypeId(FIGURE_TYPES.find(t=>t.category===e.target.value)!.id);}}>{CATEGORIES.map(c=><option key={c.id} value={c.id}>{groupOptionLabel(c)}</option>)}</select></label>
+   <label>Figur<select value={typeId} onChange={e=>{setTemplate(null);setTypeId(e.target.value);}}>{types.map(t=><option key={t.id} value={t.id}>{figureOptionLabel(t)}</option>)}</select></label>
    <label>Stufe<select value={tierId} onChange={e=>{setTemplate(null);setTierId(e.target.value as TierId);}}>{TIERS.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
    <label>Anzahl<input type="number" min={1} max={10} value={count} onChange={e=>setCount(Math.max(1,Math.min(10,Number(e.target.value)||1)))}/></label>
    <button type="button" onClick={add} disabled={values.length>=30}>Hinzufügen</button>
   </div>
-  {type&&<small>{type.description} {stats?.encounter?stats.encounterHint:''}</small>}
+  {type&&stats&&<details open><summary>Werte und Verhalten der Basisfigur</summary><FigurePreview type={type} stats={stats}/></details>}
   {!!values.length&&<ul className={s.selectedPeople}>{values.map(v=>{const t=typeById(v.typeId),tier=tierById(v.tierId),image=files.find(f=>f.id===v.imageFileId);return <li key={v.id} style={{display:'grid',gap:8,alignItems:'stretch'}}>
    <div style={{display:'flex',flexWrap:'wrap',gap:8,alignItems:'center'}}>
     {image?<ThumbImage id={image.id} alt={'Bild: '+image.name} style={{width:44,height:44,objectFit:'cover',borderRadius:4,background:'#0f161d'}}/>:null}
