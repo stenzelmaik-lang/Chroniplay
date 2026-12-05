@@ -1,5 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Authenticated GM media must never use a public optimization proxy. */
+import {materialStageText} from '@/domain/regie-guide';
 import {useEffect,useRef,useState} from 'react';
 import {Eye,EyeOff,UserPlus,FilePlus2,Lock,Clapperboard,Image as ImageIcon,FileText,Music,Film,Search,X,RotateCcw} from 'lucide-react';
 import {RegieMaterials} from '../material/regie-materials';
@@ -34,7 +35,8 @@ const groups:[string,string,(m:Media)=>boolean,typeof ImageIcon][]=[
 ];
 
 /** Where an item currently is: prepared only, SL-only on the table, or released to whom. */
-export function tableState(o:StageObject|undefined){if(!o||o.kind==='note')return 'Vorbereitet · nicht auf dem Tisch';if(o.visibility==='sl')return 'Auf dem Tisch · nur SL';return o.recipients===null?'Auf dem Tisch · ganze Runde':'Auf dem Tisch · '+o.recipients.length+' Spieler';}
+/** CP-001: the same three states everywhere in the Regie: hinterlegt, only for the GM on the table, visible for whom. */
+export function tableState(o:StageObject|undefined,names:(id:string)=>string=()=>'Spieler'){return materialStageText(o&&o.kind!=='note'?o:null,false,names);}
 
 function Text({value,empty}:{value:string;empty:string}){return value.trim()?<RichTextView value={value} readable flowing className={styles.prose}/>:<p className={styles.empty}>{empty}</p>;}
 
@@ -123,13 +125,13 @@ export function Regie({crew,onCommand,onIssue,checksEnabled,checksSwitch,checkSt
     {!context.media.length&&!context.handouts.length&&!context.materials?.length&&<p className={styles.empty}>Kein weiteres Material mit dieser Szene verknüpft.</p>}
     {groups.map(([title,hint,match,GroupIcon])=>{const items=context.media.filter(match);return items.length?<section key={title} className={styles.group} aria-label={title}><h3><GroupIcon size={16}/> {title}</h3><p className={styles.empty}>{hint}</p><div className={styles.gallery}>{items.map(m=>{const placed=table.objects.find(o=>o.kind!=='note'&&o.sourceKind==='file'&&o.sourceId===m.fileId);return <article key={m.id}>
      {m.mime.startsWith('image/')?<ThumbImage id={m.fileId}/>:<div className={styles.fileIcon}><GroupIcon/><small>{m.name}</small></div>}
-     <h3>{m.title}</h3><p className={styles.state} data-placed={!!placed}>{tableState(placed)}</p>
+     <h3>{m.title}</h3><p className={styles.state} data-placed={!!placed}>{tableState(placed,id=>crew.find(m=>m.id===id)?.name||'?')}</p>
      <button onClick={()=>setPreview(m)}><Search/> Vorschau (nur SL)</button>
      <button className={placed?undefined:styles.release} disabled={busy} onClick={()=>onPlace(m.fileId,'file',m.title)}><Eye/> {placed?'Freigabe ändern':'Auf den Tisch'} · {audience}</button>
      {placed&&<button disabled={busy} onClick={()=>onRemove(placed.id)}><EyeOff/> Vom Tisch nehmen</button>}
      {m.mime.startsWith('image/')&&<button disabled={busy} onClick={()=>onShowMedia(m.fileId)}><Eye/> Groß zeigen · {audience}</button>}
     </article>;})}</div></section>:null;})}
-    {!!context.handouts.length&&<section className={styles.group} aria-label="Handout-Akten"><h3><FileText size={16}/> Handout-Akten</h3>{context.handouts.map(h=>{const placed=table.objects.find(o=>o.kind==='document'&&o.sourceKind===(h.sourceKind||'entity')&&o.sourceId===h.id);return <article key={h.id} className={styles.note}><h3>{h.title}</h3>{h.stageable?<><p className={styles.state} data-placed={!!placed}>{tableState(placed)}</p><button disabled={busy} onClick={()=>onPlace(h.id,h.sourceKind||'entity')}><FilePlus2/> {placed?'Freigabe ändern':'Auf den Tisch'} · {audience}</button>{placed?<button disabled={busy} onClick={()=>onRemove(placed.id)}><EyeOff/> Vom Tisch nehmen</button>:<button disabled={busy} onClick={()=>onStage('document',h.id,h.sourceKind||'entity')}><Lock/> Nur für SL auflegen</button>}</>:<p className={styles.empty}>Hinweisakte – Freigabe über die Spielwelt.</p>}</article>;})}</section>}
+    {!!context.handouts.length&&<section className={styles.group} aria-label="Handout-Akten"><h3><FileText size={16}/> Handout-Akten</h3>{context.handouts.map(h=>{const placed=table.objects.find(o=>o.kind==='document'&&o.sourceKind===(h.sourceKind||'entity')&&o.sourceId===h.id);return <article key={h.id} className={styles.note}><h3>{h.title}</h3>{h.stageable?<><p className={styles.state} data-placed={!!placed}>{tableState(placed,id=>crew.find(m=>m.id===id)?.name||'?')}</p><button disabled={busy} onClick={()=>onPlace(h.id,h.sourceKind||'entity')}><FilePlus2/> {placed?'Freigabe ändern':'Auf den Tisch'} · {audience}</button>{placed?<button disabled={busy} onClick={()=>onRemove(placed.id)}><EyeOff/> Vom Tisch nehmen</button>:<button disabled={busy} onClick={()=>onStage('document',h.id,h.sourceKind||'entity')}><Lock/> Nur für SL auflegen</button>}</>:<p className={styles.empty}>Hinweisakte – Freigabe über die Spielwelt.</p>}</article>;})}</section>}
    </>}
   </section>
   <dialog ref={previewDialog} className={styles.preview} aria-label="Private Vorschau" onClose={()=>setPreview(null)}>{preview&&<><header><div><small>PRIVATE VORSCHAU · NUR SL</small><h2>{preview.title}</h2></div><button aria-label="Vorschau schließen" onClick={()=>previewDialog.current?.close()}><X/></button></header>

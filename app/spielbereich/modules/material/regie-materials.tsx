@@ -9,6 +9,7 @@ import styles from './regie-materials.module.css';
 import {richTextToPlainText} from '@/domain/location-rich-text';
 import {MaterialUseHint} from '../spieltisch/regie-workshop';
 import type {RegieMaterialUse} from '@/domain/regie-workshop';
+import {materialStageText} from '@/domain/regie-guide';
 
 type Audience=string[]|null;
 type Crew=Snapshot['crew'];
@@ -22,10 +23,9 @@ export function previewOf(m:Pick<RegieMaterial,'title'|'type'|'display'|'effect'
   pages:m.files.filter(f=>f.fileId&&!('missing' in f&&f.missing)).map(f=>({title:f.title,src:fileUrl(f.fileId),mime:f.mime||'image/*'})),
   ...(m.caption&&plain(m.caption)?{caption:m.caption}:{}),...(m.soundFileId?{soundSrc:fileUrl(m.soundFileId)}:{})};
 }
-function tableText(o:Exclude<StageObject,{kind:'note'}>|undefined,crew:Crew){
- if(!o)return 'Vorbereitet · nicht auf dem Tisch';
- if(o.visibility==='sl')return 'Auf dem Tisch · nur SL';
- return o.recipients===null?'Freigegeben · ganze Runde':'Freigegeben · '+o.recipients.map(id=>crew.find(m=>m.id===id)?.name||'?').join(', ');
+/** CP-001: hinterlegt, eingeplant (the scene plans how it is used), only for the GM on the table, visible for whom. */
+function tableText(o:Exclude<StageObject,{kind:'note'}>|undefined,crew:Crew,planned:boolean){
+ return materialStageText(o,planned,id=>crew.find(m=>m.id===id)?.name||'?');
 }
 
 /**
@@ -55,7 +55,7 @@ export function RegieMaterials({materials,objects,crew,busy,run,heading=true}:{m
     <div className={styles.body}>
      <h4>{m.title}</h4>
      <p className={styles.meta}>{materialSummary(m,available)}{m.asset?' · '+m.asset.title:''}</p>
-     {m.type==='backdrop'?<p className={styles.state}>Eigene Bühnenebene · Wetter und Licht bleiben</p>:holder?<p className={styles.state} data-carried="true"><Backpack size={13}/> Im Inventar von {holder.name}</p>:<p className={styles.state} data-placed={!!placed}>{tableText(placed,crew)}{placed&&placed.ownerId&&crew.some(c=>c.id===placed.ownerId&&c.role!=='Spielleitung')?' · ausgelegt von '+(crew.find(c=>c.id===placed.ownerId)?.name||'?'):''}</p>}
+     {m.type==='backdrop'?<p className={styles.state}>Eigene Bühnenebene · Wetter und Licht bleiben</p>:holder?<p className={styles.state} data-carried="true"><Backpack size={13}/> Im Inventar von {holder.name}</p>:<p className={styles.state} data-placed={!!placed}>{tableText(placed,crew,!!(m as RegieMaterial&{use?:RegieMaterialUse}).use)}{placed&&placed.ownerId&&crew.some(c=>c.id===placed.ownerId&&c.role!=='Spielleitung')?' · ausgelegt von '+(crew.find(c=>c.id===placed.ownerId)?.name||'?'):''}</p>}
      {m.type!=='backdrop'&&!m.takeable&&<p className={styles.meta}>Kann nicht eingesteckt werden</p>}
      {(m.problem||m.assetMissing||available<m.files.length)&&<p className={styles.warn}><AlertTriangle size={13}/> {m.assetMissing?'Darstellung fehlt – es wird die einfache Darstellung gezeigt. ':''}{available<m.files.length?(m.files.length-available)+' Datei(en) fehlen. ':''}{m.problem}</p>}
      {m.type!=='backdrop'&&<div className={styles.audience} role="group" aria-label={'Empfänger: '+m.title}>

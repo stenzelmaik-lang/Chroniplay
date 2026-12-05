@@ -77,7 +77,7 @@ try{
   // 2: drag by the housing; keys keep working; the position survives a reload and stays in view.
   const start=await device(pa).boundingBox();
   const grip={x:start.x+start.width*.5,y:start.y+start.height*.1};
-  const dx=name==='375'?0:-320,dy=name==='375'?-160:-220;
+  const dx=name==='375'?0:-320,dy=name==='375'?-160:-180;// CP-002: the larger pager (600 px) reaches the top edge earlier than -220
   await pa.mouse.move(grip.x,grip.y);await pa.mouse.down();await pa.mouse.move(grip.x+dx/2,grip.y+dy/2,{steps:6});await pa.mouse.move(grip.x+dx,grip.y+dy,{steps:6});await pa.mouse.up();
   const moved=await device(pa).boundingBox();
   assert.ok(Math.abs(moved.x-start.x-dx)<12&&Math.abs(moved.y-start.y-dy)<12,name+': drag moves the pager '+JSON.stringify({start,moved}));

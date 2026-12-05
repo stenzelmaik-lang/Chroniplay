@@ -105,3 +105,20 @@
 @media(prefers-reduced-motion:no-preference){.pane[data-slot=drawer]{animation:arrive .16s cubic-bezier(.16,1,.3,1)}@keyframes arrive{from{transform:translateX(12px)}to{transform:translateX(0)}}}
 @media(max-width:760px){.workHeader{align-items:flex-start;gap:8px}.workHeader>div:first-child{min-width:0;overflow-wrap:anywhere}.workActions{gap:0;flex-shrink:0}.workActions a{max-width:124px;min-height:40px;line-height:1.2}}
 @media(max-width:380px){.paneHeader{flex-wrap:wrap}.paneHeader>div{margin-left:auto}}
+/* CP-001/002: way back without an editable scene, hints in the context list, evening status in the work header. */
+.editMissing{margin:0 34px 6px;padding:8px 12px;border-left:2px solid #d9a35b;background:#d9a35b14;color:var(--studio-text);font-size:12px;line-height:1.5}
+.prepared button>span small{display:block;margin-top:2px;color:var(--studio-muted);font-size:11px}
+.headerStatus{position:relative;font-size:12px}
+.headerStatus>summary{display:flex;align-items:center;gap:6px;min-height:36px;padding:6px 10px;border:1px solid var(--studio-line);border-radius:4px;color:var(--studio-text);cursor:pointer;list-style:none;white-space:nowrap;max-width:40ch;overflow:hidden}
+.headerStatus>summary::-webkit-details-marker{display:none}
+.headerStatus>summary:focus-visible{outline:2px solid var(--studio-gold);outline-offset:2px}
+.headerStatus>summary svg{flex:none}
+.headerStatusText{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.headerStatus>summary b{font-weight:600;color:#f0dcae}
+.headerStatus>dl{position:absolute;right:0;top:calc(100% + 6px);z-index:30;display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 14px;width:min(560px,calc(100vw - 40px));margin:0;padding:14px 16px;border:1px solid var(--studio-line);border-radius:6px;background:#11151c;box-shadow:0 12px 30px #000a}
+.headerStatus dt{color:var(--studio-muted)}
+.headerStatus dd{margin:0;color:var(--studio-text);line-height:1.45}
+.headerStatus dd[data-tone=warn]{color:#e7bd84}
+.headerStatus dd[data-tone=ok]{color:#bcd9b0}
+/* Phones: the status shrinks to its icon (details still open in place), so the title keeps its width. */
+@media(max-width:760px){.workHeader .place{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.headerStatus>summary{min-height:40px;padding:6px 9px}.headerStatusText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.headerStatus>dl{position:fixed;left:12px;right:12px;top:auto;width:auto}.editMissing{margin:0 16px 6px}}

@@ -92,7 +92,7 @@ try{
   assert.equal((await state()).objects.some(o=>o.title==='Anselmus-Paket'),false,'private view publishes nothing');
   await item.getByRole('button',{name:nameA,exact:true}).click();
   await item.getByRole('button',{name:'Freigeben · '+nameA}).click();
-  await item.getByText('Freigegeben · '+nameA).waitFor();
+  await item.getByText('Sichtbar für '+nameA).waitFor();
   await regie.screenshot({path:output+'/'+name+'-regie.png'});
   pass('Regie: private view, then release to Player A');
   // Every other type opens and closes in its own presentation (test 1, 4, 5 and the letter with the reused envelope).
@@ -124,7 +124,7 @@ try{
   // Release to everyone: B starts on page 1, A keeps page 3 (personal viewer state).
   await item.getByRole('button',{name:'Alle',exact:true}).click();
   await item.getByRole('button',{name:/Freigabe ändern · alle/}).click();
-  await item.getByText('Freigegeben · ganze Runde').waitFor();
+  await item.getByText('Sichtbar für die ganze Runde').waitFor();
   const tokenB=pb.getByRole('button',{name:'Anselmus-Paket öffnen'});
   await tokenB.waitFor();await tokenB.click();
   const viewB=pb.getByRole('dialog',{name:'Material: Anselmus-Paket'});

@@ -57,7 +57,7 @@ try{
  assert.ok(await regie.evaluate(()=>{const r=document.getElementById('regie-bereich-pager').getBoundingClientRect();return r.top<innerHeight&&r.bottom>0;}),'the Pager area button jumps to the pager');
  await regie.getByLabel('Pager-Nachricht').fill('TEST FÜR DIE SL');
  await regie.mouse.click(5,5);
- await regie.getByRole('button',{name:'An mich testen'}).last().click();
+ await regie.getByRole('button',{name:'Test · nur bei mir'}).last().click();
  const test=regie.locator('[data-pager-selftest]');await test.waitFor();
  await test.getByRole('region',{name:'Pager'}).waitFor();
  await test.getByText('TEST FÜR DIE SL').or(test.getByText('EINGANG (1)')).first().waitFor();

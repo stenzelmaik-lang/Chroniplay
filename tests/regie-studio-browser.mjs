@@ -42,7 +42,7 @@ try{
  pass('Neues Layout, vorhandene HTML-Formatierung, alte Breitenpräferenz und Material-Schuber ohne Freigabe oder Verlust der Lesestelle');
 
  phase='material recipients';await quick.getByRole('button',{name:/^Material/}).click();const card=page.locator('[data-material="'+elementId+'"]'),nameA=snapshot.crew.find(p=>p.id==='command-a').name;
- await card.getByRole('group',{name:'Empfänger: '+materialTitle}).getByRole('button',{name:nameA,exact:true}).click();await card.getByRole('button',{name:'Freigeben · '+nameA,exact:true}).click();await card.getByText('Freigegeben · '+nameA,{exact:true}).waitFor();
+ await card.getByRole('group',{name:'Empfänger: '+materialTitle}).getByRole('button',{name:nameA,exact:true}).click();await card.getByRole('button',{name:'Freigeben · '+nameA,exact:true}).click();await card.getByText('Sichtbar für '+nameA,{exact:true}).waitFor();
  const object=(await request(gm,q)).objects.find(o=>o.title===materialTitle);assert.deepEqual(object.recipients,['command-a']);assert.ok((await request(a,q)).objects.some(o=>o.id===object.id));assert.ok(!(await request(b,q)).objects.some(o=>o.id===object.id));
  await page.keyboard.press('Escape');assert.equal(await body('dialogue').evaluate(el=>el.scrollTop),readAt);pass('Vorhandenes Szenenmaterial wird über die echte API nur für die gewählte Person freigegeben');
 
@@ -50,7 +50,7 @@ try{
  assert.ok((await request(a,q)).effects.includes('fog'));await page.screenshot({path:output+'/effects.png'});await page.keyboard.press('Escape');assert.equal(await body('dialogue').evaluate(el=>el.scrollTop),readAt);pass('Effekt tatsächlich am Tisch aktivieren und an derselben Dialogstelle weiterlesen');
 
  phase='pager draft';await quick.getByRole('button',{name:/^Pager/}).click();const pager=pane('Pager · spontan');await pager.getByLabel('Pager-Titel',{exact:true}).fill('SYNTHETISCH Pager '+stamp);await pager.getByLabel('Pager-Nachricht',{exact:true}).fill('SYNTHETIC_STUDIO_PAGER_ONLY_A');await pager.getByRole('group',{name:'Empfänger: Pager',exact:true}).getByRole('button',{name:nameA,exact:true}).click();
- await page.keyboard.press('Escape');await quick.getByRole('button',{name:/^Pager/}).click();assert.equal(await pager.getByLabel('Pager-Nachricht',{exact:true}).inputValue(),'SYNTHETIC_STUDIO_PAGER_ONLY_A');await pager.getByRole('button',{name:'Pager senden',exact:true}).click();await page.waitForFunction(()=>document.querySelector('[aria-label="Gesendete Pager"]')?.textContent.includes('SYNTHETIC_STUDIO_PAGER_ONLY_A'));
+ await page.keyboard.press('Escape');await quick.getByRole('button',{name:/^Pager/}).click();assert.equal(await pager.getByLabel('Pager-Nachricht',{exact:true}).inputValue(),'SYNTHETIC_STUDIO_PAGER_ONLY_A');await pager.getByRole('button',{name:/^Pager senden/}).click();await page.waitForFunction(()=>document.querySelector('[aria-label="Gesendete Pager"]')?.textContent.includes('SYNTHETIC_STUDIO_PAGER_ONLY_A'));
  const sent=(await request(gm,q)).pagers.find(p=>p.text==='SYNTHETIC_STUDIO_PAGER_ONLY_A');assert.deepEqual(sent.recipients,['command-a']);assert.ok(!(await request(b,q)).pagers.some(p=>p.id===sent.id));await page.keyboard.press('Escape');pass('Pager-Entwurf und Empfänger bleiben erhalten; echte Zustellung wahrt die Empfängergrenze');
 
  phase='focus';await pane('dialogue').getByRole('button',{name:'Dialoge im Vollbild öffnen',exact:true}).click();assert.ok(await pane('dialogue').evaluate(el=>el.getBoundingClientRect().width>innerWidth-10));await page.screenshot({path:output+'/focus.png'});
