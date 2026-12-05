@@ -15,6 +15,8 @@ import {pendingTargets,isTablePlayer} from '@/domain/live-checks';
 
 import {RegiePlayers} from './regie-players';
 import {RegieLinks} from './regie-links';
+import {RegieCastRole,RegieMoods,RegieNpcDossier,RegieOverviewBox,RegiePassages} from './regie-workshop';
+import {moodCommands} from '@/domain/regie-workshop';
 export const regieTabs=[['narration','Erzählung'],['atmosphere','Atmosphäre'],['dialogue','Dialoge'],['interactions','Interaktionen'],['players','Spieler am Tisch'],['checks','Proben'],['whispers','Visionen & Briefe'],['secrets','Geheimnisse'],['consequences','Folgen'],['notes','SL-Notizen'],['material','Material']] as const;
 export type RegieTab=typeof regieTabs[number][0];
 
@@ -46,6 +48,13 @@ export function BackdropChoice({current,sceneImages,busy,onChoose}:{current:stri
  return sceneImages.length?<ul className={styles.backdropGrid} aria-label="Szenenbild">{sceneImages.map(tile)}</ul>:<p className={styles.empty}>Für diese Szene ist kein Szenenbild vorbereitet. Lege es in der Szene unter Atmosphäre fest.</p>;
 }
 
+/** Pictures the Regie may put on the stage for one scene: its Szenenbild and the pictures of its named moods (Szene 2.0). */
+export function sceneBackdrops(context:Pick<RegieContext,'backdrop'|'moods'>):{id:string;title:string}[]{
+ const out=context.backdrop?[{id:context.backdrop.fileId,title:'Szenenbild · '+context.backdrop.name}]:[];
+ for(const m of context.moods||[])if(m.backdrop&&!out.some(x=>x.id===m.backdrop!.fileId))out.push({id:m.backdrop.fileId,title:'Stimmung · '+m.name});
+ return out;
+}
+
 export function Regie({crew,onCommand,onIssue,checksEnabled,checksSwitch,checkState,sessionId,sceneId,tab,onTab,busy,audience,onShowScene,onShowMedia,onStage,table,onPlace,onRemove,onBackdrop,onActivate,a,vitals,onVitals}:Props){
  const [preview,setPreview]=useState<Media|null>(null),previewDialog=useRef<HTMLDialogElement>(null);
  useEffect(()=>{if(preview&&!previewDialog.current?.open)previewDialog.current?.showModal();},[preview]);
@@ -60,12 +69,25 @@ export function Regie({crew,onCommand,onIssue,checksEnabled,checksSwitch,checkSt
    .catch(issue=>{if(current)setFailed({id:sceneId,message:(issue as Error).message});});
   return()=>{current=false;};
  },[sessionId,sceneId,known]);
+ // Returning from the preparation (other tab or window) refreshes the open scene, like the Regie window does.
+ // Without this, edits made during the evening stayed invisible here and prepared deliveries failed as outdated.
+ useEffect(()=>{
+  if(!sceneId)return;
+  let current=true;
+  const reload=()=>void api<RegieContext>('/api/live-stage?sessionId='+encodeURIComponent(sessionId)+'&regie='+encodeURIComponent(sceneId))
+   .then(context=>{if(current){setContexts(old=>({...old,[sceneId]:context}));setFailed(null);}}).catch(()=>{/* keep the loaded reading */});
+  window.addEventListener('focus',reload);
+  return()=>{current=false;window.removeEventListener('focus',reload);};
+ },[sessionId,sceneId]);
  if(!sceneId)return <p className={styles.empty}>Wähle unter „Szenen“ eine Szene dieses Spielabends und öffne ihre Regie. Hier liest du privat – die Spieler sehen nichts davon.</p>;
  // Content derives only from the requested scene id, never from a previously open scene.
  const context=contexts[sceneId];
  if(failed?.id===sceneId&&!context)return <p role="alert">{failed.message}</p>;
  if(!context)return <p role="status">Regie wird geladen …</p>;
  const s=context.scene;
+ const running=table.activeScene===s.id;
+ // Szene 2.0: a named mood is a bundle of existing stage commands (picture, effects, music) for the running scene.
+ const mood=async(moodId:string)=>{const m=context.moods?.find(x=>x.id===moodId);if(!m||!running)return;for(const body of moodCommands(m,s.title))if(await onCommand(body)===false)return;};
  return <div className={styles.regie} data-scene={s.id}>
   <div className={styles.privacy}><Lock size={14}/> Privat · nur Spielleitung</div>
   <h2 className={styles.title}>{s.title}</h2>
@@ -76,9 +98,9 @@ export function Regie({crew,onCommand,onIssue,checksEnabled,checksSwitch,checkSt
   </div>
   <div className={styles.tabs} role="tablist" aria-label="Regiebereiche">{regieTabs.filter(([id])=>id!=='checks'||checksEnabled||!!checksSwitch).map(([id,label])=>{const waiting=id==='checks'&&checkState?pendingTargets(checkState.checks,checkState.events,crew.filter(isTablePlayer).map(m=>m.id)):0;return <button key={id} role="tab" id={'regie-tab-'+id} aria-selected={tab===id} aria-controls="regie-panel" data-attention={waiting>0||undefined} onClick={()=>onTab(id)}>{label}{waiting>0&&<span className={styles.tabBadge} aria-label={waiting+' Würfe ausstehend'}>{waiting}</span>}</button>;})}</div>
   <section id="regie-panel" role="tabpanel" aria-labelledby={'regie-tab-'+tab} className={styles.panel} key={s.id+':'+tab}>
-   {tab==='narration'&&<><Text value={s.narration} empty="Kein Erzähltext vorbereitet."/>{s.narration.trim()&&<button className={styles.release} disabled={busy} onClick={()=>onShowScene(s.id)}><Eye/> Erzählung zeigen · {audience}</button>}</>}
-   {tab==='atmosphere'&&<Text value={s.atmosphere} empty="Keine Atmosphäre vorbereitet."/>}
-   {tab==='dialogue'&&<>{context.npcs.map(n=><article key={n.id} className={styles.npc}><img src={n.image} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none';}}/><div><h3>{n.title}</h3>{n.summary&&<p>{n.summary}</p>}{n.cue&&<Text value={n.cue} empty=""/>}<button disabled={busy} onClick={()=>onStage('npc',n.id)}><UserPlus/> Privat auf Bühne legen</button></div></article>)}
+   {tab==='narration'&&<><RegieOverviewBox overview={context.overview}/>{context.passages?.length?<RegiePassages passages={context.passages} Text={Text} busy={busy} onMood={running?id=>void mood(id):undefined}/>:<Text value={s.narration} empty="Kein Erzähltext vorbereitet."/>}{s.narration.trim()&&<button className={styles.release} disabled={busy} onClick={()=>onShowScene(s.id)}><Eye/> Erzählung zeigen · {audience}</button>}</>}
+   {tab==='atmosphere'&&<>{!!context.moods?.length&&<>{running?<RegieMoods moods={context.moods} activeBackdrop={table.backdropFileId} busy={busy} onMood={id=>void mood(id)}/>:<p className={styles.empty}>Starte die Szene, um ihre {context.moods.length} Stimmungen am Tisch zu nutzen.</p>}</>}<Text value={s.atmosphere} empty={context.moods?.length?'Keine weiteren Notizen zur Atmosphäre.':'Keine Atmosphäre vorbereitet.'}/></>}
+   {tab==='dialogue'&&<>{context.npcs.map(n=><article key={n.id} className={styles.npc}><img src={n.image} alt="" loading="lazy" onError={e=>{e.currentTarget.style.display='none';}}/><div><h3>{n.title}</h3>{n.summary&&<p>{n.summary}</p>}{n.cue&&<Text value={n.cue} empty=""/>}<RegieNpcDossier facts={n.facts} blocks={n.blocks} Text={Text}/><RegieCastRole cast={n.cast} Text={Text}/><button disabled={busy} onClick={()=>onStage('npc',n.id)}><UserPlus/> Privat auf Bühne legen</button></div></article>)}
     <Text value={s.dialogueNotes} empty={context.npcs.length?'Keine zusätzlichen Dialoghilfen.':'Keine NPCs oder Dialoge vorbereitet.'}/></>}
    {tab==='interactions'&&<><Text value={s.interactions} empty="Keine Interaktionen beschrieben."/>{context.notes.map(n=><article key={n.id} className={styles.note}><h3>{n.title}</h3><Text value={n.text} empty=""/></article>)}{checksEnabled&&context.notes.some(n=>n.kind==='check')&&<button type="button" className={styles.checkLink} onClick={()=>onTab('checks')}>Vorbereitete Proben ausgeben</button>}</>}
    {tab==='players'&&a&&onVitals&&<RegiePlayers a={a} sessionId={sessionId} vitals={vitals} busy={busy} run={onVitals}/>}
@@ -93,7 +115,7 @@ export function Regie({crew,onCommand,onIssue,checksEnabled,checksSwitch,checkSt
      <h3>Szenenbild / Bühnenhintergrund</h3>
      <p className={styles.state} data-placed={!!table.backdropFileId}>Jetzt auf dem Tisch: {table.backdrop||'Standardbühne'}</p>
      <BackdropChoice current={table.backdropFileId} busy={busy} onChoose={onBackdrop}
-      sceneImages={context.backdrop?[{id:context.backdrop.fileId,title:'Szenenbild · '+context.backdrop.name}]:[]}/>
+      sceneImages={sceneBackdrops(context)}/>
      {table.backdropFileId&&<button disabled={busy} onClick={()=>onBackdrop(null)}><RotateCcw/> Standardbühne</button>}
      <small className={styles.empty}>Der Wechsel gilt sofort für die ganze Runde und blendet weich über. Die vorbereitete Szene bleibt unverändert.</small>
     </section>

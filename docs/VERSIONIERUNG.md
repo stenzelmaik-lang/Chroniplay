@@ -1,6 +1,6 @@
 # Versionierung und Meilensteine (ab 24.11.2026)
 
-Damit Eigentümer, Claude, Codex und ChatGPT jederzeit wissen, wo ChroniPlay steht, trägt jeder Stand eine Version: **`A.M.N`**, aktuell **`2.5.0`**.
+Damit Eigentümer, Claude, Codex und ChatGPT jederzeit wissen, wo ChroniPlay steht, trägt jeder Stand eine Version: **`A.M.N`**. Die aktuelle Live-Version steht im Statusblock der `README.md`.
 
 | Stelle | Bedeutung | Wer zählt hoch |
 |---|---|---|

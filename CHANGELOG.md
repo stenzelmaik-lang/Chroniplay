@@ -3,7 +3,77 @@
 Was sich auf chroniplay.cc geändert hat, die neueste Version zuerst. Versionsschema `A.M.N` (siehe `docs/VERSIONIERUNG.md`). Technische Nachweise stehen in `docs/releases/`.
 
 ## [Unveröffentlicht]
-- Versionsnummer 2.5.5 in `package.json`, Release-Nachweis für 2.5.5.
+- README, Changelog und Versionsnummer in `package.json` auf den Live-Stand 2.8.9 nachgezogen.
+
+## [2.8.9] – 01.12.2026: Szenenkarte
+Nachweis: `docs/releases/2026-12-01-v2.8.9-szenenkarte.md` (PR #147) · Worker `2dfdfcb8` · keine Migration
+- **Neue Szenenkarte im Szenenablauf:** Nummer, Stand, Szenenbild, Spielzeit, Schauplatz, Überblick, Handlungsstränge, acht Inhaltsbereiche mit Haken, NPCs, Material, Priorität und mögliche Folgeszene (#146).
+- **Kurzinfo als Fenster** mit allen Übersichtsinfos der Szene; Fußleiste mit Pfeilen, Griff und ⋯-Menü (#146).
+
+## [2.8.8] – 01.12.2026: Strang-Seite
+Nachweis: `docs/releases/2026-12-01-v2.8.8-strang-seite.md` · Worker `7d842713` · keine Migration
+- **Strang-Seite:** Steckbrief mit Art, Stand, Buch und „Worum geht es?“; Szenen zuordnen und Fäden hinzufügen über Auswahlmenüs (#144).
+
+## [2.8.7] – 01.12.2026: Chronik mit Arbeitsebene
+Nachweis: `docs/releases/2026-12-01-v2.8.7-chronik-arbeitsebene.md` · Worker `599a280c` · keine Migration
+- **Arbeitsebene oben auf der Chronik:** nächster Abend, Handlungsstränge und zuletzt bearbeitet in einer Reihe (#142).
+- **Archiv** über ⋯ › Archiv öffnen. Behoben: Die Lösch-Rückfrage liegt immer über geöffneten Fenstern (#142).
+
+## [2.8.6] – 01.12.2026: Kartensystem
+Nachweis: `docs/releases/2026-12-01-v2.8.6-kartensystem.md` · Worker `cc14bcf9` · keine Migration
+- **Lesbare Texte** mit Betonung, Listen und Überschriften in Karten, Buchkopf, Buch-Akte und Abendplan; HTML wird nie ausgeführt (#140).
+- Größere Buchkarten mit Kennzahlen, Spielabend-Karten mit Szenenvorschau, Handlungsstränge in denselben Karten (#140).
+
+## [2.8.5] – 30.11.2026: Storyboard Seite 2 (Buch) und Szene 00
+Nachweis: `docs/releases/2026-11-30-v2.8.5-buch-seite-szene-00.md` · Worker `2fb3151e` · keine Migration
+- **Buch-Ebene:** Buchkopf mit Titelbild, Buch-Akte als Dialog, ein Raster für alle Spielabende, interaktives Handlungsnetz (#137).
+- **Szene 00:** Begrüßung am Tisch statt leerer Bühne, solange keine Szene läuft (#138).
+
+## [2.8.4] – 30.11.2026: Storyboard Seite 1 (Chronik)
+Nachweis: `docs/releases/2026-11-30-v2.8.4-storyboard-seite-1.md` · Worker `2ced101d` · keine Migration
+- Schlanker Kopf, „Als Nächstes“, EP-Abrechnung als eigener Bereich, Buchkarten mit Titelbild, Archivieren und Löschen direkt auf den Karten (#135).
+
+## [2.8.3] – 29.11.2026: Aufräumen, Buch-Akte, Archiv
+Nachweis: `docs/releases/2026-11-29-v2.8.3-aufraeumen-storyboard.md` · Worker `b87de71e` · keine Migration
+- **Vorbereitung ist nur noch das Storyboard;** die klassische Ansicht ist entfernt (#132).
+- **Buch-Akte** und **Archiv** im Storyboard; behoben: falsche Szene nach „Zurück“ während des Ladens, Überlauf auf dem Handy.
+- Technisch: 89 ungenutzte Dateien und 11 npm-Pakete entfernt, Lint ohne Warnungen, `pnpm test` führt alle Unit-Tests aus (#130, #131).
+
+## [2.8.2] – 28.11.2026: Erkenntnis-Karten
+Nachweis: `docs/releases/2026-11-28-v2.8.2-erkenntnis-karten.md` · Worker `9a428f4d` · keine Migration
+- Erkenntnis-Karten und „Ortswissen durchsuchen“ im Spieler-Ortsdossier neu gestaltet (#128).
+
+## [2.8.1] – 28.11.2026: Orte-Werkstatt
+Nachweis: `docs/releases/2026-11-28-v2.8.1-orte-erkenntnisse.md` · Worker `53d10c53` · keine Migration
+- Erkenntnis-Text bleibt beim richtigen Eintrag; Speichern bricht ab, wenn der geladene Text nicht zum offenen Eintrag gehört; Ortsbaum aufgeräumt (#126).
+
+## [2.8.0] – 28.11.2026: Öffentliche Welt mit Bildern
+Nachweis: `docs/releases/2026-11-28-v2.8.0-oeffentliche-welt-bilder.md` · Worker `9448c6ab` · keine Migration
+- `/kampagne/welt` als kuratierter Einblick mit Bildern; zentrale Freigabeliste im Command Center (#124).
+
+## [2.7.0] – 27.11.2026: Öffentliche Welt
+Nachweis: `docs/releases/2026-11-27-v2.7.0-oeffentliche-welt.md` · Worker `4454de63` · keine Migration
+- Kachel „Die Welt“ und Leseseite für Gäste. Öffentlich erscheint nur, was die SL markiert hat und die Gruppe bereits kennt (#122).
+
+## [2.6.0] – 26.11.2026: Orte für Spieler
+Nachweis: `docs/releases/2026-11-26-v2.6.0-orte-spieleransicht.md` · Worker `b7fd1157` · keine Migration
+- Zustand im Ortskopf und Erkenntnisse als Karten in der Spieleransicht (#120).
+
+## [2.5.9] – 26.11.2026: Schauplätze ohne SL-Werkzeuge
+Nachweis: `docs/releases/2026-11-26-v2.5.9-schauplaetze-spieler.md` · Worker `703f9cb6` · keine Migration
+- Schauplätze ist reiner Spielerbereich; Ortsaktionen liegen im Command Center (#118).
+
+## [2.5.8] – 26.11.2026: Hauptort-Wechsel repariert
+Nachweis: `docs/releases/2026-11-26-v2.5.8-orte-hauptort.md` · Worker `bfe09599` · keine Migration
+- Hauptort-Wechsel im Orte-Modul repariert, „Neuer Hauptort“ als eigener Knopf (#117).
+
+## [2.5.7] – 26.11.2026: Szenenwerkstatt 2.0, Orte-Meilensteine, Regie-Studio
+Nachweis: `docs/releases/2026-11-26-v2.5.7-szenenwerkstatt-orte-regie.md` · Worker `9e504f2b` · keine Migration
+- Orte mit Meilensteinen und Entdeckungsschritten, Szenenwerkstatt 2.0, Orte in der Regie bedienbar, Ambiente-Player auf dem Handy kleiner (#115).
+
+## [2.5.6] – 26.11.2026: Regie-Werkbank für Visionen
+Tag `v2.5.6` · Worker `25383441` · Nachweis fehlt
+- Regie-Werkbank für Visionen im Ersteller (#114).
 
 ## [2.5.5] – 25.11.2026: Vision Engine
 Nachweis: `docs/releases/2026-11-25-v2.5.5-vision-engine.md` · Tag `v2.5.5` · Worker `7e61c20b` · keine Migration

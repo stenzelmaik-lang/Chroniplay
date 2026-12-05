@@ -5,6 +5,8 @@ import {RegieLinks} from './regie-links';
 import {RegieLocations} from './regie-locations';
 import {RegieMilestones} from './regie-milestones';
 import {RegieEvening} from './regie-evening';
+import {RegieCastRole,RegieMoods,RegieNpcDossier,RegieOverviewBox,RegiePassages} from './regie-workshop';
+import {moodCommands} from '@/domain/regie-workshop';
 import {memo,useCallback,useEffect,useRef,useState} from 'react';
 import {Eye,EyeOff,Lock,Clapperboard,Image as ImageIcon,FileText,Music,Film,Search,X,RotateCcw,CloudRain,CloudFog,CloudLightning,Snowflake,Flame,Moon,Lightbulb,UserPlus,UserMinus,Send,Undo2,MonitorPlay,Minus,Plus,Square,Radio,BookOpen,Users,LayoutGrid as LayoutGridIcon,ChevronUp,MoonStar,FlameKindling,Sparkles} from 'lucide-react';
 import type {Actor} from '@/domain/types';
@@ -13,7 +15,7 @@ import {pagerTextMax,pagerTitleMax,pagerSenderMax,stageEffects,type StageEffect}
 import {api,ApiError} from '../api-client';
 import {RichTextView} from '../rich-text';
 import {LivePdf} from '../live-pdf';
-import {BackdropChoice,tableState} from './regie';
+import {BackdropChoice,sceneBackdrops,tableState} from './regie';
 import {RegieFigures} from './regie-figures';
 import {Block,useRegieLayout} from './regie-tiles';
 import {RegieStudio} from './regie-studio';
@@ -149,7 +151,8 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  useEffect(()=>{
   if(!room)return;queueMicrotask(()=>void refresh(true));
   let last=0;const tick=window.setInterval(()=>{const gap=window.document.visibilityState==='visible'?1500:5000;if(Date.now()-last>=gap){last=Date.now();void refresh();}},300);
-  const focus=()=>void refresh();window.addEventListener('focus',focus);
+  // On focus the scene list comes along: scenes added or edited in the preparation meanwhile appear with their version.
+  const focus=()=>void refresh(true);window.addEventListener('focus',focus);
   return()=>{window.clearInterval(tick);window.removeEventListener('focus',focus);};
  },[room,refresh]);
 
@@ -199,7 +202,14 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   if(current?.sceneInfo&&current.sceneInfo.id!==id&&current.sceneEventId&&!await run({action:'hideScene',eventId:current.sceneEventId}))return false;
   return latest.current?.stageSceneId===id;
  }
- async function release(id:string){const target=audienceOf('narration:'+id);if(latest.current?.stageSceneId!==id&&!await activate(id))return;await run({action:'scene',id},target,'Erzählung freigegeben für '+audienceText(target,crew)+'.');}
+ /** Szene 2.0: a named mood sets picture, effects and music in one go (existing GM stage commands, in order). */
+ async function activateMood(moodId:string){
+  const c=contexts[sceneId],mood=c?.moods?.find(m=>m.id===moodId);if(!c||!mood)return;
+  if(latest.current?.stageSceneId!==c.scene.id&&!await activate(c.scene.id))return;
+  for(const body of moodCommands(mood,c.scene.title))if(!await run(body))return;
+  setNotice('Stimmung „'+mood.name+'“ läuft für alle.');
+ }
+ async function release(id:string){const target=audienceOf('narration:'+id);if(latest.current?.stageSceneId!==id&&!await activate(id))return;await run({action:'scene',id,...(contexts[id]?{version:contexts[id].scene.version}:{})},target,'Erzählung freigegeben für '+audienceText(target,crew)+'.');}
  const place=(key:string,sourceId:string,sourceKind:'entity'|'file'|'record',title?:string,kind:'document'|'npc'='document')=>{const target=audienceOf(key);return run({action:'add',kind,sourceId,sourceKind,...(title?{title}:{}),visible:true,recipients:target},null,'Ausgespielt für '+audienceText(target,crew)+'.');};
 
  const crew=(snapshot?.crew||[]).filter(m=>m.id!==a.id);
@@ -346,10 +356,11 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
 
      <Block title="Erzählung" area="narration"><div style={{fontSize:textSize+'em'}} data-text-area="narration"><section className={styles.narration} aria-label="Erzählung">
       <header><h3>{s!.title}</h3>{context.place&&<small>Schauplatz: {context.place.title}</small>}<p className={regieStyles.state} data-placed={shared}>{shared?'Für die Runde freigegeben':'Noch nicht freigegeben'}</p></header>
-      <Text value={s!.narration} empty="Kein Erzähltext vorbereitet."/>
-      {s!.narration.trim()&&<div className={styles.releaseBar}><AudiencePicker value={audienceOf('narration:'+s!.id)} onChange={setAudience('narration:'+s!.id)} crew={crew} label="Erzählung"/><div className={styles.actions}><button type="button" className={styles.primary} disabled={busy||invalid(audienceOf('narration:'+s!.id))} onClick={()=>void release(s!.id)}><Eye/> {shared?'Erneut freigeben':'Erzählung freigeben'}</button>{snapshot?.sceneEventId&&<button type="button" disabled={busy} onClick={()=>void run({action:'hideScene',eventId:snapshot.sceneEventId},null,'Erzählung zurückgezogen.')}><EyeOff/> Erzählung zurückziehen</button>}</div></div>}</section></div></Block>
+      <RegieOverviewBox overview={context.overview}/>
+      {context.passages?.length?<RegiePassages passages={context.passages} Text={Text} busy={busy} onMood={id=>void activateMood(id)}/>:<Text value={s!.narration} empty="Kein Erzähltext vorbereitet."/>}
+      {s!.narration.trim()&&<div className={styles.releaseBar}><AudiencePicker value={audienceOf('narration:'+s!.id)} onChange={setAudience('narration:'+s!.id)} crew={crew} label="Erzählung"/><div className={styles.actions}><button type="button" className={styles.primary} disabled={busy||invalid(audienceOf('narration:'+s!.id))} onClick={()=>void release(s!.id)}><Eye/> {shared?'Erneut freigeben':'Erzählung freigeben'}</button>{shared&&snapshot?.sceneEventId&&<button type="button" disabled={busy} onClick={()=>void run({action:'hideScene',eventId:snapshot.sceneEventId},null,'Erzählung zurückgezogen.')}><EyeOff/> Erzählung zurückziehen</button>}</div></div>}</section></div></Block>
      <Block title="Atmosphäre" area="atmosphere"><div style={{fontSize:textSize+'em'}} data-text-area="atmosphere"><section className={styles.textArea} aria-label="Atmosphäre"><h3>Atmosphäre</h3><Text value={s!.atmosphere} empty="Keine Atmosphäre vorbereitet."/></section></div></Block>
-     <Block title="Dialoge" area="dialogue"><div style={{fontSize:textSize+'em'}} data-text-area="dialogue"><section className={styles.textArea} aria-label="Dialoge"><h3>Dialoge</h3><Text value={s!.dialogueNotes} empty="Keine Dialoghilfen."/>{context.npcs.filter(n=>n.cue.trim()).map(n=><article key={n.id} className={regieStyles.note}><h4>{n.title}</h4><Text value={n.cue} empty=""/></article>)}</section></div></Block>
+     <Block title="Dialoge" area="dialogue"><div style={{fontSize:textSize+'em'}} data-text-area="dialogue"><section className={styles.textArea} aria-label="Dialoge"><h3>Dialoge</h3><Text value={s!.dialogueNotes} empty="Keine Dialoghilfen."/>{context.npcs.filter(n=>n.cue.trim()||n.cast?.dialogue.trim()).map(n=><article key={n.id} className={regieStyles.note}><h4>{n.title}</h4>{n.cue.trim()&&<Text value={n.cue} empty=""/>}{n.cast?.dialogue.trim()&&<Text value={n.cast.dialogue} empty=""/>}</article>)}</section></div></Block>
      <Block title="Interaktion" area="interactions"><div style={{fontSize:textSize+'em'}} data-text-area="interactions"><section className={styles.textArea} aria-label="Interaktion"><h3>Interaktionen &amp; Notizen</h3><Text value={s!.interactions} empty="Keine Interaktionen beschrieben."/>{context.notes.map(n=><article key={n.id} className={regieStyles.note}><h4>{n.title}</h4><Text value={n.text} empty=""/></article>)}{snapshot?.checksEnabled&&context.notes.some(n=>n.kind==='check')&&<button type="button" className={styles.primary} onClick={()=>chooseArea('checks')}>Vorbereitete Proben ausgeben</button>}</section></div></Block>
      {checksShown&&<Block title="Proben" area="checks"><div style={{fontSize:textSize+'em'}} data-text-area="checks"><section className={styles.textArea} aria-label="Proben"><h3>Proben</h3>{snapshot?.checksSwitch&&<ChecksSwitch on={snapshot.checksSwitch.on} busy={busy} onSwitch={(body,target)=>run(body,target,snapshot.checksSwitch?.on?'Charakterproben ausgeschaltet.':'Charakterproben eingeschaltet.')}/>}<CheckDesk sceneId={s!.id} notes={context.notes} crew={crew} figures={snapshot?.vitals?.round} checks={snapshot?.checks||[]} events={snapshot?checkRolls(snapshot):[]} checksEnabled={!!snapshot?.checksEnabled} busy={busy} onIssue={(body,target)=>run(body,target,'Probe ausgegeben.')}/></section></div></Block>}
      <Block title="Visionen & Briefe" area="whispers"><div style={{fontSize:textSize+'em'}} data-text-area="whispers"><DeliveryDesk items={context.whispers||[]} sceneId={s!.id} version={s!.version} sessionId={room!.sessionId} crew={crew} objects={objects} onCommand={body=>run(body,null)}/></div></Block>
@@ -382,13 +393,14 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
     <Block title="Hintergrund" area="backdrop">
      <p className={regieStyles.state} data-placed={!!snapshot?.backdrop}>Jetzt: {snapshot?.backdrop?.title||'Standardbühne'}</p>
      <BackdropChoice current={snapshot?.backdrop?.fileId||''} busy={busy} onChoose={fileId=>void run({action:'backdrop',fileId},null,'Hintergrund gewechselt.')}
-      sceneImages={context.backdrop?[{id:context.backdrop.fileId,title:'Szenenbild · '+context.backdrop.name}]:[]}/>
+      sceneImages={sceneBackdrops(context)}/>
      {snapshot?.backdrop&&<button type="button" disabled={busy} onClick={()=>void run({action:'backdrop',fileId:null},null,'Standardbühne.')}><RotateCcw/> Standardbühne</button>}
     </Block>
+    <Block title="Stimmungen" area="moods"><RegieMoods moods={context.moods||[]} activeBackdrop={snapshot?.backdrop?.fileId} busy={busy} onMood={id=>void activateMood(id)}/></Block>
     <Block title="NPCs der Szene" area="npcs">{context.npcs.length?context.npcs.map(n=>{const placed=objects.find(o=>o.kind==='npc'&&o.sourceId===n.id),key='npc:'+n.id,target=audienceOf(key),onTable=placed&&placed.visibility==='group';return <article key={n.id} className={styles.item} data-npc={n.id}>
      <img className={styles.portrait} src={n.image} alt="" loading="lazy" onError={e=>{e.currentTarget.style.visibility='hidden';}}/>
      <div className={styles.itemBody}><h3>{n.title}</h3>{n.summary&&<p className={styles.summary}>{n.summary}</p>}<p className={regieStyles.state} data-placed={!!onTable}>{tableState(placed)}</p>
-      {n.gmBody.trim()&&<details className={styles.secret}><summary>SL-Wissen</summary><Text value={n.gmBody} empty=""/></details>}
+      <RegieNpcDossier facts={n.facts} blocks={n.blocks} Text={Text}/>{n.cast&&<RegieCastRole cast={n.cast} Text={Text}/>}{n.gmBody.trim()&&<details className={styles.secret}><summary>SL-Wissen</summary><Text value={n.gmBody} empty=""/></details>}
       <AudiencePicker value={target} onChange={setAudience(key)} crew={crew} label={n.title}/>
       <div className={styles.actions}><button type="button" className={styles.primary} disabled={busy||invalid(target)} onClick={()=>void place(key,n.id,'entity',undefined,'npc')}><UserPlus/> {onTable?'Freigabe ändern':'Auftreten lassen'}</button>{placed?<button type="button" disabled={busy} onClick={()=>void run({action:'remove',id:placed.id},null,n.title+' tritt ab.')}><UserMinus/> Abtreten</button>:<button type="button" disabled={busy} onClick={()=>void run({action:'add',kind:'npc',sourceId:n.id,sourceKind:'entity'},null,n.title+' liegt nur für dich auf dem Tisch.')}><Lock/> Nur SL auflegen</button>}</div>
      </div></article>;}):<p className={regieStyles.empty}>Keine NPCs mit dieser Szene verknüpft.</p>}</Block>

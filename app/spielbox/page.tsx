@@ -17,7 +17,7 @@ export const metadata: Metadata = {
 export default function SpielboxSeite() {
   return <div className={styles.page}>
     <header className={styles.header}>
-      <Link href="/" className={styles.brand} aria-label="ChroniPlay Startseite"><img src="/images/chroniplay-wordmark.png" alt="ChroniPlay" /></Link>
+      <Link href="/" className={styles.brand} aria-label="ChroniPlay Startseite"><img src="/images/chroniplay-wordmark.webp" alt="ChroniPlay" /></Link>
       <Link href="/" className={styles.back}><ArrowLeft aria-hidden="true" size={16} />Zur Startseite</Link>
     </header>
     <main className={styles.main}>
