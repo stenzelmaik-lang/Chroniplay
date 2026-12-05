@@ -36,8 +36,10 @@
 - **Befund, nicht von dieser Änderung:** Der Gesamtlauf `test:integration:run` bricht schon auf `main` (d964c86) nach 1666 Prüfungen im Engagement-Teil ab („fetch failed“, lokaler Worker beendet die Verbindung in `engagement-integration.mjs:80`). Die Ortstests liegen dahinter. Für den Nachweis wurde die neue Prüfung lokal vorübergehend vor den Engagement-Teil gehängt (nicht committet): 1700 Prüfungen bis zum selben Abbruch.
 - Browser (Playwright/Chromium, lokale Demo `--location-areas`, 1440 px und 390 px): Umsortieren per Knopf, Löschen und Rückgängig, Papierkorb, Umbenennen per F2, Raum anlegen, kein waagerechtes Scrollen, keine Konsolenfehler. Ziehen mit der Maus hat einmal funktioniert, ist im Headless-Browser aber unzuverlässig; mit echten DragEvents belegt.
 
+- Nachtrag: Mit dem Keep-Alive-Fix aus PR #153 (lokal übernommen, hier nicht committet) läuft der volle Integrationslauf durch: 2914 Prüfungen bestanden, Exit 0, darunter alle 34 neuen OUTLINE-Prüfungen.
+
 ## Prüfgrenzen und offen
 - Kein Klicktest durch den Besitzer, kein echtes Mobilgerät, kein Safari.
 - Ziehen auf Touch-Geräten gibt es nicht (dort ↑/↓ und „Verschieben nach …“).
 - Verschieben in einen anderen Hauptort weiterhin nur über die alte Strukturbox.
-- Der Engagement-Abbruch im Integrationslauf sollte separat untersucht werden.
+- Der Engagement-Abbruch im Integrationslauf ist in PR #153 behoben.
