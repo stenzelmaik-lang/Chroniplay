@@ -309,3 +309,15 @@
 .liveChip[data-live]{border-color:#e58a4e88;background:#e58a4e17;color:#ffe3cf}
 .liveChip[data-live]>svg{color:#ff9d5c}
 .liveEffects[data-live=true],.quickMusic>button[data-playing=true]{border-color:#e58a4e88;background:#e58a4e17;color:#ffe3cf}
+
+/* Reaktionspult: slots of the window in the desk. */
+.zoneTitle{margin:0 0 10px;font:600 10.5px/1.2 Arial,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#9aa39d}
+.people{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:10px;align-items:start}
+.speakingDot{display:inline-block;width:7px;height:7px;border-radius:50%;background:#e58a4e;box-shadow:0 0 8px #e58a4e}
+.extraScene{padding:4px 10px;border-radius:12px;background:#d6b36f;color:#1a140a;font:13px Georgia,serif}
+.srOnlyLabel{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+.studioHost .scenePick select{max-width:180px;min-height:34px}
+.narrationHead{align-items:center!important}
+.narrationHead .textTools>div{margin-left:0}
+/* Reaktionspult: the read-aloud text in a book face, like the table. */
+.studioHost [data-area="narration"] .studioProse{font-family:Georgia,'Times New Roman',serif;font-size:1.12em;line-height:1.65;color:#e9e2d4}

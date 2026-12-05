@@ -117,7 +117,7 @@ export function DeliveryDesk({items:prepared,sceneId,version:preparedVersion,ses
    const ready=c.mode==='all'?players.length>0:c.mode==='prepared'?w.recipientIds.length>0&&!missing.length:c.ids.length>0;
    const legacy=objects.find(o=>o.kind==='document'&&o.sourceId==='scene-whisper:'+sceneId+':'+w.id);
    const editing=composer?.mode==='edit'&&composer.entry.id===w.id;
-   return <article key={w.id} className={styles.item} data-kind={w.kind} data-open={isOpen(w.id)||undefined}>
+   return <article key={w.id} className={styles.item} data-delivery={w.id} data-kind={w.kind} data-open={isOpen(w.id)||undefined}>
     {row(w.id,w.kind,w.title,lookOf(w),own,w.recipientIds.length?' · vorgesehen für '+w.recipientIds.map(name).join(', '):'')}
     {isOpen(w.id)&&(editing?composerFor(composer):<div className={styles.body}>
      {w.note&&<p className={styles.note}>{w.note}</p>}

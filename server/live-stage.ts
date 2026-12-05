@@ -15,7 +15,7 @@ import {recordSceneRun} from './scene-play';
 import {stateName,strandKinds,strandsForScene} from '@/domain/plot-threads';
 import {preparedSession} from './story-preparation';
 import {emptyScenePager,type SceneSummary} from '@/domain/story-scene';
-import {regieTexts} from '@/domain/scene-possibilities';
+import {regiePossibilities,regieTexts} from '@/domain/scene-possibilities';
 import {defaultMood} from '@/domain/scene-workshop';
 import {sceneLocationsFrom,type SceneLocationRow} from '@/domain/regie-locations';
 import {moodBackdropIds,regieCast,regieMaterialUses,regieMoods,regieNpcBlockKinds,regieNpcBlocks,regieNpcFacts,regieNpcSummary,regieOverview,regiePassages,regiePlaceNotes} from '@/domain/regie-workshop';
@@ -96,6 +96,11 @@ export async function stageRegie(a:Actor,sessionId:string,sceneId:string){
  return {
   scene:{id:scene.id,version:scene.version,title:d.title,standardFigures:d.standardFigures,narration:d.narration,atmosphere:d.atmosphere,dialogueNotes:d.dialogueNotes,...regieTexts(d,names),visions:d.visions,gmNotes:d.gmNotes,possibilities:d.possibilities,links,pending},
   // Szene 2.0 workshop (SL only): overview, passages with their direction, and named moods.
+  // Reaktionspult: the free texts as written plus insights, interaction cards and events as data, and where a moment of
+  // this scene belongs (story and the latest run of this evening). SL only like the whole context.
+  freeTexts:{interactions:d.interactions,secrets:d.secrets,possibleConsequences:d.possibleConsequences},
+  possibilitiesData:regiePossibilities(d,names),
+  play:{storyId:d.storyId||'',runId:[...scene.state.runs].reverse().find(r=>r.sessionId===sessionId)?.id||''},
   overview:regieOverview(d),passages:regiePassages(d),moods:regieMoods(d,new Map(files.results.map(f=>[f.id,{name:f.name,mime:f.mime}]))),
   place:entity(d.placeId)?{id:d.placeId,title:entity(d.placeId)!.title}:null,
   backdrop:files.results.filter(f=>f.id===d.backdropFileId&&f.mime.startsWith('image/')).map(f=>({fileId:f.id,name:f.name}))[0]||null,

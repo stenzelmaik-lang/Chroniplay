@@ -108,3 +108,23 @@ export function sceneWithoutPossibilities(document: Record<string, unknown>): { 
   if (overflow.length) out.gmNotes = String(rest.gmNotes || '') + '<p>Szene 2.0 (zurückgeführt, gekürzt):</p>' + overflow.map(t => '<p>' + t.replace(/&/g, '&amp;').replace(/</g, '&lt;') + '</p>').join('');
   return { document: out, changed: true };
 }
+
+/** Reaktionspult: insights, interaction cards and events as structured data for the Regie (SL only, read side).
+ * Card references are resolved to titles; material uses and V20 checks keep the id of their mirrored element. */
+export type RegieInsight = { id: string; title: string; text: string; availability: 'known' | 'discoverable' | 'gm'; howFound: string; clueId: string; clueTitle: string };
+export type RegieCardLink = { kind: 'material' | 'insight' | 'check' | 'event'; id: string; title: string };
+export type RegieCard = { id: string; when: string; then: string; links: RegieCardLink[] };
+export type RegieEvent = { id: string; title: string; trigger: string; effect: string; followUps: string; scope: 'scene' | 'evening' | 'campaign'; timerMinutes: number; timerVisible: boolean };
+export function regiePossibilities(d: SceneDocument, names: ReadonlyMap<string, string> = new Map()): { insights: RegieInsight[]; cards: RegieCard[]; events: RegieEvent[] } {
+  const t = titleOf(d, names);
+  return {
+    insights: (d.insights || []).map(i => ({ id: i.id, title: t.insight(i.id), text: i.text, availability: i.availability, howFound: i.howFound, clueId: i.clueId || '', clueTitle: (i.clueId && names.get(i.clueId)) || '' })),
+    cards: (d.interactionCards || []).map(c => ({ id: c.id, when: c.when, then: c.then, links: [
+      ...c.materialUseIds.map(id => ({ kind: 'material' as const, id, title: t.use(id) })),
+      ...c.insightIds.map(id => ({ kind: 'insight' as const, id, title: t.insight(id) })),
+      ...c.checkIds.map(id => ({ kind: 'check' as const, id, title: t.check(id) })),
+      ...c.eventIds.map(id => ({ kind: 'event' as const, id, title: t.event(id) })),
+    ] })),
+    events: (d.events || []).map(e => ({ id: e.id, title: e.title, trigger: e.trigger, effect: e.effect, followUps: e.followUps, scope: e.scope, timerMinutes: e.timerMinutes, timerVisible: e.timerVisible })),
+  };
+}

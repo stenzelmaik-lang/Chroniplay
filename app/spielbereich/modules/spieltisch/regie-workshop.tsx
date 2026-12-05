@@ -25,10 +25,12 @@ export function RegieOverviewBox({overview}:{overview:RegieOverview|null|undefin
  * Narration passages in order. The read-aloud text is what the players may hear; the direction is SL-only and is never
  * part of the released narration (the server builds that from the texts alone).
  */
-export function RegiePassages({passages,Text,busy,onMood}:{passages:RegiePassage[];Text:TextView;busy:boolean;onMood?:(moodId:string)=>void}){
+export function RegiePassages({passages,Text,busy,onMood,current,onCurrent}:{passages:RegiePassage[];Text:TextView;busy:boolean;onMood?:(moodId:string)=>void;
+ /** Reaktionspult: the passage the GM is reading now; earlier ones go quiet. Local only, nothing is shared. */ current?:string;onCurrent?:(id:string)=>void}){
+ const at=current?passages.findIndex(p=>p.id===current):-1;
  return <ol className={styles.passages} aria-label="Erzählabschnitte">
-  {passages.map((p,i)=><li key={p.id} className={styles.passage} data-passage={p.id}>
-   <header><small>Abschnitt {i+1}</small>{p.title.trim()&&<h4>{p.title}</h4>}</header>
+  {passages.map((p,i)=><li key={p.id} className={styles.passage} data-passage={p.id} data-current={i===at||undefined} data-done={at>=0&&i<at||undefined}>
+   <header>{onCurrent?<button type="button" className={styles.passageMark} aria-pressed={i===at} title="Hier lese ich gerade" onClick={()=>onCurrent(p.id)}><span>{i+1}</span></button>:<small>Abschnitt {i+1}</small>}{p.title.trim()&&<h4>{p.title}</h4>}</header>
    {p.direction.trim()&&<p className={styles.direction} data-direction=""><strong>Regie · nur SL</strong>{p.direction}</p>}
    <Text value={p.text} empty="Kein Vorlesetext in diesem Abschnitt."/>
    {p.moodId&&onMood&&<button type="button" disabled={busy} onClick={()=>onMood(p.moodId)}><Palette/> Stimmung „{p.moodName}“ starten</button>}
