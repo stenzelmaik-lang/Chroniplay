@@ -49,3 +49,7 @@ Korrigiert gegenüber „entwurf-1“:
 - Bilder: Anfrage an D.I.T.O. liegt lokal als `2da15a56d710-r1.plan.md` im Planabgleich-Ordner (Bilderwunsch-Liste mit allen 65 Figuren).
 - Werte über 5 (Ahn der 7. Generation, Werwolf-Kriegsgestalt) sind bewusst nicht als Attribute abgebildet; Kriegsgestalt-Angriffe sind als feste Pools eingerechnet, für einen Ahn mit 6er-Werten eine eigene Vorlage anlegen.
 - Nicht getan: kein Push auf `main`, kein Deployment, keine Produktionsdaten.
+
+## Hausregel: Blut pro Runde der 7. Generation
+
+ChroniPlay erlaubt der 7. Generation bewusst 5 Blutpunkte pro Runde (`domain/character-vitals.ts`, eingeführt mit W10-Hybrid C1/E05-A, Live-Nachweis zu #63). Das V20-Grundregelwerk nennt 4. Die Abweichung ist eine Hausregel und bleibt so; Blutvorrat (20) und individuelle Overrides sind unverändert. Dieser PR ändert daran nichts.
