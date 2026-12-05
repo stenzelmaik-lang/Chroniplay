@@ -23,3 +23,12 @@ export function clanSymbolFor(value: string): string | null {
   const symbol = symbols.get(value.trim().toLocaleLowerCase("de-DE"));
   return symbol ? `/graphics/spielerzentrale-v01/clans/${symbol}.png` : null;
 }
+
+// Only request art that ships with this release. Never build URLs from free text.
+const rooms = new Set(["malkavian","banu-haqim","brujah","ventrue","tzimisce","tremere","toreador","the-ministry","ravnos","nosferatu"]);
+const aliases = new Map([["assamit","banu-haqim"],["assamiten","banu-haqim"],["setiten","the-ministry"],["jünger des set","the-ministry"]]);
+export function havenFor(value: string): string {
+  const key = value.trim().toLocaleLowerCase("de-DE");
+  const room = symbols.get(key) ?? aliases.get(key) ?? "";
+  return `/graphics/haven/${rooms.has(room) ? room : "neutral"}.webp`;
+}
