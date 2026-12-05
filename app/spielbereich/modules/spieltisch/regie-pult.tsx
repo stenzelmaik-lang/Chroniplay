@@ -307,7 +307,8 @@ export function ReadyList({materials,pagers,checks,whispers,objects,sentPagers,c
   {pagers.length>0&&<section aria-label="Pager"><p className={styles.kicker}>Pager</p><ul>{pagers.map(p=>{const sent=sentPagers.find(x=>x.id===p.id),ready=!!p.text.trim();return <ReadyRow key={p.id} icon={Radio} title={p.title||p.text.slice(0,40)||'Pager'} state={sent?'used':undefined} data={{'data-ready-pager':p.id}} hint={sent?'gesendet an '+who(sent.recipients??null):(p.sender?p.sender+' → ':'')+who(preparedAudience(p))}>
    {choosing==='p:'+p.id?<AudienceChoice crew={crew} label={p.title||'Pager'} preset={preparedAudience(p)} onPick={t=>{setChoosing('');onPlayPager(p,t);}} onCancel={()=>setChoosing('')}/>
     :sent?<button type="button" className={styles.back} disabled={busy} aria-label="Pager zurückziehen" onClick={()=>void run({action:'pagerWithdraw',id:p.id},null,'Pager zurückgezogen.')}><Undo2 size={14}/></button>
-    :<button type="button" className={styles.play} disabled={busy||!ready} aria-label={(p.title||'Pager')+' senden'} onClick={()=>setChoosing('p:'+p.id)}><Play size={14}/></button>}
+    :<><button type="button" className={styles.play} disabled={busy||!ready} aria-label={(p.title||'Pager')+' senden'} onClick={()=>setChoosing('p:'+p.id)}><Play size={14}/></button>
+     <button type="button" className={styles.more} aria-label={(p.title||'Pager')+': Vorschau und Test'} onClick={()=>openTool('pager','[data-pager-play="'+CSS.escape(p.id)+'"]')}><Eye size={14}/></button></>}
   </ReadyRow>;})}</ul></section>}
  </div>;
 }

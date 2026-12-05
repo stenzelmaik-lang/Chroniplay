@@ -46,6 +46,8 @@ try{
  const sceneSource='scene-material:'+sceneId+':'+elementId;
  phase='regie preview';
  const regie=await page(gm,'/sl/regie');await regie.getByLabel('Szene in der Regie',{exact:true}).selectOption(sceneId);
+ // Reaktionspult: scene material lives in the Material tool over the middle column.
+ await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Material',exact:true}).click();
  const sceneCard=regie.locator('[data-material="'+elementId+'"]');await sceneCard.getByRole('button',{name:'Privat ansehen',exact:true}).click();
  const privateView=dialog(regie,sceneTitle);await waitAudio(regie,privateView);
  assert.equal(await privateView.locator('audio').evaluate(el=>el.paused),true,'No autoplay');

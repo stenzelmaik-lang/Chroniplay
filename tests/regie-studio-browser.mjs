@@ -92,7 +92,7 @@ try{
  pass('Ereignis auslösen schreibt ins Ereignis-Protokoll und startet den Timer; Erkenntnis „entdeckt von“ steht im Abendprotokoll; Spieler lesen es nicht');
 
  phase='player vitals';const before=(await request(gm,q)).vitals.characters[0];const pc=page.locator('[data-player-card="'+before.id+'"]');
- await pc.getByRole('button',{name:before.title+': 1 Blut dazu'}).isDisabled()?await pc.getByRole('button',{name:before.title+': 1 Blut ausgeben'}).click():await pc.getByRole('button',{name:before.title+': 1 Blut dazu'}).click();
+ if(await pc.getByRole('button',{name:before.title+': 1 Blut dazu'}).isDisabled())await pc.getByRole('button',{name:before.title+': 1 Blut ausgeben'}).click();else await pc.getByRole('button',{name:before.title+': 1 Blut dazu'}).click();
  await page.waitForFunction(([url,id,old])=>fetch(url).then(r=>r.json()).then(j=>j.vitals.characters.find(c=>c.id===id).vitals.blood.current!==old),[base+q,before.id,before.vitals.blood.current]);
  pass('Blut lässt sich direkt an der Spielerkarte ändern (serverseitig geprüft)');
 

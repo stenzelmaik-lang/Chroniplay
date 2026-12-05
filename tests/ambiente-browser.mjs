@@ -61,7 +61,7 @@ try{
   const regie=watch(await gm.newPage(),'Regie');await regie.goto(base+'/sl/regie');await regie.getByRole('heading',{name:/^Erzählung$/}).waitFor();
   // Scene start with automatic playlist: the GM starts the first scene from the Regie window.
   await regie.getByLabel('Szene in der Regie').selectOption(first.id);
-  await regie.locator('header').getByRole('button',{name:'Szene starten'}).first().click();
+  await regie.getByRole('button',{name:'Szene starten',exact:true}).first().click();
   for(const p of [pa,sl])await fake(p).and(p.locator('[data-state="1"]')).waitFor({state:'attached'});
   assert.equal(await fake(pa).getAttribute('data-fake-youtube'),'l8GAZU4eY7g');
   assert.equal(await pa.evaluate(()=>window.__yt.players[0].host),'https://www.youtube-nocookie.com');
@@ -80,7 +80,7 @@ try{
   assert.equal(await record(pb).locator('span').first().evaluate(e=>getComputedStyle(e).animationName),'none','Reduced motion: still record');
   pass(name+': scene start plays its playlist; drawer from the corner, record turns, folded keeps playing; tap hint when blocked');
   // GM controls for everyone: pause stops the record, next track fades over, base volume, personal volume stays personal.
-  await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Ambiente',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Ambiente',exact:true}).click();
   await regie.getByRole('button',{name:'Pause für alle'}).click();
   await record(pa).and(pa.locator('[data-spinning=false]')).waitFor();await fake(pa).and(pa.locator('[data-state="2"]')).waitFor({state:'attached'});
   await regie.getByRole('button',{name:'Abspielen für alle'}).click();await record(pa).and(pa.locator('[data-spinning=true]')).waitFor();

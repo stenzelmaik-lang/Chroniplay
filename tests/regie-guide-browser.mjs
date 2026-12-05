@@ -49,12 +49,12 @@ try {
   assert.deepEqual([params.get('buch'), params.get('abend'), params.get('szene'), params.get('scene')], [scene.storyId, sessionId, scene.id, null]);
   pass('"Vorbereitung bearbeiten" carries book, evening and scene');
 
-  // Pager and moods beside the text; a click opens the tool next to the narration.
-  const aside = page.locator('[data-area="prepared"]');
-  const pagerTool = aside.locator('[data-context-tool="pager"]').filter({ hasText: pager.title || pager.text.slice(0, 20) });
-  await pagerTool.waitFor();
-  await pagerTool.click();
-  const drawer = page.locator('[data-area="pager"][data-slot="play"]');
+  // Reaktionspult: the prepared pager sits in the ready list; its preview opens the pager tool over the middle,
+  // the narration card on the left stays readable.
+  const readyPager = page.locator('[data-ready-pager="' + pager.id + '"]');
+  await readyPager.waitFor();
+  await readyPager.getByRole('button', { name: /: Vorschau und Test$/ }).click();
+  const drawer = page.locator('[data-area="pager"]');
   await drawer.waitFor();
   assert.ok(await page.locator('[data-area="narration"]').isVisible(), 'narration stays beside the pager tool');
   const play = drawer.locator('[data-pager-play="' + pager.id + '"]');
@@ -62,16 +62,16 @@ try {
   assert.ok(await drawer.getByRole('button', { name: /Test · nur bei mir/ }).first().isVisible(), 'test is labelled as local only');
   await drawer.getByText('Der Test sendet nichts an den Tisch.').first().waitFor();
   await page.screenshot({ path: output + '/regie-pager-neben-text.png' });
-  await page.getByRole('navigation', { name: 'Ausspielen: Werkzeuge' }).getByRole('button', { name: 'Für diese Szene', exact: true }).click();
-  pass('narration: prepared pager reachable from the side, audience on the button, test clearly local');
+  await page.getByRole('button', { name: 'Werkzeug schließen' }).click();
+  pass('narration: prepared pager reachable from the ready list, audience on the button, test clearly local');
 
-  await page.locator('[data-area-button="atmosphere"]').click();
+  // Atmosphere: the Führung card holds the atmosphere text; mood and effects are always in the play column.
+  await page.getByRole('navigation', { name: 'Wechselkarten' }).getByRole('button', { name: /Führung/ }).click();
   await page.locator('[data-area="atmosphere"]').waitFor();
-  const first = aside.locator('[data-context-group]').first();
-  assert.equal(await first.getAttribute('data-context-group'), 'mood', 'in Atmosphäre the mood tools come first');
-  await first.locator('[data-context-tool="effects"]').waitFor();
+  const playZone = page.getByRole('region', { name: 'Ausspielen' });
+  await playZone.getByRole('group', { name: 'Effekte' }).getByRole('button', { name: 'Regen', exact: true }).waitFor();
   await page.screenshot({ path: output + '/regie-atmosphaere.png' });
-  pass('atmosphere: mood tools first beside the text, no switch to "Stimmung" needed');
+  pass('atmosphere: text on the Führung card, effects beside it in the play column, no tool switch needed');
 
   // Werkbank: the link opens the scene; the old `scene` link still works; a missing scene explains itself.
   const wb = await gm.newPage(); wb.setDefaultTimeout(20000); wb.on('pageerror', e => errors.push(e.message));

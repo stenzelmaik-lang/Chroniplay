@@ -199,7 +199,7 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
    <section className={styles.play} aria-label="Ausspielen">
     <div className={styles.playBody}>{ready}</div>
     <nav className={styles.allTools} aria-label="Alle Werkzeuge">
-     {groups.map(g=><button type="button" key={g.id} data-tool-open={g.id} onClick={()=>{setTool({group:g.id,area:null});setNarrow('table');}} title={g.title+' (Alt '+g.key+')'}>{g.title}</button>)}
+     {groups.map(g=><button type="button" key={g.id} data-tool-open={g.id} onClick={()=>{setTool({group:g.id,area:null});setNarrow('table');}} title={g.title+' (Alt '+g.key+')'}>{g.title}{g.id==='checks'&&pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>)}
     </nav>
    </section>
 

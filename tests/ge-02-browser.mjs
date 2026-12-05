@@ -49,7 +49,7 @@ try{
  const popup=gm.waitForEvent('popup');await gm.getByRole('button',{name:'Regie im zweiten Fenster'}).click();const regie=await popup;regie.on('pageerror',e=>errors.push('Regie: '+e.message));
  await regie.setViewportSize({width:1440,height:900});
  // Live-Regie 3.0: checks are their own group in the play zone; the badge sits on that group.
- const probenGroup=regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).locator('[data-play-group="checks"]');
+ const probenGroup=regie.getByRole('navigation',{name:'Alle Werkzeuge'}).locator('[data-tool-open="checks"]');
  await probenGroup.waitFor({timeout:20000});
  const probenTab=probenGroup;
  assert.match((await probenTab.innerText()).trim(),/^Proben/,'Proben group visible in the play zone');
@@ -223,7 +223,7 @@ try{
  const bloodPool=value=>playerSheet.getByRole('img',{name:`Blutvorrat: ${value} von ${blood.max}`,exact:true});
  await willpower(wp.temporary).waitFor();
  await bloodPool(blood.current).waitFor();
- await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Spieler',exact:true}).click();
+ await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Spieler',exact:true}).click();
  await regie.getByRole('navigation',{name:'Filter: Spieler'}).getByRole('button',{name:'Zustände',exact:true}).click();
  const card=regie.locator('[data-vitals-character="'+own.id+'"]');
  await regie.getByRole('button',{name:'Kampfrunde beginnen',exact:true}).click();

@@ -53,7 +53,7 @@ try {
   pass('one click on the passage mood starts the scene and sets picture and effects');
 
   // The NPC card shows the SL role of this scene.
-  await page.getByRole('navigation', { name: 'Ausspielen: Werkzeuge' }).getByRole('button', { name: 'NPCs', exact: true }).click();
+  await page.getByRole('navigation', { name: 'Alle Werkzeuge' }).getByRole('button', { name: 'NPCs & Gegner', exact: true }).click();
   const npcPane = page.locator('[data-area="npcs"]');
   const npcTab = page.getByRole('tab', { name: 'Szenen-NPCs' });
   if (await npcTab.count()) await npcTab.click();

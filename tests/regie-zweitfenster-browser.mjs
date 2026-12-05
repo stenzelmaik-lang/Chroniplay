@@ -35,14 +35,14 @@ try{
   await sl.getByRole('button',{name:'Regie im zweiten Fenster'}).click();await regie.waitForTimeout(400);
   assert.equal(gm.pages().length,2,'The remembered Regie tab is reused');
   // The studio shows one area at a time: open each area of the current layout and check its heading.
-  for(const [group,tab,area] of [['Material','Aus dem Fundus','material'],['Material','Tonaufnahmen','recordings'],['NPCs','NPCs der Szene','npcs']]){await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:group,exact:true}).click();await regie.getByRole('navigation',{name:'Filter: '+group}).getByRole('button',{name:tab,exact:true}).click();assert.ok(await regie.locator('[data-area="'+area+'"]').isVisible(),name+': area '+area);}
-  await regie.getByRole('navigation',{name:'Szene lesen: Abschnitte'}).getByRole('button',{name:'Erzählung',exact:true}).click();assert.ok(await regie.locator('[data-area="narration"]').isVisible(),name+': narration');
+  for(const [group,tab,area] of [['Material','Aus dem Fundus','material'],['Material','Tonaufnahmen','recordings'],['NPCs & Gegner','NPCs der Szene','npcs']]){await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:group,exact:true}).click();await regie.getByRole('navigation',{name:'Filter: '+group}).getByRole('button',{name:tab,exact:true}).click();assert.ok(await regie.locator('[data-area="'+area+'"]').isVisible(),name+': area '+area);}
+  await regie.getByRole('navigation',{name:'Wechselkarten'}).getByRole('button',{name:'Erzählung',exact:true}).click();assert.ok(await regie.locator('[data-area="narration"]').isVisible(),name+': narration');
   await noHorizontalScroll(regie,name+' Regie');
   pass(name+': Regie opens from the table in a remembered tab, live tiles visible');
 
   // Pager to A only: A sees it float in, B does not.
   const text='Ruf an, '+name+' – '+Date.now();
-  await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Pager',exact:true}).click();const pager=regie.getByRole('group',{name:'Empfänger: Pager'});
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Pager',exact:true}).click();const pager=regie.getByRole('group',{name:'Empfänger: Pager'});
   await pager.getByRole('button',{name:nameA}).click();
   await regie.getByLabel('Pager-Nachricht').fill(text);await regie.getByRole('button',{name:'Pager senden'}).click();
   await pa.getByRole('region',{name:'Pager'}).getByText(text,{exact:true}).waitFor();
@@ -55,7 +55,7 @@ try{
   pass(name+': pager reaches A only, animated, read state survives reload');
 
   // Weather for the whole round; reduced motion keeps it still.
-  await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Effekte',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Regen',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Nebel',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Effekte',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Regen',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Nebel',exact:true}).click();
   for(const p of [pa,pb,sl])await p.locator('[data-effect=rain]').waitFor({state:'attached'});
   await pb.locator('[data-effect=fog]').waitFor({state:'attached'});
   assert.equal(await pb.locator('[data-effect=rain] span').first().evaluate(e=>getComputedStyle(e).animationName),'none','Reduced motion: no rain animation');
@@ -64,7 +64,7 @@ try{
   pass(name+': rain and fog for the round, reduced motion respected');
 
   // Background music: personal volume, browser decides about autoplay (start button otherwise).
-  await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Hintergrundmusik',exact:true}).click();await regie.locator('li',{hasText:'Regennacht'}).getByRole('button').click();
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Hintergrundmusik',exact:true}).click();await regie.locator('li',{hasText:'Regennacht'}).getByRole('button').click();
   for(const p of [pa,pb])await p.getByRole('group',{name:'Hintergrundmusik'}).waitFor();
   await pa.getByLabel('Eigene Musiklautstärke').fill('0.2');
   assert.equal(await pb.getByLabel('Eigene Musiklautstärke').inputValue(),'0.5','Volume is personal');
@@ -73,7 +73,7 @@ try{
   pass(name+': background music for all, personal volume');
 
   // Narration from the text column for B only; the scene choice follows into the table drawer.
-  await regie.getByRole('navigation',{name:'Szene lesen: Abschnitte'}).getByRole('button',{name:'Erzählung',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Wechselkarten'}).getByRole('button',{name:'Erzählung',exact:true}).click();
   const narration=regie.getByRole('region',{name:'Erzählung'});
   await narration.getByRole('button',{name:nameB}).click();await narration.getByRole('button',{name:/Erzählung freigeben|Erneut freigeben/}).click();
   await pb.getByRole('region',{name:'Freigegebene Erzählung',exact:true}).waitFor();
@@ -86,13 +86,14 @@ try{
   await regie.getByLabel('Szene in der Regie').selectOption(secondId);
   // Rule of 09.11.2026: the SL chooses and starts scenes in the Regie; the table has no scene panel to open.
   assert.equal(await regie.getByLabel('Szene in der Regie').inputValue(),secondId,'Regie shows the chosen scene');
-  await regie.getByRole('heading',{name:secondTitle}).first().waitFor();
+  await regie.locator('main[data-scene="'+secondId+'"]').waitFor();assert.ok(secondTitle);
   await regie.getByLabel('Szene in der Regie').selectOption(await regie.getByLabel('Szene in der Regie').locator('option').first().getAttribute('value'));
   pass(name+': narration to B only from the text column; scene focus shared with the table drawer');
 
   // Reset for the next viewport.
-  await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Hintergrundmusik',exact:true}).click();await regie.getByRole('button',{name:'Musik stoppen'}).click();
-  await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Effekte',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Regen',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Nebel',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Hintergrundmusik',exact:true}).click();// Releasing the narration started the scene, which already ended the music; stop it only if it still plays.
+  {const stopMusic=regie.getByRole('button',{name:'Musik stoppen'});if(await stopMusic.count())await stopMusic.click();}
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Effekte',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Regen',exact:true}).click();await regie.locator('#regie-bereich-effects').getByRole('button',{name:'Nebel',exact:true}).click();
   await pa.locator('[data-effect]').first().waitFor({state:'detached'});
   await regie.getByRole('region',{name:'Live am Tisch'}).getByRole('button',{name:'Pager zurückziehen'}).first().click();
   await Promise.all([gm,a,b].map(c=>c.close()));
@@ -103,9 +104,9 @@ try{
  const regie=await gm.newPage();regie.setDefaultTimeout(15000);await regie.goto(base+'/sl/regie');await regie.getByRole('heading',{name:/^Erzählung$/}).waitFor();
  const pa=await table(a,'375 A');
  const text='Treffpunkt Tor 3 – mobil '+Date.now();
- await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Pager',exact:true}).click();await regie.getByRole('group',{name:'Empfänger: Pager'}).getByRole('button',{name:nameA}).click();
+ await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Pager',exact:true}).click();await regie.getByRole('group',{name:'Empfänger: Pager'}).getByRole('button',{name:nameA}).click();
  await regie.getByLabel('Pager-Nachricht').fill(text);await regie.getByRole('button',{name:'Pager senden'}).click();
- await regie.getByRole('navigation',{name:'Ausspielen: Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Hintergrundmusik',exact:true}).click();await regie.locator('li',{hasText:'Regennacht'}).getByRole('button').click();
+ await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Stimmung',exact:true}).click();await regie.getByRole('navigation',{name:'Filter: Stimmung'}).getByRole('button',{name:'Hintergrundmusik',exact:true}).click();await regie.locator('li',{hasText:'Regennacht'}).getByRole('button').click();
  const box=null;
  await pa.getByText(text,{exact:true}).waitFor();await pa.getByRole('group',{name:'Hintergrundmusik'}).waitFor();
  await pa.waitForTimeout(1200);// the pager has floated in
