@@ -88,7 +88,7 @@ export async function gmAccessData(memberId: string) {
   const counts = await db.prepare(`SELECT
       (SELECT count(*) FROM auth_users) AS accounts,
       (SELECT count(*) FROM auth_users WHERE status='blocked') AS blocked,
-      (SELECT count(*) FROM campaigns) AS campaigns`).first<{ accounts: number; blocked: number; campaigns: number }>();
+      (SELECT count(*) FROM campaigns WHERE id<>'plattform') AS campaigns`).first<{ accounts: number; blocked: number; campaigns: number }>();
   return { requests: requests.results, entitlements: entitled.results, counts: counts ?? { accounts: 0, blocked: 0, campaigns: 0 } };
 }
 
@@ -135,7 +135,7 @@ export async function adminCampaigns(memberId: string) {
       (SELECT count(*) FROM campaign_memberships cm WHERE cm.campaign_id=c.id AND cm.status='active' AND cm.role='player') AS players,
       (SELECT count(*) FROM campaign_memberships cm WHERE cm.campaign_id=c.id AND cm.status='active' AND cm.role IN ('campaign_owner','campaign_gm')) AS leaders,
       (SELECT count(*) FROM campaign_memberships cm WHERE cm.campaign_id=c.id AND cm.status<>'active') AS inactive
-    FROM campaigns c ORDER BY lower(c.name)`).all<{ id: string; name: string; createdAt: string; players: number; leaders: number; inactive: number }>();
+    FROM campaigns c WHERE c.id<>'plattform' ORDER BY lower(c.name)`).all<{ id: string; name: string; createdAt: string; players: number; leaders: number; inactive: number }>();
   return rows.results;
 }
 
@@ -151,7 +151,7 @@ export async function manageCampaignMembership(request: Request, value: unknown)
   const target = await db.prepare(`SELECT l.member_id AS memberId,u.status FROM auth_users u JOIN auth_member_links l ON l.auth_user_id=u.id WHERE u.id=?`)
     .bind(d.accountId).first<{ memberId: string; status: string }>();
   if (!target) throw new HttpError(404, "Konto nicht gefunden.");
-  if (!(await db.prepare("SELECT id FROM campaigns WHERE id=?").bind(d.campaignId).first())) throw new HttpError(404, "Kampagne nicht gefunden.");
+  if (!(await db.prepare("SELECT id FROM campaigns WHERE id=? AND id<>'plattform'").bind(d.campaignId).first())) throw new HttpError(404, "Kampagne nicht gefunden.");
   if (d.accountId === u.id) throw new HttpError(400, "Die eigenen Kampagnenrechte bleiben hier geschützt.");
   if (d.action === "assign") {
     if (target.status !== "active") throw new HttpError(409, "Gesperrte Konten können keiner Kampagne zugeordnet werden.");

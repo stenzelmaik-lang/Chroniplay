@@ -257,6 +257,7 @@ export function AdminDashboard({ operatorName, selfId, elevatedUntil, gm, accoun
           <Kpi value={num(pending.length)} label="SL-Anfragen offen" alert={pending.length > 0} />
           <Kpi value={num(platform.waiting.pendingMemberships)} label="Kampagnenzugänge offen" hint="warten auf die Spielleitung" />
           <Kpi value={num(platform.waiting.openInvitations)} label="Einladungen offen" hint="noch nicht angenommen" />
+          <Kpi value={num(platform.waiting.unconfirmedRegistrations)} label="Registrierungen unbestätigt" hint="warten auf die E-Mail-Bestätigung" />
           <Kpi value={num(platform.waiting.feedbackOpen)} label="Feedback offen" />
         </div>
         <div className={styles.panel}><h2 id="admin-requests">SL-Anfragen ({pending.length})</h2>{pending.length ? pending.map(r => <RequestCard key={r.id} request={r} />) : <p className={styles.muted}>Keine offenen Anfragen.</p>}</div>

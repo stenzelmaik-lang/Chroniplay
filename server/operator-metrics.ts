@@ -19,7 +19,7 @@ export async function platformMetrics() {
   const db = database(), now = Date.now(), since30 = iso(now - 30 * DAY);
   const n = (q: string, ...binds: unknown[]) => db.prepare(q).bind(...binds).first<{ n: number }>().then(r => Number(r?.n ?? 0));
   const [accounts, verified, blocked, new7, new30, online, active24, active7, active30, pendingGm, entitled, pendingMembers, openInvites,
-    campaigns, members, files, feedbackOpen, evenings30, rateBlocked, signups, logins, events24, size] = await Promise.all([
+    campaigns, members, files, feedbackOpen, evenings30, rateBlocked, signups, logins, events24, size, unconfirmed] = await Promise.all([
     n("SELECT count(*) AS n FROM auth_users"),
     n("SELECT count(*) AS n FROM auth_users WHERE email_verified_at IS NOT NULL"),
     n("SELECT count(*) AS n FROM auth_users WHERE status='blocked'"),
@@ -33,7 +33,7 @@ export async function platformMetrics() {
     n("SELECT count(*) AS n FROM platform_entitlements WHERE status='active'"),
     n("SELECT count(*) AS n FROM campaign_memberships WHERE status='pending'"),
     n("SELECT count(*) AS n FROM auth_access_grants WHERE purpose='invite' AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at>?", iso(now)),
-    n("SELECT count(*) AS n FROM campaigns"),
+    n("SELECT count(*) AS n FROM campaigns WHERE id<>'plattform'"),
     n("SELECT count(*) AS n FROM campaign_memberships WHERE status='active'"),
     db.prepare("SELECT count(*) AS n, coalesce(sum(size),0) AS bytes FROM files").first<{ n: number; bytes: number }>(),
     n("SELECT count(*) AS n FROM feedback_reports WHERE status IN ('eingegangen','in_pruefung')"),
@@ -43,13 +43,14 @@ export async function platformMetrics() {
     db.prepare("SELECT substr(created_at,1,10) AS day, count(*) AS value FROM auth_sessions WHERE created_at>=? GROUP BY day").bind(since30).all<Day>(),
     db.prepare("SELECT action, count(*) AS value FROM auth_security_events WHERE created_at>=? GROUP BY action ORDER BY value DESC LIMIT 12").bind(iso(now - DAY)).all<{ action: string; value: number }>(),
     db.prepare("SELECT 1").run(),
+    n("SELECT count(DISTINCT email_normalized) AS n FROM auth_email_tokens WHERE purpose='register' AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at>?", iso(now)),
   ]);
   const meta = size.meta as { size_after?: number };
   return {
     generatedAt: iso(now),
     accounts: { total: accounts, verified, blocked, new7, new30 },
     activity: { online, active24, active7, active30 },
-    waiting: { gmRequests: pendingGm, pendingMemberships: pendingMembers, openInvitations: openInvites, feedbackOpen },
+    waiting: { gmRequests: pendingGm, pendingMemberships: pendingMembers, openInvitations: openInvites, feedbackOpen, unconfirmedRegistrations: unconfirmed },
     platform: { campaigns, memberships: members, entitledGms: entitled, files: Number(files?.n ?? 0), fileBytes: Number(files?.bytes ?? 0), evenings30 },
     security: { rateLimited: rateBlocked, events24: events24.results },
     database: { sizeBytes: typeof meta.size_after === "number" ? meta.size_after : null },

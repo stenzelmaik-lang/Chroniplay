@@ -15,6 +15,10 @@
 .auth-card button { width: 100%; margin-top: .75rem; padding: .75rem 1rem; border: 0; border-radius: .5rem; background: #f0b35a; color: #1d160d; font-weight: 700; cursor: pointer; }
 .auth-card button:disabled { opacity: .6; cursor: wait; }
 .auth-card .auth-switch { background: transparent; color: #f0b35a; border: 1px solid #526274; }
+.auth-google { display: block; margin-top: .75rem; padding: .75rem 1rem; border: 1px solid #526274; border-radius: .5rem; color: #eef2f7; text-align: center; text-decoration: none; font-weight: 600; }
+.auth-google:hover, .auth-google:focus-visible { border-color: #f0b35a; }
+.auth-card form > p:not(.auth-error) { margin: .75rem 0 0; }
+.auth-card form a:not(.auth-google) { color: #f0b35a; }
 .auth-error { padding: .75rem; border-radius: .5rem; background: #5f2530; color: #ffd9df; }
 .eyebrow { color: #f0b35a; font-size: .75rem; letter-spacing: .12em; }
 .auth-card dl { display: grid; grid-template-columns: 1fr 2fr; gap: .75rem; margin: 2rem 0; }

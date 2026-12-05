@@ -576,6 +576,29 @@ export const authSecurityEvents = sqliteTable("auth_security_events", {
 
 // Plattform-Öffnung Phase 1 (05.12.2026): a player asks the operator for SL access; an approval grants the
 // platform entitlement to create own campaigns. Both tables are additive; nothing existing reads them.
+// Phase 2: e-mail tokens for self-registration and self-service password reset.
+// Only the SHA-256 of a token is stored; unverified registrations expire after 24 h.
+export const authEmailTokens = sqliteTable("auth_email_tokens", {
+  id: text("id").primaryKey(),
+  tokenHash: text("token_hash").notNull(),
+  purpose: text("purpose", { enum: ["register", "reset"] }).notNull(),
+  environment: text("environment").notNull(),
+  emailNormalized: text("email_normalized").notNull(),
+  displayName: text("display_name"),
+  passwordHash: text("password_hash"),
+  targetUserId: text("target_user_id").references(() => authUsers.id, { onDelete: "cascade" }),
+  createdAt: text("created_at").notNull(),
+  expiresAt: text("expires_at").notNull(),
+  consumedAt: text("consumed_at"),
+  consumedBy: text("consumed_by"),
+  revokedAt: text("revoked_at"),
+}, t => [
+  uniqueIndex("auth_email_tokens_hash_unique").on(t.tokenHash),
+  index("auth_email_tokens_email").on(t.emailNormalized, t.purpose),
+  index("auth_email_tokens_expiry").on(t.expiresAt),
+  check("auth_email_tokens_purpose_check", sql`${t.purpose} IN ('register', 'reset')`),
+  check("auth_email_tokens_shape_check", sql`(${t.purpose} = 'register' AND ${t.displayName} IS NOT NULL AND ${t.passwordHash} IS NOT NULL AND ${t.targetUserId} IS NULL) OR (${t.purpose} = 'reset' AND ${t.targetUserId} IS NOT NULL AND ${t.passwordHash} IS NULL)`),
+]);
 export const gmAccessRequests = sqliteTable("gm_access_requests", {
   id: text("id").primaryKey(),
   memberId: text("member_id").notNull().references(() => members.id),

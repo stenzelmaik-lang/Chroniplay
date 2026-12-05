@@ -2,6 +2,8 @@ import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Hinweis, LegalSection, LegalShell, legalStyles as s } from '../rechtliches/legal-shell';
 import { legalContact } from '@/server/legal-config';
+import { accountFeatures } from '@/server/registration';
+import { googleAvailable } from '@/server/google-auth';
 
 export const dynamic = 'force-dynamic';
 export const metadata: Metadata = { title: 'Datenschutzerklärung', description: 'Datenschutz bei ChroniPlay: kein Tracking, keine Werbung, nur ein Anmelde-Cookie. Welche Daten wir verarbeiten und welche Rechte du hast.', robots: { index: false, follow: true, nosnippet: true }, alternates: { canonical: '/datenschutz' }, openGraph: { url: '/datenschutz', title: 'Datenschutzerklärung · ChroniPlay' } };
@@ -24,6 +26,7 @@ const toc = [
 
 export default function Datenschutz() {
   const k = legalContact();
+  const mail = accountFeatures();
   return <LegalShell kicker="Rechtliches" title="Datenschutzerklärung" stand="23. November 2026" toc={toc}
     intro={<p>Hier erfährst du, welche Daten ChroniPlay verarbeitet, wofür und welche Rechte du hast. Kurz gesagt: so wenig wie möglich, kein Tracking, keine Werbung.</p>}>
 
@@ -59,11 +62,13 @@ export default function Datenschutz() {
     </LegalSection>
 
     <LegalSection id="konto" title="Konto und Spielbereich">
-      <p>Ein Konto entsteht nur über eine persönliche Einladung der Spielleitung. Für Konto und Spielbereich verarbeiten wir:</p>
+      <p>{mail.registration ? 'Ein Konto entsteht über eine persönliche Einladung der Spielleitung oder über die Registrierung mit E-Mail-Bestätigung. Neue Konten sind Spielerkonten ohne Kampagnenrechte.' : 'Ein Konto entsteht nur über eine persönliche Einladung der Spielleitung.'} Für Konto und Spielbereich verarbeiten wir:</p>
       <ul>
         <li><strong>Kontodaten:</strong> E-Mail-Adresse, Anzeigename und dein Passwort, das ausschließlich als sicherer Hash gespeichert wird und für niemanden lesbar ist.</li>
         <li><strong>Spieldaten:</strong> Charaktere, Notizen, Inventar, Nachrichten, Würfelergebnisse, Erfahrungspunkte sowie Bilder und Dateien, die du hochlädst.</li>
         <li><strong>Einladungs- und Sicherheitsdaten:</strong> Einladungen, Sitzungen und Zeitpunkte von Anmeldungen, um Missbrauch zu verhindern.</li>
+        {mail.selfReset && <li><strong>E-Mails:</strong> Bestätigungs-, Einladungs- und Passwort-Mails verschicken wir über den E-Mail-Dienst von Cloudflare (Auftragsverarbeiter, siehe Hosting). Die Links darin gelten einmal und kurz (Registrierung 24 Stunden, Passwort 30 Minuten); gespeichert wird nur ein Hash. Unbestätigte Registrierungen löschen wir nach Ablauf automatisch. Newsletter oder Werbung verschicken wir nicht.</li>}
+        {googleAvailable() && <li><strong>Anmelden mit Google (freiwillig):</strong> Wenn du „Mit Google anmelden“ nutzt oder Google im Profil verbindest, erhalten wir von Google nur deine Google-Kennung, E-Mail-Adresse, die Bestätigung, dass die Adresse geprüft ist, und deinen Namen (Bereiche openid, email, profile). Google erfährt dabei, dass du dich bei ChroniPlay anmeldest; Spieldaten erhält Google nicht. Rechtsgrundlage ist deine Einwilligung durch die Nutzung (Art. 6 Abs. 1 lit. a DSGVO). Du kannst die Verbindung im Profil trennen.</li>}
       </ul>
       <p>Zweck ist die Bereitstellung der Plattform und eurer gemeinsamen Kampagne. Rechtsgrundlage ist die Nutzung des Dienstes (Art. 6 Abs. 1 lit. b DSGVO). Spieler- und Spielleitungsansichten sind serverseitig getrennt: Inhalte der Spielleitung bleiben für Spieler verborgen, und private Inhalte anderer Spieler sind für dich nicht sichtbar.</p>
     </LegalSection>
