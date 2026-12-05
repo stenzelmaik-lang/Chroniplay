@@ -16,7 +16,9 @@ import {stateName,strandKinds,strandsForScene} from '@/domain/plot-threads';
 import {preparedSession} from './story-preparation';
 import {emptyScenePager,type SceneSummary} from '@/domain/story-scene';
 import {regieTexts} from '@/domain/scene-possibilities';
+import {defaultMood} from '@/domain/scene-workshop';
 import {sceneLocationsFrom,type SceneLocationRow} from '@/domain/regie-locations';
+import {moodBackdropIds,regieCast,regieMaterialUses,regieMoods,regieNpcBlockKinds,regieNpcBlocks,regieNpcFacts,regieNpcSummary,regieOverview,regiePassages,regiePlaceNotes} from '@/domain/regie-workshop';
 async function sceneLocations(db:D1Database,campaignId:string,ids:string[],main:Set<string>){
  if(!ids.length)return [];
  const rows=(await db.prepare(`SELECT n.entity_id,n.location_id,n.level,n.revision,n.world_state,n.attributes,e.title FROM location_nodes n JOIN entities e ON e.campaign_id=n.campaign_id AND e.id=n.entity_id WHERE n.campaign_id=? AND n.entity_id IN (${ids.map(()=>'?').join(',')})`).bind(campaignId,...ids).all<SceneLocationRow>()).results;
@@ -72,11 +74,16 @@ export async function stageSource(a:Actor,id:string,kind:'entity'|'file'|'record
 export async function stageRegie(a:Actor,sessionId:string,sceneId:string){
  gmOnly(a);await stageRoom(a,sessionId);
  const db=database(),scene=await readScene(db,a,sceneId),d=scene.document;
- const refs=[d.placeId,...d.npcIds,...d.clueIds,...d.elements.map(e=>e.referenceId),...(d.insights||[]).map(i=>i.clueId)].filter(Boolean);
- const fileIds=[...new Set([d.backdropFileId,...d.elements.map(e=>e.fileId)].filter(Boolean))];
+ // Szene 2.0: cast members, scene places and material handovers reference the world too (mirrors may lag behind).
+ const refs=[...new Set([d.placeId,...d.npcIds,...(d.cast||[]).map(c=>c.npcId),...(d.places||[]).map(p=>p.placeId),...(d.materialUses||[]).map(u=>u.byNpcId),...d.clueIds,...d.elements.map(e=>e.referenceId),...(d.insights||[]).map(i=>i.clueId)].filter(Boolean))];
+ const fileIds=[...new Set([d.backdropFileId,...moodBackdropIds(d),...d.elements.map(e=>e.fileId)].filter(Boolean))];
  const [entities,files]=await Promise.all([loadEntitiesForIds(db,a.campaignId,refs),fileIds.length?db.prepare(`SELECT id,name,mime FROM files WHERE campaign_id=? AND id IN (${fileIds.map(()=>'?').join(',')})`).bind(a.campaignId,...fileIds).all<{id:string;name:string;mime:string}>():Promise.resolve({results:[] as {id:string;name:string;mime:string}[]})]);
- const entity=(id:string)=>entities.find(e=>e.id===id),text=(v:unknown)=>typeof v==='string'?v:'';
- const npcIds=[...new Set([...d.npcIds,...d.elements.filter(e=>e.kind==='person'&&entity(e.referenceId)?.type==='NPC').map(e=>e.referenceId)])];
+ const entity=(id:string)=>entities.find(e=>e.id===id);
+ const cast=regieCast(d),placeNotes=regiePlaceNotes(d),names=new Map(entities.map(e=>[e.id,e.title]));
+ const npcIds=[...new Set([...(d.cast||[]).map(c=>c.npcId),...d.npcIds,...d.elements.filter(e=>e.kind==='person'&&entity(e.referenceId)?.type==='NPC').map(e=>e.referenceId)])];
+ // NSC-Akten (Kommandozentrum): profile and SL blocks of the scene's NPCs. GM context only; never in a player snapshot.
+ const npcEntityIds=npcIds.filter(id=>entity(id)?.type==='NPC');
+ const npcBlocks=npcEntityIds.length?(await db.prepare(`SELECT entity_id,kind,content,position FROM entity_content_blocks WHERE campaign_id=? AND entity_id IN (${npcEntityIds.map(()=>'?').join(',')}) AND kind IN (${regieNpcBlockKinds.map(()=>'?').join(',')})`).bind(a.campaignId,...npcEntityIds,...regieNpcBlockKinds).all<{entity_id:string;kind:string;content:string;position:number}>()).results:[];
  const handoutIds=[...new Set([...d.clueIds,...d.elements.filter(e=>e.kind==='handout'&&e.referenceId).map(e=>e.referenceId)])];
  // Storyboard 2.0: prepared connections of this scene with the target titles (SL only, like the whole Regie context).
  const linkIds=[...new Set((d.board?.links||[]).map(l=>l.to))];
@@ -85,10 +92,12 @@ export async function stageRegie(a:Actor,sessionId:string,sceneId:string){
  // Phase 3: what plot threads have prepared for exactly this scene (open strands only). SL only; nothing is revealed.
  const pending=strandsForScene((await listThreads(db,a)).threads,scene.id).map(p=>({id:p.strand.id,thread:p.threadTitle,kind:strandKinds[p.strand.kind].label,title:p.strand.title,text:p.strand.text,state:stateName(p.strand),deadline:p.strand.deadline}));
  return {
-  scene:{id:scene.id,version:scene.version,title:d.title,standardFigures:d.standardFigures,narration:d.narration,atmosphere:d.atmosphere,dialogueNotes:d.dialogueNotes,...regieTexts(d,new Map(entities.map(e=>[e.id,e.title]))),visions:d.visions,gmNotes:d.gmNotes,possibilities:d.possibilities,links,pending},
+  scene:{id:scene.id,version:scene.version,title:d.title,standardFigures:d.standardFigures,narration:d.narration,atmosphere:d.atmosphere,dialogueNotes:d.dialogueNotes,...regieTexts(d,names),visions:d.visions,gmNotes:d.gmNotes,possibilities:d.possibilities,links,pending},
+  // Szene 2.0 workshop (SL only): overview, passages with their direction, and named moods.
+  overview:regieOverview(d),passages:regiePassages(d),moods:regieMoods(d,new Map(files.results.map(f=>[f.id,{name:f.name,mime:f.mime}]))),
   place:entity(d.placeId)?{id:d.placeId,title:entity(d.placeId)!.title}:null,
   backdrop:files.results.filter(f=>f.id===d.backdropFileId&&f.mime.startsWith('image/')).map(f=>({fileId:f.id,name:f.name}))[0]||null,
-  npcs:npcIds.flatMap(id=>{const e=entity(id);return e&&e.type==='NPC'?[{id,title:e.title,summary:text(e.content.text),gmBody:e.gmBody||'',image:'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&catalogId='+encodeURIComponent(id),cue:d.elements.filter(x=>x.referenceId===id).map(x=>x.text).join('')}]:[];}),
+  npcs:npcIds.flatMap(id=>{const e=entity(id);return e&&e.type==='NPC'?[{id,title:e.title,summary:regieNpcSummary(e.content),facts:regieNpcFacts(e.content),blocks:regieNpcBlocks(npcBlocks.filter(b=>b.entity_id===id)),gmBody:e.gmBody||'',image:'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&catalogId='+encodeURIComponent(id),cue:d.elements.filter(x=>x.referenceId===id).map(x=>x.text).join(''),...(cast.has(id)?{cast:cast.get(id)}:{})}]:[];}),
   handouts:[...d.elements.filter(e=>e.kind==='handout'&&!e.material&&!e.fileId&&!e.referenceId&&e.text.trim()).map(e=>({id:'scene-material:'+scene.id+':'+e.id,title:e.title,stageable:true,sourceKind:'record' as const})),...handoutIds.flatMap(id=>{const e=entity(id);return e&&['HANDOUT','CLUE'].includes(e.type)?[{id,title:e.title,stageable:e.type==='HANDOUT',sourceKind:'entity' as const}]:[];})],
   media:d.elements.flatMap(e=>{const f=!e.material&&files.results.find(f=>f.id===e.fileId);return f?[{id:e.id,title:e.title,kind:e.kind,text:e.text,fileId:f.id,name:f.name,mime:f.mime}]:[];}),
   notes:d.elements.filter(e=>!e.fileId&&!e.material&&!['person','handout','pager'].includes(e.kind)).map(e=>({id:e.id,kind:e.kind,title:e.title,text:e.text,...(e.kind==='check'&&e.check?{check:e.check}:{})})),
@@ -98,10 +107,10 @@ export async function stageRegie(a:Actor,sessionId:string,sceneId:string){
   whispers:d.whispers,
   youtube:d.youtube||[],
   // Spielmaterial 3.0: every material of the scene as one object with its files, display asset and effect (GM only).
-  materials:await regieMaterials(a,scene),
+  materials:await (async()=>{const uses=regieMaterialUses(d,names);return (await regieMaterials(a,scene)).map(m=>uses.has(m.elementId)?{...m,use:uses.get(m.elementId)!}:m);})(),
   // Orte: the places of this scene with their state on site, so the Regie can switch it (open, closed, ...).
   // SL only like the whole context; switching uses the existing version-protected /api/locations/state route.
-  locations:await sceneLocations(db,a.campaignId,[...new Set([...(d.places||[]).map(p=>p.placeId),d.placeId].filter(Boolean))],new Set((d.places||[]).filter(p=>p.main).map(p=>p.placeId).concat(d.placeId?[d.placeId]:[]))),
+  locations:(await sceneLocations(db,a.campaignId,[...new Set([...(d.places||[]).map(p=>p.placeId),d.placeId].filter(Boolean))],new Set((d.places||[]).filter(p=>p.main).map(p=>p.placeId).concat(d.placeId?[d.placeId]:[])))).map(l=>placeNotes.has(l.id)?{...l,...placeNotes.get(l.id)!}:l),
  };
 }
 function diceEvent(e:LiveEvent,index:number,runId:string){
@@ -179,17 +188,21 @@ export async function stageMutation(a:Actor,sessionId:string,runId:string,expect
   if(source.recipients.some(id=>!eligible.some(m=>m.id===id)))throw new HttpError(400,'Ein vorbereiteter Empfänger nimmt nicht an dieser Runde teil. Passe die Vorbereitung an.');
  }
  if(c.action==='add'&&source&&source.kind!==c.kind)throw new HttpError(400,'Objekttyp passt nicht zur Quelle.');
- let backdrop:StageBackdrop|null=null,scenePlaylist:{tracks:{videoId:string;title:string}[];label:string}|null=null;
+ let backdrop:StageBackdrop|null=null,scenePlaylist:{tracks:{videoId:string;title:string}[];label:string}|null=null,sceneEffects:StageState['effects']|null=null;
  if(c.action==='backdrop'||c.action==='activateScene'){
   gmOnly(a);
   const sceneDocument=c.action==='activateScene'?(await readScene(database(),a,c.sceneId)).document:null;
+  // Szene 2.0: the scene's default mood is its whole atmosphere, so its effects start with the scene as well.
+  // Scenes without named moods keep the running effects, as before.
+  if(sceneDocument?.moods?.length)sceneEffects=[...(defaultMood(sceneDocument.moods)?.effects||[])];
   if(sceneDocument?.youtube?.length)scenePlaylist={tracks:sceneDocument.youtube.map(t=>({videoId:t.videoId,title:t.title||'Ambiente'})),label:sceneDocument.title};
   const fileId=c.action==='backdrop'?c.fileId:sceneDocument?.backdropFileId||null;
   const sceneId=c.action==='activateScene'?c.sceneId:state.sceneId||'';
   // The stage image always comes from the running scene: its Szenenbild or one of its prepared backdrop materials.
   if(c.action==='backdrop'&&fileId){
    const running=sceneId?(await readScene(database(),a,sceneId).catch(()=>null))?.document:null;
-   const allowed=running?[running.backdropFileId,...running.elements.flatMap(e=>e.material?.type==='backdrop'?e.material.files.map(f=>f.fileId):[])].filter(Boolean):[];
+   // Szene 2.0: the pictures of the scene's named moods count as its Szenenbild too.
+   const allowed=running?[running.backdropFileId,...moodBackdropIds(running),...running.elements.flatMap(e=>e.material?.type==='backdrop'?e.material.files.map(f=>f.fileId):[])].filter(Boolean):[];
    if(!allowed.includes(fileId))throw new HttpError(400,'Das Bühnenbild kommt immer aus der laufenden Szene. Starte die passende Szene oder lege das Bild als Szenenbild fest.');
   }
   if(fileId){const f=await liveFile(a,fileId);if(!f.mime.startsWith('image/'))throw new HttpError(400,'Das Szenenbild muss ein Bild sein.');backdrop={fileId:f.id,title:f.name,sceneId,...(c.action==='backdrop'&&c.transition&&c.transition!=='fade'?{transition:c.transition}:{})};}
@@ -203,6 +216,7 @@ export async function stageMutation(a:Actor,sessionId:string,runId:string,expect
  let next:StageState;try{next=changeStageObjects(state,a,c,source,backdrop,music);}catch(e){if(e instanceof Error&&'status' in e)throw new HttpError(Number(e.status),e.message);throw new HttpError(400,'Ungültige Bühnenaktion.');}
  // The scene change ends both background sources. A prepared playlist starts in the same update.
  // Carry over the base volume when switching straight from another YouTube playlist.
+ if(c.action==='activateScene'&&sceneEffects)next={...next,effects:sceneEffects};
  if(c.action==='activateScene'&&scenePlaylist){
   next=startYoutube({...next,youtube:state.youtube},scenePlaylist.tracks,{label:scenePlaylist.label,sceneId:c.sceneId});
  }

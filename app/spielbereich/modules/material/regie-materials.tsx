@@ -7,6 +7,8 @@ import type {RegieMaterial,Snapshot,StageObject} from '../spieltisch/types';
 import {MaterialCover,MaterialPresenter,type PresentedMaterial} from './presenter';
 import styles from './regie-materials.module.css';
 import {richTextToPlainText} from '@/domain/location-rich-text';
+import {MaterialUseHint} from '../spieltisch/regie-workshop';
+import type {RegieMaterialUse} from '@/domain/regie-workshop';
 
 type Audience=string[]|null;
 type Crew=Snapshot['crew'];
@@ -69,6 +71,7 @@ export function RegieMaterials({materials,objects,crew,busy,run,heading=true}:{m
        {placed&&<button type="button" disabled={busy} onClick={()=>void run({action:'remove',id:placed.id},'„'+m.title+'“ vom Tisch genommen.')}><EyeOff/> Vom Tisch nehmen</button>}
       </>}
      </div>
+     <MaterialUseHint use={(m as RegieMaterial&{use?:RegieMaterialUse}).use}/>
      {m.cue&&plain(m.cue)&&<details className={styles.cue}><summary>Einsatz (nur SL)</summary>{plain(m.cue)}</details>}
      {m.note.trim()&&<details className={styles.cue}><summary>SL-Notiz</summary>{m.note}</details>}
     </div>

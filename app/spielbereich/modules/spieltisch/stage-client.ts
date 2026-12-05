@@ -20,8 +20,21 @@ export async function sendStageCommand({sessionId,runId,peerId,current,recipient
  else if(action==='vitals')return api<Snapshot>('/api/live-vitals','POST',{...extra,
   ...(extra.command?{expectedBloodRoundId:current.vitals?.bloodRound?.id??null}:{}),sessionId,runId});
  else if(action==='scene'){
-  const s=[...current.scenes,...current.moreScenes||[]].find(s=>s.id===extra.id);if(!s)throw Error('Szene nicht verfügbar.');
-  await api('/api/live-table','POST',{action:'showScene',sessionId,runId,eventId:crypto.randomUUID(),sceneId:s.id,sceneVersion:s.version,audience});
+  // The scene list of a snapshot is loaded once per evening; a scene edited since then has a newer version.
+  // The Regie passes the version it is showing; a still outdated version (409) is retried once with the fresh list.
+  const show=(version:number)=>api('/api/live-table','POST',{action:'showScene',sessionId,runId,eventId:crypto.randomUUID(),sceneId:String(extra.id),sceneVersion:version,audience});
+  const listed=[...current.scenes,...current.moreScenes||[]].find(s=>s.id===extra.id);
+  const version=typeof extra.version==='number'?extra.version:listed?.version;
+  if(version===undefined)throw Error('Szene nicht verfügbar.');
+  try{await show(version);}
+  catch(e){
+   if(!(e instanceof ApiError)||e.status!==409)throw e;
+   const fresh=await api<Snapshot>(stageUrl(sessionId)+'&catalog=1');
+   const s=[...fresh.scenes,...fresh.moreScenes||[]].find(s=>s.id===extra.id);
+   if(!s||s.version===version)throw e;
+   await show(s.version);
+   return fresh.catalogIncluded?api<Snapshot>(stageUrl(sessionId)+'&catalog=1'):api<Snapshot>(stageUrl(sessionId));
+  }
  }else if(action==='board'){
   await api('/api/live-table','POST',{action:'join',sessionId,runId,peerId});
   const {operation,...change}=extra;await api('/api/live-table','POST',{action:operation,sessionId,runId,peerId,...change});

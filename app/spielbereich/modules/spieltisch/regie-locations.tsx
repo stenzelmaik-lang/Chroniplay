@@ -7,6 +7,7 @@ import { api } from "../api-client";
 import { WorldStateIcon, worldStateHints, worldStateNames } from "../location-icons";
 import type { RegieLocation } from "./types";
 import styles from "./regie-locations.module.css";
+import { PlaceNote } from "./regie-workshop";
 
 const levelNames: Record<string, string> = { location: "Hauptort", area: "Bereich", room: "Raum" };
 
@@ -42,6 +43,7 @@ export function RegieLocations({ sessionId, sceneId, locations }: { sessionId: s
   return <div className={styles.list}>
     {rows.map(row => <section key={row.id} className={styles.place} aria-label={row.title}>
       <header><strong>{row.title}</strong><small>{levelNames[row.level] ?? "Ort"}{row.main ? " · Hauptschauplatz" : ""}</small></header>
+      <PlaceNote note={row.note} unlockable={row.unlockable} />
       <div className={styles.states} role="radiogroup" aria-label={"Zustand vor Ort: " + row.title}>
         {worldStateIds.map(id => <button key={id} type="button" role="radio" aria-checked={row.worldState === id} disabled={!!busy} title={worldStateHints[id]}
           onClick={() => { if (row.worldState !== id) void change(row, id); }}><WorldStateIcon state={id} size={16} /><span>{worldStateNames[id]}</span></button>)}
