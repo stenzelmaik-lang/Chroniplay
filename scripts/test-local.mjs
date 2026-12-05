@@ -125,6 +125,10 @@ try{
    res.end(Buffer.from(await response.arrayBuffer()));
   }catch(error){res.statusCode=500;res.end(String(error));}
  });
+ // The suite calls localSql via spawnSync, which blocks its event loop for seconds (wrangler d1 execute, up to ~8 s on a
+ // cold start). Node closes idle keep-alive sockets after 5 s; the blocked client does not notice and reuses the dead
+ // socket for its next fetch ("fetch failed / other side closed"). Keep idle sockets open longer than any blocking call.
+ server.keepAliveTimeout=120_000;server.headersTimeout=121_000;
  await new Promise((resolveReady,reject)=>{server.once('error',reject);server.listen(port,'127.0.0.1',resolveReady)});
  let ready=false,lastHealth='no response';
  for(let attempt=0;attempt<60;attempt++){
