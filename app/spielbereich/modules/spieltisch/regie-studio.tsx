@@ -1,152 +1,167 @@
 "use client";
 
 import {Children,isValidElement,useCallback,useEffect,useLayoutEffect,useRef,useState,type ReactNode} from 'react';
-import {createPortal} from 'react-dom';
-import {ArrowLeft,ArrowRight,BookOpen,ChevronRight,Dices,EyeOff,Layers,LayoutGrid,Maximize2,Minimize2,PanelRightClose,Radio,RotateCcw,StretchHorizontal,Volume2,X,Zap,Keyboard,Pencil,Users,ListOrdered,Image as ImageIcon} from 'lucide-react';
-import {regieGroups,regieAreaLabels,regieAreaOf,regieGroupOf,type RegieGroup} from '@/domain/regie-studio';
+import {BookOpen,ChevronRight,Dices,Image as ImageIcon,Keyboard,Layers,ListOrdered,Maximize2,Minimize2,Pencil,Radio,Sparkles,Users,UserRound,Volume2,X,Zap} from 'lucide-react';
+import {regieAreaLabels,regiePlayGroups,regieReadAreas,regieTarget,regieTileId,type RegiePlayGroup} from '@/domain/regie-studio';
 import type {RegieEditTarget} from '@/domain/regie-guide';
-import {Block,type TileProps,type useRegieLayout} from './regie-tiles';
+import {Block,type TileProps} from './regie-tiles';
 import styles from './regie-studio.module.css';
 
-const groupIcons={scene:BookOpen,interaction:Layers,mood:Volume2,checks:Dices,players:Users,table:LayoutGrid,evening:ListOrdered};
-const quickTools=[['Szenenmaterial','Material',Layers,'M'],['effects','Effekte',Zap,'E'],['Pager · spontan','Pager',Radio,'P']] as const;
-const readingAreas=regieGroups[0].areas as readonly string[];
+/** CP-002: prepared things of this scene; each one opens its tool in the play zone beside the text. */
+export type PreparedTool={id:string;title:string;area:string;kind:'material'|'pager'|'mood'|'backdrop'|'effects'|'npc';hint?:string};
+const toolIcons={material:Layers,pager:Radio,mood:Volume2,backdrop:ImageIcon,effects:Zap,npc:UserRound};
+/** Sections of a play group follow the group's own order (e.g. moods before music), not the order of the markup. */
+const playOrder=(id:string)=>{const all=regiePlayGroups.flatMap(g=>g.areas as readonly string[]),at=all.indexOf(id);return at<0?all.length:at;};
+const groupIcons:Record<RegiePlayGroup,typeof Layers>={scene:Sparkles,material:Layers,figures:UserRound,pager:Radio,mood:Volume2,checks:Dices,players:Users};
 
-/** CP-002: prepared things the GM can reach from the reading area; each opens its existing tool beside the text. */
-export type PreparedTool={id:string;title:string;area:string;kind:'material'|'pager'|'mood'|'backdrop'|'effects';hint?:string};
-const toolIcons={material:Layers,pager:Radio,mood:Volume2,backdrop:ImageIcon,effects:Zap};
-/** In "Atmosphäre" the mood tools come first; elsewhere material and the prepared pager. Nothing is played by this. */
-function contextGroups(items:PreparedTool[],active:string){
- const play=items.filter(i=>i.kind==='material'||i.kind==='pager'),mood=items.filter(i=>i.kind!=='material'&&i.kind!=='pager');
- const playGroup={id:'play',title:'Bereit zum Ausspielen',items:play,empty:'Für diese Szene ist noch kein Material und kein Pager vorbereitet.'};
- const moodGroup={id:'mood',title:'Für die Atmosphäre',items:mood,empty:'Keine vorbereitete Stimmung und kein Ortsbild.'};
- return active==='atmosphere'?[moodGroup,playGroup]:[playGroup,...(mood.length?[moodGroup]:[])];
+/** Prepared items in the order of play: first what is played out, then the mood. Nothing is played by this list. */
+function preparedGroups(items:PreparedTool[],reading:string){
+ const play=items.filter(i=>i.kind==='material'||i.kind==='pager'),npcs=items.filter(i=>i.kind==='npc'),mood=items.filter(i=>i.kind==='mood'||i.kind==='backdrop'||i.kind==='effects');
+ const parts=[
+  {id:'play',title:'Bereit zum Ausspielen',items:play,empty:'Für diese Szene ist noch kein Material und kein Pager vorbereitet.'},
+  {id:'npc',title:'Auftritte',items:npcs,empty:'Mit dieser Szene sind keine NPCs verknüpft.'},
+  {id:'mood',title:'Für die Atmosphäre',items:mood,empty:'Keine vorbereitete Stimmung und kein Ortsbild.'},
+ ];
+ // While the GM reads the atmosphere, the mood tools come first.
+ return reading==='atmosphere'?[parts[2],parts[0],parts[1]]:parts;
 }
 
-/** One mounted instance per existing module: drawers never copy forms or recreate release state. */
-function StudioPane({id,title,children,active,drawer,focus,wide,contextKey,onFocus,onWide,onHide,onClose,move,readingTools}:TileProps&{
- id:string;active:boolean;drawer:boolean;focus:boolean;wide:boolean;contextKey:string;
- onFocus:()=>void;onWide:()=>void;onHide:()=>void;onClose:()=>void;move:(offset:number)=>void;readingTools?:ReactNode;
-}){
+/** One reading tab. Each keeps its own reading position per scene, so switching tabs or tools never loses the place. */
+function ReadPane({id,title,active,contextKey,children}:{id:string;title:string;active:boolean;contextKey:string;children:ReactNode}){
  const scroll=useRef<HTMLDivElement>(null);
  const positionKey='chroniplay:regie-lesestelle:'+contextKey+':'+id;
+ // Restored whenever the tab becomes visible: a hidden pane cannot hold a scroll position.
  useLayoutEffect(()=>{
-  const element=scroll.current;if(!element)return;
+  const element=scroll.current;if(!element||!active)return;
   try{element.scrollTop=Number(sessionStorage.getItem(positionKey)||0);}catch{/* Optional personal storage. */}
- },[positionKey]);
- return <section id={'regie-bereich-'+id} data-area={id} data-wide={wide} data-slot={drawer?'drawer':'primary'} data-reading={readingAreas.includes(id)}
-  className={styles.pane} hidden={!active} aria-label={title}>
-  <header className={styles.paneHeader}>
-   <h3>{title}</h3>
-   <div role="group" aria-label={'Ansicht: '+title}>
-    {readingAreas.includes(id)&&readingTools}
-    <details className={styles.paneMenu}><summary aria-label={title+' anordnen'}><LayoutGrid size={16}/></summary><div>
-     <button type="button" onClick={()=>move(-1)}><ArrowLeft size={15}/> Weiter nach vorne</button>
-     <button type="button" onClick={()=>move(1)}><ArrowRight size={15}/> Weiter nach hinten</button>
-     <button type="button" onClick={onHide}><EyeOff size={15}/> Ausblenden</button>
-    </div></details>
-    <button type="button" aria-label={title+' breiter anzeigen'} aria-pressed={wide} onClick={onWide} title="Breite Ansicht"><StretchHorizontal size={17}/></button>
-    <button type="button" aria-label={title+(focus?' Vollbild schließen':' im Vollbild öffnen')} aria-pressed={focus} onClick={onFocus} title={focus?'Fokus beenden':'Lesefokus · ganze Arbeitsfläche'}>{focus?<Minimize2 size={17}/>:<Maximize2 size={17}/>}</button>
-    {drawer&&<button type="button" aria-label="Werkzeug schließen und Text fortsetzen" onClick={onClose}><X size={18}/></button>}
-   </div>
-  </header>
-  <div className={styles.paneBody} ref={scroll} tabIndex={0} aria-label={title+' Inhalt'} onScroll={event=>{try{sessionStorage.setItem(positionKey,String(event.currentTarget.scrollTop));}catch{/* Optional. */}}}>{children}</div>
+ },[positionKey,active]);
+ return <section id={'regie-bereich-'+id} data-area={id} data-reading="true" data-slot="read" className={styles.readPane} hidden={!active} aria-label={title}>
+  <h3 className={styles.srOnly}>{title}</h3>
+  <div className={styles.readBody} ref={scroll} tabIndex={0} aria-label={title+' Inhalt'} onScroll={event=>{try{sessionStorage.setItem(positionKey,String(event.currentTarget.scrollTop));}catch{/* Optional. */}}}>{children}</div>
  </section>;
 }
 
-export function RegieStudio({children,area,onArea,state,toolbar,contextKey,sceneTitle,place,prepared,status,pending=0,readingTools,edit,presence,headerStatus}:{
- children:ReactNode;area:string;onArea:(area:string)=>void;state:ReturnType<typeof useRegieLayout>;toolbar:HTMLDivElement|null;
- contextKey:string;sceneTitle:string;place?:string;prepared:PreparedTool[];status:ReactNode;pending?:number;readingTools?:ReactNode;edit:RegieEditTarget;
- /** CP-002: compact evening status in the work header; details fold open without leaving the reading area. */ headerStatus?:ReactNode;
- /** Always visible: who is at the table and whether they are online. */ presence?:ReactNode;
+export function RegieStudio({children,area,onArea,contextKey,sceneTitle,place,prepared,live,evening,presence,pending=0,readingTools,edit,headerStatus}:{
+ children:ReactNode;area:string;onArea:(area:string)=>void;contextKey:string;sceneTitle:string;place?:string;prepared:PreparedTool[];
+ /** What the players see and hear right now, each with its own withdraw. */ live:ReactNode;
+ /** The evening's order (left zone). */ evening:ReactNode;
+ /** Who is at the table and whether they are online. */ presence?:ReactNode;
+ pending?:number;readingTools?:ReactNode;edit:RegieEditTarget;
+ /** CP-002: compact evening status; details fold open in place. */ headerStatus?:ReactNode;
 }){
  const elements=Children.toArray(children).filter(isValidElement<TileProps>).filter(item=>item.type===Block);
- const blocks=new Map(elements.map(item=>[item.props.area||item.props.title,item.props]));
- const ids=[...new Set([...state.layout.order,...blocks.keys()])].filter(id=>blocks.has(id));
- const group=regieGroupOf(area);
- const active=blocks.has(area)?area:regieAreaOf(group,ids)||ids[0];
- const [quick,setQuick]=useState<string|null>(null),[focus,setFocus]=useState<string|null>(null),[help,setHelp]=useState(false);
- const remembered=useRef<Partial<Record<RegieGroup,string>>>({scene:'narration'});
- const returnFocus=useRef<HTMLElement|null>(null),lastReader=useRef('narration');
- const root=useRef<HTMLDivElement>(null);
- const reveal=state.reveal;
- const select=useCallback((id:string)=>{reveal(id);onArea(id);setQuick(null);setFocus(null);},[onArea,reveal]);
- useEffect(()=>{remembered.current[group]=active;if(readingAreas.includes(active))lastReader.current=active;},[group,active]);
- const closeQuick=useCallback(()=>{setQuick(null);requestAnimationFrame(()=>returnFocus.current?.focus({preventScroll:true}));},[]);
- const openQuick=useCallback((id:string)=>{
-  if(!ids.includes(id))return;
-  returnFocus.current=document.activeElement instanceof HTMLElement?document.activeElement:null;
-  reveal(id);setQuick(old=>old===id?null:id);
- },[reveal,ids]);
- useEffect(()=>{
-  if(!quick)return;
-  requestAnimationFrame(()=>root.current?.querySelector<HTMLElement>('[data-slot="drawer"] button')?.focus({preventScroll:true}));
- },[quick]);
- const goGroup=useCallback((next:RegieGroup)=>{const id=regieAreaOf(next,ids,remembered.current[next]);if(id)select(id);},[ids,select]);
+ const blocks=new Map(elements.map(item=>[regieTileId(item.props.area||item.props.title),item.props]));
+ const readTabs=(regieReadAreas as readonly string[]).filter(id=>blocks.has(id));
+ const groups=regiePlayGroups.filter(group=>group.id==='scene'||group.areas.some(id=>blocks.has(id)));
+ const [read,setRead]=useState('narration'),[group,setGroup]=useState<RegiePlayGroup>('scene'),[filter,setFilter]=useState<string|null>(null);
+ const [focus,setFocus]=useState(false),[help,setHelp]=useState(false),[eveningOpen,setEveningOpen]=useState(false),[narrow,setNarrow]=useState<'read'|'play'>('read');
+ const playBody=useRef<HTMLDivElement>(null);
+ const activeRead=readTabs.includes(read)?read:readTabs[0];
+ const activeGroup=groups.some(g=>g.id===group)?group:'scene';
+ const groupAreas=(regiePlayGroups.find(g=>g.id===activeGroup)!.areas as readonly string[]).filter(id=>id==='prepared'||blocks.has(id));
+
+ const scrollTo=useCallback((selector:string)=>requestAnimationFrame(()=>playBody.current?.querySelector<HTMLElement>(selector)?.scrollIntoView({block:'start'})),[]);
+ /** Opens an area where it lives: a reading tab in the middle, a tool in the play zone (the text stays). */
+ const open=useCallback((id:string,remember=true)=>{
+  const target=regieTarget(id);
+  if(target.zone==='read'){setRead(target.area);setNarrow('read');}
+  else{
+   setGroup(target.group);setFilter(null);setNarrow('play');
+   if(target.area!=='prepared')scrollTo('#regie-bereich-'+CSS.escape(target.area));
+  }
+  // Only the reading tab is remembered across reloads; tools are chosen fresh for each moment.
+  if(remember&&target.zone==='read')onArea(target.area);
+ },[onArea,scrollTo]);
+ // The window restores the last area and can ask for one (e.g. "Vorbereitete Proben ausgeben").
+ const lastRequest=useRef('');
+ useEffect(()=>{if(area&&area!==lastRequest.current){lastRequest.current=area;queueMicrotask(()=>open(area,false));}},[area,open]);
+ const choose=(id:string)=>{lastRequest.current=regieTarget(id).area;open(id);};
+ const chooseGroup=useCallback((id:RegiePlayGroup)=>{setGroup(id);setFilter(null);setNarrow('play');requestAnimationFrame(()=>{if(playBody.current)playBody.current.scrollTop=0;});},[]);
+
  useEffect(()=>{
   const key=(event:KeyboardEvent)=>{
    if(event.defaultPrevented)return;
    if(event.key==='Escape'){
     // Private previews own their native dialog's Escape, not the workspace below it.
     if(document.querySelector('dialog:modal'))return;
-    if(help){event.preventDefault();setHelp(false);}else if(quick){event.preventDefault();closeQuick();}else if(focus){event.preventDefault();setFocus(null);}
+    if(help){event.preventDefault();setHelp(false);}else if(eveningOpen){event.preventDefault();setEveningOpen(false);}else if(focus){event.preventDefault();setFocus(false);}
     return;
    }
    if(!event.altKey||event.ctrlKey||event.metaKey||event.shiftKey||event.isComposing)return;
    if(event.target instanceof HTMLElement&&event.target.closest('input,textarea,select,[contenteditable="true"]'))return;
-   const n=Number(event.key),tool=quickTools.find(item=>item[3].toLowerCase()===event.key.toLowerCase());
-   if(n>=1&&n<=regieGroups.length){event.preventDefault();goGroup(regieGroups[n-1].id);}
-   else if(tool){event.preventDefault();openQuick(tool[0]);}
-   else if(event.key.toLowerCase()==='f'){event.preventDefault();setFocus(old=>old?null:active);}
+   const k=event.key.toLowerCase(),hit=groups.find(g=>g.key.toLowerCase()===k);
+   if(hit){event.preventDefault();setFocus(false);chooseGroup(hit.id);}
+   else if(k==='f'){event.preventDefault();setFocus(old=>!old);}
+   else if(k==='a'){event.preventDefault();setEveningOpen(old=>!old);}
   };
   window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);
- },[active,goGroup,openQuick,quick,focus,help,closeQuick]);
- // Focus and drawers are workspace states, not native fullscreen. Their quick tools stay available.
- const tabs=ids.filter(id=>(regieGroups.find(item=>item.id===group)!.areas as readonly string[]).includes(id));
- const hidden=ids.filter(id=>state.layout.hidden.includes(id));
- function move(id:string,offset:number){
-  const peers=ids.filter(other=>regieGroupOf(other)===regieGroupOf(id)),target=peers[peers.indexOf(id)+offset];if(!target)return;
-  const order=ids.filter(other=>other!==id);order.splice(ids.indexOf(target),0,id);state.change(old=>({...old,order}));
- }
- function hide(id:string){
-  state.change(old=>({...old,hidden:[...new Set([...old.hidden,id])]}));
-  if(quick===id)closeQuick();
-  else if(active===id){const next=tabs.find(other=>other!==id&&!state.layout.hidden.includes(other));if(next)select(next);else select('narration');}
-  setFocus(null);
- }
- return <div ref={root} className={styles.studio} data-regie-studio="true" data-focus={!!focus} data-drawer={!!quick} data-wide={state.layout.wide.includes(focus||active)}>
-  {toolbar&&createPortal(<details className={styles.settings}><summary aria-label="Layout einstellen" title="Layout einstellen"><LayoutGrid size={15}/> Layout</summary><div>
-   {hidden.map(id=><button type="button" key={id} onClick={()=>select(id)}>{regieAreaLabels[id]||blocks.get(id)!.title} einblenden</button>)}
-   <button type="button" onClick={()=>state.change(()=>({order:['narration','dialogue','atmosphere'],hidden:[],wide:[]}))}><RotateCcw size={15}/> Layout zurücksetzen</button>
-  </div></details>,toolbar)}
-  <nav className={styles.navigation} aria-label="Arbeitsansichten der Regie">
-   {regieGroups.map((item,index)=>{const Icon=groupIcons[item.id];return <button type="button" key={item.id} aria-current={group===item.id?'page':undefined} title={'Alt+'+(index+1)} onClick={()=>goGroup(item.id)}><Icon size={19}/><span>{item.title}</span>{item.id==='checks'&&pending>0?<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>:<kbd aria-hidden="true">{index+1}</kbd>}</button>;})}
-   {presence}
-   <button type="button" className={styles.helpButton} aria-expanded={help} onClick={()=>setHelp(value=>!value)}><Keyboard size={18}/><span>Tastenkürzel</span></button>
-  </nav>
-  <div className={styles.work}>
-   <header className={styles.workHeader}><div><span className={styles.place}>{place||sceneTitle}</span><h2>{regieGroups.find(item=>item.id===group)!.title}</h2></div><div className={styles.workActions}>{headerStatus}<span className={styles.private}>Privat · nur SL</span>{edit.kind==='scene'?<a href={edit.href} target="_blank" rel="noopener noreferrer" data-edit-target="scene"><Pencil size={15}/> {edit.label}</a>:<a href={edit.href} target="_blank" rel="noopener noreferrer" data-edit-target="missing" title={edit.reason}><Pencil size={15}/> {edit.label}</a>}</div></header>
-   {edit.kind==='missing'&&<p className={styles.editMissing} role="note">{edit.reason} Über „{edit.label}“ kommst du zum Spielabend.</p>}
-   <nav className={styles.tabs} aria-label={'Werkzeuge: '+regieGroups.find(item=>item.id===group)!.title}>
-    {tabs.map(id=><button type="button" key={id} data-area-button={id} data-hidden={state.layout.hidden.includes(id)||undefined} aria-current={active===id?'true':undefined} onClick={()=>select(id)}>{regieAreaLabels[id]||blocks.get(id)!.title}{state.layout.hidden.includes(id)&&<EyeOff size={13}/>}</button>)}
-   </nav>
-   <div className={styles.content}>
-    {ids.map(id=>{const props=blocks.get(id)!;return <StudioPane key={id} {...props} id={id} contextKey={contextKey} readingTools={readingTools} active={focus?id===focus||id===quick:id===active||id===quick} drawer={id===quick}
-     focus={id===focus} wide={state.layout.wide.includes(id)} onFocus={()=>{if(quick===id)setQuick(null);setFocus(old=>old===id?null:id);}}
-     onWide={()=>state.change(old=>({...old,wide:old.wide.includes(id)?old.wide.filter(x=>x!==id):[...old.wide,id]}))} onHide={()=>hide(id)} onClose={closeQuick} move={offset=>move(id,offset)}/>;})}
-    <aside className={styles.context} aria-label="Szenenkontext"><h3>{sceneTitle}</h3>{place&&<p>{place}</p>}
-     {contextGroups(prepared,active).map(part=><div key={part.id} className={styles.prepared} data-context-group={part.id}><h4>{part.title}</h4>{part.items.length?part.items.slice(0,8).map(item=>{const Icon=toolIcons[item.kind];return <button type="button" key={item.kind+':'+item.id} data-context-tool={item.kind} onClick={()=>{openQuick(item.area);requestAnimationFrame(()=>{
-       const pane=document.getElementById('regie-bereich-'+item.area);const id=CSS.escape(item.id);const target=pane?.querySelector<HTMLElement>('[data-material="'+id+'"],[data-prepared-pager="'+id+'"],[data-mood="'+id+'"]');target?.scrollIntoView({block:'nearest'});
-      });}}><Icon size={16}/><span>{item.title}{item.hint&&<small>{item.hint}</small>}</span><ChevronRight size={15}/></button>;}):<p>{part.empty}</p>}</div>)}
-     <p className={styles.contextHint}><Zap size={17}/> Material und Effekte öffnen sich seitlich. Deine Textstelle bleibt erhalten.</p>
-    </aside>
-   </div>
+ },[groups,chooseGroup,focus,help,eveningOpen]);
+
+ return <div className={styles.studio} data-regie-studio="true" data-focus={focus} data-evening-open={eveningOpen} data-narrow={narrow}>
+  <div className={styles.live} role="region" aria-label="Live am Tisch">
+   <span className={styles.liveLabel}><Radio size={14} aria-hidden="true"/> Am Tisch</span>
+   <div className={styles.liveItems}>{live}</div>
+   <div className={styles.liveMeta}>{headerStatus}<span className={styles.private}>Privat · nur SL</span>
+    <button type="button" className={styles.iconButton} aria-expanded={help} aria-label="Tastenkürzel" title="Tastenkürzel" onClick={()=>setHelp(value=>!value)}><Keyboard size={17}/></button></div>
   </div>
-  <footer className={styles.quickbar} role="region" aria-label="Schnellwerkzeuge">
-   <div>{quickTools.map(([id,title,Icon,key])=><button type="button" key={id} aria-pressed={quick===id} onClick={()=>openQuick(id)}><Icon size={17}/>{title}<kbd>Alt {key}</kbd></button>)}
-    <button type="button" onClick={()=>{if(quick)closeQuick();else{setFocus(null);select(lastReader.current);}}}><PanelRightClose size={17}/> Text fortsetzen <kbd>Esc</kbd></button>
-   </div><div className={styles.status}>{status}</div>
-  </footer>
-  {help&&<aside className={styles.help} aria-label="Tastenkürzel"><header><h3>Schnell durch die Regie</h3><button type="button" aria-label="Tastenkürzel schließen" onClick={()=>setHelp(false)}><X size={18}/></button></header><p><kbd>Alt 1–5</kbd> Arbeitsansicht wechseln</p><p><kbd>Alt M / E / P</kbd> Material, Effekte oder Pager</p><p><kbd>Alt F</kbd> Fokus öffnen / schließen</p><p><kbd>Esc</kbd> Werkzeug schließen, dann Fokus beenden</p><small>Kürzel öffnen Werkzeuge. Ausgespielt wird erst mit deiner Freigabe.</small></aside>}
+
+  <nav className={styles.zoneSwitch} aria-label="Bereich der Regie">
+   <button type="button" aria-pressed={eveningOpen} onClick={()=>setEveningOpen(old=>!old)}><ListOrdered size={16}/> Abend</button>
+   <button type="button" aria-pressed={narrow==='read'&&!eveningOpen} onClick={()=>{setEveningOpen(false);setNarrow('read');}}><BookOpen size={16}/> Szene</button>
+   <button type="button" aria-pressed={narrow==='play'&&!eveningOpen} onClick={()=>{setEveningOpen(false);setNarrow('play');}}><Zap size={16}/> Ausspielen{pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>
+  </nav>
+
+  <aside className={styles.evening} aria-label="Abend">
+   <header><h2 data-kicker="Spielabend">Ablauf</h2><button type="button" className={styles.iconButton} aria-label="Abend schließen" onClick={()=>setEveningOpen(false)}><X size={17}/></button></header>
+   <div className={styles.eveningBody}>{evening}{presence}</div>
+  </aside>
+
+  <section className={styles.read} aria-label="Szene lesen">
+   <header className={styles.readHeader}>
+    <div className={styles.titleBlock}>{place&&<span className={styles.place}>{place}</span>}<h2>{sceneTitle}</h2></div>
+    <div className={styles.readActions}>
+     {readingTools}
+     <button type="button" className={styles.iconButton} aria-pressed={focus} aria-label={focus?'Lesefokus beenden':'Lesefokus'} title={focus?'Lesefokus beenden (Alt F)':'Lesefokus (Alt F)'} onClick={()=>setFocus(old=>!old)}>{focus?<Minimize2 size={17}/>:<Maximize2 size={17}/>}</button>
+     {edit.kind==='scene'?<a href={edit.href} target="_blank" rel="noopener noreferrer" data-edit-target="scene"><Pencil size={15}/> {edit.label}</a>:<a href={edit.href} target="_blank" rel="noopener noreferrer" data-edit-target="missing" title={edit.reason}><Pencil size={15}/> {edit.label}</a>}
+    </div>
+   </header>
+   {edit.kind==='missing'&&<p className={styles.editMissing} role="note">{edit.reason} Über „{edit.label}“ kommst du zum Spielabend.</p>}
+   <nav className={styles.tabs} aria-label="Szene lesen: Abschnitte">
+    {readTabs.map(id=><button type="button" key={id} data-area-button={id} aria-current={activeRead===id?'true':undefined} onClick={()=>choose(id)}>{regieAreaLabels[id]}</button>)}
+   </nav>
+   <div className={styles.readContent}>
+    {readTabs.map(id=><ReadPane key={id} id={id} title={regieAreaLabels[id]} active={id===activeRead} contextKey={contextKey}>{blocks.get(id)!.children}</ReadPane>)}
+   </div>
+  </section>
+
+  <section className={styles.play} aria-label="Ausspielen">
+   <header className={styles.playHeader}><h2 data-kicker="An den Tisch">Ausspielen</h2><small>Erst deine Freigabe erreicht den Tisch.</small></header>
+   <nav className={styles.groups} aria-label="Ausspielen: Werkzeuge">
+    {groups.map(g=>{const Icon=groupIcons[g.id];return <button type="button" key={g.id} data-play-group={g.id} aria-current={activeGroup===g.id?'true':undefined} title={g.title+' (Alt '+g.key+')'} onClick={()=>chooseGroup(g.id)}><Icon size={16} aria-hidden="true"/><span>{g.title}</span>{g.id==='checks'&&pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>;})}
+   </nav>
+   {groupAreas.length>1&&<nav className={styles.filters} aria-label={'Filter: '+regiePlayGroups.find(g=>g.id===activeGroup)!.title}>
+    <button type="button" aria-pressed={filter===null} onClick={()=>setFilter(null)}>Alle</button>
+    {groupAreas.map(id=><button type="button" key={id} data-area-button={id} aria-pressed={filter===id} onClick={()=>{setFilter(old=>old===id?null:id);if(playBody.current)playBody.current.scrollTop=0;}}>{regieAreaLabels[id]}</button>)}
+   </nav>}
+   <div className={styles.playBody} ref={playBody} data-play-body={activeGroup}>
+    <section data-area="prepared" className={styles.playSection} hidden={activeGroup!=='scene'} aria-label="Für diese Szene">
+     {preparedGroups(prepared,activeRead).map(part=><div key={part.id} className={styles.prepared} data-context-group={part.id}><h3>{part.title}</h3>{part.items.length?part.items.map(item=>{const Icon=toolIcons[item.kind];return <button type="button" key={item.kind+':'+item.id} data-context-tool={item.kind} onClick={()=>{
+       open(item.area);const id=CSS.escape(item.id);scrollTo('[data-material="'+id+'"],[data-prepared-pager="'+id+'"],[data-mood="'+id+'"],[data-npc="'+id+'"]');
+      }}><Icon size={16} aria-hidden="true"/><span>{item.title}{item.hint&&<small>{item.hint}</small>}</span><ChevronRight size={15} aria-hidden="true"/></button>;}):<p>{part.empty}</p>}</div>)}
+    </section>
+    {[...blocks.entries()].filter(([id])=>!readTabs.includes(id)).sort(([x],[y])=>playOrder(x)-playOrder(y)).map(([id,props])=>{
+     const inGroup=groupAreas.includes(id),shown=inGroup&&(filter===null||filter===id);
+     return <section key={id} id={'regie-bereich-'+id} data-area={id} data-slot="play" className={styles.playSection} hidden={!shown} aria-label={regieAreaLabels[id]||props.title}>
+      {groupAreas.length>1&&<h3 className={styles.sectionTitle}>{regieAreaLabels[id]||props.title}</h3>}
+      {props.children}
+     </section>;
+    })}
+   </div>
+  </section>
+
+  {help&&<aside className={styles.help} aria-label="Tastenkürzel"><header><h3>Schnell durch die Regie</h3><button type="button" className={styles.iconButton} aria-label="Tastenkürzel schließen" onClick={()=>setHelp(false)}><X size={18}/></button></header>
+   {groups.map(g=><p key={g.id}><kbd>Alt {g.key}</kbd> {g.title}</p>)}
+   <p><kbd>Alt F</kbd> Lesefokus</p><p><kbd>Alt A</kbd> Abend ein- und ausklappen (schmale Fenster)</p><p><kbd>Esc</kbd> Hilfe, Abend oder Fokus schließen</p>
+   <small>Kürzel öffnen Werkzeuge. Ausgespielt wird erst mit deiner Freigabe.</small></aside>}
  </div>;
 }

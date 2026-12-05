@@ -242,13 +242,70 @@
 @media(max-width:650px){.grid{grid-template-columns:minmax(0,1fr)}.tile[data-wide=true]{grid-column:span 1}}
 
 /* Always visible in the Regie sidebar: who is at the table and their state. */
-.presence{margin:10px 8px 0;padding:10px;border:1px solid rgba(205,166,107,.22);border-radius:6px;background:rgba(0,0,0,.18)}
-.presence h3{margin:0 0 6px;color:#d6b36f;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
-.presence ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
-.presence li{display:grid;grid-template-columns:8px 1fr;gap:2px 8px;align-items:center;color:#ece5d8;font-size:13px}
-.presence li>span{width:8px;height:8px;border-radius:50%;background:#6b7280}
-.presence li[data-state="connected"]>span{background:#4cc485}
-.presence li[data-state="afk"]>span{background:#e0b14a}
-.presence li small{grid-column:2;color:#9fa49b;font-size:11px}
-.presence p{margin:0;color:#9fa49b;font-size:12px}
-.presence{margin-bottom:64px;max-height:38vh;overflow:auto}
+.atTable{padding:12px;border:1px solid rgba(205,166,107,.22);border-radius:6px;background:rgba(0,0,0,.18)}
+.atTable h3{margin:0 0 6px;color:#d6b36f;font:600 11px/1.3 Arial,sans-serif;letter-spacing:.08em;text-transform:uppercase}
+.atTable ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.atTable li{display:grid;grid-template-columns:8px 1fr;gap:2px 8px;align-items:center;color:#ece5d8;font-size:13px}
+.atTable li>span{width:8px;height:8px;border-radius:50%;background:#6b7280}
+.atTable li[data-state="connected"]>span{background:#4cc485}
+.atTable li[data-state="afk"]>span{background:#e0b14a}
+.atTable li small{grid-column:2;color:#9fa49b;font-size:11px}
+.atTable p{margin:0;color:#9fa49b;font-size:12px}
+
+/* Live-Regie 3.0: the live strip. Each chip is one thing the players see or hear, with its own withdraw. */
+.liveChip{display:inline-flex;align-items:center;gap:6px;flex-shrink:0;max-width:260px;min-height:34px;padding:3px 4px 3px 10px;border:1px solid #c5a46a33;border-radius:17px;background:#132024;color:#bfc5bd;font-size:12px}
+.liveChip[data-live]{border-color:#d6b36f88;background:#d6b36f14;color:#f3e6c8}
+.liveChip>svg{width:14px;height:14px;color:#d6b36f;flex:none}
+.liveChip>span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.liveChip>span small{margin-left:6px;color:#a9b1b4;font-size:11px}
+.liveChip>button{display:grid;place-items:center;width:26px;height:26px;padding:0;border:0;border-radius:13px;background:transparent;color:inherit;flex:none}
+.liveChip>button:hover:not(:disabled){background:#d6b36f2a;color:#fff}
+.liveChip>button svg{width:14px;height:14px}
+.liveChip:not(:has(button)){padding-right:12px}
+.quickMusic>button,.liveStatus{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:3px 10px;border:1px solid #c5a46a33;border-radius:17px;background:#132024;color:#bfc5bd;font-size:12px;white-space:nowrap}
+.quickMusic>button[data-playing=true]{border-color:#d6b36f88;background:#d6b36f14;color:#f3e6c8}
+.quickMusic>button>span{max-width:14rem;overflow:hidden;text-overflow:ellipsis}
+.quickMusic>button svg{width:14px;height:14px;color:#d6b36f}
+.quickMusic button.quickStop{border-radius:17px}
+.liveEffects{display:inline-flex;align-items:center;gap:6px;min-height:34px;padding:3px 10px;border:1px solid #c5a46a33;border-radius:17px;background:#132024;color:#bfc5bd;font-size:12px;white-space:nowrap;flex-shrink:0}
+.liveEffects[data-live=true]{border-color:#d6b36f88;background:#d6b36f14;color:#f3e6c8}
+.liveEffects svg{width:14px;height:14px;color:#d6b36f}
+/* Dialogues: the NPC who speaks, with appearance on the table right at the text. */
+.dialogueNpc{margin:18px 0;padding:12px 16px;border-left:2px solid #d6b36f66;background:#0f191c}
+.dialogueNpc>header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 12px}
+.dialogueNpc h4{margin:0;color:#f0dcae;font:normal 19px/1.3 Georgia,serif}
+.dialogueNpc>header p{margin:0!important;font:12px/1.4 Arial,sans-serif}
+.dialogueNpc .actions{margin-top:8px}
+.milestones{margin-top:28px}
+.milestones>h3{margin:0 0 10px;color:#f0dcae;font:normal 20px/1.3 Georgia,serif}
+
+/* Live-Regie 3.0 · Regiepult: one card language for every tool in the play zone. Scoped to the studio. */
+.studioHost .item{grid-template-columns:84px minmax(0,1fr);gap:12px;padding:12px;border:1px solid #c5a46a24;border-radius:10px;background:linear-gradient(180deg,#152427,#111d20)}
+.studioHost .item:hover{border-color:#c5a46a4d}
+.studioHost .item h3{font-size:16px;color:#f3e1b6}
+.studioHost .thumb,.studioHost .fileIcon{height:84px;border-radius:7px}
+.studioHost .portrait{width:84px;height:110px;border-radius:7px}
+.studioHost .itemBody>p[data-placed]{display:inline-flex;align-items:center;gap:6px;justify-self:start;padding:2px 9px;border-radius:10px;background:#ffffff0a;font-size:11px}
+.studioHost .itemBody>p[data-placed]::before{content:'';width:7px;height:7px;border-radius:50%;background:#6b7377}
+.studioHost .itemBody>p[data-placed=true]{background:#e58a4e1c;color:#f2b48a}
+.studioHost .itemBody>p[data-placed=true]::before{background:#e58a4e;box-shadow:0 0 8px #e58a4e}
+.studioHost .actions button{border-radius:6px;background:#0f1a1d;border-color:#c5a46a33}
+.studioHost .actions button:hover:not(:disabled){border-color:#d6b36f;color:#fff2d6}
+.studioHost .primary{border-radius:6px;box-shadow:0 4px 14px #d6b36f26}
+.studioHost .primary:hover:not(:disabled){filter:brightness(1.08)}
+.studioHost .audience button{background:#0f1a1d}
+.studioHost .audience button[aria-pressed=true]{background:#d6b36f22;border-color:#d6b36f;color:#f6e3b8}
+.studioHost .compact li{border-radius:8px;background:#132024;padding:8px 10px}
+.studioHost .compact li[data-active=true]{border-color:#e58a4e88;background:#e58a4e12}
+.studioHost .effects{display:grid;grid-template-columns:repeat(auto-fill,minmax(130px,1fr));gap:6px}
+.studioHost .effects button{min-height:52px;border-radius:8px;background:#0f1a1d;justify-content:flex-start}
+.studioHost .effects button[aria-pressed=true]{background:#e58a4e1f;border-color:#e58a4e;color:#ffe3cf;box-shadow:0 0 0 1px #e58a4e55,0 0 18px #e58a4e33}
+.studioHost .effects button svg{color:#d6b36f}
+.studioHost .effects button[aria-pressed=true] svg{color:#ffb27f}
+.studioHost .preparedPagers>li{border-radius:10px;padding:10px;background:#0f1a1d}
+.studioHost .textArea>h3,.studioHost .milestones>h3{display:flex;align-items:center;gap:10px;font-size:1.05em;letter-spacing:.02em}
+.studioHost .textArea>h3::after,.studioHost .milestones>h3::after{content:'';flex:1;height:1px;background:linear-gradient(90deg,#d6b36f55,transparent)}
+.studioHost .textArea+.textArea{margin-top:34px}
+.liveChip[data-live]{border-color:#e58a4e88;background:#e58a4e17;color:#ffe3cf}
+.liveChip[data-live]>svg{color:#ff9d5c}
+.liveEffects[data-live=true],.quickMusic>button[data-playing=true]{border-color:#e58a4e88;background:#e58a4e17;color:#ffe3cf}

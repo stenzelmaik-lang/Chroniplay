@@ -23,7 +23,11 @@ async function call<T>(path: string, body?: unknown): Promise<T> {
   return d;
 }
 
-export function RegieEvening({ sessionId, stageSceneId, busy, activate }: { sessionId: string; stageSceneId: string; busy: boolean; activate: (sceneId: string) => Promise<boolean> }) {
+export function RegieEvening({ sessionId, stageSceneId, viewedSceneId = "", onView, busy, activate }: {
+  sessionId: string; stageSceneId: string; busy: boolean; activate: (sceneId: string) => Promise<boolean>;
+  /** Live-Regie 3.0: the scene shown in the reading zone; choosing a title only reads it, nothing reaches the table. */
+  viewedSceneId?: string; onView?: (sceneId: string) => void;
+}) {
   const [evening, setEvening] = useState<PreparedSession | null>(null);
   const [scenes, setScenes] = useState<SceneSummary[]>([]);
   const [moments, setMoments] = useState<MomentView[]>([]);
@@ -104,9 +108,10 @@ export function RegieEvening({ sessionId, stageSceneId, busy, activate }: { sess
     <ol className={s.list}>
       {[...planned, ...extra].map((scene, index) => {
         const status = log.status[scene.id] || "open", isRunning = scene.id === stageSceneId, isExtra = index >= planned.length;
-        return <li key={scene.id} data-status={isRunning ? "running" : status}>
+        return <li key={scene.id} data-status={isRunning ? "running" : status} data-viewed={scene.id === viewedSceneId || undefined}>
           <span className={s.no}>{isExtra ? "+" : String(index + 1).padStart(2, "0")}</span>
-          <span className={s.title}>{scene.title}{isExtra && <small> · spontan</small>}</span>
+          {onView ? <button type="button" className={s.title} aria-current={scene.id === viewedSceneId ? "true" : undefined} title="In der Regie lesen (nichts geht an den Tisch)" onClick={() => onView(scene.id)}>{scene.title}{isExtra && <small> · spontan</small>}</button>
+            : <span className={s.title}>{scene.title}{isExtra && <small> · spontan</small>}</span>}
           <span className={s.state}>{isRunning ? "Läuft" : playStatusNames[status]}</span>
           <span className={s.actions}>
             {!isRunning && <button type="button" disabled={busy || working} onClick={() => void act(async () => { await activate(scene.id); }, "„" + scene.title + "“ läuft auf dem Tisch.")}><Clapperboard size={14} aria-hidden="true" />{status === "played" ? "Erneut" : "Starten"}</button>}
@@ -116,7 +121,7 @@ export function RegieEvening({ sessionId, stageSceneId, busy, activate }: { sess
       })}
     </ol>
     <form className={s.row} onSubmit={event => { event.preventDefault(); void startSpontaneous(); }}>
-      <label><span>Spontane Szene</span><input value={spontaneous} maxLength={200} onChange={event => setSpontaneous(event.target.value)} placeholder="Titel – wird nach der laufenden Szene eingereiht und gestartet" /></label>
+      <label><span>Spontane Szene <small>(nach der laufenden eingereiht)</small></span><input value={spontaneous} maxLength={200} onChange={event => setSpontaneous(event.target.value)} placeholder="Titel der neuen Szene" /></label>
       <button type="submit" disabled={busy || working || !spontaneous.trim()}><Plus size={14} aria-hidden="true" />Anlegen und starten</button>
     </form>
     {pending.length > 0 && <section className={s.pending} aria-label="Vorgemerkt für die laufende Szene">

@@ -50,11 +50,11 @@ try {
   pass('"Vorbereitung bearbeiten" carries book, evening and scene');
 
   // Pager and moods beside the text; a click opens the tool next to the narration.
-  const aside = page.locator('aside[aria-label="Szenenkontext"]');
+  const aside = page.locator('[data-area="prepared"]');
   const pagerTool = aside.locator('[data-context-tool="pager"]').filter({ hasText: pager.title || pager.text.slice(0, 20) });
   await pagerTool.waitFor();
   await pagerTool.click();
-  const drawer = page.locator('[data-area="pager"][data-slot="drawer"]');
+  const drawer = page.locator('[data-area="pager"][data-slot="play"]');
   await drawer.waitFor();
   assert.ok(await page.locator('[data-area="narration"]').isVisible(), 'narration stays beside the pager tool');
   const play = drawer.locator('[data-pager-play="' + pager.id + '"]');
@@ -62,7 +62,7 @@ try {
   assert.ok(await drawer.getByRole('button', { name: /Test · nur bei mir/ }).first().isVisible(), 'test is labelled as local only');
   await drawer.getByText('Der Test sendet nichts an den Tisch.').first().waitFor();
   await page.screenshot({ path: output + '/regie-pager-neben-text.png' });
-  await page.keyboard.press('Escape');
+  await page.getByRole('navigation', { name: 'Ausspielen: Werkzeuge' }).getByRole('button', { name: 'Für diese Szene', exact: true }).click();
   pass('narration: prepared pager reachable from the side, audience on the button, test clearly local');
 
   await page.locator('[data-area-button="atmosphere"]').click();
