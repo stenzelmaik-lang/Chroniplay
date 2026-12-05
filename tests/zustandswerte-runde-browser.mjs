@@ -1,7 +1,7 @@
 import assert from 'node:assert/strict';
 import {mkdirSync} from 'node:fs';
-// Zustandswerte der Runde in real browsers: live overview bottom left for everyone, the player's own dropdown in the
-// header menu, damage flash for all and the condition block in the Regie window. 1920, 1440, 125 %; player at 375 px.
+// Zustandswerte der Runde in real browsers: live overview bottom left for everyone, the player's own character panel (HUD), the
+// damage flash for all and the condition block in the Regie window. 1920, 1440, 125 %; player at 375 px.
 const {chromium}=await import(process.env.CVK_PLAYWRIGHT_MODULE||'playwright');
 const base=process.env.CVK_TEST_URL||'http://127.0.0.1:8881';
 assert.equal(new URL(base).hostname,'127.0.0.1');
@@ -42,23 +42,28 @@ try{
   // 3. Live overview bottom left: B sees A with blood and willpower.
   await row(pb,ca.id).waitFor();const before=await bloodOf(pb,ca.id);
   const box=await row(pb,ca.id).boundingBox(),vp=pb.viewportSize();assert.ok(box.x<vp.width/2&&box.y>vp.height/2,name+': overview sits bottom left');
-  // 2. A's own dropdown in the header menu.
-  await pa.getByRole('button',{name:new RegExp('^'+nameA+' · ')}).click();
-  await pa.getByLabel('Eigene Werte steuern').selectOption({label:'1 Blut ausgeben'});await pa.getByRole('button',{name:'Ausführen'}).click();
-  await pa.getByText('1 Blut ausgeben gebucht.').waitFor({state:'attached'});
+  // 2. A's own values: the body HUD opens the panel 'Mein Charakter' (vitals.tsx CharacterCard); the old header dropdown is gone.
+  await pa.getByRole('button',{name:'Zustand von '+ca.title+':'}).click();
+  const card=pa.getByRole('region',{name:'Zustand '+ca.title,exact:true});await card.waitFor();
+  const ownBlood=card.locator('h4',{hasText:'Blutvorrat'}).locator('small');const ownBefore=await ownBlood.textContent();
+  await card.getByRole('button',{name:'1 Blut ausgeben'}).click();
+  await pa.waitForFunction(([t,old])=>[...document.querySelectorAll('section[aria-label="Zustand '+t+'"] h4 small')].some(e=>e.textContent!==old),[ca.title,ownBefore]);
   await pb.waitForFunction(([id,old])=>document.querySelector('[data-round-character="'+id+'"] small')?.getAttribute('aria-label')!==old,[ca.id,before]);
-  pass(name+': A books own blood from the header menu, B sees it live in the overview');
-  // 4. Damage by the player: everyone sees the flash and the level.
-  await pa.getByLabel('Eigene Werte steuern').selectOption({label:'Schaden: 1 Tödlich'});await pa.getByRole('button',{name:'Ausführen'}).click();
-  // The flash lasts about two seconds: watch both tables at the same time.
-  await Promise.all([pb,sl].map(p=>row(p,ca.id).and(p.locator('[data-hit]')).waitFor()));
+  pass(name+': A books own blood in the character panel, B sees it live in the overview');
+  // 4. Damage by the player: everyone sees the flash and the level (form defaults: Tödlich, 1 Stufe).
+  await card.getByRole('button',{name:'Schaden eintragen'}).click();
+  // The flash lasts about two seconds. Since the HUD rework the SL table shows no round overview (vitals.tsx BodyHud:
+  // the SL sees every character in the Regie), so the flash is checked at B's table.
+  await row(pb,ca.id).and(pb.locator('[data-hit]')).waitFor();
   assert.notEqual(await row(pb,ca.id).locator('[class*=roundLevel]').textContent(),'Unverletzt');
   await sl.screenshot({path:output+'/'+name+'-sl.png'});await pb.screenshot({path:output+'/'+name+'-spieler-b.png'});
-  pass(name+': player damage flashes at the entry for SL and B, damage level shown');
+  pass(name+': player damage flashes at the entry for B, damage level shown');
   // 1. Regie window: the SL corrects with quick actions.
-  const regie=watch(await gm.newPage(),'Regie');await regie.goto(base+'/sl/regie');await regie.getByRole('heading',{name:/^Erzählung$/}).waitFor();
-  await regie.getByRole('navigation',{name:'Bereiche der Szene'}).getByRole('button',{name:'Zustände',exact:true}).click();
-  const entry=regie.locator('[data-vitals-character="'+ca.id+'"]');await entry.waitFor();
+  const regie=watch(await gm.newPage(),'Regie');await regie.goto(base+'/sl/regie');
+  // Conditions: work view 'Spieler am Tisch', tool 'Zustände' (Regie work views since the Szene-2.0 workbench).
+  await regie.getByRole('navigation',{name:'Arbeitsansichten der Regie'}).getByRole('button',{name:'Spieler am Tisch',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Werkzeuge: Spieler am Tisch'}).getByRole('button',{name:'Zustände',exact:true}).click();
+  const entry=regie.locator('[data-vitals-character="'+ca.id+'"]:visible').first();await entry.waitFor();
   await entry.getByRole('button',{name:ca.title+': 1 Stufe heilen'}).click();
   // Healed: the damage level line disappears again (it is only shown while hurt).
   await pb.waitForFunction(id=>{const r=document.querySelector('[data-round-character="'+id+'"]');return !!r&&!r.querySelector('[class*=roundLevel]');},ca.id);
@@ -72,9 +77,9 @@ try{
  await row(pa,v0.characters.find(c=>c.ownerId==='command-b').id).waitFor();
  for(const r of await pa.locator('[data-round-character]').all()){const box=await r.boundingBox();if(box)assert.ok(box.x>=0&&box.x+box.width<=375+1,'Overview row fits 375 px');}
  const [w,inner]=await pa.evaluate(()=>[document.documentElement.scrollWidth,innerWidth]);assert.ok(w<=inner+1,'No horizontal scroll');
- await pa.getByRole('button',{name:new RegExp('^'+nameA+' · ')}).click();const select=await pa.getByLabel('Eigene Werte steuern').boundingBox();assert.ok(select&&select.x>=0&&select.x+select.width<=376,'Dropdown fits');
+ await pa.getByRole('button',{name:'Zustand von '+ca.title+':'}).click();const own=pa.getByRole('region',{name:'Zustand '+ca.title,exact:true});await own.waitFor();const spend=await own.getByRole('button',{name:'1 Blut ausgeben'}).boundingBox();assert.ok(spend&&spend.x>=0&&spend.x+spend.width<=376,'Own controls fit');
  await pa.screenshot({path:output+'/375-spieler-a.png'});
- pass('375: overview and own dropdown fit a phone');
+ pass('375: overview and own character panel fit a phone');
  assert.deepEqual(errors,[],'No page errors');
  console.log('ALL PASS: Zustandswerte der Runde im Browser');
 }catch(e){console.error('FAIL in phase '+phase);throw e;}
