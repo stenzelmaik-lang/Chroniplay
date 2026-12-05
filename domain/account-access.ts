@@ -35,6 +35,7 @@ export const invitationInput = z.object({
   action: z.literal("invite"), email: z.string().trim().email().max(320),
   campaignId: z.string().min(1).max(100), memberId: z.string().min(1).max(100).nullable(),
   days: z.number().int().min(1).max(7),
+  sendMail: z.boolean().optional(),
 }).strict();
 export const managementInput = z.union([
   invitationInput,

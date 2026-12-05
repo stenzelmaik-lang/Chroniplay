@@ -11,6 +11,7 @@ import {
 import { CpIcon } from "@/app/spielbereich/modules/icons/cp-icons";
 import { FeedbackSection } from "./feedback-ui";
 import { GmAccessSection } from "./gm-access-ui";
+import { GoogleLinkSection } from "./google-link-ui";
 import styles from "./profile.module.css";
 
 type Mutation = { ok: boolean; logout?: boolean; id?: string; token?: string };
@@ -466,7 +467,7 @@ export default function AccountProfile({ engagementAvailable }: { engagementAvai
               </div>
             </form>
 
-            {active === "konto" && <GmAccessSection />}
+            {active === "konto" && <><GoogleLinkSection /><GmAccessSection /></>}
 
             <div id="sicherheit" tabIndex={-1} className={styles.security} hidden={active !== "sicherheit"}>
               <section className={styles.card} aria-labelledby="sessions-title">

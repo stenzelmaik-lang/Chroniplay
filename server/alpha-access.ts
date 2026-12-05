@@ -3,6 +3,7 @@ import { account, accountRoles, reauthenticate } from "@/server/account-profile"
 import { database, HttpError } from "@/server/database";
 import { accessEnvironment, canInvite, managementInput, acceptInput, resetInput } from "@/domain/account-access";
 import { hashPassword, normalizeEmail, rateAllowed, rateKey, recordFailure } from "@/server/platform-auth";
+import { mailReady, publicOrigin, renderMail, sendMail } from "@/server/mailer";
 
 type Grant = {id:string;purpose:string;email_normalized:string;campaign_id:string|null;member_id:string|null;target_user_id:string|null;issued_by:string};
 const now=()=>new Date().toISOString();
@@ -23,17 +24,17 @@ const validGrant=`token_hash=? AND purpose=? AND environment=? AND revoked_at IS
 
 export async function accessOverview(req:Request){
   const u=await account(req),roles=await accountRoles(u.memberId),admin=roles.includes('platform_admin'),db=database();
-  const campaigns=await db.prepare(`SELECT c.id,c.name FROM campaigns c WHERE ?=1 OR EXISTS(SELECT 1 FROM campaign_memberships cm WHERE cm.campaign_id=c.id AND cm.user_id=? AND cm.status='active' AND cm.role IN ('campaign_owner','campaign_gm')) ORDER BY c.name`).bind(admin?1:0,u.memberId).all<{id:string;name:string}>();
+  const campaigns=await db.prepare(`SELECT c.id,c.name FROM campaigns c WHERE c.id<>'plattform' AND (?=1 OR EXISTS(SELECT 1 FROM campaign_memberships cm WHERE cm.campaign_id=c.id AND cm.user_id=? AND cm.status='active' AND cm.role IN ('campaign_owner','campaign_gm'))) ORDER BY c.name`).bind(admin?1:0,u.memberId).all<{id:string;name:string}>();
   if(!admin&&!campaigns.results.length)throw new HttpError(403,"Keine Berechtigung zur Zugangsverwaltung.");
   const grants=await db.prepare(`SELECT g.id,g.purpose,g.email_normalized AS email,g.campaign_id AS campaignId,g.created_at AS createdAt,g.expires_at AS expiresAt,g.revoked_at AS revokedAt,g.consumed_at AS consumedAt,g.environment
     FROM auth_access_grants g WHERE g.environment=? AND (?=1 OR (g.purpose='invite' AND EXISTS(SELECT 1 FROM campaign_memberships cm WHERE cm.campaign_id=g.campaign_id AND cm.user_id=? AND cm.status='active' AND cm.role IN ('campaign_owner','campaign_gm')))) ORDER BY g.created_at DESC LIMIT 100`).bind(environment(),admin?1:0,u.memberId).all<{id:string;expiresAt:string}>();
   const members=await db.prepare(`SELECT m.id,m.email,m.name,cm.campaign_id AS campaignId,cm.role,cm.status,cm.version,CASE WHEN l.auth_user_id IS NOT NULL THEN 1 ELSE 0 END AS linked FROM campaign_memberships cm JOIN members m ON m.id=cm.user_id LEFT JOIN auth_member_links l ON l.member_id=m.id WHERE ?=1 OR EXISTS(SELECT 1 FROM campaign_memberships own WHERE own.campaign_id=cm.campaign_id AND own.user_id=? AND own.status='active' AND own.role IN ('campaign_owner','campaign_gm')) ORDER BY m.name LIMIT 200`).bind(admin?1:0,u.memberId).all();
   const users=admin?(await db.prepare("SELECT u.id,u.email,u.display_name AS displayName,u.status,u.version FROM auth_users u ORDER BY u.created_at DESC LIMIT 200").all()).results:[];
-  return {admin,campaigns:campaigns.results,members:members.results,grants:grants.results.map(g=>({...g,expired:Date.parse(g.expiresAt)<=Date.now()})),users,environment:environment()};
+  return {admin,campaigns:campaigns.results,members:members.results,grants:grants.results.map(g=>({...g,expired:Date.parse(g.expiresAt)<=Date.now()})),users,environment:environment(),inviteMail:mailReady()};
 }
 async function campaignManager(memberId:string,campaignId:string,admin:boolean){
   const cm=await database().prepare("SELECT role,status FROM campaign_memberships WHERE campaign_id=? AND user_id=?").bind(campaignId,memberId).first<{role:string;status:string}>();
-  const campaign=await database().prepare("SELECT id FROM campaigns WHERE id=?").bind(campaignId).first();
+  const campaign=await database().prepare("SELECT id FROM campaigns WHERE id=? AND id<>'plattform'").bind(campaignId).first();
   if(!campaign||(!admin&&!canInvite(cm?.role??'',cm?.status??'')))throw new HttpError(403,"Nur für die Leitung dieser Kampagne.");
 }
 export async function manageAccess(req:Request,value:unknown){
@@ -52,7 +53,14 @@ export async function manageAccess(req:Request,value:unknown){
       db.prepare("INSERT INTO auth_access_grants(id,token_hash,purpose,environment,email_normalized,campaign_id,member_id,issued_by,approval_reference,created_at,expires_at) VALUES(?,?,'invite',?,?,?,?,?,?,?,?)").bind(id,await digest(token),e,email,d.campaignId,d.memberId,u.id,'Personal invitation by authorized campaign/platform manager',stamp,expiresAt),
       db.prepare("INSERT INTO auth_security_events(id,actor_id,action,metadata,created_at) VALUES(?,?,'invitation.issued',?,?)").bind(crypto.randomUUID(),u.id,JSON.stringify({grantId:id,campaignId:d.campaignId,memberId:d.memberId,environment:e}),stamp),
     ]);
-    return {ok:true,id,token,expiresAt,purpose:'invite',environment:e};
+    let mailed=false;
+    if(d.sendMail&&mailReady()){
+      const c=await db.prepare("SELECT name FROM campaigns WHERE id=?").bind(d.campaignId).first<{name:string}>();
+      const m=renderMail({title:`Einladung zu ${c?.name??'einer ChroniPlay-Runde'}`,intro:`${u.displayName??'Deine Spielleitung'} lädt dich zu ChroniPlay ein. Mit dem Link richtest du dein persönliches Konto ein. Er gilt ${d.days===1?'einen Tag':d.days+' Tage'} und nur einmal.`,action:{label:'Einladung annehmen',url:`${publicOrigin(req)}/einladung#${token}`},outro:'Kennst du die Runde nicht? Dann ignoriere diese Mail einfach.'});
+      mailed=await sendMail({to:email,subject:`Einladung zu ${c?.name??'ChroniPlay'}`,...m});
+      if(mailed)await db.prepare("INSERT INTO auth_security_events(id,actor_id,action,metadata,created_at) VALUES(?,?,'invitation.mailed',?,?)").bind(crypto.randomUUID(),u.id,JSON.stringify({grantId:id,campaignId:d.campaignId}),now()).run();
+    }
+    return {ok:true,id,token,expiresAt,purpose:'invite',environment:e,mailed};
   }
   if(d.action==='revoke'){
     const grant=await db.prepare("SELECT campaign_id,purpose FROM auth_access_grants WHERE id=? AND environment=?").bind(d.id,e).first<Pick<Grant,'campaign_id'|'purpose'>>();

@@ -26,6 +26,10 @@ const cloudflareRemoteTestConfig = resolveCloudflareRemoteTestConfig(process.env
 const isCodexSeatbeltSandbox = process.env.CODEX_SANDBOX === "seatbelt";
 const managedLinux = readExecutionProfile() === "managed-linux";
 
+// Transactional mail sender, e.g. noreply@chroniplay.cc. Unset = no mail binding,
+// registration and mail reset stay closed (fail-closed).
+const emailSender = /^[a-z0-9._-]+@chroniplay\.cc$/i.test(process.env.CVK_EMAIL_SENDER ?? "") ? process.env.CVK_EMAIL_SENDER : undefined;
+
 const localBindingConfig = {
   ...(cloudflareRemoteTestConfig ?? {}),
   main: "./build/chroniplay-worker.ts",
@@ -44,11 +48,14 @@ const localBindingConfig = {
         AJ01_JOURNAL_CAMPAIGNS: "chronik-von-kleve",
         CVK_ENGAGEMENT_ENABLED: "1",
         CVK_ENGAGEMENT_AWARDS_ENABLED: "1",
+        // Phase 2 mail: only with an onboarded sender address (Cloudflare Email Service).
+        ...(emailSender ? { MAIL_FROM: emailSender, PUBLIC_ORIGIN: "https://chroniplay.cc" } : {}),
         ...(process.env.CVK_PRIVACY_CONTROLLER && process.env.CVK_PRIVACY_CONTACT ? {
           CVK_PRIVACY_CONTROLLER: process.env.CVK_PRIVACY_CONTROLLER,
           CVK_PRIVACY_CONTACT: process.env.CVK_PRIVACY_CONTACT,
         } : {}),
       },
+      ...(emailSender ? { send_email: [{ name: "EMAIL", allowed_sender_addresses: [emailSender] }] } : {}),
     }
     : {}),
   d1_databases: cloudflareRemoteTestConfig?.d1_databases ?? (d1
