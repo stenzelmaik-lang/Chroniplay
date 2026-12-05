@@ -72,6 +72,8 @@ try{
  await gm.setViewportSize({width:390,height:844});await gm.screenshot({path:out+'/preparation-mobile.png',fullPage:true});
  assert.equal(await gm.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),true,'no editor page overflow');
  await gm.setViewportSize({width:1440,height:900});await gm.goto(base+'/sl/regie?sessionId='+f.sessionId);
+ // Reaktionspult: visions and letters live in the Material tool over the middle column.
+ await gm.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Material',exact:true}).click();
  // Alpha 2.0: the Regie triggers prepared items through the delivery desk; players get the fullscreen vision or the fax.
  const releases=gm.getByRole('region',{name:'Visionen und persönliche Botschaften'});await releases.waitFor({timeout:30000});
  await b.keyboard.press('Escape');await a.keyboard.press('Escape');
