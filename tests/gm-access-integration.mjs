@@ -22,15 +22,32 @@ export async function gmAccessIntegration({req:fixtureReq,check,base,testPasswor
   // Not signed in: no state, no request, no dashboard data.
   check((await req('/api/gm-access')).s===401,'GM ACCESS not signed in: GET own state -> 401');
   check((await req('/api/gm-access',undefined,'POST',{action:'request',message:''},same)).s===401,'GM ACCESS not signed in: request -> 401');
-  check((await req('/api/admin/gm-access')).s===401,'GM ACCESS not signed in: admin list -> 401');
-  check((await req('/api/admin/gm-access',undefined,'POST',{action:'approve',id:'x',version:1,reason:''},same)).s===401,'GM ACCESS not signed in: decide -> 401');
+  check((await req('/api/admin/gm-access')).s===404,'GM ACCESS not signed in: admin list -> 404');
+  check((await req('/api/admin/gm-access',undefined,'POST',{action:'approve',id:'x',version:1,reason:''},same)).s===404,'GM ACCESS not signed in: decide -> 404');
   const anonymousPage=await fetch(base+'/admin',{redirect:'manual'});
   const anonymousHtml=await anonymousPage.text();
   check(!anonymousHtml.includes('Betreiber-Dashboard')||anonymousPage.status>=300,'ADMIN DASHBOARD anonymous request gets no dashboard (HTTP '+anonymousPage.status+')');
+  // Betreiber step-up (05.12.2026): the listed operator must re-enter the password; until then everything stays locked.
+  check((await req('/api/admin/gm-access','platformOnly')).s===403,'OPERATOR locked: admin list -> 403 before unlocking');
+  check((await req('/api/admin/metrics','platformOnly')).s===403,'OPERATOR locked: metrics -> 403 before unlocking');
+  const lockedPage=await fetch(base+'/admin',{headers:ids.platformOnly,redirect:'manual'}),lockedHtml=await lockedPage.text();
+  check(lockedPage.status===200&&lockedHtml.includes('Bitte bestätigen')&&!lockedHtml.includes('registrierte Konten'),'OPERATOR locked page asks for the password and shows no data');
+  check((await req('/api/admin/unlock','platformOnly','POST',{password:'wrong-password-123'},same)).s===401,'OPERATOR wrong password does not unlock');
+  check((await req('/api/admin/unlock','b','POST',{password:testPassword},same)).s===404,'OPERATOR a player cannot unlock (404)');
+  check((await req('/api/admin/unlock',undefined,'POST',{password:testPassword},same)).s===404,'OPERATOR not signed in cannot unlock (404)');
+  check((await req('/api/admin/unlock','platformOnly','POST',{password:testPassword},{})).s===200,'OPERATOR correct password unlocks for 30 minutes');
+  check((await req('/api/admin/unlock','platformOnly','POST',{password:testPassword},{Origin:'https://evil.example'})).s===403,'OPERATOR unlock from a foreign origin is refused');
+  const metrics=await req('/api/admin/metrics','platformOnly');
+  check(metrics.s===200&&typeof metrics.d.platform.accounts.total==='number'&&metrics.d.platform.signupsPerDay.length===30&&metrics.d.cloud.configured===false,'OPERATOR metrics: aggregated platform figures, Cloudflare not configured locally');
+  check(!JSON.stringify(metrics.d).includes('@sprint.invalid')&&!JSON.stringify(metrics.d).includes('session_hash'),'OPERATOR metrics contain no e-mail or session material');
+  for(const who of ['b','gm'])check((await req('/api/admin/metrics',who)).s===404,'OPERATOR '+who+': metrics -> 404');
+  check((await req('/api/admin/metrics')).s===404,'OPERATOR not signed in: metrics -> 404');
+  const prof=await req('/api/profile','platformOnly'),bProf=await req('/api/profile','b');
+  check(prof.d.operator===true&&bProf.d.operator===false,'OPERATOR the dashboard link appears only in the operator profile');
   // Players and campaign SL never reach the operator tools.
   for(const who of ['b','gm']){
-    {const r=await req('/api/admin/gm-access',who);check(r.s===403,'GM ACCESS '+who+': admin list -> 403 (got '+r.s+' '+JSON.stringify(r.d)+')');}
-    check((await req('/api/admin/gm-access',who,'POST',{action:'approve',id:'x',version:1,reason:''},same)).s===403,'GM ACCESS '+who+': decide -> 403');
+    {const r=await req('/api/admin/gm-access',who);check(r.s===404,'GM ACCESS '+who+': admin list -> 404 (got '+r.s+' '+JSON.stringify(r.d)+')');}
+    check((await req('/api/admin/gm-access',who,'POST',{action:'approve',id:'x',version:1,reason:''},same)).s===404,'GM ACCESS '+who+': decide -> 404');
   }
   // Player B asks; a second open request is refused; the state is visible only to A.
   const before=await req('/api/gm-access','b');
@@ -50,9 +67,9 @@ export async function gmAccessIntegration({req:fixtureReq,check,base,testPasswor
   check(!JSON.stringify(list.d).includes('@sprint.invalid')&&!JSON.stringify(list.d).includes('password'),'GM ACCESS admin list contains no e-mail or credential material');
   const page=async who=>{const r=await fetch(base+'/admin',{headers:ids[who],redirect:'manual'});return {s:r.status,html:await r.text()};};
   const adminPage=await page('platformOnly');
-  check(adminPage.s===200&&adminPage.html.includes('Betreiber-Dashboard')&&adminPage.html.includes('offene SL-Anfragen'),'ADMIN DASHBOARD platform admin opens /admin (got '+adminPage.s+')');
+  check(adminPage.s===200&&adminPage.html.includes('Betreiber-Dashboard')&&adminPage.html.includes('registrierte Konten')&&adminPage.html.includes('Neue Konten'),'ADMIN DASHBOARD unlocked operator opens /admin with figures and charts (got '+adminPage.s+')');
   check(!adminPage.html.includes('@sprint.invalid'),'ADMIN DASHBOARD page contains no e-mail addresses');
-  for(const who of ['b','gm']){const p=await page(who);check(p.s===404&&!p.html.includes('offene SL-Anfragen'),'ADMIN DASHBOARD '+who+' gets 404 without data (got '+p.s+')');}
+  for(const who of ['b','gm']){const p=await page(who);check(p.s===404&&!p.html.includes('registrierte Konten'),'ADMIN DASHBOARD '+who+' gets 404 without data (got '+p.s+')');}
   // Rejection needs a reason; a stale version is refused; the reason reaches the player.
   check((await req('/api/admin/gm-access','platformOnly','POST',{action:'reject',id:asked.d.id,version:1,reason:''},same)).s===400,'GM ACCESS rejection without reason -> 400');
   check((await req('/api/admin/gm-access','platformOnly','POST',{action:'reject',id:asked.d.id,version:7,reason:'SYNTHETISCH'},same)).s===409,'GM ACCESS decision with stale version -> 409');
@@ -83,8 +100,8 @@ export async function gmAccessIntegration({req:fixtureReq,check,base,testPasswor
   // Campaign assignment (05.12.2026): the operator assigns existing accounts to campaigns and pauses them there.
   const mPath='/api/admin/memberships',other='phase-b-other-campaign';
   const assign={action:'assign',accountId:'auth-gmreq',campaignId:other,role:'player',reason:'SYNTHETISCH – Zuordnung'};
-  check((await req(mPath,undefined,'POST',assign,same)).s===401,'ASSIGN not signed in -> 401');
-  check((await req(mPath,'b','POST',assign,same)).s===403&&(await req(mPath,'gm','POST',assign,same)).s===403,'ASSIGN player and campaign SL -> 403');
+  check((await req(mPath,undefined,'POST',assign,same)).s===404,'ASSIGN not signed in -> 404');
+  check((await req(mPath,'b','POST',assign,same)).s===404&&(await req(mPath,'gm','POST',assign,same)).s===404,'ASSIGN player and campaign SL -> 404');
   check((await req(mPath,'platformOnly','POST',{...assign,role:'campaign_owner'},same)).s===400,'ASSIGN owner role is refused');
   check((await req(mPath,'platformOnly','POST',{...assign,reason:''},same)).s===400,'ASSIGN without reason is refused');
   check((await req(mPath,'platformOnly','POST',{...assign,campaignId:'campaign-does-not-exist'},same)).s===404,'ASSIGN unknown campaign -> 404');
@@ -97,11 +114,21 @@ export async function gmAccessIntegration({req:fixtureReq,check,base,testPasswor
   const kleve=localSql("SELECT role,status FROM campaign_memberships WHERE campaign_id='chronik-von-kleve' AND user_id='gmreq-player'",true)[0];
   check(kleve?.role==='player'&&kleve.status==='active','ASSIGN the Kleve membership stays unchanged');
   const pause={action:'set_status',accountId:'auth-gmreq',campaignId:other,status:'blocked',version:1,reason:'SYNTHETISCH – Pause'};
-  check((await req(mPath,'gm','POST',pause,same)).s===403,'PAUSE campaign SL cannot use the operator tool');
+  check((await req(mPath,'gm','POST',pause,same)).s===404,'PAUSE campaign SL cannot use the operator tool');
   check((await req(mPath,'platformOnly','POST',{...pause,version:4},same)).s===409,'PAUSE stale version -> 409');
   check((await req(mPath,'platformOnly','POST',pause,same)).s===200&&row().status==='blocked','PAUSE admin pauses the membership');
   check((await req(mPath,'platformOnly','POST',{...pause,version:2},same)).s===409,'PAUSE an already paused membership -> 409');
   check((await req(mPath,'platformOnly','POST',{...pause,status:'active',version:2},same)).s===200&&row().status==='active'&&row().version===3,'PAUSE admin restores the membership');
   const audit=localSql("SELECT action FROM auth_security_events WHERE subject_user_id='auth-gmreq' AND action LIKE 'campaign_membership.%' ORDER BY created_at",true).map(e=>e.action);
   check(audit.join()==='campaign_membership.assigned,campaign_membership.status_changed,campaign_membership.status_changed','ASSIGN every change is in the security log ('+audit.join()+')');
+  // A second platform admin who is not the listed operator never reaches the dashboard, and locking works.
+  localSql("INSERT INTO platform_roles(user_id,role,status,granted_by,created_at,updated_at) VALUES('gmreq-player','platform_admin','active','isolated-test-operator','now','now')");
+  check((await req('/api/admin/unlock','b','POST',{password:testPassword},same)).s===404,'OPERATOR an unlisted platform admin cannot unlock (404)');
+  check((await page('b')).s===404&&(await req('/api/admin/gm-access','b')).s===404,'OPERATOR an unlisted platform admin gets 404 for page and API');
+  check((await req('/api/profile','b')).d.operator===false,'OPERATOR an unlisted platform admin has no dashboard link');
+  localSql("UPDATE platform_roles SET status='revoked' WHERE user_id='gmreq-player'");
+  check((await req('/api/admin/unlock','platformOnly','DELETE',undefined,same)).s===200,'OPERATOR lock ends the unlock');
+  check((await req('/api/admin/gm-access','platformOnly')).s===403,'OPERATOR after locking the API is closed again');
+  const unlocks=localSql("SELECT count(*) AS n FROM auth_security_events WHERE action='operator.unlocked' AND actor_id='auth-platformOnly'",true)[0].n;
+  check(unlocks===1,'OPERATOR each unlock is in the security log ('+unlocks+')');
 }

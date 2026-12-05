@@ -1,4 +1,5 @@
 import { account, accountRoles } from "@/server/account-profile";
+import { requireOperator } from "@/server/operator";
 import { database, HttpError } from "@/server/database";
 import { gmAccessState, gmDecisionInput, gmRequestInput, membershipInput, type GmRequestStatus } from "@/domain/gm-access";
 
@@ -57,10 +58,9 @@ export async function changeMyGmRequest(request: Request, value: unknown) {
   return { ok: true };
 }
 
+/** Operator APIs: platform_admin + listed operator account + unlocked session (server/operator.ts). */
 async function admin(request: Request) {
-  const u = await account(request);
-  if (!(await accountRoles(u.memberId)).includes("platform_admin")) throw new HttpError(403, "Nur für die Plattformadministration.");
-  return u;
+  return requireOperator(request);
 }
 /** Admin re-check inside each write: a revoked admin cannot finish a decision that was started before. */
 const adminStillActive = `EXISTS(SELECT 1 FROM auth_users u JOIN auth_member_links l ON l.auth_user_id=u.id

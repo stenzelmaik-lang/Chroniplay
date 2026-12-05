@@ -65,7 +65,7 @@ Ziel des Eigentümers: ChroniPlay für viele Spielleitungen öffnen.
 
 - Tabelle `gm_access_requests` (eine offene Anfrage je Konto, Nachricht, Status `pending/approved/rejected/withdrawn`, Entscheidung mit Begründung, Version).
 - Freigabe schreibt atomar Anfrage + `platform_entitlements` + Sicherheitsereignis. Widerruf möglich; bestehende Kampagnen bleiben dann erhalten, nur neue Anlagen sind gesperrt.
-- Eigenes Betreiber-Dashboard `/admin` (Wunsch des Eigentümers: neues Dashboard, nicht in bestehende Seiten eingehängt): Übersicht, SL-Anfragen, Konten (Kampagne zuordnen, Rolle Spieler↔SL, Zugang pausieren), Kampagnen.
+- Eigenes Betreiber-Dashboard `/admin` (Wunsch des Eigentümers: neues Dashboard, nicht in bestehende Seiten eingehängt): Übersicht, Nutzer & Wachstum, Warteliste & Anfragen, Konten (Kampagne zuordnen, Rolle Spieler↔SL, Zugang pausieren), Kampagnen, Server & Traffic (Cloudflare-Analytics optional), Sicherheit. Zugang nur für das Betreiberkonto: `platform_admin` + `OPERATOR_ACCOUNT_IDS` + Passwort-Freigabe je Sitzung.
 - SL-Einladungen: Einladungslinks je Kampagne gibt es bereits (`/zugang/verwaltung`, für neue Konten). Versand per E-Mail kommt mit Phase 2 (Cloudflare Email Service), Einladung bestehender Konten mit Phase 4.
 
 ### Kampagnen-Sandbox
@@ -83,7 +83,7 @@ Keine neuen Dienste außer E-Mail (E1). D1/R2-Wachstum begrenzt über Kampagnen-
 
 | Phase | Inhalt | Migration | Abhängig von |
 |---|---|---|---|
-| **1** ✔ PR | SL-Zugang anfragen (Profil) + eigenes Betreiber-Dashboard `/admin` (Übersicht, SL-Anfragen, Konten mit Kampagnenzuordnung/Pause, Kampagnen), Tabellen `gm_access_requests`, `platform_entitlements` | 0021 additiv | – |
+| **1** ✔ PR | SL-Zugang anfragen (Profil) + eigenes Betreiber-Dashboard `/admin` (Übersicht, SL-Anfragen, Konten mit Kampagnenzuordnung/Pause, Kampagnen, Kennzahlen, Diagramme, Server & Traffic, Sicherheit; Betreiber-Schloss), Tabellen `gm_access_requests`, `platform_entitlements`, `admin_elevations` | 0021 additiv | – |
 | **2** | Offene Registrierung manuell + E-Mail-Bestätigung; Google-Login; Google im Profil verbinden; Systemkampagne `plattform` | 0022 additiv | E1, Google-Zugangsdaten (Nutzer) |
 | **3** | Aktive Kampagne in `actor()`, Mandanten-Audit, Codex auf Kleve begrenzen, Zwei-Kampagnen-Tests | evtl. 0023 | 1 |
 | **4** | Kampagne anlegen/archivieren, Kampagnenwahl, Einladung bestehender Konten, Limit | 0023/0024 additiv | 3 |

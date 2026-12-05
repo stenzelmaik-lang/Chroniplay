@@ -51,6 +51,7 @@ type Profile = {
   styleReviews?: { campaignId: string; style: string; status: StyleReviewStatus }[];
   campaigns: { id: string; name: string; status: string }[];
   platformRoles?: string[];
+  operator?: boolean;
 };
 type Session = { id: string; expiresAt: string; lastSeenAt: string; current: boolean };
 type AvatarDraft = { file: File; url: string; uploadedId?: string };
@@ -288,7 +289,7 @@ export default function AccountProfile({ engagementAvailable }: { engagementAvai
           {sections.map(section => <a key={section.id} href={"#" + section.id} aria-current={active === section.id ? "location" : undefined}>
             {section.icon}<span>{section.label}</span><ChevronRight className={styles.chevron} size={15} aria-hidden="true" />
           </a>)}
-          {profile?.platformRoles?.includes("platform_admin") && <a href="/admin"><ShieldCheck aria-hidden="true" size={22} strokeWidth={1.5} /><span>Betreiber-Dashboard</span><ChevronRight className={styles.chevron} size={15} aria-hidden="true" /></a>}
+          {profile?.operator && <a href="/admin"><ShieldCheck aria-hidden="true" size={22} strokeWidth={1.5} /><span>Betreiber-Dashboard</span><ChevronRight className={styles.chevron} size={15} aria-hidden="true" /></a>}
         </nav>
 
         <div className={styles.content}>

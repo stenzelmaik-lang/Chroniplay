@@ -613,6 +613,14 @@ export const platformEntitlements = sqliteTable("platform_entitlements", {
   check("platform_entitlements_version_check", sql`${t.version} >= 1`),
 ]);
 
+// Betreiber-Dashboard: a short-lived step-up after re-entering the password, bound to one session.
+export const adminElevations = sqliteTable("admin_elevations", {
+  sessionId: text("session_id").primaryKey(),
+  userId: text("user_id").notNull().references(() => authUsers.id, { onDelete: "cascade" }),
+  createdAt: text("created_at").notNull(),
+  expiresAt: text("expires_at").notNull(),
+}, t => [index("admin_elevations_user").on(t.userId)]);
+
 // Alpha 2.0 (#75): played evenings and the XP settlement receipt.
 // The XP themselves stay in the character ledger (records.body.xpLedger); these
 // tables only prove which evening was played and what was settled for it.

@@ -1,24 +1,28 @@
 import type { Metadata } from "next";
 import { notFound, redirect } from "next/navigation";
-import { HttpError } from "@/server/database";
 import { currentUserFromContext } from "@/server/platform-auth";
 import { platformUserOverview } from "@/server/platform-users";
 import { adminCampaigns, gmAccessData } from "@/server/gm-access";
+import { operatorStateFromContext } from "@/server/operator";
+import { cloudMetrics, platformMetrics } from "@/server/operator-metrics";
 import { AdminDashboard } from "./admin-dashboard";
+import { UnlockScreen } from "./unlock-screen";
 
 export const dynamic = "force-dynamic";
 export const metadata: Metadata = { title: "Betreiber-Dashboard · ChroniPlay", robots: { index: false, follow: false } };
 
-/** Plattform-Öffnung Phase 1: the operator's own dashboard. Only active platform admins; everyone else gets 404. */
+/** Betreiber-Dashboard: only the listed operator account, after re-entering the password (server/operator.ts). */
 export default async function AdminPage() {
-  const current = await currentUserFromContext();
-  if (!current) redirect("/anmelden");
-  let data: [Awaited<ReturnType<typeof gmAccessData>>, Awaited<ReturnType<typeof platformUserOverview>>, Awaited<ReturnType<typeof adminCampaigns>>];
-  try {
-    data = await Promise.all([gmAccessData(current.memberId), platformUserOverview(current.memberId), adminCampaigns(current.memberId)]);
-  } catch (error) {
-    if (error instanceof HttpError && error.status === 403) notFound();
-    throw error;
+  const access = await operatorStateFromContext();
+  if (access.state === "denied") {
+    if (!(await currentUserFromContext())) redirect("/anmelden");
+    notFound();
   }
-  return <AdminDashboard operatorName={current.displayName ?? "Betreiber"} selfId={current.id} gm={data[0]} accounts={data[1]} campaigns={data[2]} />;
+  if (access.state === "locked") return <UnlockScreen name={access.user.displayName ?? "Betreiber"} />;
+  const memberId = access.user.memberId;
+  const [gm, accounts, campaigns, platform, cloud] = await Promise.all([
+    gmAccessData(memberId), platformUserOverview(memberId), adminCampaigns(memberId), platformMetrics(), cloudMetrics(),
+  ]);
+  return <AdminDashboard operatorName={access.user.displayName ?? "Betreiber"} selfId={access.user.id} elevatedUntil={access.elevatedUntil}
+    gm={gm} accounts={accounts} campaigns={campaigns} platform={platform} cloud={cloud} />;
 }
