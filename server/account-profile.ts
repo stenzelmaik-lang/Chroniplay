@@ -1,6 +1,7 @@
 import { env } from "cloudflare:workers";
 import { currentUser, rateAllowed, rateKey, recordFailure, verifyPassword } from "@/server/platform-auth";
 import { database, HttpError } from "@/server/database";
+import { operatorAccountIds } from "@/server/operator-ids";
 import { profileInput } from "@/domain/account-access";
 import { profileBanners, profilePlayPaces, readCustomPlayStyles, readProfilePlayStyles, readStyleReviews, styleReviewStatus } from "@/domain/player-profile";
 
@@ -52,7 +53,7 @@ export async function profile(request: Request) {
     styleReviews: sharedCampaigns.flatMap(campaign => customPlayStyles.map(style => ({
       campaignId: campaign.id, style, status: styleReviewStatus(reviews, campaign.id, style),
     }))),
-    campaigns:memberships.results, platformRoles, canManage:platformRoles.includes("platform_admin") || memberships.results.some(r => r.status==='active' && ['campaign_owner','campaign_gm'].includes(r.role)),
+    campaigns:memberships.results, platformRoles, operator: platformRoles.includes("platform_admin") && operatorAccountIds().includes(u.id), canManage:platformRoles.includes("platform_admin") || memberships.results.some(r => r.status==='active' && ['campaign_owner','campaign_gm'].includes(r.role)),
   };
 }
 export async function saveProfile(request:Request, value:unknown) {
