@@ -185,9 +185,10 @@ export function DashboardPanel({
   const clanSymbol = clanSymbolFor(clanName);
   return (
     <div className={styles.overview}>
+      <img className={styles.ambience} src={havenFor(clanName)} alt=""/>
       {refreshing && <p role="status" className="muted">Wird aktualisiert …</p>}
       {error && <div role="alert" className="error-box"><strong>{describeDataError(error).title}</strong><p>{error.message}</p><button className="button" onClick={retry}>Erneut versuchen</button></div>}
-      <header className={styles.heading}><h1>Zuflucht</h1><p>{view.campaignName}</p></header>
+      <header className={styles.heading} data-kleve={/kleve/i.test(view.campaignName) || undefined}><p>{view.campaignName}</p><h1>Zuflucht</h1></header>
       <div className={styles.top}>
         <section className={styles.character} aria-labelledby="overview-character">
           <img className={styles.room} src={havenFor(clanName)} alt="" fetchPriority="high"/>
@@ -197,7 +198,7 @@ export function DashboardPanel({
           <div className={styles.identity}>
             <Portrait key={portrait || 'neutral'} src={portrait} name={char?.title || 'deinem Charakter'}/>
             <div className={styles.characterCopy}>
-              <p className={styles.greeting}>{clanName || "Zuflucht"}</p>
+              <p className={styles.greeting}>{clanName || "Deine Figur"}</p>
               <h2 id="overview-character">{char?.title || (view.characterCount > 1 ? 'Wähle deinen Charakter' : 'Deine Geschichte beginnt hier')}</h2>
               {char ? <p className={styles.concept}>{[char.body.concept].filter(v=>typeof v==='string'&&v.trim()).join(' · ') || 'Deine Geschichte wartet.'}</p> : <p className={styles.concept}>{view.characterCount > 1 ? 'Wähle deinen aktiven Bogen für diesen Abend.' : 'Lege deinen Charakter an und finde deinen Platz in der Chronik.'}</p>}
 
