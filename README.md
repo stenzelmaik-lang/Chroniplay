@@ -6,8 +6,8 @@ ChroniPlay verbindet Vorbereitung, Live-Regie und Spieltisch für Pen-&-Paper-Ru
 
 | | |
 |---|---|
-| **Version live** | **2.8.12**, seit 05.12.2026 (Reaktionspult, Betreiber-Dashboard). Nachweis: `docs/releases/2026-12-05-v2.8.12-reaktionspult-betreiber.md` |
-| **Letzter Git-Tag** | [`v2.5.6`](https://github.com/stenzelmaik-lang/Chroniplay/tree/v2.5.6). Ab 2.5.7 sind die Live-Stände nur über den Worker-Tag (`v2.8.12-4fbd794` usw.) und den Release-Nachweis belegt. Git-Tags setzt nur der Eigentümer |
+| **Version live** | **2.8.13**, seit 05.12.2026 (Login Phase 2, ausgeschaltet; davor 2.8.12 Reaktionspult und Betreiber-Dashboard). Nachweis: `docs/releases/2026-12-05-v2.8.13-login-phase-2.md` |
+| **Letzter Git-Tag** | [`v2.5.6`](https://github.com/stenzelmaik-lang/Chroniplay/tree/v2.5.6). Ab 2.5.7 sind die Live-Stände nur über den Worker-Tag (`v2.8.13-2bae29e` usw.) und den Release-Nachweis belegt. Git-Tags setzt nur der Eigentümer |
 | **Meilenstein** | Auf GitHub ist noch „Alpha 2.5“ offen. Die Versionen 2.6 bis 2.8 wurden ohne eigenen Meilenstein gezählt (siehe [`docs/VERSIONIERUNG.md`](docs/VERSIONIERUNG.md)) |
 | **Was sich geändert hat** | [`CHANGELOG.md`](CHANGELOG.md) |
 | **Versionen und Branches** | [`docs/VERSIONIERUNG.md`](docs/VERSIONIERUNG.md): `A.M.N` = Alpha-Generation . Meilenstein . Live-Gang |
