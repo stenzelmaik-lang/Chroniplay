@@ -3,7 +3,7 @@ import {readSetting,mutateSetting} from './settings-store';
 import {listFigureTemplates} from './figure-templates';
 import {resolveFigureTemplate} from '@/domain/figure-templates';
 import {readLiveRoom} from './live-game';
-import {resolveFigure,typeById,tierById,nextLabel,MAX_LIVE_FIGURES,MAX_SPAWN,STANDARD_FIGURES_VERSION,type LiveFigure,type FigureStatePatch,type TierId} from '@/domain/standard-figures';
+import {resolveFigure,typeById,tierById,nextLabel,healthOf,MAX_LIVE_FIGURES,MAX_SPAWN,STANDARD_FIGURES_VERSION,type LiveFigure,type FigureStatePatch,type TierId} from '@/domain/standard-figures';
 
 /**
  * Standard figures of one evening live in the existing `settings` table (no migration, not reachable through the records API).
@@ -76,7 +76,7 @@ export async function changeFigures(a:Actor,c:FigureCommand){
    const f=s.figures.find(x=>x.id===c.id);if(!f)throw new HttpError(404,'Figur nicht gefunden.');
    const next={...f};
    if(p.label!==undefined)next.label=String(p.label).trim().slice(0,60)||f.label;
-   if(p.hurt!==undefined){if(!Number.isInteger(p.hurt)||p.hurt<0||p.hurt>7)throw new HttpError(400,'Gesundheit 0 bis 7.');next.hurt=p.hurt;}
+   if(p.hurt!==undefined){const max=healthOf(f.stats).length;if(!Number.isInteger(p.hurt)||p.hurt<0||p.hurt>max)throw new HttpError(400,`Gesundheit 0 bis ${max}.`);next.hurt=p.hurt;}
    if(p.willpower!==undefined){if(!Number.isInteger(p.willpower)||p.willpower<0||p.willpower>f.stats.willpower)throw new HttpError(400,`Willenskraft 0 bis ${f.stats.willpower}.`);next.willpower=p.willpower;}
    if(p.blood!==undefined){if(f.stats.bloodMax===null)throw new HttpError(400,'Diese Figur hat keinen Blutvorrat.');const blood=p.blood;if(blood===null||!Number.isInteger(blood)||blood<0||blood>f.stats.bloodMax)throw new HttpError(400,'Blutvorrat außerhalb des Bereichs.');next.blood=blood;}
    if(p.note!==undefined)next.note=String(p.note).slice(0,2000);

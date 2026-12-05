@@ -1,5 +1,5 @@
 import {z} from 'zod';
-import {ATTRIBUTES,resolveFigure,type FigureStats,type AttributeKey} from './standard-figures.ts';
+import {ATTRIBUTES,resolveFigure,restatFigure,type FigureStats,type AttributeKey} from './standard-figures.ts';
 
 const rating=z.number().int().min(0).max(10);
 const attributes=z.object(Object.fromEntries(ATTRIBUTES.map(name=>[name,rating])) as Record<AttributeKey,typeof rating>).strict();
@@ -17,14 +17,15 @@ export const figureTemplateSchema=z.object({
 export type FigureTemplateInput=z.infer<typeof figureTemplateSchema>;
 export type FigureTemplate=FigureTemplateInput&{version:number;updatedAt:string};
 
-/** Keep the existing actions, but derive every pool from the saved SL values. */
+/** Keep the existing actions, but derive every pool, damage, soak and initiative from the saved SL values. */
 export function resolveFigureTemplate(template:FigureTemplate):FigureStats{
   const base=resolveFigure(template.typeId,template.tierId);
   if(!base)throw new Error('Die Basis dieser Figur ist nicht verfügbar.');
+  const attributes={...template.attributes},skills={...template.skills};
   return {...base,version:`template:${template.id}:${template.version}`,
-    attributes:{...template.attributes},skills:{...template.skills},
+    attributes,skills,
     willpower:template.willpower,bloodMax:template.bloodMax,
-    actions:base.actions.map(action=>({...action,pool:template.attributes[action.attribute]+(action.ability?template.skills[action.ability]??0:0)})),
+    ...restatFigure(base,attributes,skills),
     explanation:`Eigene SL-Vorlage „${template.name}“, Version ${template.version}.`,
   };
 }
