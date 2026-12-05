@@ -5,6 +5,7 @@ import { platformUserOverview } from "@/server/platform-users";
 import { adminCampaigns, gmAccessData } from "@/server/gm-access";
 import { operatorStateFromContext } from "@/server/operator";
 import { cloudMetrics, platformMetrics } from "@/server/operator-metrics";
+import { contributorApplications } from "@/server/registration";
 import { AdminDashboard } from "./admin-dashboard";
 import { UnlockScreen } from "./unlock-screen";
 
@@ -20,9 +21,9 @@ export default async function AdminPage() {
   }
   if (access.state === "locked") return <UnlockScreen name={access.user.displayName ?? "Betreiber"} />;
   const memberId = access.user.memberId;
-  const [gm, accounts, campaigns, platform, cloud] = await Promise.all([
-    gmAccessData(memberId), platformUserOverview(memberId), adminCampaigns(memberId), platformMetrics(), cloudMetrics(),
+  const [gm, accounts, campaigns, platform, cloud, applications] = await Promise.all([
+    gmAccessData(memberId), platformUserOverview(memberId), adminCampaigns(memberId), platformMetrics(), cloudMetrics(), contributorApplications(),
   ]);
   return <AdminDashboard operatorName={access.user.displayName ?? "Betreiber"} selfId={access.user.id} elevatedUntil={access.elevatedUntil}
-    gm={gm} accounts={accounts} campaigns={campaigns} platform={platform} cloud={cloud} />;
+    gm={gm} accounts={accounts} campaigns={campaigns} platform={platform} cloud={cloud} applications={applications} />;
 }

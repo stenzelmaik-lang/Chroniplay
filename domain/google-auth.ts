@@ -20,5 +20,6 @@ export const googleLoginMessages: Record<string, string> = {
   busy: "Zu viele Versuche. Bitte später erneut versuchen.",
   blocked: "Dieses Konto ist gesperrt.",
   exists: "Mit dieser Adresse gibt es schon ein ChroniPlay-Konto. Melde dich mit deinem Passwort an und verbinde Google danach im Profil.",
+  signup: "Für dieses Google-Konto gibt es noch kein ChroniPlay-Konto. Registriere dich zuerst über „Mitwirken“ und verbinde Google danach im Profil.",
   closed: "Neue Konten sind im Moment noch nicht möglich. Für dieses Google-Konto gibt es kein ChroniPlay-Konto.",
 };

@@ -162,6 +162,13 @@
       "when": 1796491906127,
       "tag": "0022_auth_email_tokens",
       "breakpoints": true
+    },
+    {
+      "idx": 23,
+      "version": "6",
+      "when": 1796499119195,
+      "tag": "0023_contributor_applications",
+      "breakpoints": true
     }
   ]
 }

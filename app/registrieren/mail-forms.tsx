@@ -3,6 +3,7 @@
 import { FormEvent, ReactNode, useEffect, useState } from "react";
 import { accountApi } from "@/app/profil/account-ui";
 import styles from "@/app/profil/account.module.css";
+import { DISCORD_INVITE } from "@/domain/registration";
 
 function Shell({ kicker, title, lead, children }: { kicker: string; title: string; lead: string; children: ReactNode }) {
   return <main className={styles.page}><header className={styles.topbar}><a href="/">ChroniPlay</a><strong>{kicker}</strong><a href="/anmelden">Anmelden</a></header>
@@ -22,10 +23,10 @@ function useSubmit() {
 
 export function RegisterForm({ open }: { open: boolean }) {
   const { error, busy, run } = useSubmit(); const [sent, setSent] = useState("");
-  async function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const form = e.currentTarget, d = Object.fromEntries(new FormData(form)); await run(async () => { const r = await accountApi<{ message: string }>("/api/auth/register", "POST", { email: d.email, displayName: d.displayName, password: d.password, confirmation: d.confirmation, acceptPrivacy: d.acceptPrivacy === "on" }); form.reset(); setSent(r.message); }); }
-  return <Shell kicker="KONTO ERSTELLEN" title="Werde Teil von ChroniPlay" lead="Neue Konten starten als Spieler. Kampagnen trittst du per Einladung deiner Spielleitung bei. Selbst leiten? Das kannst du danach im Profil anfragen.">
-    {!open ? <><p>Die Registrierung ist im Moment noch geschlossen. ChroniPlay läuft als geschlossene Alpha; Zugänge gibt es über eine persönliche Einladung.</p><a className={styles.linkButton} href="/anmelden">Zur Anmeldung</a></>
-      : sent ? <><p className={styles.success} role="status">{sent}</p><p>Der Bestätigungslink gilt 24 Stunden. Erst danach wird dein Konto angelegt.</p></>
+  async function submit(e: FormEvent<HTMLFormElement>) { e.preventDefault(); const form = e.currentTarget, d = Object.fromEntries(new FormData(form)); await run(async () => { const r = await accountApi<{ message: string }>("/api/auth/register", "POST", { email: d.email, displayName: d.displayName, password: d.password, confirmation: d.confirmation, contribution: d.contribution, motivation: d.motivation, discordName: d.discordName, unpaid: d.unpaid === "on", joinDiscord: d.joinDiscord === "on", acceptPrivacy: d.acceptPrivacy === "on" }); form.reset(); setSent(r.message); }); }
+  return <Shell kicker="MITWIRKEN" title="Bau ChroniPlay mit uns" lead="Im Moment suchen wir Menschen, die ChroniPlay gemeinsam mit uns entwickeln wollen: ehrenamtlich, ohne Bezahlung, mit eigenen Ideen. Erzähl uns, was du mitbringst. pan0ram meldet sich danach bei dir und lädt dich zu einem Gespräch im Discord ein.">
+    {!open ? <><p>Die Registrierung ist im Moment noch geschlossen. ChroniPlay läuft als geschlossene Alpha; Zugänge gibt es über eine persönliche Einladung. Du willst mitwirken? Melde dich im Discord.</p><a className={styles.linkButton} href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">Discord beitreten</a></>
+      : sent ? <><p className={styles.success} role="status">{sent}</p><p>Der Bestätigungslink gilt 24 Stunden. Nach der Bestätigung liegt deine Bewerbung bei pan0ram, und du bekommst im Discord eine Einladung zum Gespräch.</p><p>Komm schon mal in die Weltenrast: Im Forum #website-entwicklung planen wir gemeinsam.</p><a className={styles.linkButton} href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">Discord beitreten</a></>
       : <form onSubmit={submit}>
         {error && <p className={styles.error} role="alert">{error}</p>}
         <label>E-Mail<input name="email" type="email" required maxLength={320} autoComplete="email" /></label>
@@ -33,8 +34,14 @@ export function RegisterForm({ open }: { open: boolean }) {
         <label>Passwort<input name="password" type="password" minLength={12} maxLength={200} autoComplete="new-password" required /></label>
         <label>Passwort wiederholen<input name="confirmation" type="password" minLength={12} maxLength={200} autoComplete="new-password" required /></label>
         <small>Mindestens 12 Zeichen. Am besten ein langer Satz, den nur du kennst.</small>
+        <label>Was bringst du mit?<textarea name="contribution" rows={4} required minLength={20} maxLength={1000} placeholder="Erfahrung und Fähigkeiten: z. B. Spielleitung, Weltenbau, Programmierung, Design, Texte, Testen …" /></label>
+        <label>Was möchtest du ins Projekt einbringen?<textarea name="motivation" rows={4} required minLength={20} maxLength={1000} placeholder="Deine Ideen für ChroniPlay und woran du mitarbeiten möchtest" /></label>
+        <label>Dein Discord-Name<input name="discordName" required maxLength={32} pattern="[A-Za-z0-9_.]{2,32}" autoComplete="off" placeholder="z. B. weltenbauer_42" /></label>
+        <small>Darüber lädt dich pan0ram zum Gespräch ein. Noch nicht im Discord? <a href={DISCORD_INVITE} target="_blank" rel="noopener noreferrer">Hier beitreten</a>.</small>
+        <label className={styles.check}><input type="checkbox" name="unpaid" required /> <span>Mir ist klar: Die Mitarbeit ist ehrenamtlich und wird nicht bezahlt.</span></label>
+        <label className={styles.check}><input type="checkbox" name="joinDiscord" required /> <span>Ich plane im Discord mit (Forum #website-entwicklung).</span></label>
         <label className={styles.check}><input type="checkbox" name="acceptPrivacy" required /> <span>Ich habe die <a href="/datenschutz#konto" target="_blank" rel="noopener">Datenschutzerklärung</a> gelesen.</span></label>
-        <button className={styles.primary} disabled={busy}>{busy ? "Bitte warten…" : "Konto erstellen"}</button>
+        <button className={styles.primary} disabled={busy}>{busy ? "Bitte warten…" : "Bewerbung absenden"}</button>
       </form>}
   </Shell>;
 }
@@ -42,9 +49,9 @@ export function RegisterForm({ open }: { open: boolean }) {
 export function VerifyForm() {
   const [token, setToken] = useFragmentToken(); const { error, busy, run } = useSubmit(); const [done, setDone] = useState(false);
   async function confirm() { await run(async () => { await accountApi("/api/auth/register/verify", "POST", { token }); setToken(""); setDone(true); }); }
-  return <Shell kicker="E-MAIL BESTÄTIGEN" title="Fast geschafft" lead="Ein Klick, dann ist dein Konto angelegt.">
+  return <Shell kicker="E-MAIL BESTÄTIGEN" title="Fast geschafft" lead="Ein Klick, dann ist dein Konto angelegt und deine Bewerbung abgeschickt.">
     {error && <p className={styles.error} role="alert">{error}</p>}
-    {done ? <><p className={styles.success} role="status">Dein Konto ist angelegt. Du kannst dich jetzt anmelden.</p><a className={styles.linkButton} href="/anmelden">Jetzt anmelden</a></>
+    {done ? <><p className={styles.success} role="status">Dein Konto ist angelegt und deine Bewerbung liegt bei pan0ram. Die Einladung zum Gespräch kommt über Discord. Anmelden kannst du dich schon jetzt.</p><a className={styles.linkButton} href="/anmelden">Jetzt anmelden</a></>
       : token ? <button className={styles.primary} disabled={busy} onClick={() => void confirm()}>{busy ? "Bitte warten…" : "E-Mail bestätigen und Konto anlegen"}</button>
       : <p>Bitte öffne den Link aus der Bestätigungsmail. Er ist 24 Stunden gültig und nur einmal nutzbar.</p>}
   </Shell>;

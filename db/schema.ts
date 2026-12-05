@@ -586,6 +586,9 @@ export const authEmailTokens = sqliteTable("auth_email_tokens", {
   emailNormalized: text("email_normalized").notNull(),
   displayName: text("display_name"),
   passwordHash: text("password_hash"),
+  contribution: text("contribution"),
+  motivation: text("motivation"),
+  discordName: text("discord_name"),
   targetUserId: text("target_user_id").references(() => authUsers.id, { onDelete: "cascade" }),
   createdAt: text("created_at").notNull(),
   expiresAt: text("expires_at").notNull(),
@@ -598,6 +601,26 @@ export const authEmailTokens = sqliteTable("auth_email_tokens", {
   index("auth_email_tokens_expiry").on(t.expiresAt),
   check("auth_email_tokens_purpose_check", sql`${t.purpose} IN ('register', 'reset')`),
   check("auth_email_tokens_shape_check", sql`(${t.purpose} = 'register' AND ${t.displayName} IS NOT NULL AND ${t.passwordHash} IS NOT NULL AND ${t.targetUserId} IS NULL) OR (${t.purpose} = 'reset' AND ${t.targetUserId} IS NOT NULL AND ${t.passwordHash} IS NULL)`),
+]);
+// Phase 2: sign-up is currently an application to help build ChroniPlay (unpaid, voluntary).
+// The operator reviews it and invites the person to a talk in Discord.
+export const contributorProfiles = sqliteTable("contributor_profiles", {
+  userId: text("user_id").primaryKey().references(() => authUsers.id, { onDelete: "cascade" }),
+  contribution: text("contribution").notNull(), // what they bring (skills, experience)
+  motivation: text("motivation").notNull(), // what they want to bring into the project
+  discordName: text("discord_name").notNull(),
+  status: text("status", { enum: ["new", "invited", "declined"] }).notNull().default("new"),
+  decidedBy: text("decided_by"),
+  decidedAt: text("decided_at"),
+  version: integer("version").notNull().default(1),
+  createdAt: text("created_at").notNull(),
+}, t => [
+  check("contributor_profiles_contribution_check", sql`length(trim(${t.contribution})) BETWEEN 20 AND 1000`),
+  check("contributor_profiles_motivation_check", sql`length(trim(${t.motivation})) BETWEEN 20 AND 1000`),
+  check("contributor_profiles_discord_check", sql`length(${t.discordName}) BETWEEN 2 AND 40`),
+  check("contributor_profiles_status_check", sql`${t.status} IN ('new', 'invited', 'declined')`),
+  check("contributor_profiles_version_check", sql`${t.version} >= 1`),
+  index("contributor_profiles_status").on(t.status, t.createdAt),
 ]);
 export const gmAccessRequests = sqliteTable("gm_access_requests", {
   id: text("id").primaryKey(),
