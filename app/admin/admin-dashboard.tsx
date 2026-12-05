@@ -2,6 +2,8 @@
 /* eslint-disable @next/next/no-img-element -- The brand mark is a small static asset. */
 /* Betreiber-Dashboard (Plattform-Öffnung Phase 1): overview, SL requests, accounts with campaign assignment, campaigns. */
 import { useState, useSyncExternalStore, type FormEvent, type ReactNode } from "react";
+import type { ContributorApplication } from "@/server/registration";
+import { contributorStatusLabels } from "@/domain/registration";
 import { roleLabels } from "@/domain/account-access";
 import { gmRequestStatusLabels } from "@/domain/gm-access";
 import type { adminCampaigns, GmAdminEntitlement, GmAdminRequest } from "@/server/gm-access";
@@ -14,7 +16,7 @@ type Accounts = Awaited<ReturnType<typeof platformUserOverview>>;
 type Campaigns = Awaited<ReturnType<typeof adminCampaigns>>;
 type Platform = Awaited<ReturnType<typeof platformMetrics>>;
 type Props = {
-  operatorName: string; selfId: string; elevatedUntil: string; accounts: Accounts; campaigns: Campaigns; platform: Platform; cloud: CloudMetrics;
+  operatorName: string; selfId: string; elevatedUntil: string; applications: ContributorApplication[]; accounts: Accounts; campaigns: Campaigns; platform: Platform; cloud: CloudMetrics;
   gm: { requests: GmAdminRequest[]; entitlements: GmAdminEntitlement[]; counts: { accounts: number; blocked: number; campaigns: number } };
 };
 const sections = [
@@ -115,6 +117,23 @@ function RequestCard({ request }: { request: GmAdminRequest }) {
   </article>;
 }
 
+function ApplicationCard({ app }: { app: ContributorApplication }) {
+  const { busy, error, run } = useAction();
+  const set = (status: "invited" | "declined" | "new") => void run("/api/admin/contributors", { userId: app.id, status, version: app.version });
+  return <article className={styles.request} data-status={app.status === "new" ? "pending" : app.status}>
+    <header><strong>{app.displayName}</strong><span className={styles.tag}>{contributorStatusLabels[app.status]}</span></header>
+    <small>Beworben {date(app.createdAt)} · Discord: <b>{app.discordName}</b>{app.decidedAt ? " · geändert " + date(app.decidedAt) : ""}</small>
+    <p className={styles.muted}>Bringt mit</p><blockquote>{app.contribution}</blockquote>
+    <p className={styles.muted}>Möchte einbringen</p><blockquote>{app.motivation}</blockquote>
+    <div className={styles.actions}>
+      {app.status !== "invited" && <button type="button" className={styles.primary} disabled={busy} onClick={() => set("invited")}>Zum Gespräch eingeladen</button>}
+      {app.status !== "declined" && <button type="button" disabled={busy} onClick={() => set("declined")}>Absagen</button>}
+      {app.status !== "new" && <button type="button" disabled={busy} onClick={() => set("new")}>Zurück auf neu</button>}
+    </div>
+    {error && <p role="alert" className={styles.error}>{error}</p>}
+  </article>;
+}
+
 function EntitlementRow({ entry }: { entry: GmAdminEntitlement }) {
   const [reason, setReason] = useState(""), { busy, error, run } = useAction();
   return <li className={styles.row}>
@@ -180,11 +199,12 @@ function AccountRow({ account, campaigns, self, entitled }: { account: Accounts[
   </li>;
 }
 
-export function AdminDashboard({ operatorName, selfId, elevatedUntil, gm, accounts, campaigns, platform, cloud }: Props) {
+export function AdminDashboard({ operatorName, selfId, elevatedUntil, applications, gm, accounts, campaigns, platform, cloud }: Props) {
   const hash = useSyncExternalStore(subscribe, () => window.location.hash, () => "");
   const [query, setQuery] = useState("");
   const active = sections.find(s => "#" + s.id === hash)?.id ?? "uebersicht";
   const pending = gm.requests.filter(r => r.status === "pending");
+  const newApps = applications.filter(a => a.status === "new");
   const decided = gm.requests.filter(r => r.status !== "pending");
   const activeGms = gm.entitlements.filter(e => e.status === "active");
   const shown = accounts.filter(a => a.displayName.toLowerCase().includes(query.trim().toLowerCase()));
@@ -196,7 +216,7 @@ export function AdminDashboard({ operatorName, selfId, elevatedUntil, gm, accoun
     <aside className={styles.sidebar} aria-label="Betreiber-Navigation">
       <a className={styles.brand} href="/admin"><img src="/images/chroniplay-profil-logo.webp" alt="ChroniPlay" width={180} height={60} /><span>Betreiber</span></a>
       <nav>{sections.map(s => <a key={s.id} href={"#" + s.id} aria-current={active === s.id ? "page" : undefined}>
-        <span>{s.label}</span>{s.id === "anfragen" && pending.length > 0 && <span className={styles.badge} aria-label={pending.length + " offen"}>{pending.length}</span>}
+        <span>{s.label}</span>{s.id === "anfragen" && pending.length + newApps.length > 0 && <span className={styles.badge} aria-label={(pending.length + newApps.length) + " offen"}>{pending.length + newApps.length}</span>}
       </a>)}</nav>
       <div className={styles.sidebarFoot}>
         <small>Angemeldet als {operatorName}</small>
@@ -254,12 +274,14 @@ export function AdminDashboard({ operatorName, selfId, elevatedUntil, gm, accoun
       {active === "anfragen" && <section aria-labelledby="admin-requests">
         <Hero kicker="Warteliste" title="Warteliste & Anfragen">Wer mitmachen möchte: SL-Anfragen, Kampagnenzugänge, die noch freigegeben werden müssen, und offene Einladungen.</Hero>
         <div className={styles.stats}>
+          <Kpi value={num(newApps.length)} label="Bewerbungen neu" hint="Mitwirkende, ehrenamtlich" alert={newApps.length > 0} />
           <Kpi value={num(pending.length)} label="SL-Anfragen offen" alert={pending.length > 0} />
           <Kpi value={num(platform.waiting.pendingMemberships)} label="Kampagnenzugänge offen" hint="warten auf die Spielleitung" />
           <Kpi value={num(platform.waiting.openInvitations)} label="Einladungen offen" hint="noch nicht angenommen" />
           <Kpi value={num(platform.waiting.unconfirmedRegistrations)} label="Registrierungen unbestätigt" hint="warten auf die E-Mail-Bestätigung" />
           <Kpi value={num(platform.waiting.feedbackOpen)} label="Feedback offen" />
         </div>
+        <div className={styles.panel}><h2>Bewerbungen zum Mitwirken ({applications.length})</h2><p className={styles.muted}>Ehrenamtlich, ohne Bezahlung. Lade passende Leute im Discord zum Gespräch ein und halte den Stand hier fest.</p>{applications.length ? applications.map(a => <ApplicationCard key={a.id} app={a} />) : <p className={styles.muted}>Noch keine Bewerbungen.</p>}</div>
         <div className={styles.panel}><h2 id="admin-requests">SL-Anfragen ({pending.length})</h2>{pending.length ? pending.map(r => <RequestCard key={r.id} request={r} />) : <p className={styles.muted}>Keine offenen Anfragen.</p>}</div>
         <div className={styles.panel}><h2>Freigegebene SL ({activeGms.length})</h2>{gm.entitlements.length ? <ul className={styles.list}>{gm.entitlements.map(e => <EntitlementRow key={e.memberId} entry={e} />)}</ul> : <p className={styles.muted}>Noch niemand freigegeben.</p>}</div>
         {decided.length > 0 && <details className={styles.panel}><summary>Verlauf ({decided.length})</summary>{decided.map(r => <RequestCard key={r.id} request={r} />)}</details>}

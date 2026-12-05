@@ -2,9 +2,9 @@ import { env } from "cloudflare:workers";
 import { database, HttpError } from "@/server/database";
 import { hashPassword, normalizeEmail, rateAllowed, rateKey, recordFailure } from "@/server/platform-auth";
 import { mailReady, publicOrigin, renderMail, sendMail } from "@/server/mailer";
-import { forgotConfirmInput, forgotInput, mailFeatures, PLATFORM_HOME_CAMPAIGN, registerInput, REGISTRATION_TTL_MS, RESET_TTL_MS, verifyInput } from "@/domain/registration";
+import { contributorDecisionInput, DISCORD_INVITE, forgotConfirmInput, forgotInput, mailFeatures, PLATFORM_HOME_CAMPAIGN, registerInput, REGISTRATION_TTL_MS, RESET_TTL_MS, verifyInput } from "@/domain/registration";
 
-type TokenRow = { id: string; email_normalized: string; display_name: string | null; password_hash: string | null; target_user_id: string | null };
+type TokenRow = { id: string; email_normalized: string; display_name: string | null; password_hash: string | null; target_user_id: string | null; contribution?: string | null; motivation?: string | null; discord_name?: string | null };
 const now = () => new Date().toISOString();
 const vars = () => env as unknown as { REGISTRATION_OPEN?: string; AUTH_ACCESS_ENVIRONMENT?: string };
 const tokenEnvironment = () => vars().AUTH_ACCESS_ENVIRONMENT ?? "unset";
@@ -26,7 +26,7 @@ async function sweep() { await database().prepare("DELETE FROM auth_email_tokens
 export async function register(req: Request, value: unknown) {
   if (!accountFeatures().registration) throw new HttpError(404, "Die Registrierung ist noch nicht geöffnet.");
   const p = registerInput.safeParse(value);
-  if (!p.success) throw new HttpError(400, "Bitte Eingaben prüfen: Anzeigename 2–80 Zeichen, Passwort 12–200 Zeichen, gleiche Bestätigung, Datenschutzhinweis bestätigt.");
+  if (!p.success) throw new HttpError(400, "Bitte Eingaben prüfen: Anzeigename 2–80 Zeichen, Passwort 12–200 Zeichen, gleiche Bestätigung, was du mitbringst und einbringen möchtest (je 20–1.000 Zeichen), Discord-Name (2–32 Zeichen, Buchstaben, Ziffern, _ und .), unbezahlte Mitwirkung, Discord und Datenschutzhinweis bestätigt.");
   await throttle("register", req);
   const d = p.data, email = normalizeEmail(d.email), db = database(), stamp = now();
   // Hash first on every path so timing does not reveal whether the address exists.
@@ -43,11 +43,11 @@ export async function register(req: Request, value: unknown) {
   if ((open?.n ?? 0) >= 3) return accepted; // quietly cap mails to one address
   const token = newToken(), id = crypto.randomUUID();
   await db.batch([
-    db.prepare("UPDATE auth_email_tokens SET revoked_at=?,password_hash='-',display_name='-' WHERE email_normalized=? AND purpose='register' AND consumed_at IS NULL AND revoked_at IS NULL").bind(stamp, email),
-    db.prepare("INSERT INTO auth_email_tokens(id,token_hash,purpose,environment,email_normalized,display_name,password_hash,created_at,expires_at) VALUES(?,?,'register',?,?,?,?,?,?)").bind(id, await digest(token), tokenEnvironment(), email, d.displayName, pw, stamp, new Date(Date.now() + REGISTRATION_TTL_MS).toISOString()),
+    db.prepare("UPDATE auth_email_tokens SET revoked_at=?,password_hash='-',display_name='-',contribution=NULL,motivation=NULL,discord_name=NULL WHERE email_normalized=? AND purpose='register' AND consumed_at IS NULL AND revoked_at IS NULL").bind(stamp, email),
+    db.prepare("INSERT INTO auth_email_tokens(id,token_hash,purpose,environment,email_normalized,display_name,password_hash,contribution,motivation,discord_name,created_at,expires_at) VALUES(?,?,'register',?,?,?,?,?,?,?,?,?)").bind(id, await digest(token), tokenEnvironment(), email, d.displayName, pw, d.contribution, d.motivation, d.discordName, stamp, new Date(Date.now() + REGISTRATION_TTL_MS).toISOString()),
   ]);
-  const m = renderMail({ title: `Willkommen, ${d.displayName}`, intro: "Bitte bestätige deine E-Mail-Adresse, damit wir dein ChroniPlay-Konto anlegen können. Der Link gilt 24 Stunden und nur einmal.", action: { label: "E-Mail bestätigen", url: `${origin}/registrieren/bestaetigen#${token}` }, outro: "Hast du dich nicht registriert? Dann ignoriere diese Mail einfach, es wird kein Konto angelegt." });
-  await sendMail({ to: email, subject: "Bitte bestätige deine E-Mail-Adresse", ...m });
+  const m = renderMail({ title: `Danke für deine Bewerbung, ${d.displayName}`, intro: "Bitte bestätige deine E-Mail-Adresse. Danach liegt deine Bewerbung als Mitwirkende*r bei pan0ram, und du bekommst im Discord eine Einladung zum Gespräch. Der Link gilt 24 Stunden und nur einmal.", action: { label: "E-Mail bestätigen", url: `${origin}/registrieren/bestaetigen#${token}` }, outro: `Geplant wird gemeinsam im Discord, in der Weltenrast: ${DISCORD_INVITE} – schau im Forum #website-entwicklung vorbei. Hast du dich nicht registriert? Dann ignoriere diese Mail einfach, es wird kein Konto angelegt.` });
+  await sendMail({ to: email, subject: "Bitte bestätige deine Bewerbung bei ChroniPlay", ...m });
   return accepted;
 }
 
@@ -55,7 +55,7 @@ export async function verifyRegistration(req: Request, value: unknown) {
   const p = verifyInput.safeParse(value); if (!p.success) throw new HttpError(400, "Der Bestätigungslink ist ungültig.");
   const key = await rateKey("register-verify", req); if (!await rateAllowed(key)) throw tooMany();
   const db = database(), stamp = now(), hash = await digest(p.data.token);
-  const t = await db.prepare("SELECT id,email_normalized,display_name,password_hash,target_user_id FROM auth_email_tokens WHERE token_hash=? AND purpose='register' AND environment=? AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at>?").bind(hash, tokenEnvironment(), stamp).first<TokenRow>();
+  const t = await db.prepare("SELECT id,email_normalized,display_name,password_hash,target_user_id,contribution,motivation,discord_name FROM auth_email_tokens WHERE token_hash=? AND purpose='register' AND environment=? AND consumed_at IS NULL AND revoked_at IS NULL AND expires_at>?").bind(hash, tokenEnvironment(), stamp).first<TokenRow>();
   if (!t) { await recordFailure(key); throw new HttpError(400, "Der Bestätigungslink ist ungültig, abgelaufen oder schon benutzt."); }
   const userId = crypto.randomUUID(), memberId = crypto.randomUUID(), owns = "EXISTS(SELECT 1 FROM auth_email_tokens WHERE id=? AND consumed_by=?)";
   try {
@@ -67,8 +67,9 @@ export async function verifyRegistration(req: Request, value: unknown) {
       db.prepare(`INSERT INTO campaigns(id,name,created_at) SELECT ?,'ChroniPlay Plattform',? WHERE ${owns} AND NOT EXISTS(SELECT 1 FROM campaigns WHERE id=?)`).bind(PLATFORM_HOME_CAMPAIGN, stamp, t.id, userId, PLATFORM_HOME_CAMPAIGN),
       db.prepare(`INSERT INTO members(id,campaign_id,email,name,status,created_at) SELECT ?,?,?,?,'active',? WHERE ${owns}`).bind(memberId, PLATFORM_HOME_CAMPAIGN, t.email_normalized, t.display_name, stamp, t.id, userId),
       db.prepare(`INSERT INTO auth_member_links(auth_user_id,member_id,approved_by,approval_reference,linked_at) SELECT ?,?,'self-registration',?,? WHERE ${owns}`).bind(userId, memberId, "REGISTRATION:" + t.id, stamp, t.id, userId),
-      // Data minimisation: the pending copy of hash and name is no longer needed.
-      db.prepare("UPDATE auth_email_tokens SET password_hash='-',display_name='-' WHERE id=? AND consumed_by=?").bind(t.id, userId),
+      db.prepare(`INSERT INTO contributor_profiles(user_id,contribution,motivation,discord_name,created_at) SELECT ?,?,?,?,? WHERE ${owns} AND ? IS NOT NULL`).bind(userId, t.contribution ?? null, t.motivation ?? null, t.discord_name ?? null, stamp, t.id, userId, t.contribution ?? null),
+      // Data minimisation: the pending copies are no longer needed.
+      db.prepare("UPDATE auth_email_tokens SET password_hash='-',display_name='-',contribution=NULL,motivation=NULL,discord_name=NULL WHERE id=? AND consumed_by=?").bind(t.id, userId),
       db.prepare(`INSERT INTO auth_security_events(id,actor_id,subject_user_id,action,metadata,created_at) SELECT ?,?,?,'registration.verified',?,? WHERE ${owns}`).bind(crypto.randomUUID(), userId, userId, JSON.stringify({ tokenId: t.id }), stamp, t.id, userId),
     ]);
     if (r[0].meta.changes !== 1) throw new HttpError(409, "Der Link wurde inzwischen benutzt, oder es gibt schon ein Konto mit dieser Adresse.");
@@ -118,5 +119,22 @@ export async function confirmPasswordReset(req: Request, value: unknown) {
   if (r[0].meta.changes !== 1) throw new HttpError(409, "Der Link wurde inzwischen benutzt. Bitte fordere einen neuen an.");
   const m = renderMail({ title: "Dein Passwort wurde geändert", intro: "Das Passwort deines ChroniPlay-Kontos wurde eben über den Link aus unserer Mail geändert. Alle bisherigen Anmeldungen wurden beendet.", outro: "Warst du das nicht? Setze sofort über „Passwort vergessen“ ein neues Passwort und melde dich bei der Projektleitung." });
   await sendMail({ to: t.email_normalized, subject: "Dein ChroniPlay-Passwort wurde geändert", ...m });
+  return { ok: true };
+}
+
+// Operator view only (the admin page and API sit behind the operator gate).
+export type ContributorApplication = { id: string; displayName: string; contribution: string; motivation: string; discordName: string; status: "new" | "invited" | "declined"; version: number; createdAt: string; decidedAt: string | null };
+export async function contributorApplications() {
+  const r = await database().prepare("SELECT c.user_id AS id,u.display_name AS displayName,c.contribution,c.motivation,c.discord_name AS discordName,c.status,c.version,c.created_at AS createdAt,c.decided_at AS decidedAt FROM contributor_profiles c JOIN auth_users u ON u.id=c.user_id ORDER BY CASE c.status WHEN 'new' THEN 0 ELSE 1 END, c.created_at DESC LIMIT 100").all<ContributorApplication>();
+  return r.results;
+}
+export async function decideContributor(operatorId: string, value: unknown) {
+  const p = contributorDecisionInput.safeParse(value); if (!p.success) throw new HttpError(400, "Ungültige Entscheidung.");
+  const d = p.data, db = database(), stamp = now();
+  const r = await db.batch([
+    db.prepare("UPDATE contributor_profiles SET status=?,decided_by=?,decided_at=?,version=version+1 WHERE user_id=? AND version=?").bind(d.status, d.status === "new" ? null : operatorId, d.status === "new" ? null : stamp, d.userId, d.version),
+    db.prepare("INSERT INTO auth_security_events(id,actor_id,subject_user_id,action,metadata,created_at) SELECT ?,?,?,'contributor.status_changed',?,? WHERE changes()=1").bind(crypto.randomUUID(), operatorId, d.userId, JSON.stringify({ status: d.status }), stamp),
+  ]);
+  if (r[0].meta.changes !== 1) throw new HttpError(409, "Die Bewerbung wurde inzwischen geändert. Bitte neu laden.");
   return { ok: true };
 }

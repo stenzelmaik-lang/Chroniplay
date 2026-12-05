@@ -4,7 +4,6 @@ import { database, HttpError } from "@/server/database";
 import { createSession, normalizeEmail, rateAllowed, rateKey, recordFailure, sessionCookie } from "@/server/platform-auth";
 import { publicOrigin } from "@/server/mailer";
 import { accountFeatures } from "@/server/registration";
-import { PLATFORM_HOME_CAMPAIGN } from "@/domain/registration";
 import { googleClaimsValid, type GoogleClaims } from "@/domain/google-auth";
 
 // Google sign-in (OpenID Connect, authorization code + PKCE). Client ID and secret live only in
@@ -129,19 +128,7 @@ export async function googleCallback(req: Request) {
   }
   // Never attach Google to an existing account by e-mail; the owner links it in the profile.
   if (await db.prepare("SELECT id FROM auth_users WHERE email_normalized=?").bind(email).first()) return fail("exists");
-  if (!accountFeatures().registration) return fail("closed");
-  const userId = crypto.randomUUID(), memberId = crypto.randomUUID(), name = (claims.name ?? claims.given_name ?? email.split("@")[0]).trim().slice(0, 80) || "Spieler";
-  try {
-    const r = await db.batch([
-      db.prepare("INSERT INTO auth_users(id,email,email_normalized,display_name,password_hash,email_verified_at,status,created_at,updated_at) SELECT ?,?,?,?,NULL,?,'active',?,? WHERE NOT EXISTS(SELECT 1 FROM auth_users WHERE email_normalized=?) AND NOT EXISTS(SELECT 1 FROM auth_identities WHERE provider='google' AND provider_subject=?)").bind(userId, email, email, name, stamp, stamp, stamp, email, sub),
-      db.prepare("INSERT INTO auth_identities(id,user_id,provider,provider_subject,provider_email,created_at,updated_at) SELECT ?,?,'google',?,?,?,? WHERE EXISTS(SELECT 1 FROM auth_users WHERE id=?)").bind(crypto.randomUUID(), userId, sub, email, stamp, stamp, userId),
-      db.prepare("INSERT INTO campaigns(id,name,created_at) SELECT ?,'ChroniPlay Plattform',? WHERE EXISTS(SELECT 1 FROM auth_users WHERE id=?) AND NOT EXISTS(SELECT 1 FROM campaigns WHERE id=?)").bind(PLATFORM_HOME_CAMPAIGN, stamp, userId, PLATFORM_HOME_CAMPAIGN),
-      db.prepare("INSERT INTO members(id,campaign_id,email,name,status,created_at) SELECT ?,?,?,?,'active',? WHERE EXISTS(SELECT 1 FROM auth_users WHERE id=?)").bind(memberId, PLATFORM_HOME_CAMPAIGN, email, name, stamp, userId),
-      db.prepare("INSERT INTO auth_member_links(auth_user_id,member_id,approved_by,approval_reference,linked_at) SELECT ?,?,'google-registration',?,? WHERE EXISTS(SELECT 1 FROM auth_users WHERE id=?)").bind(userId, memberId, "GOOGLE:" + hex(await sha256(sub)).slice(0, 16), stamp, userId),
-      db.prepare("INSERT INTO auth_security_events(id,actor_id,subject_user_id,action,metadata,created_at) SELECT ?,?,?,'google.registered','{}',? WHERE EXISTS(SELECT 1 FROM auth_users WHERE id=?)").bind(crypto.randomUUID(), userId, userId, stamp, userId),
-    ]);
-    if (r[0].meta.changes !== 1) return fail("exists");
-  } catch { return fail("invalid"); }
-  const s = await createSession(userId);
-  return redirect("/spielbereich", [clear, sessionCookie(s.token, req)]);
+  // New accounts start through the contributor form (what you bring in, Discord planning);
+  // Google can be connected in the profile afterwards.
+  return fail(accountFeatures().registration ? "signup" : "closed");
 }

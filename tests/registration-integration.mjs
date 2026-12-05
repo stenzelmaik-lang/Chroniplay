@@ -14,14 +14,14 @@ export async function registrationIntegration({check,base,testPassword,testPassw
   // Closed alpha (default, also in production until REGISTRATION_OPEN=1): no public sign-up.
   const features=await (await fetch(base+'/api/auth/features')).json();
   check(features.registration===false&&features.selfReset===true&&features.inviteMail===true,'REG default: registration closed, reset and invitation mail available via mail');
-  check((await post('/api/auth/register',{email,displayName:'Neu Reg',password:pw,confirmation:pw,acceptPrivacy:true})).s===404,'REG closed: complete registration -> 404');
+  check((await post('/api/auth/register',{email,displayName:'Neu Reg',password:pw,confirmation:pw,contribution:'Zehn Jahre Spielleitung und Weltenbau',motivation:'Ideen für die Regie und Tests am Spieltisch',discordName:'weltenbauer_42',unpaid:true,joinDiscord:true,acceptPrivacy:true})).s===404,'REG closed: complete registration -> 404');
   check((await outbox(email)).length===0&&!one(`SELECT id FROM auth_email_tokens WHERE email_normalized='${email}'`),'REG closed: no mail and no token');
   check((await (await fetch(base+'/registrieren')).text()).includes('noch geschlossen'),'REG closed: page says registration is closed');
   check(!(await (await fetch(base+'/anmelden')).text()).includes('href="/registrieren"'),'REG closed: login page does not advertise registration');
 
   // Confirmation (registration opened earlier): seeded pending entry with a known token; only its hash is stored.
   const token=randomBytes(32).toString('base64url'),hash=createHash('sha256').update(token).digest('hex');
-  localSql(`INSERT INTO auth_email_tokens(id,token_hash,purpose,environment,email_normalized,display_name,password_hash,created_at,expires_at) VALUES('reg-seed',${sqlQuote(hash)},'register','local-test',${sqlQuote(email)},'Neu Reg',${sqlQuote(testPasswordHash)},'${new Date().toISOString()}','${new Date(Date.now()+3600000).toISOString()}');
+  localSql(`INSERT INTO auth_email_tokens(id,token_hash,purpose,environment,email_normalized,display_name,password_hash,contribution,motivation,discord_name,created_at,expires_at) VALUES('reg-seed',${sqlQuote(hash)},'register','local-test',${sqlQuote(email)},'Neu Reg',${sqlQuote(testPasswordHash)},'Zehn Jahre Spielleitung und Weltenbau','Ideen für die Regie und Tests am Spieltisch','weltenbauer_42','${new Date().toISOString()}','${new Date(Date.now()+3600000).toISOString()}');
     INSERT INTO auth_email_tokens(id,token_hash,purpose,environment,email_normalized,display_name,password_hash,created_at,expires_at) VALUES('reg-expired',${sqlQuote(createHash('sha256').update('C'.repeat(43)).digest('hex'))},'register','local-test','expired@sprint.invalid','Alt',${sqlQuote(testPasswordHash)},'2026-01-01T00:00:00.000Z','2026-01-02T00:00:00.000Z');`);
   check((await login(email,testPassword)).status===401,'REG cannot sign in before confirmation');
   check((await post('/api/auth/register/verify',{token:'B'.repeat(43)})).s===400,'REG unknown token -> 400');
@@ -32,7 +32,29 @@ export async function registrationIntegration({check,base,testPassword,testPassw
   check((await post('/api/auth/register/verify',{token})).s===400,'REG token works only once');
   const account=one(`SELECT m.campaign_id||'|'||l.approved_by||'|'||(SELECT count(*) FROM campaign_memberships cm WHERE cm.user_id=m.id)||'|'||(SELECT count(*) FROM platform_roles p WHERE p.user_id=m.id)||'|'||(SELECT count(*) FROM platform_entitlements e WHERE e.member_id=m.id)||'|'||(u.email_verified_at IS NOT NULL) FROM auth_users u JOIN auth_member_links l ON l.auth_user_id=u.id JOIN members m ON m.id=l.member_id WHERE u.email_normalized='${email}'`);
   check(account==='plattform|self-registration|0|0|0|1','REG new account is a plain verified player: no campaign, no admin role, no SL right ('+account+')');
-  check(one("SELECT password_hash||display_name FROM auth_email_tokens WHERE id='reg-seed'")==='--','REG pending password hash and name are wiped after confirmation');
+  check(one("SELECT password_hash||display_name||coalesce(contribution,'')||coalesce(motivation,'')||coalesce(discord_name,'') FROM auth_email_tokens WHERE id='reg-seed'")==='--','REG pending password hash, name and application copy are wiped after confirmation');
+  const application=one(`SELECT c.status||'|'||c.discord_name||'|'||c.version FROM contributor_profiles c JOIN auth_users u ON u.id=c.user_id WHERE u.email_normalized='${email}'`);
+  check(application==='new|weltenbauer_42|1','REG confirmed application lands as new contributor profile ('+application+')');
+
+  // Contributor applications in the Betreiber-Dashboard: operator only, step-up required, no e-mail in the answer.
+  const applicantId=one(`SELECT id FROM auth_users WHERE email_normalized='${email}'`);
+  const opLogin=await login('alpha-platform@sprint.invalid',testPassword);
+  check(opLogin.status===200,'CONTRIB operator test sign-in');
+  const op={Cookie:opLogin.headers.get('set-cookie').split(';')[0]};
+  check((await fetch(base+'/api/admin/contributors')).status===404,'CONTRIB not signed in: list -> 404');
+  check((await post('/api/admin/contributors',{userId:applicantId,status:'invited',version:1})).s===404,'CONTRIB not signed in: decide -> 404');
+  check((await fetch(base+'/api/admin/contributors',{headers:op})).status===403,'CONTRIB locked operator: list -> 403 before unlocking');
+  check((await post('/api/admin/unlock',{password:testPassword},op)).s===200,'CONTRIB operator unlocks with the password');
+  const list=await (await fetch(base+'/api/admin/contributors',{headers:op})).json();
+  const mine=(list.applications??[]).find(a=>a.id===applicantId);
+  check(Boolean(mine)&&mine.status==='new'&&mine.discordName==='weltenbauer_42'&&mine.contribution.includes('Weltenbau'),'CONTRIB operator sees the application with justification and Discord name');
+  check(!JSON.stringify(list).includes('@sprint.invalid')&&!JSON.stringify(list).includes('password'),'CONTRIB list contains no e-mail and no password material');
+  check((await post('/api/admin/contributors',{userId:applicantId,status:'invited',version:1},{...op,Origin:'https://evil.example'})).s===403,'CONTRIB decision from a foreign origin -> 403');
+  check((await post('/api/admin/contributors',{userId:applicantId,status:'hired',version:1},op)).s===400,'CONTRIB unknown status -> 400');
+  const invited=await post('/api/admin/contributors',{userId:applicantId,status:'invited',version:1},op);
+  check(invited.s===200,'CONTRIB operator marks the applicant as invited to a Discord talk (got '+invited.s+')');
+  check((await post('/api/admin/contributors',{userId:applicantId,status:'declined',version:1},op)).s===409,'CONTRIB stale version -> 409');
+  check(one(`SELECT count(*) FROM auth_security_events WHERE action='contributor.status_changed' AND subject_user_id='${applicantId}'`)==='1','CONTRIB status change is audited');
   const signIn=await login(email,testPassword);check(signIn.status===200,'REG confirmed account can sign in');
   const cookie={Cookie:signIn.headers.get('set-cookie').split(';')[0]};
   check((await fetch(base+'/api/entities',{headers:cookie})).status===403,'REG new player has no access to Kleve campaign data');
