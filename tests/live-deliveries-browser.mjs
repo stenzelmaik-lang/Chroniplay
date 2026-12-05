@@ -30,11 +30,14 @@ try{
  const wav=(()=>{const w=Buffer.alloc(444);w.write('RIFF',0);w.writeUInt32LE(436,4);w.write('WAVE',8);w.write('fmt ',12);w.writeUInt32LE(16,16);w.writeUInt16LE(1,20);w.writeUInt16LE(1,22);w.writeUInt32LE(8000,24);w.writeUInt32LE(16000,28);w.writeUInt16LE(2,32);w.writeUInt16LE(16,34);w.write('data',36);w.writeUInt32LE(400,40);return w;})();
  const ed=await gmc.newPage();ed.on('pageerror',e=>errors.push('Editor: '+e.message));
  await ed.goto(base+'/sl/command-center?bereich=sitzung&scene='+encodeURIComponent(sceneId)+'&section=visions');
+ // Since 2.8.3 the preparation is the storyboard: the scene opens in the workshop, the visions area is chosen in its outline.
+ await ed.getByRole('navigation',{name:'Gliederung der Szene'}).getByRole('button',{name:/Visionen/}).click({timeout:30000});
  const prep=ed.getByRole('region',{name:'Visionen und persönliche Botschaften vorbereiten'});await prep.waitFor({timeout:30000});
  const entries=prep.getByRole('list',{name:'Vorbereitete persönliche Inhalte'});
  await entries.getByRole('button',{name:/^Klassisch(?! nach)/}).click();
  assert.equal(await prep.getByRole('button',{name:'Galerie',exact:true}).count(),0,'no general gallery inside the vision text');
- assert.equal(await prep.getByRole('button',{name:'Weitere Formatierung'}).count(),0,'no formatting switch');
+ // The preparation editor offers one collapsed formatting switch (rich-text.tsx, preparationTools); it starts closed.
+ assert.equal(await prep.getByRole('button',{name:'Weitere Formatierung',expanded:true}).count(),0,'formatting stays collapsed by default');
  const media=prep.getByRole('region',{name:'Bilder aus der Galerie Visionen'});
  await media.locator('input[type=file]').setInputFiles({name:'SYNTH-erscheinung.png',mimeType:'image/png',buffer:png});
  await media.getByRole('button',{name:'Bild abwählen: SYNTH-erscheinung.png'}).waitFor({timeout:15000});ok('a picture uploaded at the vision lands in the own gallery "Visionen" and is attached');
@@ -53,6 +56,9 @@ try{
 
  const gm=await gmc.newPage();gm.on('pageerror',e=>errors.push('GM: '+e.message));
  await gm.goto(base+'/sl/regie?sessionId='+encodeURIComponent(sessionId));
+ // Regie work views (domain/regie-studio.ts): visions and letters sit in 'Interaktion', tool 'Visionen & Briefe'.
+ await gm.getByRole('navigation',{name:'Arbeitsansichten der Regie'}).getByRole('button',{name:'Interaktion',exact:true}).click({timeout:30000});
+ await gm.getByRole('navigation',{name:'Werkzeuge: Interaktion'}).getByRole('button',{name:'Visionen & Briefe',exact:true}).click();
  const desk=gm.getByRole('region',{name:'Visionen und persönliche Botschaften'});await desk.waitFor({timeout:30000});
  const item=title=>desk.getByRole('group',{name:'Vorbereitet in dieser Szene'}).locator('article').filter({has:gm.getByRole('heading',{name:title,exact:true})});
  const looseItem=title=>desk.getByRole('group',{name:'Spontan ausgespielt'}).locator('article').filter({has:gm.getByRole('heading',{name:title,exact:true})});
