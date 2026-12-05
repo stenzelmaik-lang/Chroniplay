@@ -50,18 +50,16 @@ test('Resolving a parent leaves all existing node IDs, fields and ordering untou
   assert.equal(JSON.stringify(frozen),snapshot);
 });
 
-test('Directory actions show their actual target and creation uses that same stable parent',()=>{
-  const ui=readFileSync(new URL('../app/spielbereich/modules/location-cms.tsx',import.meta.url),'utf8');
-  const css=readFileSync(new URL('../app/spielbereich/modules/location-cms.module.css',import.meta.url),'utf8');
-  assert.ok(ui.includes('Bereich hinzufügen<small>Unter {areaParent.title}'));
-  assert.ok(ui.includes('Raum hinzufügen<small>Unter {roomParent.title}'));
-  assert.ok(ui.includes('const parent=locationCreationParent(level,nodes,placeId,nodeId)'));
-  assert.ok(ui.includes('if(level!=="location"&&!parent)return'));
-  assert.ok(ui.includes('parentId:parent?.id??null'));
-  assert.ok(ui.includes('Neue Erkenntnis'));
-  assert.match(css,/\.directoryActions :global\(\.button\) \{[^}]*min-height: 44px/);
-  assert.match(css,/\.childCreateAction > span \{[^}]*overflow-wrap: anywhere/);
-  assert.ok(ui.includes('data-creating={Boolean(newNode)}'));
-  assert.match(css,/\.directoryPanel\[data-creating="true"\] \{ height: auto; max-height: none/);
-  assert.match(css,/\.directoryPanel\[data-creating="true"\] \.directoryScroll \{[^}]*min-height: 120px/);
+test('Outline creation shows its actual target and uses that same stable parent',()=>{
+  // Orte-Werkstatt 2: the old "Eintrag anlegen" menu was replaced by inline creation in the flat outline.
+  const ui=readFileSync(new URL('../app/spielbereich/modules/location-outline.tsx',import.meta.url),'utf8');
+  const cms=readFileSync(new URL('../app/spielbereich/modules/location-cms.tsx',import.meta.url),'utf8');
+  assert.ok(ui.includes('Bereich hinzufügen')&&ui.includes('level: "area", parentId: root.id'));
+  assert.ok(ui.includes('Raum hinzufügen')&&ui.includes('level: "room", parentId: entry.id'));
+  assert.ok(ui.includes('${levelName[level]} in „${parent?.title ?? ""}“'),'the form names the real parent');
+  assert.ok(cms.includes('const parent=locationCreationParent(level,nodes,placeId,nodeId)'));
+  assert.ok(cms.includes('if(level!=="location"&&!parent)return'));
+  assert.ok(cms.includes('if(!publisher||!title.trim()||(level!=="location"&&!parentId))return false'),'no Hauptort fallback without a parent');
+  assert.ok(ui.includes('Erkenntnis hinzufügen'));
+  assert.ok(cms.includes('data-creating={Boolean(newNode)}'));
 });

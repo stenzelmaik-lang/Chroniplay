@@ -12,8 +12,9 @@ import { invalidatePlayerData } from "./player-data-cache";
 import { LocationTreeRelease } from "./location-tree-release";
 import { LocationReleaseOverview } from "./location-release-overview";
 import { LocationStructureControls } from "./location-structure-controls";
+import { LocationOutline } from "./location-outline";
 import libraryStyles from "./location-library.module.css";
-import { Check,ChevronRight,ExternalLink,Eye,Plus,RefreshCw,Save,Search,Send,ShieldCheck,Slash } from "lucide-react";
+import { Check,ChevronRight,ExternalLink,Eye,Plus,Save,Send,ShieldCheck,Slash } from "lucide-react";
 import { type FormEvent,useCallback,useEffect,useMemo,useRef,useState } from "react";
 import { toast } from "sonner";
 import { api } from "./api-client";
@@ -35,10 +36,6 @@ type Scope="gm"|"public"|"group"|"player";
 type LocationOption={id:string;title:string;position:number;lifecycle?:string};
 type NodeOption={id:string;locationId:string;parentId:string|null;level:"location"|"area"|"room"|"information";position:number;revision:number;groupDiscovery:string;groupPublication:string;lifecycle:string;title:string;visibility?:string;unlockMilestone?:string|null;showOnWebsite?:boolean};
 type PlayerOption={id:string;name:string};
-// Tree status for the group of players. A section never handled by the CMS (no release row) shows its original
-// text (Grundfassung) once discovered; the server projection treats it the same way.
-const treeReach=(item:NodeOption)=>item.visibility==="gm"?"sl":item.groupPublication==="publish"?(item.groupDiscovery==="hidden"?"draft":"table"):item.groupPublication==="draft"&&item.groupDiscovery!=="hidden"?"table":"draft";
-const treeStatus=(item:NodeOption)=>item.visibility==="gm"?"nur für dich":item.groupPublication==="publish"?(item.groupDiscovery==="hidden"?"freigegeben, noch unentdeckt":"freigegeben"):item.groupPublication==="block"?"gesperrt":item.groupPublication==="revoke"?"verborgen":item.groupDiscovery!=="hidden"?"Grundfassung sichtbar":"noch nicht freigegeben";
 type Draft={id:string;entity_id:string;revision_no:number;audience_scope:string;audience_key:string;audience_user_id:string|null;status:string;version:number;player_payload_json:string;gm_secret_json?:string;geography_json:string;hero_file_id?:string|null};
 type ReleaseEntry={revision_id:string|null;transition:string;release_version:number};
 type NewNodeDraft={level:"location"|"area"|"room"|"information";parentId:string|null;title:string};
@@ -55,13 +52,13 @@ const stable=(value:unknown):string=>{
 };
 const discovery:DiscoveryState[]=["rumored","known","visited","investigated"];
 
-function placeFirst(list:NodeOption[]){return [...list.filter(node=>node.level!=="information"),...list.filter(node=>node.level==="information")];}
 export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
   const dlg=useLocationDialog();
   const publisher=a.status==="active"&&["campaign_owner","campaign_gm"].includes(a.role);
   const [catalog,setCatalog]=useState<CmsState>({locations:[],players:[]});
   const [placeId,setPlaceId]=useState("");
-  const [includeInactive,setIncludeInactive]=useState(false);
+  // Inactive entries are listed in the outline's Papierkorb, not in the editor tree.
+  const includeInactive=false;
   const [nodes,setNodes]=useState<NodeOption[]>([]);
   const [nodeId,setNodeId]=useState("");
   const [scope,setScope]=useState<Scope>("group");
@@ -80,7 +77,6 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
   const [gmSecret,setGmSecret]=useState<Record<string,unknown>>({});
   const [chapterDirty,setChapterDirty]=useState(false);
   const [mediaDirty,setMediaDirty]=useState(false);
-  const [collapsed,setCollapsed]=useState<Set<string>>(new Set());
   const [geo,setGeo]=useState<Geography>({status:"unknown"});
   const [pickedCoordinates,setPickedCoordinates]=useState<[number,number]|null>(null);
   const [discoveryState,setDiscoveryState]=useState<DiscoveryState>("known");
@@ -92,20 +88,13 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
   const [previewMode,setPreviewMode]=useState<"draft"|"published"|null>(null);
   const [reason,setReason]=useState("");
   const [activeSection,setActiveSection]=useState<"content"|"describe"|"map"|"release">("content");
-  const [directorySearch,setDirectorySearch]=useState("");
   const [newNode,setNewNode]=useState<NewNodeDraft|null>(null);
   const [loading,setLoading]=useState(true);
   const [busy,setBusy]=useState(false);
   const [mapState,setMapState]=useState<"loading"|"ready"|"error">("loading");
-  const nodeRowRefs=useRef(new Map<string,HTMLButtonElement>());
   const node=nodes.find(item=>item.id===nodeId)||null;
-  const areaParent=locationCreationParent("area",nodes,placeId,nodeId);
-  const roomParent=locationCreationParent("room",nodes,placeId,nodeId);
-  const creationParents=newNode?.level==="area"
-    ?nodes.filter(item=>item.id===placeId&&item.level==="location"&&item.lifecycle==="active")
-    :newNode?.level==="room"
-      ?nodes.filter(item=>item.locationId===placeId&&item.level==="area"&&item.lifecycle==="active")
-      :[];
+  // Path from the Hauptort to the open entry, shown above the editor title instead of a nested tree.
+  const breadcrumb=useMemo(()=>{const chain:NodeOption[]=[];let current=nodes.find(item=>item.id===nodeId);let guard=0;while(current&&guard++<16){chain.unshift(current);const parent:string|null=current.parentId;current=parent?nodes.find(item=>item.id===parent):undefined;}return chain;},[nodes,nodeId]);
   const selectedDraft=drafts.find(item=>item.id===draftId&&item.entity_id===nodeId&&item.audience_scope===scope&&(scope!=="player"||item.audience_user_id===playerId))||null;
   const isRoot=node?.level==="location";
   const currentEditor=loadedEditor===editorKey;
@@ -139,14 +128,6 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
     remaining.forEach(visit);
     return ordered;
   },[nodes]);
-  const filteredNodes=useMemo(()=>{
-    const needle=directorySearch.trim().toLocaleLowerCase("de-DE");
-    if(!needle)return placeFirst(orderedNodes.filter(item=>{let parent=item.parentId;while(parent){if(collapsed.has(parent))return false;parent=orderedNodes.find(n=>n.id===parent)?.parentId||null;}return true;}));
-    const matches=new Set(orderedNodes.filter(item=>`${item.title} ${item.level} ${item.visibility||""}`.toLocaleLowerCase("de-DE").includes(needle)).map(item=>item.id));
-    // Keep each matching node's parent chain visible so the directory retains context.
-    for(const item of orderedNodes){if(matches.has(item.id)){let parent=item.parentId;while(parent){matches.add(parent);parent=orderedNodes.find(candidate=>candidate.id===parent)?.parentId||null;}}}
-    return placeFirst(orderedNodes.filter(item=>matches.has(item.id)));
-  },[directorySearch,orderedNodes,collapsed]);
   const sections=[
     {id:"content" as const,label:isRoot?"Grunddaten":node?.level==="information"?"Hinweis":"Inhalt"},
     ...(isRoot?[{id:"describe" as const,label:"Ort beschreiben"}]:[]),
@@ -200,10 +181,16 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
   async function submitNodeCreation(event:FormEvent<HTMLFormElement>){
     event.preventDefault();
     if(!newNode||!newNode.title.trim()||!publisher||(newNode.level!=="location"&&!newNode.parentId))return;
+    await createNode(newNode.level,newNode.parentId,newNode.title.trim());
+  }
+
+  // Creates an entry through the existing API and opens it. Returns false when nothing was created.
+  async function createNode(level:NewNodeDraft["level"],parentId:string|null,title:string){
+    if(!publisher||!title.trim()||(level!=="location"&&!parentId))return false;
     setBusy(true);
     try{
       const created=await api<{id:string;locationId:string;level:NewNodeDraft["level"]}>('/api/cms/locations','POST',{
-        level:newNode.level,title:newNode.title.trim(),...(newNode.parentId?{parentId:newNode.parentId}:{}),
+        level,title:title.trim(),...(parentId&&level!=="location"?{parentId}:{}),
       });
       const [catalogResult,treeResult,draftResult]=await Promise.all([
         api<{locations:LocationOption[];players?:PlayerOption[]}>('/api/cms/locations'+(includeInactive?'?includeInactive=1':'')),
@@ -217,11 +204,25 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
       setPayload(initialDraft?parse(initialDraft.player_payload_json):{});payloadOwner.current=created.id;setGmSecret({});
       setGeo(initialDraft?parse(initialDraft.geography_json) as unknown as Geography:{status:"unknown"});
       setPickedCoordinates(null);setHeroFileId(initialDraft?.hero_file_id||null);setPendingImageUrl(null);
-      setPreview(null);setPublishedProjection(null);setPreviewMode(null);setActiveSection("content");setDirectorySearch("");setNewNode(null);
+      setPreview(null);setPublishedProjection(null);setPreviewMode(null);setActiveSection("content");setNewNode(null);
       const kind=created.level==="location"?"Hauptort":created.level==="area"?"Bereich":created.level==="information"?"Erkenntnis":"Raum";
-      toast.success(`${kind} gespeichert. Der erste Entwurf bleibt unveröffentlicht.`);
-    }catch(error){toast.error((error as Error).message);}
+      toast.success(`${kind} angelegt. Der erste Entwurf bleibt unveröffentlicht.`);
+      return true;
+    }catch(error){toast.error((error as Error).message);return false;}
     finally{setBusy(false);}
+  }
+
+  // Reloads catalog and tree after a structure change; opens `select` when it still exists, else the Hauptort.
+  async function reloadTree(select?:string,nextPlace?:string){
+    const catalogResult=await api<{locations:LocationOption[];players?:PlayerOption[]}>('/api/cms/locations'+(includeInactive?'?includeInactive=1':''));
+    setCatalog({locations:catalogResult.locations,players:catalogResult.players||[]});
+    const wanted=nextPlace===undefined?placeId:nextPlace;
+    const target=catalogResult.locations.some(item=>item.id===wanted)?wanted:catalogResult.locations[0]?.id||"";
+    if(!target){setPlaceId("");setNodes([]);setNodeId("");return;}
+    const tree=await api<{nodes:NodeOption[]}>(`/api/cms/locations?place=${encodeURIComponent(target)}${includeInactive?'&includeInactive=1':''}`);
+    setPlaceId(target);setNodes(tree.nodes);
+    const nextId=select&&tree.nodes.some(item=>item.id===select)?select:tree.nodes.find(item=>item.level==="location")?.id||"";
+    if(nextId!==nodeId){setNodeId(nextId);setReason("");setNewNode(null);clearDossierViews();}
   }
 
   const loadCatalog=useCallback(async()=>{
@@ -247,7 +248,6 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
     },0);
     return()=>{alive=false;window.clearTimeout(timer);};
   },[placeId,includeInactive]);
-  useEffect(()=>{nodeRowRefs.current.get(nodeId)?.scrollIntoView({block:"nearest"});},[nodeId,filteredNodes.length]);
   const refreshDrafts=useCallback(async(selectNewest=false,isCurrent:()=>boolean=()=>true)=>{
     if(!nodeId){setDrafts([]);setDraftId("");return;}
     const query=new URLSearchParams({entityId:nodeId,scope,...(playerTarget?{playerId:playerTarget}:{})});
@@ -395,38 +395,24 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
   return <div className={cmsStyles.cmsWorkspace} data-location-cms="phase-c">{dlg.dialog}
 
     <div className={cmsStyles.redactionLayout}>
-      <aside className={"panel "+cmsStyles.directoryPanel} aria-label="Ortsverzeichnis" data-creating={Boolean(newNode)}>
-        <div className={cmsStyles.directoryHead}><div><h2>Orte</h2><p className={cmsStyles.directoryLead}>Hauptort, Bereiche und Räume</p></div><button type="button" className="button" aria-label="Ortsverzeichnis aktualisieren" onClick={async()=>{if(await canLeaveEditor())void loadCatalog();}} disabled={loading}><RefreshCw size={15}/></button></div>
-        <label className={"field "+cmsStyles.locationSelect}><span>Hauptort</span><select aria-label="Hauptort" value={placeId} onChange={async event=>{const next=event.target.value;/* read before the await: React resets the controlled select at once */if(await canLeaveEditor()){setNewNode(null);setReason("");clearDossierViews();setPlaceId(next);}}} disabled={loading}>{!catalog.locations.length&&<option value="">Keine Orte vorhanden</option>}{catalog.locations.map(place=><option key={place.id} value={place.id}>{place.title}{place.lifecycle==='deleted'?' · Papierkorb':place.lifecycle==='archived'?' · Archiv':''}</option>)}</select></label>
-        {publisher&&<button type="button" className={"button "+cmsStyles.newPlaceButton} onClick={()=>beginNodeCreation("location")} disabled={busy||loading}><Plus size={14}/> Neuer Hauptort</button>}
-        {publisher&&<label className={cmsStyles.inactiveToggle}><input type="checkbox" checked={includeInactive} disabled={busy||loading} onChange={async event=>{const next=event.target.checked;if(await canLeaveEditor()){setIncludeInactive(next);setNodes([]);setNodeId("");clearDossierViews();}}}/>Papierkorb und Archiv anzeigen</label>}
-        <label className={cmsStyles.directorySearch}><Search size={15}/><span className="sr-only">Orte, Bereiche und Räume suchen</span><input value={directorySearch} onChange={event=>setDirectorySearch(event.target.value)} placeholder="Im Bestand suchen"/></label>
-        {publisher&&<details className={cmsStyles.creationMenu}><summary><Plus size={16}/> Eintrag anlegen</summary>
-          <div className={cmsStyles.directoryActions} role="group" aria-label="Ortseinträge hinzufügen">
-            {areaParent&&<button type="button" className={`button ${cmsStyles.childCreateAction}`} onClick={()=>beginNodeCreation("area")} disabled={busy||loading}><span>Bereich hinzufügen<small>Unter {areaParent.title} · Ein Teil des Ortes, z. B. Hinterhof</small></span></button>}
-            {roomParent&&<button type="button" className={`button ${cmsStyles.childCreateAction}`} onClick={()=>beginNodeCreation("room")} disabled={busy||loading}><span>Raum hinzufügen<small>Unter {roomParent.title} · Ein Raum im Bereich, z. B. Tresen</small></span></button>}
-          </div>
-        </details>}
-        {newNode&&<form className={cmsStyles.createNodeForm} onSubmit={event=>void submitNodeCreation(event)}>
-          <label className="field"><span>{newNode.level==="location"?"Name des Hauptorts":newNode.level==="area"?"Name des Bereichs":newNode.level==="information"?"Titel der Erkenntnis":"Name des Raums"}</span><input autoFocus required maxLength={160} value={newNode.title} onChange={event=>setNewNode(current=>current?{...current,title:event.target.value}:current)} placeholder={newNode.level==="location"?"Zum Beispiel: Testort":newNode.level==="area"?"Zum Beispiel: Empfangshalle":newNode.level==="room"?"Zum Beispiel: Warteraum":"Zum Beispiel: Beobachtung"}/></label>
-          {(newNode.level==="area"||newNode.level==="room")&&<label className="field"><span>{newNode.level==="area"?"Hauptort auswählen":"Bereich auswählen"}</span><select required value={newNode.parentId??""} onChange={event=>setNewNode(current=>current?{...current,parentId:event.target.value||null}:current)}><option value="">Bitte auswählen …</option>{creationParents.map(item=><option key={item.id} value={item.id}>{item.title}</option>)}</select></label>}
-          <p>{newNode.level==="information"?<><strong>Unter „{nodes.find(item=>item.id===newNode.parentId)?.title||newNode.parentId}“.</strong> Dieser Hinweis bleibt verborgen, bis du ihn für Spieler freigibst.</>:"Weitere Details bearbeitest du nach dem Anlegen im Ortsdossier. Der erste Entwurf bleibt unveröffentlicht."}</p>
-          <div><button type="button" className="button" onClick={()=>setNewNode(null)} disabled={busy}>Abbrechen</button><button type="submit" className="button primary" disabled={busy||!newNode.title.trim()||(newNode.level!=="location"&&!newNode.parentId)}><Plus size={14}/> {newNode.level==="location"?"Hauptort":newNode.level==="area"?"Bereich":newNode.level==="room"?"Raum":"Erkenntnis"} anlegen</button></div>
-        </form>}
-        <div className={cmsStyles.directoryScroll}>
-          {loading&&!nodes.length?<p className="muted">Ortsbestand wird geladen …</p>:!filteredNodes.length?<p className="muted">Keine passenden Einträge.</p>:<nav className={cmsStyles.nodeTree} aria-label="Bereiche, Räume und Informationen">
-            {filteredNodes.flatMap((item,index)=>[item.level==="information"&&(index===0||filteredNodes[index-1].level!=="information")?<h4 key={"info-"+item.id} className={cmsStyles.treeHeading}><span>Erkenntnisse</span>{areaParent&&<button type="button" className="button" aria-label="Neue Erkenntnis" title="Neue Erkenntnis" onClick={()=>beginNodeCreation("information")} disabled={busy||loading}><Plus size={13} aria-hidden="true"/>Neu</button>}</h4>:null,<div key={item.id} className={libraryStyles.treeRow} data-level={item.level}>{nodes.some(n=>n.parentId===item.id)?<button type="button" className={cmsStyles.treeToggle} aria-label={(collapsed.has(item.id)?"Aufklappen: ":"Zuklappen: ")+item.title} aria-expanded={!collapsed.has(item.id)} onClick={()=>setCollapsed(current=>{const next=new Set(current);if(next.has(item.id))next.delete(item.id);else next.add(item.id);return next;})}>{collapsed.has(item.id)?"▸":"▾"}</button>:<span className={cmsStyles.treeSpacer} aria-hidden="true"/>}<button ref={element=>{if(element)nodeRowRefs.current.set(item.id,element);else nodeRowRefs.current.delete(item.id);}} type="button" className={cmsStyles.nodeRow} data-level={item.level} data-selected={item.id===nodeId} aria-current={item.id===nodeId?"page":undefined} onClick={async()=>{if(item.id===nodeId||!(await canLeaveEditor()))return;setNodeId(item.id);setReason("");setNewNode(null);clearDossierViews();setActiveSection("content");if(item.visibility==="gm")setScope("gm");else if(scope==="gm")setScope("group");}}>
-              <i className={cmsStyles.reachDot} data-reach={treeReach(item)} title={treeReach(item)==="sl"?"Nur für dich":treeReach(item)==="table"?"Spieler sehen das":"Spieler sehen das nicht"} aria-hidden="true"/><span className={cmsStyles.nodeCopy} title={item.visibility==="gm"?undefined:"Spielerwissen: "+(discoveryLabels[item.groupDiscovery]??"Unbekannt")}><strong>{item.title}</strong><small><span>{item.lifecycle==='deleted'?'Papierkorb · ':item.lifecycle==='archived'?'Archiviert · ':''}{item.level==="location"?"Hauptort":item.level==="area"?"Bereich":item.level==="room"?"Raum":"Erkenntnis"}</span><em className={cmsStyles.treeState} data-reach={treeReach(item)}>{treeStatus(item)}</em></small></span>
-            </button></div>])}
-          {!filteredNodes.some(node=>node.level==="information")&&areaParent&&<h4 className={cmsStyles.treeHeading}><span>Erkenntnisse</span><button type="button" className="button" aria-label="Neue Erkenntnis" title="Neue Erkenntnis" onClick={()=>beginNodeCreation("information")} disabled={busy||loading}><Plus size={13} aria-hidden="true"/>Neu</button></h4>}
-          </nav>}
-        </div>
+      <aside className={"panel "+cmsStyles.directoryPanel+" "+cmsStyles.outlinePanel} aria-label="Ortsgliederung" data-creating={Boolean(newNode)}>
+        {newNode?.level==="location"?<form className={cmsStyles.createNodeForm} onSubmit={event=>void submitNodeCreation(event)}>
+          <label className="field"><span>Name des Hauptorts</span><input autoFocus required maxLength={160} value={newNode.title} onChange={event=>setNewNode(current=>current?{...current,title:event.target.value}:current)} placeholder="Zum Beispiel: Hauptbahnhof"/></label>
+          <p>Bereiche, Räume und Beschreibungen ergänzt du danach. Der erste Entwurf bleibt unveröffentlicht.</p>
+          <div><button type="button" className="button" onClick={()=>setNewNode(null)} disabled={busy}>Abbrechen</button><button type="submit" className="button primary" disabled={busy||!newNode.title.trim()}><Plus size={14}/> Hauptort anlegen</button></div>
+        </form>:<LocationOutline placeId={placeId} places={catalog.locations} nodes={nodes} selectedId={nodeId} publisher={publisher} busy={busy} loading={loading}
+          guard={canLeaveEditor}
+          onSelect={id=>void openSection(id,activeSection==="release"?"release":"content")}
+          onPlaceChange={async next=>{if(await canLeaveEditor()){setNewNode(null);setReason("");clearDossierViews();setPlaceId(next);}}}
+          onNewPlace={()=>void beginNodeCreation("location")}
+          onCreate={(level,parentId,title)=>createNode(level,parentId,title)}
+          onReload={reloadTree}/>}
       </aside>
 
       <div className={cmsStyles.redactionMain}>
         {!node?<section className={"panel "+cmsStyles.emptyEditor}><h2>{loading?"Ortsbestand wird geladen …":"Kein bestehender Ort ausgewählt"}</h2><p className="muted">Wähle links einen bestehenden Ort, Bereich, Raum oder eine Erkenntnis.</p></section>:<>
           <header className={cmsStyles.editorHeader}>
-            <div><p className={cmsStyles.levelName}>{node.level==="location"?"Hauptort":node.level==="area"?"Bereich":node.level==="room"?"Raum":"Erkenntnis"}</p><h2>{node.title}</h2><p>{catalog.locations.find(item=>item.id===placeId)?.title||"Aktiver Schauplatz"} <ChevronRight size={13}/>{node.parentId?" Eingebettet im bestehenden Ortsverzeichnis":" Hauptort"}</p></div>
+            <div><p className={cmsStyles.levelName}>{node.level==="location"?"Hauptort":node.level==="area"?"Bereich":node.level==="room"?"Raum":"Erkenntnis"}</p><h2>{node.title}</h2>{breadcrumb.length>1?<p className={cmsStyles.breadcrumb} aria-label="Lage in der Gliederung">{breadcrumb.map((item,index)=><span key={item.id}>{index>0&&<ChevronRight size={13} aria-hidden="true"/>}{index<breadcrumb.length-1?<button type="button" onClick={()=>void openSection(item.id,"content")}>{item.title}</button>:<strong>{item.title}</strong>}</span>)}</p>:<p className={cmsStyles.breadcrumb}>Übersicht des Hauptorts: Grunddaten, Beschreibung, Karte und Freigaben</p>}</div>
             <div className={cmsStyles.editorState}>{selectedDraft?<><span data-status={selectedDraft.status} data-released={selectedIsCurrentRelease||undefined} title={selectedDraft.status==="draft"||selectedDraft.status==="in_review"||selectedDraft.status==="approved"&&!selectedIsCurrentRelease?"Spieler sehen weiterhin nur den zuletzt freigegebenen Stand.":("Ziel: "+(scope==="gm"?"nur Spielleitung":scope==="group"?"aktive Spielgruppe":scope==="public"?"Public · nur angemeldete Mitglieder":"einzelner Spieler"))}><i className={cmsStyles.reachDot} data-reach={selectedIsCurrentRelease?"table":"draft"} aria-hidden="true"/>{dirty?"Ungespeichert":selectedDraft.status==="draft"?"Entwurf gespeichert":selectedDraft.status==="in_review"?"In Prüfung":selectedIsCurrentRelease?"Für Spieler freigegeben":selectedDraft.status==="approved"?"Genehmigt, noch nicht freigegeben":selectedDraft.status}</span></>:<><span data-status="empty" title="Eine neue Arbeitsfassung entsteht beim Speichern.">Noch kein Entwurf</span></>}<div className={cmsStyles.headerActions}><button type="button" className="button" onClick={openPreviewWindow} title="Öffnet die Spieleransicht in einem eigenen Fenster, zum Beispiel für den zweiten Bildschirm"><ExternalLink size={16}/> Vorschau-Fenster</button>{hasWork&&["public","group","player"].includes(scope)&&<>{publisher&&selectedDraft?.status==="in_review"&&<><button type="button" className="button" disabled={busy||dirty} onClick={()=>void transition("approve")}><ShieldCheck size={16}/> Genehmigen</button><button type="button" className="button" disabled={busy||dirty||!reason.trim()} onClick={()=>void transition("reject")}><Slash size={16}/> Zur Überarbeitung</button></>}<button type="button" className="button primary" disabled={busy||!dirty||!editable||isRoot&&!geographyValid} onClick={()=>void saveDraft()}><Save size={16}/> {dirty?"Speichern":"Gespeichert"}</button></>}</div></div>
           </header>
 
