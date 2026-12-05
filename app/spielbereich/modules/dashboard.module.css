@@ -369,3 +369,32 @@ button.recapMore:hover{color:var(--hub-text)}
   .clanBanner {max-height:152px}
   .characterSwitch select {min-height:44px}
 }
+
+/* The skyline belongs to Kleve. Other campaigns keep their own room. */
+.overview {position:relative;isolation:isolate;background:#08090b}
+.ambience {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.27;pointer-events:none;z-index:-1;mask-image:linear-gradient(#000,#0007)}
+.overview .heading {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;
+  padding:18px clamp(16px,3vw,42px);min-height:114px;
+  border-block:1px solid #997644;background:linear-gradient(90deg,#09090af5,#09090a44);
+  text-shadow:0 2px 6px #000,0 0 18px #000;
+}
+.overview .heading[data-kleve] {
+  background:linear-gradient(90deg,#07090bf5,#080a0cbc 24%,transparent 55%,#08070844),
+    url("/images/chronik-von-kleve-banner.webp") center 19%/cover;
+}
+.heading p {color:#f1d394;font-size:11px;letter-spacing:.2em}
+.overview .heading::after {bottom:-7px;opacity:.85}
+.overview .next,.overview .info {background:linear-gradient(120deg,#141316f5,#080e10f5)}
+.overview .preparation>h2 {display:flex;align-items:center;gap:16px;border:0;padding:0}
+.preparation>h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,#ab8954,transparent)}
+.overview .preparationLinks a:is(:hover,:focus-visible) .itemArt {filter:brightness(1.18)}
+@media(prefers-reduced-motion:no-preference) {
+  .itemArt {transition:filter .2s,transform .25s}
+  .preparationLinks a:hover .itemArt {transform:scale(1.04)}
+}
+@media(max-width:720px) {
+  .overview .heading[data-kleve] {background-position:center,65% 18%;background-size:cover,auto 180%}
+  .heading p {max-width:70%;font-size:10px}
+  .overview .heading {min-height:96px}
+}
