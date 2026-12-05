@@ -392,3 +392,15 @@
 .cmsWorkspace [data-level=information]>.treeToggle,.cmsWorkspace [data-level=information]>.treeSpacer{margin-left:0}
 .cmsWorkspace .nodeRow[data-level=area],.cmsWorkspace .nodeRow[data-level=room],.cmsWorkspace .nodeRow[data-level=information]{margin-left:0;width:auto}
 .treeHeading .button{display:inline-flex;align-items:center;gap:4px}
+
+/* ===== Orte-Werkstatt 2: flache Gliederung links, Pfad über dem Editor ===== */
+.redactionLayout:has(.outlinePanel){grid-template-columns:minmax(290px,350px) minmax(0,1fr)}
+.cmsWorkspace .outlinePanel{padding:16px 14px;gap:0;background:linear-gradient(175deg,var(--or-panel-2,#16242a) 0%,var(--or-panel,#111b1f) 180px)}
+.cmsWorkspace .outlinePanel{height:calc(100svh - 120px);max-height:none;min-height:520px}
+.outlinePanel[data-creating="true"]{height:auto}
+.breadcrumb{display:flex;flex-wrap:wrap;align-items:center;gap:4px;margin:4px 0 0;font-size:13px}
+.breadcrumb span{display:inline-flex;align-items:center;gap:4px}
+.breadcrumb button{padding:0;border:0;background:none;color:var(--or-mute,#a7aeb0);cursor:pointer;font:inherit}
+.breadcrumb button:hover{color:var(--or-gold,#d6b36f);text-decoration:underline;text-underline-offset:3px}
+.breadcrumb strong{color:var(--or-ink,#e9e6df);font-weight:500}
+@media (max-width:960px){.redactionLayout:has(.outlinePanel){grid-template-columns:minmax(0,1fr)}.cmsWorkspace .outlinePanel{position:static;height:auto;max-height:none}}
