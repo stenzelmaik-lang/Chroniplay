@@ -82,7 +82,7 @@ try{
   await key(pa,'back').click();await key(pa,'back').click();
   assert.match(await device(pa).locator('[data-view=home]').textContent(),/2\s*NEUE MELDUNGEN/,name+': the counter drops at once');
   await folded(pa);assert.equal(await badge(pa).textContent(),'2',name+': badge drops at once');
-  await regie.getByRole('button',{name:/^Pager.*Alt P/}).click();// the spontaneous pager pane lists the sent messages
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Pager',exact:true}).click();// the spontaneous pager pane lists the sent messages
   await regie.getByRole('list',{name:'Gesendete Pager'}).locator('li',{hasText:t1}).getByText('Gelesen: '+nameA).waitFor();
   const shared=await gmPager(t1);assert.deepEqual(shared.reads.map(x=>x.id),['command-a'],name+': read stored on the server for A only');assert.equal(shared.acks,undefined,name+': reading is not acknowledging');
   await folded(pb);assert.equal(await badge(pb).textContent(),'1',name+': B still has its own unread copy');

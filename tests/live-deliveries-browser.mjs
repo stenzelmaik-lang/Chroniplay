@@ -57,8 +57,8 @@ try{
  const gm=await gmc.newPage();gm.on('pageerror',e=>errors.push('GM: '+e.message));
  await gm.goto(base+'/sl/regie?sessionId='+encodeURIComponent(sessionId));
  // Regie work views (domain/regie-studio.ts): visions and letters sit in 'Interaktion', tool 'Visionen & Briefe'.
- await gm.getByRole('navigation',{name:'Arbeitsansichten der Regie'}).getByRole('button',{name:'Interaktion',exact:true}).click({timeout:30000});
- await gm.getByRole('navigation',{name:'Werkzeuge: Interaktion'}).getByRole('button',{name:'Visionen & Briefe',exact:true}).click();
+ await gm.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Material',exact:true}).click({timeout:30000});
+ await gm.getByRole('navigation',{name:'Filter: Material'}).getByRole('button',{name:'Visionen & Briefe',exact:true}).click();
  const desk=gm.getByRole('region',{name:'Visionen und persönliche Botschaften'});await desk.waitFor({timeout:30000});
  const item=title=>desk.getByRole('group',{name:'Vorbereitet in dieser Szene'}).locator('article').filter({has:gm.getByRole('heading',{name:title,exact:true})});
  const looseItem=title=>desk.getByRole('group',{name:'Spontan ausgespielt'}).locator('article').filter({has:gm.getByRole('heading',{name:title,exact:true})});

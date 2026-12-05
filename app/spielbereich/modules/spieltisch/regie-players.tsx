@@ -21,12 +21,12 @@ export function RegiePlayers({a,sessionId,vitals,busy,run}:{a:Actor;sessionId:st
  if(!vitals.characters.length)return <div className={styles.panel}>{gmSwitch}<p className={styles.hint}>Noch kein spielbereiter Charakter an diesem Tisch. Entwürfe in Prüfung erscheinen erst nach Bestätigung.</p></div>;
  return <div className={styles.panel}>
   {gmSwitch}
-  {vitals.characters.map(c=><div key={c.id} className={styles.playerBlock}>
+  {vitals.characters.map(c=><div key={c.id} className={styles.playerBlock} data-player-block={c.id}>
    <p className={styles.playerOwner}>{c.ownerName}</p>
    <CharacterCard c={c} vitals={vitals} gm busy={busy} run={run}/>
    <div className={styles.actions}>
-    <button type="button" aria-pressed={open[c.id]==='inventory'} onClick={()=>setOpen(o=>({...o,[c.id]:o[c.id]==='inventory'?null:'inventory'}))}><Backpack size={14}/>Inventar</button>
-    <button type="button" aria-pressed={open[c.id]==='sheet'} onClick={()=>setOpen(o=>({...o,[c.id]:o[c.id]==='sheet'?null:'sheet'}))}><ScrollText size={14}/>Charakterbogen</button>
+    <button type="button" data-open-inventory="" aria-pressed={open[c.id]==='inventory'} onClick={()=>setOpen(o=>({...o,[c.id]:o[c.id]==='inventory'?null:'inventory'}))}><Backpack size={14}/>Inventar</button>
+    <button type="button" data-open-sheet="" aria-pressed={open[c.id]==='sheet'} onClick={()=>setOpen(o=>({...o,[c.id]:o[c.id]==='sheet'?null:'sheet'}))}><ScrollText size={14}/>Charakterbogen</button>
     <button type="button" aria-pressed={open[c.id]==='connections'} onClick={()=>setOpen(o=>({...o,[c.id]:o[c.id]==='connections'?null:'connections'}))}><Link2 size={14}/>Verbindungen</button>
    </div>
    {open[c.id]==='connections'&&<div className={styles.playerDetail}><ConnectionDesk characterId={c.id}/></div>}

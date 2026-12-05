@@ -61,8 +61,8 @@ try{
   // 1. Regie window: the SL corrects with quick actions.
   const regie=watch(await gm.newPage(),'Regie');await regie.goto(base+'/sl/regie');
   // Conditions: work view 'Spieler am Tisch', tool 'Zustände' (Regie work views since the Szene-2.0 workbench).
-  await regie.getByRole('navigation',{name:'Arbeitsansichten der Regie'}).getByRole('button',{name:'Spieler am Tisch',exact:true}).click();
-  await regie.getByRole('navigation',{name:'Werkzeuge: Spieler am Tisch'}).getByRole('button',{name:'Zustände',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Alle Werkzeuge'}).getByRole('button',{name:'Spieler',exact:true}).click();
+  await regie.getByRole('navigation',{name:'Filter: Spieler'}).getByRole('button',{name:'Zustände',exact:true}).click();
   const entry=regie.locator('[data-vitals-character="'+ca.id+'"]:visible').first();await entry.waitFor();
   await entry.getByRole('button',{name:ca.title+': 1 Stufe heilen'}).click();
   // Healed: the damage level line disappears again (it is only shown while hurt).

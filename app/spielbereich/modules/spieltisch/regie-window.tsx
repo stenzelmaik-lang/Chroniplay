@@ -8,7 +8,7 @@ import {RegieEvening} from './regie-evening';
 import {RegieCastRole,RegieMoods,RegieNpcDossier,RegieOverviewBox,RegiePassages} from './regie-workshop';
 import {moodCommands} from '@/domain/regie-workshop';
 import {memo,useCallback,useEffect,useRef,useState} from 'react';
-import {Eye,EyeOff,Lock,Clapperboard,Image as ImageIcon,FileText,Music,Film,Search,X,RotateCcw,CloudRain,CloudFog,CloudLightning,Snowflake,Flame,Moon,Lightbulb,UserPlus,UserMinus,Send,Undo2,MonitorPlay,Minus,Plus,Square,Radio,BookOpen,Users,LayoutGrid as LayoutGridIcon,ChevronUp,MoonStar,FlameKindling,Sparkles} from 'lucide-react';
+import {Eye,EyeOff,Lock,Image as ImageIcon,FileText,Music,Film,Search,X,RotateCcw,CloudRain,CloudFog,CloudLightning,Snowflake,Flame,Moon,Lightbulb,UserPlus,UserMinus,Send,Undo2,MonitorPlay,Minus,Plus,Square,Radio,BookOpen,Users,LayoutGrid as LayoutGridIcon,ChevronDown,MoonStar,FlameKindling,Sparkles} from 'lucide-react';
 import type {Actor} from '@/domain/types';
 import {Popover,PopoverContent,PopoverTrigger} from '@/components/ui/popover';
 import {pagerTextMax,pagerTitleMax,pagerSenderMax,stageEffects,type StageEffect} from '@/domain/live-stage';
@@ -17,11 +17,16 @@ import {RichTextView} from '../rich-text';
 import {LivePdf} from '../live-pdf';
 import {BackdropChoice,sceneBackdrops,tableState} from './regie';
 import {RegieFigures} from './regie-figures';
-import {Block,useRegieLayout} from './regie-tiles';
-import {RegieStudio,type PreparedTool} from './regie-studio';
+import {Block} from './regie-tiles';
+import {RegieStudio} from './regie-studio';
+import {AtmospherePanel,CastCards,DialogueCard,EventsPanel,FoeCards,KnowledgePanel,PlayerCards,PultBridge,PultPlace,PultSearch,PultTimeline,ReadyList,SpontanPanel,WhenCards,insightMomentText,type PultApi} from './regie-pult';
+import {dialogueLines,type RegieSearchItem} from '@/domain/regie-studio';
+import {castPresenceLabels,materialHowLabels} from '@/domain/regie-workshop';
+import type {EventState,MomentView} from '@/domain/command-workspace';
+import {richTextToPlainText} from '@/domain/location-rich-text';
 import {RegieHeaderStatus} from './regie-status';
 import {audienceButtonText,regieEditTarget,sceneMaterialHref} from '@/domain/regie-guide';
-import {regieAreaLabels} from '@/domain/regie-studio';
+import {isRegieReadArea,regieAreaLabels,regieTileId} from '@/domain/regie-studio';
 import type {PreparedFigure} from '@/domain/standard-figures';
 import {sendStageCommand,type Audience} from './stage-client';
 import {effectLabels} from './atmosphere';
@@ -97,11 +102,11 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  const [chosenScene,setChosenScene]=useState(''),[audiences,setAudiences]=useState<Record<string,Audience>>({});
  const [waitingCrew,setWaitingCrew]=useState<CampaignCrew>();
  const [rosterFailed,setRosterFailed]=useState(false);
- const [toolbar,setToolbar]=useState<HTMLDivElement|null>(null);
- const layout=useRegieLayout('chroniplay:regie-layout:'+a.campaignId+':'+a.id);
- const revealTile=layout.reveal;
  const [area,setArea]=useState<RegieArea>('narration'),[crossfade,setCrossfade]=useState(false);
  const [pagerTest,setPagerTest]=useState<PagerMessage|null>(null);
+ const [moments,setMoments]=useState<MomentView[]>([]),[passageAt,setPassageAt]=useState<Record<string,string>>({});
+ const pult=useRef<PultApi|null>(null);
+ const bridge=useCallback((api:PultApi)=>{pult.current=api;},[]);
  const [pagerText,setPagerText]=useState(''),[pagerTitle,setPagerTitle]=useState(''),[pagerSender,setPagerSender]=useState(''),[pagerUrgent,setPagerUrgent]=useState(false),[textSize,setTextSize]=useState(1),[preview,setPreview]=useState<Media|null>(null);
  const latest=useRef<Snapshot|null>(null),flight=useRef(false),saving=useRef(false),accepted=useRef(0),previewDialog=useRef<HTMLDialogElement>(null);
  // One id per spontaneous pager draft: a repeated click or a retry after a lost answer never sends it twice.
@@ -176,16 +181,22 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   window.addEventListener('focus',load);
   return()=>{current=false;window.removeEventListener('focus',load);};
  },[room,sceneId,known]);
+ // Reaktionspult: the evening's moments are the record of events and discovered insights (GM only).
+ const loadMoments=useCallback(async()=>{if(!room)return;try{setMoments((await api<{moments:MomentView[]}>('/api/command-center/moments?sessionId='+encodeURIComponent(room.sessionId))).moments);}catch{/* the record is optional for playing */}},[room]);
+ useEffect(()=>{if(!room)return;queueMicrotask(()=>void loadMoments());const t=window.setInterval(()=>{if(document.visibilityState==='visible')void loadMoments();},15000);window.addEventListener('focus',loadMoments);return()=>{window.clearInterval(t);window.removeEventListener('focus',loadMoments);};},[room,loadMoments]);
+ useEffect(()=>{if(!sceneId)return;try{const v=sessionStorage.getItem('chroniplay:regie-abschnitt:'+sceneId);if(v)queueMicrotask(()=>setPassageAt(old=>({...old,[sceneId]:v})));}catch{/* optional */}},[sceneId]);
+ const markPassage=(scene:string,id:string)=>{setPassageAt(old=>({...old,[scene]:id}));try{sessionStorage.setItem('chroniplay:regie-abschnitt:'+scene,id);}catch{/* optional */}};
+ /** Fetches the private context of one scene again (e.g. after it started: it now has a run of this evening). */
+ const reloadContext=useCallback(async(id:string)=>{if(!room)return;try{const c=await api<RegieContext>(stageUrl(room.sessionId)+'&regie='+encodeURIComponent(id));setContexts(old=>({...old,[id]:c}));}catch{/* the next focus reloads */}},[room]);
  useEffect(()=>{if(preview&&!previewDialog.current?.open)previewDialog.current?.showModal();},[preview]);
  useEffect(()=>{try{const v=Number(window.localStorage.getItem('chroniplay:regie-textgroesse:'+a.id));if([.9,1,1.15,1.3,1.5].includes(v))queueMicrotask(()=>setTextSize(v));}catch{/* storage unavailable */}},[a.id]);
- useEffect(()=>{try{const saved=window.localStorage.getItem(areaKey(a.id));if(saved&&Object.hasOwn(regieAreaLabels,saved))queueMicrotask(()=>setArea(saved));}catch{/* storage unavailable */}},[a.id]);
+ useEffect(()=>{try{const raw=window.localStorage.getItem(areaKey(a.id)),saved=raw&&regieTileId(raw);if(saved&&Object.hasOwn(regieAreaLabels,saved))queueMicrotask(()=>setArea(saved));}catch{/* storage unavailable */}},[a.id]);
  /** Changes presentation only. Releases still require an explicit existing stage command. */
  const checksOn=!!snapshot?.checksEnabled,checksShown=checksOn||!!snapshot?.checksSwitch;
  const openTargets=checksOn?pendingTargets(snapshot?.checks||[],snapshot?checkRolls(snapshot):[],(snapshot?.crew||[]).filter(isTablePlayer).map(m=>m.id)):0;
  const chooseArea=useCallback((id:RegieArea)=>{
-  setArea(id);try{window.localStorage.setItem(areaKey(a.id),id);}catch{/* storage unavailable */}
-  revealTile(id);
- },[a.id,revealTile]);
+  setArea(id);if(isRegieReadArea(id))try{window.localStorage.setItem(areaKey(a.id),id);}catch{/* storage unavailable */}
+ },[a.id]);
  const resize=(d:number)=>{const steps=[.9,1,1.15,1.3,1.5],next=steps[Math.max(0,Math.min(steps.length-1,steps.indexOf(textSize)+d))];setTextSize(next);try{window.localStorage.setItem('chroniplay:regie-textgroesse:'+a.id,String(next));}catch{/* storage unavailable */}};
 
  /** Runs one existing stage/table command; outdated versions are retried once, nothing else is guessed. */
@@ -202,6 +213,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   const current=latest.current;
   if(current?.media&&!current.media.hidden&&!await run({action:'hideMedia',eventId:current.media.id}))return false;
   if(current?.sceneInfo&&current.sceneInfo.id!==id&&current.sceneEventId&&!await run({action:'hideScene',eventId:current.sceneEventId}))return false;
+  void reloadContext(id);
   return latest.current?.stageSceneId===id;
  }
  /** Szene 2.0: a named mood sets picture, effects and music in one go (existing GM stage commands, in order). */
@@ -231,7 +243,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  const preparedAudience=(p:PreparedPager):Audience=>{const key='pager:'+p.id;if(key in audiences)return audiences[key];return p.recipientIds.length?p.recipientIds.filter(id=>crew.some(m=>m.id===id)):null;};
  // Read = opened and shown on the pager; acknowledged = confirmed with a second OK. Acknowledging implies reading.
  const ackText=(p:{acks?:{id:string}[];reads?:{id:string}[]})=>{const who=(list:{id:string}[])=>[...new Set(list.map(x=>x.id))].map(id=>crew.find(m=>m.id===id)?.name||'?').join(', ');const read=[...(p.reads||[]),...(p.acks||[])];return read.length?'Gelesen: '+who(read)+(p.acks?.length?' · Quittiert: '+who(p.acks):''):'Noch nicht gelesen';};
- function playPrepared(p:PreparedPager){const target=preparedAudience(p);return run({action:'pager',id:p.id,origin:'vorbereitet',text:p.text,recipients:target,...(p.title.trim()?{title:p.title.trim().slice(0,pagerTitleMax)}:{}),...(p.sender.trim()?{sender:p.sender.trim()}:{}),...(p.priority==='hoch'?{priority:'hoch'}:{})},null,'Pager „'+(p.title||p.text.slice(0,30))+'“ an '+audienceText(target,crew)+' gesendet.');}
+ function playPrepared(p:PreparedPager,chosen?:Audience){const target=chosen===undefined?preparedAudience(p):chosen;return run({action:'pager',id:p.id,origin:'vorbereitet',text:p.text,recipients:target,...(p.title.trim()?{title:p.title.trim().slice(0,pagerTitleMax)}:{}),...(p.sender.trim()?{sender:p.sender.trim()}:{}),...(p.priority==='hoch'?{priority:'hoch'}:{})},null,'Pager „'+(p.title||p.text.slice(0,30))+'“ an '+audienceText(target,crew)+' gesendet.');}
  function sendSpontaneous(){const text=pagerText.trim();if(!text)return;if(!pagerDraftId.current)pagerDraftId.current=crypto.randomUUID();const id=pagerDraftId.current;
   void run({action:'pager',id,text,recipients:pagerTarget,origin:'regie',...(pagerTitle.trim()?{title:pagerTitle.trim()}:{}),...(pagerSender.trim()?{sender:pagerSender.trim()}:{}),...(pagerUrgent?{priority:'hoch'}:{})},null,'Pager an '+audienceText(pagerTarget,crew)+' gesendet.').then(ok=>{if(ok||latest.current?.pagers?.some(p=>p.id===id)){pagerDraftId.current='';setPagerText('');setPagerTitle('');setPagerUrgent(false);}});}
  const draft=(f:()=>void)=>{pagerDraftId.current='';f();};
@@ -285,16 +297,53 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  </div>;
 
  const allScenes=[...snapshot?.scenes||[],...snapshot?.moreScenes||[]];
+ const mainPlace=context?.locations?.find(l=>l.main)||context?.locations?.[0];
+ const sceneMoments=moments.filter(m=>m.sceneId===s?.id);
+ const runId=context?.play?.runId||'',canRecord=!!runId&&!!room;
+ /** One moment of this scene in the evening's record (events, discovered insights, notes). */
+ async function moment(body:Record<string,unknown>,done:string){
+  if(!room||!context)return false;setBusy(true);
+  try{await api('/api/command-center/moments','POST',{clientRequestId:crypto.randomUUID(),sessionId:room.sessionId,storyId:context.play?.storyId||'',sceneId:runId?context.scene.id:'',runId,references:[],...body});await loadMoments();setError('');setNotice(done);return true;}
+  catch(e){setError((e as Error).message);return false;}finally{setBusy(false);}
+ }
+ const who=(t:string[]|null)=>t===null?'alle':t.map(id=>crew.find(m=>m.id===id)?.name||'?').join(', ');
+ async function discover(i:NonNullable<RegieContext['possibilitiesData']>['insights'][number],target:string[]|null){
+  // A linked clue dossier becomes known through the existing knowledge release; the evening record notes it either way.
+  if(i.clueId){try{for(const subject of target===null?[null]:target)await api('/api/knowledge','POST',{entityId:i.clueId,audience:subject?'player':'group',...(subject?{playerId:subject}:{}),state:'DISCOVERED'});}catch(e){setError((e as Error).message);return;}}
+  await moment({kind:'note',text:insightMomentText(i,who(target))},'„'+i.title+'“ entdeckt von '+who(target)+'.');
+ }
+ const eventState=(e:NonNullable<RegieContext['possibilitiesData']>['events'][number],state:EventState)=>moment({kind:'event',eventId:e.id,eventState:state,text:e.title+' · '+{triggered:'ausgelöst',postponed:'verschoben',skipped:'übersprungen',discarded:'verworfen'}[state]},'Ereignis „'+e.title+'“: '+{triggered:'ausgelöst',postponed:'verschoben',skipped:'übersprungen',discarded:'verworfen'}[state]+'.');
+ const note=(text:string)=>moment({kind:'note',text},'Notiz festgehalten.');
+ const plainOf=(v:string)=>richTextToPlainText(v||'').replace(/\s+/g,' ').trim();
+ const searchItems:RegieSearchItem[]=!context?[]:[
+  ...context.npcs.map(n=>({kind:'npc' as const,id:n.id,title:n.title,text:[n.summary,plainOf(n.gmBody),...(n.cast?Object.values(n.cast.role):[]),n.cast?.dialogue||'',(n.facts||[]).map(f=>f.label+' '+f.value).join(' ')].join(' '),hint:n.cast?castPresenceLabels[n.cast.presence]:undefined})),
+  ...context.npcs.flatMap(n=>dialogueLines(n.cast?.dialogue||'').map((line,i)=>({kind:'line' as const,id:n.id+':'+i,title:line.slice(0,120),text:'',hint:n.title}))),
+  ...(context.locations||[]).map(l=>({kind:'place' as const,id:l.id,title:l.title,text:l.note||'',hint:l.worldState||undefined})),
+  ...(context.materials||[]).map(m=>({kind:'material' as const,id:m.elementId,title:m.title,text:[plainOf(m.caption),plainOf(m.cue),m.note||''].join(' '),hint:m.use?materialHowLabels[m.use.how]+(m.use.byNpc?' · '+m.use.byNpc:''):undefined})),
+  ...(context.possibilitiesData?.insights||[]).map(i=>({kind:'insight' as const,id:i.id,title:i.title,text:plainOf(i.text)+' '+i.howFound,hint:{known:'bekannt',discoverable:'entdeckbar',gm:'nur du'}[i.availability]})),
+  ...(context.passages||[]).map((p,i)=>({kind:'passage' as const,id:p.id,title:p.title.trim()||'Abschnitt '+(i+1),text:plainOf(p.text)+' '+p.direction})),
+  ...(context.pagers||[]).map(p=>({kind:'pager' as const,id:p.id,title:p.title||p.text.slice(0,60)||'Pager',text:p.text+' '+p.sender})),
+  ...(context.whispers||[]).map(w=>({kind:'vision' as const,id:w.id,title:w.title,text:plainOf(w.text)})),
+  ...(context.possibilitiesData?.events||[]).map(e=>({kind:'event' as const,id:e.id,title:e.title,text:[e.trigger,e.effect,e.followUps].join(' ')})),
+  ...(context.possibilitiesData?.cards||[]).map(c=>({kind:'card' as const,id:c.id,title:c.when||'Wenn …',text:c.then})),
+  ...context.notes.filter(n=>n.kind==='check').map(n=>({kind:'check' as const,id:n.id,title:n.title,text:plainOf(n.text)})),
+ ];
+ function pickSearch(item:RegieSearchItem){
+  const p=pult.current;if(!p)return;
+  if(item.kind==='npc'){p.setSpeaker(item.id);p.openCard('dialoge');p.reveal('[data-cast-card="'+CSS.escape(item.id)+'"]',false);}
+  else if(item.kind==='line'){const npc=item.id.slice(0,item.id.lastIndexOf(':'));p.setSpeaker(npc);p.openCard('dialoge','[data-line="'+CSS.escape(item.id)+'"]');}
+  else if(item.kind==='place')p.openCard('fuehrung','[data-area="locations"]');
+  else if(item.kind==='material')p.openTool('Szenenmaterial','[data-material="'+CSS.escape(item.id)+'"]');
+  else if(item.kind==='passage')p.openCard('erzaehlung','[data-passage="'+CSS.escape(item.id)+'"]');
+  else if(item.kind==='pager')p.openTool('pager','[data-prepared-pager="'+CSS.escape(item.id)+'"]');
+  else if(item.kind==='vision')p.openTool('whispers','[data-delivery="'+CSS.escape(item.id)+'"]');
+  else if(item.kind==='check')p.openTool('checks');
+  else if(item.kind==='card'){p.openCard('wenn');p.reveal('[data-when="'+CSS.escape(item.id)+'"]',true);}
+  else p.reveal('[data-'+item.kind+'="'+CSS.escape(item.id)+'"]',true);
+ }
  return <div className={styles.app} data-regie-window="true">
   <header className={styles.header}>
    <div className={styles.brand}><span>CHRONIPLAY</span><strong>Live-Regie</strong><small><Lock size={12}/> nur Spielleitung</small></div>
-   <label className={styles.scenePick}>Szene<select aria-label="Szene in der Regie" value={sceneId} onChange={e=>chooseScene(e.target.value)}>
-    {!!snapshot?.scenes.length&&<optgroup label="Dieser Spielabend">{snapshot.scenes.map((x,i)=><option key={x.id} value={x.id}>{String(i+1).padStart(2,'0')} · {x.title}{snapshot.stageSceneId===x.id?' · läuft':''}</option>)}</optgroup>}
-    {!!snapshot?.moreScenes?.length&&<optgroup label="Weitere Szenen (Improvisation)">{snapshot.moreScenes.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</optgroup>}
-    {!allScenes.some(x=>x.id===sceneId)&&<option value={sceneId}>{s?.title||'Szene'}</option>}
-   </select></label>
-   <div className={styles.sceneState}>{s&&(running?<span className={styles.live}><Clapperboard size={14}/> Läuft auf dem Tisch</span>:<button type="button" className={styles.primary} disabled={busy} onClick={()=>void activate(s.id)}><Clapperboard/> Szene starten</button>)}</div>
-   {context&&<div ref={setToolbar}/>}
    <CampaignMenu members={snapshot?.campaignCrew||waitingCrew}/>
    <p className={styles.sync} role="status" data-fresh={!!snapshot&&!offline}><Radio size={13}/> {offline?'Verbindung gestört – versuche erneut':snapshot?'Live verbunden':'Verbinde …'}</p>
     <button type="button" className={styles.tableLink} title="Zum Spieltisch" onClick={()=>{if(window.opener&&!window.opener.closed)window.opener.focus();else window.open('/spielbereich?bereich=sitzung','_blank');}}><BookOpen size={15}/> Zum Spieltisch</button>
@@ -308,24 +357,48 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
    </>}
    {snapshot&&<TableMaterialLibrary a={a} compact live={{snapshot,busy,command:body=>run(body)}}/>}
   </main>:
-   <main className={styles.studioHost} data-scene={s!.id}><RegieStudio presence={<section className={styles.presence} aria-label="Spieler am Tisch"><h3>Am Tisch</h3>{(snapshot?.crew||[]).length?<ul>{(snapshot?.crew||[]).map(m=><li key={m.id} data-state={m.presence}><span aria-hidden="true"/>{m.name}<small>{presenceLabels[m.presence]}</small></li>)}</ul>:<p>Noch niemand am Tisch.</p>}</section>} state={layout} toolbar={toolbar} area={area} onArea={chooseArea} contextKey={a.campaignId+':'+a.id+':'+s!.id} sceneTitle={s!.title} place={context.place?.title} pending={openTargets}
+   <main className={styles.studioHost} data-scene={s!.id}><RegieStudio area={area} onArea={chooseArea} contextKey={a.campaignId+':'+a.id+':'+s!.id} pending={openTargets}
+    evening={<><RegieEvening sessionId={room!.sessionId} stageSceneId={snapshot?.stageSceneId||""} viewedSceneId={s!.id} onView={chooseScene} busy={busy} activate={activate}/><section className={styles.atTable} aria-label="Spieler am Tisch"><h3>Am Tisch</h3>{(snapshot?.crew||[]).length?<ul>{(snapshot?.crew||[]).map(m=><li key={m.id} data-state={m.presence}><span aria-hidden="true"/>{m.name}<small>{presenceLabels[m.presence]}</small></li>)}</ul>:<p>Noch niemand am Tisch.</p>}</section></>}
     edit={regieEditTarget({sceneId:s!.id,sessionId:room!.sessionId,planned:snapshot?.scenes||[],more:snapshot?.moreScenes||[]})}
     headerStatus={<RegieHeaderStatus snapshot={snapshot} offline={offline} viewed={s!}/>}
-    readingTools={<div className={styles.textTools}><div role="group" aria-label="Textgröße der Regie"><button type="button" aria-label="Text kleiner" disabled={textSize<=.9} onClick={()=>resize(-1)}><Minus size={14}/></button><span>{Math.round(textSize*100)} %</span><button type="button" aria-label="Text größer" disabled={textSize>=1.5} onClick={()=>resize(1)}><Plus size={14}/></button></div></div>}
-    prepared={[
-     ...(context.materials||[]).map((m):PreparedTool=>({id:m.elementId,title:m.title,area:sceneMaterialArea,kind:'material'})),
-     ...(context.pagers||[]).map((p):PreparedTool=>{const sent=sentPagers.find(x=>x.id===p.id);return {id:p.id,title:'Pager: '+(p.title||p.text.slice(0,40)||'ohne Text'),area:'pager',kind:'pager',hint:sent?'Gesendet an '+audienceText(sent.recipients??null,crew):'Vorbereitet · '+audienceText(preparedAudience(p),crew)};}),
-     ...(context.moods||[]).map((m):PreparedTool=>({id:m.id,title:'Stimmung: '+m.name,area:'moods',kind:'mood',hint:[m.backdrop?'Bild':'',m.effects.length?'Effekte':'',m.youtube.length?'Musik':''].filter(Boolean).join(' · ')||undefined})),
-     ...sceneBackdrops(context).map((b):PreparedTool=>({id:b.id,title:b.title,area:'backdrop',kind:'backdrop',hint:snapshot?.backdrop?.fileId===b.id?'Ist gerade der Hintergrund':undefined})),
-     {id:'effects',title:'Tischeffekte',area:'effects',kind:'effects',hint:effects.length?effects.map(e=>effectLabels[e]).join(', '):'Keine aktiv'},
-    ]}
-    status={<>
+    cardBadges={{dialoge:context.npcs.some(n=>objects.some(o=>o.kind==='npc'&&o.sourceId===n.id&&o.visibility==='group'))?<span className={styles.speakingDot} aria-label="Figur am Tisch"/>:undefined}}
+    top={<><PultTimeline scenes={snapshot?.scenes||[]} stageSceneId={snapshot?.stageSceneId||''} viewedId={s!.id} onView={chooseScene}/>
+     {!(snapshot?.scenes||[]).some(x=>x.id===s!.id)&&<span className={styles.extraScene}>{s!.title}</span>}
+     <PultPlace title={mainPlace?.title||context.place?.title} state={mainPlace?.worldState} running={running} busy={busy} onStart={()=>void activate(s!.id)}/>
+     <label className={styles.scenePick}><span className={styles.srOnlyLabel}>Szene</span><select aria-label="Szene in der Regie" value={sceneId} onChange={e=>chooseScene(e.target.value)}>
+      {!!snapshot?.scenes.length&&<optgroup label="Dieser Spielabend">{snapshot.scenes.map((x,i)=><option key={x.id} value={x.id}>{String(i+1).padStart(2,'0')} · {x.title}{snapshot.stageSceneId===x.id?' · läuft':''}</option>)}</optgroup>}
+      {!!snapshot?.moreScenes?.length&&<optgroup label="Weitere Szenen (Improvisation)">{snapshot.moreScenes.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</optgroup>}
+      {!allScenes.some(x=>x.id===sceneId)&&<option value={sceneId}>{s?.title||'Szene'}</option>}
+     </select></label>
+     <PultSearch items={searchItems} onPick={pickSearch}/></>}
+    table={<>
+     <h2 className={styles.zoneTitle}>Am Tisch · Spieler, Beteiligte, Gegner</h2>
+     <div className={styles.people}>
+      <PlayerCards vitals={snapshot?.vitals} crew={crew} busy={busy} run={run} onPager={memberId=>{draft(()=>setAudience('pager')([memberId]));pult.current?.openTool('Pager · spontan');}}/>
+      <CastCards npcs={context.npcs} objects={objects} crew={crew} materials={context.materials||[]} busy={busy} onAppear={n=>void place('npc:'+n.id,n.id,'entity',undefined,'npc')} onLeave={(id,title)=>void run({action:'remove',id},null,title+' tritt ab.')}/>
+      <FoeCards figures={context.scene.standardFigures||[]}/>
+     </div>
+     <PultBridge onReady={bridge}/>
+    </>}
+    lower={<>
+     <section aria-label="Wissen und Geheimnisse"><h2 className={styles.zoneTitle}>Wissen & Geheimnisse</h2><KnowledgePanel insights={context.possibilitiesData?.insights||[]} moments={sceneMoments} crew={crew} busy={busy} canRecord={canRecord} onDiscover={(i,t)=>void discover(i,t)} Text={Text}/></section>
+     <section aria-label="Ereignisse"><h2 className={styles.zoneTitle}>Ereignisse</h2><EventsPanel events={context.possibilitiesData?.events||[]} moments={sceneMoments} busy={busy} canRecord={canRecord} onState={(e,st)=>void eventState(e,st)}/></section>
+    </>}
+    ready={<>
+     <h2 className={styles.zoneTitle}>Ausspielen</h2>
+     <ReadyList materials={context.materials||[]} pagers={context.pagers||[]} checks={checksShown?context.notes.filter(n=>n.kind==='check'):[]} whispers={context.whispers||[]} objects={objects} sentPagers={sentPagers} crew={crew} busy={busy} run={run} preparedAudience={preparedAudience} onPlayPager={(p,t)=>void playPrepared(p,t)}/>
+     <AtmospherePanel moods={context.moods||[]} backdrop={snapshot?.backdrop?.fileId} effects={effects} music={musicLabel==='Keine Musik'?'':musicLabel} busy={busy} onMood={id=>void activateMood(id)} onEffect={e=>void toggleEffect(e)} onStopMusic={()=>void run({action:'stopMusic'},null,'Musik für alle gestoppt.')}/>
+     <SpontanPanel busy={busy} canNote={!!room} onNote={text=>note(text)}/>
+    </>}
+    live={<>
+     <span className={styles.liveChip} data-live={shared||undefined} data-live-item="narration"><BookOpen aria-hidden="true"/><span>{snapshot?.sceneInfo?'Erzählung: '+snapshot.sceneInfo.title:'Keine Erzählung freigegeben'}</span>
+      {snapshot?.sceneInfo&&snapshot.sceneEventId&&<button type="button" aria-label="Freigabe der Erzählung beenden" title="Freigabe der Erzählung beenden" disabled={busy} onClick={()=>void run({action:'hideScene',eventId:snapshot.sceneEventId},null,'Erzählung zurückgezogen.')}><X aria-hidden="true"/></button>}</span>
      <div className={styles.quickMusic} role="group" aria-label="Musik am Tisch">
       <Popover>
        <PopoverTrigger asChild><button type="button" title={musicLabel} data-playing={hasMusic}>
-        <Music aria-hidden="true"/><span>{musicLabel}</span><ChevronUp aria-hidden="true"/>
+        <Music aria-hidden="true"/><span>{musicLabel}</span><ChevronDown aria-hidden="true"/>
        </button></PopoverTrigger>
-       <PopoverContent side="top" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} aria-label="Musiksteuerung">
+       <PopoverContent side="bottom" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} aria-label="Musiksteuerung">
         <h3>Musik am Tisch</h3>
         {fileMusic&&<p>Dateimusik: <strong>{fileMusic.title}</strong></p>}
         {ambience&&<p>{ambience.playing===false?'Ambiente pausiert:':'Ambiente:'} <strong>{ambience.title}</strong></p>}
@@ -339,23 +412,23 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
        onClick={()=>void run({action:'stopMusic'},null,'Musik für alle gestoppt.')}><Square aria-hidden="true"/></button>
      </div>
      <Popover>
-      <PopoverTrigger asChild><button type="button" title={effects.length?effects.map(effect=>effectLabels[effect]).join(', '):effectLabel}>
-       <CloudFog aria-hidden="true"/><span>{effectLabel}</span><ChevronUp aria-hidden="true"/>
+      <PopoverTrigger asChild><button type="button" className={styles.liveEffects} data-live={effects.length>0} title={effects.length?effects.map(effect=>effectLabels[effect]).join(', '):effectLabel}>
+       <CloudFog aria-hidden="true"/><span>{effectLabel}</span><ChevronDown aria-hidden="true"/>
       </button></PopoverTrigger>
-      <PopoverContent side="top" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} aria-label="Tischeffekte">
+      <PopoverContent side="bottom" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} aria-label="Tischeffekte">
        <h3>Tischeffekte</h3>
        {effectControls}
       </PopoverContent>
      </Popover>
-     <span><LayoutGridIcon/>{objects.length} auf dem Tisch</span>
+     {objects.map(o=><span key={o.id} className={styles.liveChip} data-live={o.visibility!=='sl'||undefined} data-live-item="object"><LayoutGridIcon aria-hidden="true"/><span>{o.title}<small>{o.visibility==='sl'?'nur SL':o.recipients===null?'alle':audienceText(o.recipients,crew)}</small></span><button type="button" aria-label={o.title+' vom Tisch nehmen'} title="Vom Tisch nehmen" disabled={busy} onClick={()=>void run({action:'remove',id:o.id},null,o.title+' vom Tisch genommen.')}><X aria-hidden="true"/></button></span>)}
+     {sentPagers.map(p=><span key={p.id} className={styles.liveChip} data-live="true" data-live-item="pager"><Radio aria-hidden="true"/><span>Pager: {p.title||p.text.slice(0,28)}<small>{audienceText(p.recipients??null,crew)}</small></span><button type="button" aria-label="Pager zurückziehen" title="Pager zurückziehen" disabled={busy} onClick={()=>void run({action:'pagerWithdraw',id:p.id},null,'Pager zurückgezogen.')}><X aria-hidden="true"/></button></span>)}
     </>}>
 
-    <Block title="Abendfolge" area="evening"><RegieEvening sessionId={room!.sessionId} stageSceneId={snapshot?.stageSceneId||""} busy={busy} activate={activate}/></Block>
     <Block title="Szenenmaterialien" area={sceneMaterialArea}>
-     <p>Material dieser Szene aus der Werkbank. Jede Karte zeigt, ob es nur hinterlegt, zum Ausspielen eingeplant oder für wen es sichtbar ist. <a href={sceneMaterialHref(s!.id)} target="_blank" rel="noopener noreferrer" data-scene-material-link="">Szenenbausteine dieser Szene bearbeiten</a></p>
+     <p className={regieStyles.empty}>Aus der Werkbank dieser Szene. <a href={sceneMaterialHref(s!.id)} target="_blank" rel="noopener noreferrer" data-scene-material-link="">Szenenbausteine dieser Szene bearbeiten</a></p>
      {context.materials?.length?<RegieMaterials heading={false} materials={context.materials} objects={snapshot?.objects||[]} crew={crew} busy={busy} run={(body,done)=>run(body,null,done)}/>:<p className={regieStyles.empty}>Für diese Szene ist noch kein Szenenmaterial vorbereitet.</p>}
     </Block>
-    {snapshot&&<Block title="Spontanmaterialien" area="material"><p>Eigene Materialvorlagen für spontane Einsätze, unabhängig von der ausgewählten Szene. Das Material der Szene liegt unter „Szenenmaterialien“.</p><TableMaterialLibrary a={a} compact live={{snapshot,busy,command:body=>run(body)}}/></Block>}
+    {snapshot&&<Block title="Spontanmaterialien" area="material"><p className={regieStyles.empty}>Eigene Vorlagen für spontane Einsätze, unabhängig von der Szene.</p><TableMaterialLibrary a={a} compact live={{snapshot,busy,command:body=>run(body)}}/></Block>}
     <Block title="Standardfiguren" area="figures"><RegieFigures sessionId={room!.sessionId} prepared={(context.scene.standardFigures||[]) as PreparedFigure[]} busy={busy} dice={snapshot?.dice?.events||[]} actorId={a.id} run={(body,recipients,done)=>run(body,recipients,done)} table={f=>{const sid='standard-figure:'+room!.sessionId+':'+f.id,placed=objects.find(o=>o.kind==='npc'&&o.sourceId===sid),key='npc:'+sid,target=audienceOf(key),onTable=placed&&placed.visibility==='group';return <div style={{display:'grid',gap:6}} data-figure-table={f.id}><p className={regieStyles.state} data-placed={!!onTable}>{tableState(placed,id=>crew.find(m=>m.id===id)?.name||'?')}</p>{!f.imageFileId&&<p className={regieStyles.empty}>Wähle unter „Werte, Verhalten, Bild“ zuerst ein Bild, um die Figur auf den Tisch zu spielen.</p>}<AudiencePicker value={target} onChange={setAudience(key)} crew={crew} label={f.label}/><div className={styles.actions}><button type="button" className={styles.primary} disabled={busy||invalid(target)||!f.imageFileId} onClick={()=>void place(key,sid,'record',undefined,'npc')}><UserPlus/> {onTable?'Freigabe ändern':'Auftreten lassen'}</button>{placed?<button type="button" disabled={busy} onClick={()=>void run({action:'remove',id:placed.id},null,f.label+' tritt ab.')}><UserMinus/> Abtreten</button>:<button type="button" disabled={busy||!f.imageFileId} onClick={()=>void run({action:'add',kind:'npc',sourceId:sid,sourceKind:'record'},null,f.label+' liegt nur für dich auf dem Tisch.')}><Lock/> Nur SL auflegen</button>}</div></div>;}}/></Block>
     {!!sceneMedia.filter(m=>m.mime.startsWith('image/')).length&&<Block title="Bilder · Polaroids" area="images">{sceneMedia.filter(m=>m.mime.startsWith('image/')).map(m=>media(m,ImageIcon,'image'))}</Block>}
     {!!sceneMedia.filter(m=>m.mime==='application/pdf').length&&<Block title="Dokumente · PDF" area="pdfs">{sceneMedia.filter(m=>m.mime==='application/pdf').map(m=>media(m,FileText,'pdf'))}</Block>}
@@ -364,20 +437,16 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
 
 
      <Block title="Erzählung" area="narration"><div style={{fontSize:textSize+'em'}} data-text-area="narration"><section className={styles.narration} aria-label="Erzählung">
-      <header><h3>{s!.title}</h3>{context.place&&<small>Schauplatz: {context.place.title}</small>}<p className={regieStyles.state} data-placed={shared}>{shared?'Für die Runde freigegeben':'Noch nicht freigegeben'}</p></header>
-      <RegieOverviewBox overview={context.overview}/>
-      {context.passages?.length?<RegiePassages passages={context.passages} Text={Text} busy={busy} onMood={id=>void activateMood(id)}/>:<Text value={s!.narration} empty="Kein Erzähltext vorbereitet."/>}
-      {s!.narration.trim()&&<div className={styles.releaseBar}><AudiencePicker value={audienceOf('narration:'+s!.id)} onChange={setAudience('narration:'+s!.id)} crew={crew} label="Erzählung"/><div className={styles.actions}><button type="button" className={styles.primary} disabled={busy||invalid(audienceOf('narration:'+s!.id))} onClick={()=>void release(s!.id)}><Eye/> {shared?'Erneut freigeben':'Erzählung freigeben'}</button>{shared&&snapshot?.sceneEventId&&<button type="button" disabled={busy} onClick={()=>void run({action:'hideScene',eventId:snapshot.sceneEventId},null,'Erzählung zurückgezogen.')}><EyeOff/> Erzählung zurückziehen</button>}</div></div>}</section></div></Block>
+      <header className={styles.narrationHead}><p className={regieStyles.state} data-placed={shared}>{shared?'Für die Runde freigegeben':'Noch nicht freigegeben'}</p><div className={styles.textTools}><div role="group" aria-label="Textgröße der Regie"><button type="button" aria-label="Text kleiner" disabled={textSize<=.9} onClick={()=>resize(-1)}><Minus size={14}/></button><span>{Math.round(textSize*100)} %</span><button type="button" aria-label="Text größer" disabled={textSize>=1.5} onClick={()=>resize(1)}><Plus size={14}/></button></div></div></header>
+      {context.passages?.length?<RegiePassages passages={context.passages} Text={Text} busy={busy} onMood={id=>void activateMood(id)} current={passageAt[s!.id]} onCurrent={id=>markPassage(s!.id,id)}/>:<Text value={s!.narration} empty="Kein Erzähltext vorbereitet."/>}
+      {s!.narration.trim()&&<div className={styles.releaseBar}><AudiencePicker value={audienceOf('narration:'+s!.id)} onChange={setAudience('narration:'+s!.id)} crew={crew} label="Erzählung"/><div className={styles.actions}><button type="button" className={styles.primary} disabled={busy||invalid(audienceOf('narration:'+s!.id))} onClick={()=>void release(s!.id)}><Eye/> {shared?'Erneut freigeben':'Erzählung freigeben'}</button>{shared&&snapshot?.sceneEventId&&<button type="button" disabled={busy} onClick={()=>void run({action:'hideScene',eventId:snapshot.sceneEventId},null,'Erzählung zurückgezogen.')}><EyeOff/> Erzählung zurückziehen</button>}</div></div>}<RegieLinks links={s!.links} pending={s!.pending} noteClassName={regieStyles.note} headingLevel={4}/></section></div></Block>
      <Block title="Atmosphäre" area="atmosphere"><div style={{fontSize:textSize+'em'}} data-text-area="atmosphere"><section className={styles.textArea} aria-label="Atmosphäre"><h3>Atmosphäre</h3><Text value={s!.atmosphere} empty="Keine Atmosphäre vorbereitet."/></section></div></Block>
-     <Block title="Dialoge" area="dialogue"><div style={{fontSize:textSize+'em'}} data-text-area="dialogue"><section className={styles.textArea} aria-label="Dialoge"><h3>Dialoge</h3><Text value={s!.dialogueNotes} empty="Keine Dialoghilfen."/>{context.npcs.filter(n=>n.cue.trim()||n.cast?.dialogue.trim()).map(n=><article key={n.id} className={regieStyles.note}><h4>{n.title}</h4>{n.cue.trim()&&<Text value={n.cue} empty=""/>}{n.cast?.dialogue.trim()&&<Text value={n.cast.dialogue} empty=""/>}</article>)}</section></div></Block>
-     <Block title="Interaktion" area="interactions"><div style={{fontSize:textSize+'em'}} data-text-area="interactions"><section className={styles.textArea} aria-label="Interaktion"><h3>Interaktionen &amp; Notizen</h3><Text value={s!.interactions} empty="Keine Interaktionen beschrieben."/>{context.notes.map(n=><article key={n.id} className={regieStyles.note}><h4>{n.title}</h4><Text value={n.text} empty=""/></article>)}{snapshot?.checksEnabled&&context.notes.some(n=>n.kind==='check')&&<button type="button" className={styles.primary} onClick={()=>chooseArea('checks')}>Vorbereitete Proben ausgeben</button>}</section></div></Block>
+     <Block title="Dialoge" area="dialogue"><div style={{fontSize:textSize+'em'}} data-text-area="dialogue"><section aria-label="Dialoge"><DialogueCard sceneId={s!.id} npcs={context.npcs} objects={objects} notes={s!.dialogueNotes} Text={Text}/></section></div></Block>
+     <Block title="Wenn …" area="interactions"><div style={{fontSize:textSize+'em'}} data-text-area="interactions"><section aria-label="Interaktion"><WhenCards cards={context.possibilitiesData?.cards||[]} freeText={context.freeTexts?.interactions??s!.interactions} notes={context.notes} Text={Text}/></section></div></Block>
      {checksShown&&<Block title="Proben" area="checks"><div style={{fontSize:textSize+'em'}} data-text-area="checks"><section className={styles.textArea} aria-label="Proben"><h3>Proben</h3>{snapshot?.checksSwitch&&<ChecksSwitch on={snapshot.checksSwitch.on} busy={busy} onSwitch={(body,target)=>run(body,target,snapshot.checksSwitch?.on?'Charakterproben ausgeschaltet.':'Charakterproben eingeschaltet.')}/>}<CheckDesk sceneId={s!.id} notes={context.notes} crew={crew} figures={snapshot?.vitals?.round} checks={snapshot?.checks||[]} events={snapshot?checkRolls(snapshot):[]} checksEnabled={!!snapshot?.checksEnabled} busy={busy} onIssue={(body,target)=>run(body,target,'Probe ausgegeben.')}/></section></div></Block>}
      <Block title="Visionen & Briefe" area="whispers"><div style={{fontSize:textSize+'em'}} data-text-area="whispers"><DeliveryDesk items={context.whispers||[]} sceneId={s!.id} version={s!.version} sessionId={room!.sessionId} crew={crew} objects={objects} onCommand={body=>run(body,null)}/></div></Block>
-     <Block title="Geheimnisse" area="secrets"><div style={{fontSize:textSize+'em'}} data-text-area="secrets"><section className={styles.textArea} aria-label="Geheimnisse"><h3>Geheimnisse · nur SL</h3><Text value={s!.secrets} empty="Keine Geheimnisse hinterlegt."/>{s!.visions.trim()&&<><h4>Visionen</h4><Text value={s!.visions} empty=""/></>}</section></div></Block>
-     <Block title="Folgen" area="consequences"><div style={{fontSize:textSize+'em'}} data-text-area="consequences"><section className={styles.textArea} aria-label="Folgen"><h3>Mögliche Folgen</h3><Text value={s!.possibleConsequences} empty="Keine Folgen vorbereitet."/><RegieLinks links={s!.links} pending={s!.pending} noteClassName={regieStyles.note} headingLevel={4}/>{s!.possibilities.map(p=><article key={p.id} className={regieStyles.note}><h4>{p.title}</h4><p>{p.text}</p></article>)}</section></div></Block>
-     <Block title="SL-Notizen" area="notes"><div style={{fontSize:textSize+'em'}} data-text-area="notes"><section className={styles.textArea} aria-label="SL-Notizen"><h3>SL-Notizen</h3><Text value={s!.gmNotes} empty="Keine SL-Notizen."/></section></div></Block>
-      <Block title="Orte der Szene" area="locations"><RegieLocations key={s!.id+":"+(context.locations||[]).map(l=>l.id+":"+l.revision+":"+l.worldState).join("|")} sessionId={room!.sessionId} sceneId={s!.id} locations={context.locations||[]}/></Block>
-      <Block title="Meilensteine" area="milestones"><RegieMilestones/></Block>
+     <Block title="Geheimnisse & Notizen" area="secrets"><div style={{fontSize:textSize+'em'}} data-text-area="secrets"><RegieOverviewBox overview={context.overview}/><section className={styles.textArea} aria-label="Geheimnisse"><h3>Geheimnisse · nur SL</h3><Text value={context.freeTexts?.secrets??s!.secrets} empty="Keine Geheimnisse hinterlegt."/>{s!.visions.trim()&&<><h4>Visionen</h4><Text value={s!.visions} empty=""/></>}</section><section className={styles.textArea} aria-label="SL-Notizen"><h3>SL-Notizen</h3><Text value={s!.gmNotes} empty="Keine SL-Notizen."/></section><section className={styles.textArea} aria-label="Folgen"><h3>Mögliche Folgen</h3><Text value={context.freeTexts?.possibleConsequences??s!.possibleConsequences} empty="Keine Folgen vorbereitet."/>{s!.possibilities.map(p=><article key={p.id} className={regieStyles.note}><h4>{p.title}</h4><p>{p.text}</p></article>)}</section></div></Block>
+     <Block title="Orte & Meilensteine" area="locations"><div data-text-area="locations"><RegieLocations key={s!.id+":"+(context.locations||[]).map(l=>l.id+":"+l.revision+":"+l.worldState).join("|")} sessionId={room!.sessionId} sceneId={s!.id} locations={context.locations||[]}/><section aria-label="Meilensteine" className={styles.milestones}><h3>Meilensteine</h3><RegieMilestones/></section></div></Block>
 
 
     <Block title="Tonaufnahmen · Kassette" area="recordings">{sceneAudio.length?sceneAudio.map(m=>media(m,Music,'audio')):<p className={regieStyles.empty}>Keine Tonaufnahme mit dieser Szene verknüpft.</p>}</Block>
@@ -436,7 +505,6 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
      {pagerTest&&<PagerSelfTest message={pagerTest} actorId={a.id} onClose={()=>setPagerTest(null)}/>}
      {!!sentPagers.length&&<ul className={styles.compact} aria-label="Gesendete Pager">{[...sentPagers].reverse().map(p=><li key={p.id}><span>{p.priority==='hoch'&&<b>Dringend · </b>}{p.title&&<b>{p.title}: </b>}{p.text}<small>{p.origin==='vorbereitet'?'vorbereitet · ':''}{p.sender?'von '+p.sender+' · ':''}an {audienceText(p.recipients??null,crew)} · {pagerTime(p.at)}</small><small data-pager-acks="">{ackText(p)}</small></span><button type="button" aria-label="Pager zurückziehen" disabled={busy} onClick={()=>void run({action:'pagerWithdraw',id:p.id},null,'Pager zurückgezogen.')}><Undo2/></button></li>)}</ul>}
     </Block>
-    <Block title={'Auf dem Tisch ('+objects.length+')'} area="table"><p>Aktive Szene: {snapshot?.sceneInfo?.title||'Keine Erzählung freigegeben'}. {sentPagers.length} Pager ausgespielt.</p>{objects.length?<ul className={styles.compact}>{objects.map(o=><li key={o.id}><span>{o.title}<small>{o.visibility==='sl'?'Nur SL':o.recipients===null?'Ganze Runde':'Freigegeben für '+audienceText(o.recipients,crew)}</small></span><button type="button" aria-label={o.title+' vom Tisch nehmen'} disabled={busy} onClick={()=>void run({action:'remove',id:o.id})}><EyeOff/></button></li>)}</ul>:<p className={regieStyles.empty}>Der Tisch ist leer.</p>}</Block>
 
   </RegieStudio></main>}
   <dialog ref={previewDialog} className={regieStyles.preview} aria-label="Private Vorschau" onClose={()=>setPreview(null)}>{preview&&<><header><div><small>PRIVATE VORSCHAU · NUR SL</small><h2>{preview.title}</h2></div><button aria-label="Vorschau schließen" onClick={()=>previewDialog.current?.close()}><X/></button></header>

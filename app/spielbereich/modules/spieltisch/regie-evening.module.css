@@ -2,21 +2,29 @@
 .evening{display:grid;gap:12px;font-size:14px}
 .summary{margin:0;color:#a9b1b4;font-size:13px}
 .empty{margin:0;color:#a9b1b4}
-.list{display:grid;gap:6px;margin:0;padding:0;list-style:none}
-.list li{display:grid;grid-template-columns:34px minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:8px 10px;border:1px solid #2f3a42;border-left:4px solid #4a545c;border-radius:9px;background:#131b22}
-.list li[data-status=running]{border-left-color:#cda66b;background:#1f1c14}
-.list li[data-status=played]{border-left-color:#6fae8c;opacity:.85}
-.list li[data-status=skipped]{border-left-color:#3e474e;opacity:.6}
-.no{font:normal 18px/1 'Spectral',Georgia,serif;color:#cda66b}
-.title{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#ece5d8}
+.list{position:relative;display:grid;gap:4px;margin:0;padding:0;list-style:none}
+.list::before{content:'';position:absolute;left:12px;top:14px;bottom:14px;width:1px;background:linear-gradient(#cda66b66,#cda66b1a)}
+.list li{position:relative;display:grid;grid-template-columns:26px minmax(0,1fr);align-items:center;gap:3px 10px;padding:8px 8px 8px 0;border:1px solid transparent;border-radius:8px;background:transparent}
+.list li[data-status=running]{border-color:#cda66b55;background:linear-gradient(90deg,#cda66b1f,#cda66b05)}
+.list li[data-status=running] .no{background:#cda66b;color:#1a140a;box-shadow:0 0 0 4px #cda66b33,0 0 14px #cda66b88}
+.list li[data-status=played] .no{border-color:#6fae8c;color:#6fae8c}
+.list li[data-status=played] .title{color:#b9c4bd}
+.list li[data-status=skipped]{opacity:.55}
+.list li[data-status=skipped] .title{text-decoration:line-through}
+.no{position:relative;z-index:1;display:grid;place-items:center;width:25px;height:25px;border:1px solid #cda66b88;border-radius:50%;background:#0f181b;color:#cda66b;font:normal 11px/1 Arial,sans-serif}
+.title{min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;color:#ece5d8;line-height:1.35;font-family:Georgia,serif;font-size:15px;padding:0;border:0;background:none;text-align:left;font:inherit}
+button.title{cursor:pointer;text-decoration:underline transparent;text-underline-offset:3px}
+button.title:hover{text-decoration-color:#cda66b}
+.list li[data-viewed]:not([data-status=running]){border-color:#cda66b33;background:#cda66b0a}
 .title small{color:#a9b1b4}
-.state{font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:#a9b1b4}
-.actions{display:flex;gap:6px}
-.actions button,.row button,.record button{display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border:1px solid #2f3a42;border-radius:8px;background:transparent;color:#ece5d8;font:inherit;font-size:12.5px;cursor:pointer}
+.state{grid-column:2;font-size:10.5px;white-space:nowrap;letter-spacing:.05em;text-transform:uppercase;color:#a9b1b4}
+.actions{grid-column:2/-1;display:flex;flex-wrap:wrap;gap:6px}
+.actions:empty{display:none}
+.actions button,.row button,.record button{display:inline-flex;align-items:center;gap:5px;padding:4px 8px;border:1px solid #2f3a42;border-radius:8px;background:transparent;color:#ece5d8;font:inherit;font-size:12px;cursor:pointer}
 .actions button:hover:not(:disabled),.row button:hover:not(:disabled),.record button:hover:not(:disabled){border-color:#cda66b}
 .actions button:disabled,.row button:disabled,.record button:disabled{opacity:.5;cursor:not-allowed}
 .row,.record{display:flex;flex-wrap:wrap;align-items:flex-end;gap:10px}
-.row label,.record label{display:grid;gap:4px;flex:1 1 200px;font-size:12px;color:#a9b1b4}
+.row label,.record label{display:grid;gap:4px;flex:1 1 160px;font-size:12px;color:#a9b1b4}
 .record .wide{flex-basis:100%}
 .record .wide>span{display:flex;align-items:center;gap:5px}
 .row input,.record textarea,.record select,.pending select{width:100%;box-sizing:border-box;padding:7px 10px;border:1px solid #2f3a42;border-radius:8px;background:#0c1217;color:#ece5d8;font:inherit;font-size:13.5px}
@@ -32,4 +40,5 @@
 .logList li{display:grid;gap:2px;padding:6px 8px;border:1px solid #26313a;border-radius:8px}
 .message{margin:0;font-size:12.5px;color:#cda66b}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:720px){.list li{grid-template-columns:28px minmax(0,1fr)}.state,.actions{grid-column:2}}
+
+.row label small{color:#7f898c;font-size:11px}
