@@ -2,8 +2,8 @@ export const visitorContent = {
   title: "ChroniPlay",
   system: "Eine gemeinsame Chronik voller Geschichten.",
   intro: "Die Plattform für Pen-&-Paper-Kampagnen, Spielwelten und gemeinsame Geschichten.",
-  heroImage: "/images/chroniplay-hero-background.png",
-  cityImage: "/images/chronik-von-kleve-banner.png",
+  heroImage: "/images/chroniplay-hero-background.webp",
+  cityImage: "/images/chronik-von-kleve-banner.webp",
   sections: [
     {
       label: "Kampagnen",

@@ -102,6 +102,12 @@ export async function publicWorldShowcaseIntegration({ req, check, base, ids }) 
     const headers = shots[0].headers;
     check(headers.get('content-type') === 'image/png' && headers.get('x-content-type-options') === 'nosniff' && /max-age=300/.test(headers.get('cache-control') || '') && !headers.get('set-cookie'), 'SHOWCASE the ' + label + ' has image type, nosniff, a five-minute cache and no cookie');
   }
+  // A stored preview (WebP) is served instead of the original, so guests do not download multi-megabyte originals.
+  const preview = Buffer.concat([Buffer.from('RIFF'), Buffer.alloc(4), Buffer.from('WEBP'), Buffer.from('cvk-preview-' + tag)]);
+  const thumbSaved = await fetch(base + '/api/files?thumb=' + encodeURIComponent(fileF), { method: 'POST', headers: { ...ids.gm, 'Content-Type': 'image/webp' }, body: preview });
+  check(thumbSaved.status === 200, 'SHOWCASE the SL stores a preview for the full-body image');
+  const previewShots = [await image('person', personP.d.id), await image('person', personP.d.id, 'a')];
+  check(previewShots.every(shot => shot.s === 200 && shot.bytes.equals(preview) && shot.headers.get('content-type') === 'image/webp' && shot.headers.get('x-content-type-options') === 'nosniff' && !shot.headers.get('set-cookie')), 'SHOWCASE guest and player receive the stored preview as WebP instead of the original');
   const notFound = [
     ['person', personQ.d.id, 'an unreleased portrait'], ['place', placeU.id, 'an unmarked place'], ['place', placeK.id, 'a place the group does not know'],
     ['person', placeR.id, 'a place ID asked as a person'], ['place', personP.d.id, 'a person ID asked as a place'], ['place', 'place.does-not-exist-' + tag, 'an unknown ID'],
