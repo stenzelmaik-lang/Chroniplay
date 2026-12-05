@@ -574,6 +574,45 @@ export const authSecurityEvents = sqliteTable("auth_security_events", {
   check("auth_security_events_metadata_check", sql`json_valid(${t.metadata})`),
 ]);
 
+// Plattform-Öffnung Phase 1 (05.12.2026): a player asks the operator for SL access; an approval grants the
+// platform entitlement to create own campaigns. Both tables are additive; nothing existing reads them.
+export const gmAccessRequests = sqliteTable("gm_access_requests", {
+  id: text("id").primaryKey(),
+  memberId: text("member_id").notNull().references(() => members.id),
+  status: text("status", { enum: ["pending", "approved", "rejected", "withdrawn"] }).notNull(),
+  message: text("message").notNull().default(""),
+  decisionReason: text("decision_reason"),
+  decidedBy: text("decided_by"),
+  decidedAt: text("decided_at"),
+  version: integer("version").notNull().default(1),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, t => [
+  index("gm_access_requests_status_time").on(t.status, t.createdAt),
+  index("gm_access_requests_member_time").on(t.memberId, t.createdAt),
+  uniqueIndex("gm_access_requests_one_pending").on(t.memberId).where(sql`status = 'pending'`),
+  check("gm_access_requests_status_check", sql`${t.status} IN ('pending','approved','rejected','withdrawn')`),
+  check("gm_access_requests_message_check", sql`length(${t.message}) <= 1000`),
+  check("gm_access_requests_version_check", sql`${t.version} >= 1`),
+]);
+export const platformEntitlements = sqliteTable("platform_entitlements", {
+  memberId: text("member_id").notNull().references(() => members.id),
+  entitlement: text("entitlement", { enum: ["campaign_creator"] }).notNull(),
+  status: text("status", { enum: ["active", "revoked"] }).notNull(),
+  grantedBy: text("granted_by").notNull(),
+  requestId: text("request_id").references(() => gmAccessRequests.id),
+  reason: text("reason").notNull().default(""),
+  version: integer("version").notNull().default(1),
+  createdAt: text("created_at").notNull(),
+  updatedAt: text("updated_at").notNull(),
+}, t => [
+  primaryKey({ columns: [t.memberId, t.entitlement] }),
+  index("platform_entitlements_status").on(t.entitlement, t.status),
+  check("platform_entitlements_entitlement_check", sql`${t.entitlement} IN ('campaign_creator')`),
+  check("platform_entitlements_status_check", sql`${t.status} IN ('active','revoked')`),
+  check("platform_entitlements_version_check", sql`${t.version} >= 1`),
+]);
+
 // Alpha 2.0 (#75): played evenings and the XP settlement receipt.
 // The XP themselves stay in the character ledger (records.body.xpLedger); these
 // tables only prove which evening was played and what was settled for it.

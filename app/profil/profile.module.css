@@ -431,3 +431,9 @@
 @media (forced-colors: active) {
   .navigation a[aria-current], .motif:has(input:checked) { border-color: Highlight; }
 }
+
+/* Spielleitung werden (Plattform-Öffnung Phase 1) */
+.gmAccess { margin-top: var(--cp-space-5); }
+.gmAccess blockquote { margin: var(--cp-space-3) 0; padding: var(--cp-space-3) var(--cp-space-4); border-left: 2px solid var(--cp-gold); background: var(--cp-surface-2); font-family: var(--cp-font-title); font-style: italic; white-space: pre-wrap; overflow-wrap: anywhere; }
+.gmAccess form { display: grid; gap: var(--cp-space-3); }
+.gmAccess textarea { resize: vertical; }
