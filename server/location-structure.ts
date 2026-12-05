@@ -1,4 +1,5 @@
 import type {Actor} from '@/domain/types';
+import {positionChanges,reorderedIds} from '@/domain/location-outline';
 import {getLocationNode,requireCmsPublisher} from './location-cms-service';
 import {HttpError} from './access';
 type Row={entity_id:string;parent_id:string|null;location_id:string;level:string;position:number;revision:number;attributes:string;content:string;version:number};
@@ -53,4 +54,29 @@ export async function changeLocationStructure(db:D1Database,a:Actor,input:{entit
   if(parent)statements.push(db.prepare("UPDATE relationships SET source_id=? WHERE campaign_id=? AND target_id=? AND type='location.contains' AND EXISTS(SELECT 1 FROM world_events WHERE id=?)").bind(parent.entity_id,a.campaignId,input.entityId,operation));
   const saved=await db.batch(statements);if(!saved[0].meta.changes)throw new HttpError(409,'Die Struktur wurde parallel geändert. Es wurde nichts verschoben.');
   return {ok:true,locationId:parent?.location_id||node.location_id,entityId:input.entityId,revision:selected.revision+1,affected:affected.length};
+}
+
+// Reorders an entry among its siblings (same parent and level). Dense positions 0..n-1 are written for every sibling
+// whose position changes. All sibling revisions form the compare-and-swap gate, so a parallel change writes nothing.
+export async function reorderLocationNode(db:D1Database,a:Actor,input:{entityId:string;expectedRevision:number;beforeId:string|null;reason:string}){
+  requireCmsPublisher(a);const node=await getLocationNode(db,a,input.entityId,true);
+  if(node.revision!==input.expectedRevision)throw new HttpError(409,'Die Ortsstruktur wurde geändert. Bitte lade neu.');
+  const siblings=(node.level==='location'
+    ?await db.prepare("SELECT n.entity_id,n.position,n.revision FROM location_nodes n WHERE n.campaign_id=? AND n.level='location' AND n.parent_id IS NULL AND n.location_id=n.entity_id").bind(a.campaignId).all<{entity_id:string;position:number;revision:number}>()
+    :await db.prepare('SELECT n.entity_id,n.position,n.revision FROM location_nodes n WHERE n.campaign_id=? AND n.parent_id=? AND n.level=?').bind(a.campaignId,node.parent_id,node.level).all<{entity_id:string;position:number;revision:number}>()).results;
+  if(siblings.length>500)throw new HttpError(422,'Zu viele gleichrangige Einträge für eine Umsortierung.');
+  if(input.beforeId!==null&&!siblings.some(row=>row.entity_id===input.beforeId))throw new HttpError(400,'Das Ziel gehört nicht zur selben Ebene.');
+  const order=siblings.slice().sort((x,y)=>x.position-y.position||x.entity_id.localeCompare(y.entity_id)).map(row=>row.entity_id);
+  const next=reorderedIds(order,input.entityId,input.beforeId),changes=positionChanges(siblings.map(row=>({id:row.entity_id,position:row.position})),next);
+  if(!changes.length)return {ok:true,entityId:input.entityId,locationId:node.location_id,changed:0};
+  const now=new Date().toISOString(),operation=crypto.randomUUID();
+  const guard=JSON.stringify(siblings.map(row=>({id:row.entity_id,revision:row.revision})));
+  const statements=[db.prepare(`INSERT INTO world_events(id,campaign_id,entity_id,actor_id,type,payload,created_at)
+    SELECT ?,?,?,?,'location.structure.changed',?,? WHERE NOT EXISTS(
+      SELECT 1 FROM json_each(?) j LEFT JOIN location_nodes n ON n.campaign_id=? AND n.entity_id=json_extract(j.value,'$.id')
+      WHERE n.entity_id IS NULL OR n.revision<>json_extract(j.value,'$.revision'))`)
+    .bind(operation,a.campaignId,input.entityId,a.id,JSON.stringify({action:'reorder',reason:input.reason,beforeId:input.beforeId,before:order,after:next}),now,guard,a.campaignId)];
+  for(const change of changes)statements.push(db.prepare('UPDATE location_nodes SET position=?,revision=revision+1,updated_at=? WHERE campaign_id=? AND entity_id=? AND EXISTS(SELECT 1 FROM world_events WHERE id=?)').bind(change.position,now,a.campaignId,change.id,operation));
+  const saved=await db.batch(statements);if(!saved[0].meta.changes)throw new HttpError(409,'Die Reihenfolge wurde parallel geändert. Es wurde nichts verschoben.');
+  return {ok:true,entityId:input.entityId,locationId:node.location_id,changed:changes.length};
 }
