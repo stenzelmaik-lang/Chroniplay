@@ -14,7 +14,7 @@
   border-radius: var(--cp-radius);
   background:
     linear-gradient(90deg, #0d1316 0%, #0d1316e6 27%, #0d131640 68%, transparent),
-    #111b1f url("/images/chronik-von-kleve-banner.png") right 44% / cover no-repeat;
+    #111b1f url("/images/chronik-von-kleve-banner.webp") right 44% / cover no-repeat;
 }
 
 .kicker {
@@ -329,7 +329,7 @@
     min-height: 222px;
     background-image:
       linear-gradient(90deg, #0d1316f5, #0d1316a6 68%, #0d13164d),
-      url("/images/chronik-von-kleve-banner.png");
+      url("/images/chronik-von-kleve-banner.webp");
     background-position: 69% 44%;
   }
 

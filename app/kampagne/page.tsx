@@ -38,7 +38,7 @@ export default async function KampagnePage() {
   return <main className="campaign-page">
     <nav aria-label="ChroniPlay"><Link className="button" href="/">Zur ChroniPlay-Startseite</Link></nav>
     <section id="deine-runde" className="campaign-page__hero" aria-labelledby="campaign-title">
-      <img src="/images/chronik-von-kleve-banner.png" alt="Nächtliche Stadt von Kleve mit Burg, Hafen und Mond" />
+      <img src="/images/chronik-von-kleve-banner.webp" alt="Nächtliche Stadt von Kleve mit Burg, Hafen und Mond" />
       <div className="campaign-page__content">
         <p className="eyebrow">CHRONIPLAY · KAMPAGNEN</p>
         <h1 id="campaign-title">{preview?.campaignName ?? "Chronik von Kleve"}</h1>

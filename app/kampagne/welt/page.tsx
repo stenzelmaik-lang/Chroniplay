@@ -102,11 +102,11 @@ export default async function WeltPage() {
   ].filter(item => item.show) : [];
   return <main className={styles.page}>
     <header className={styles.bar}>
-      <Link href="/" className={styles.brand} aria-label="ChroniPlay Startseite"><img src="/images/chroniplay-wordmark.png" alt="ChroniPlay" /></Link>
+      <Link href="/" className={styles.brand} aria-label="ChroniPlay Startseite"><img src="/images/chroniplay-wordmark.webp" alt="ChroniPlay" /></Link>
       <Link href="/kampagne" className={styles.back}><ArrowLeft aria-hidden="true" size={16} />Kampagne</Link>
     </header>
     <section className={styles.hero} aria-labelledby="welt-title">
-      <img className={styles.heroImage} src="/images/chronik-von-kleve-banner.png" alt="" />
+      <img className={styles.heroImage} src="/images/chronik-von-kleve-banner.webp" alt="" />
       <div className={styles.heroCopy}>
         <p className={styles.kicker}>Chronik von Kleve · Ein Einblick</p>
         <h1 id="welt-title">Die Welt</h1>
