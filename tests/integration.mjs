@@ -43,6 +43,7 @@ import {characterManagementIntegration} from "./character-management-integration
 import {weekendIntegration} from "./weekend-integration.mjs";
 import {accountAccessIntegration} from "./account-access-integration.mjs";
 import {gmAccessIntegration} from "./gm-access-integration.mjs";
+import {registrationIntegration} from "./registration-integration.mjs";
 import {roleMatrixIntegration} from "./role-matrix-integration.mjs";
 import assert from 'node:assert/strict';
 import {createHash,pbkdf2Sync,randomBytes} from 'node:crypto';
@@ -1096,6 +1097,7 @@ await publicWorldIntegration({req,check,base,ids});
 await publicWorldShowcaseIntegration({req,check,base,ids});
 await accountAccessIntegration({req,check,localSql,sqlQuote,base,testPassword,testPasswordHash});
 await gmAccessIntegration({req,check,base,testPassword,testPasswordHash,localSql,sqlQuote});
+await registrationIntegration({check,base,testPassword,testPasswordHash,localSql,sqlQuote});
 await liveLateMembersIntegration({req,check,base,testPassword,localSql});
 await liveFiguresIntegration({req,check,base,testPassword,localSql});
 console.log(checks+' integration checks passed. All writes were confined to the isolated local test database.');

@@ -1,8 +1,10 @@
 "use client";
-import { FormEvent, useState } from "react";
+import { FormEvent, useEffect, useState } from "react";
+import { googleLoginMessages } from "@/domain/google-auth";
 import { useRouter } from "next/navigation";
 type LoginResponse = { error?: string };
-export default function AuthForm() { const router = useRouter(); const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
+export default function AuthForm({ registration = false, google = false }: { registration?: boolean; google?: boolean }) { const router = useRouter(); const [error, setError] = useState(""); const [busy, setBusy] = useState(false);
+  useEffect(() => { queueMicrotask(() => { const code = new URLSearchParams(window.location.search).get("google"); if (code) { setError(googleLoginMessages[code] ?? googleLoginMessages.invalid); window.history.replaceState(null, "", window.location.pathname); } }); }, []);
   async function submit(e: FormEvent<HTMLFormElement>) {
     e.preventDefault();
     setBusy(true);
@@ -26,5 +28,5 @@ export default function AuthForm() { const router = useRouter(); const [error, s
       setBusy(false);
     }
   }
-  return <form method="post" onSubmit={submit} className="auth-form"><label>E-Mail<input name="email" type="email" autoComplete="username" required /></label><label>Passwort<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p role="alert" className="auth-error">{error}</p>}<button disabled={busy}>{busy ? "Bitte warten…" : "Anmelden"}</button><p className="auth-hint">Der Zugang ist geschlossen. Nur bereits eingerichtete und mit einem Spielmitglied verknüpfte Konten können sich anmelden.</p><p><a href="/passwort-zuruecksetzen">Passwort vergessen?</a></p></form>;
+  return <form method="post" onSubmit={submit} className="auth-form"><label>E-Mail<input name="email" type="email" autoComplete="username" required /></label><label>Passwort<input name="password" type="password" autoComplete="current-password" required /></label>{error && <p role="alert" className="auth-error">{error}</p>}<button disabled={busy}>{busy ? "Bitte warten…" : "Anmelden"}</button>{google && <a className="auth-google" href="/api/auth/google/start">Mit Google anmelden</a>}{registration ? <p className="auth-hint">Noch kein Konto? <a href="/registrieren">Jetzt kostenlos registrieren</a></p> : <p className="auth-hint">Der Zugang ist geschlossen. Nur bereits eingerichtete und mit einem Spielmitglied verknüpfte Konten können sich anmelden.</p>}<p><a href="/passwort-vergessen">Passwort vergessen?</a></p></form>;
 }
