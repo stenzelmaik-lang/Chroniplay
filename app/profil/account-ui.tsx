@@ -10,6 +10,7 @@ import {
 } from "@/domain/player-profile";
 import { CpIcon } from "@/app/spielbereich/modules/icons/cp-icons";
 import { FeedbackSection } from "./feedback-ui";
+import { GmAccessSection } from "./gm-access-ui";
 import styles from "./profile.module.css";
 
 type Mutation = { ok: boolean; logout?: boolean; id?: string; token?: string };
@@ -49,6 +50,7 @@ type Profile = {
   preferences: Preferences;
   styleReviews?: { campaignId: string; style: string; status: StyleReviewStatus }[];
   campaigns: { id: string; name: string; status: string }[];
+  platformRoles?: string[];
 };
 type Session = { id: string; expiresAt: string; lastSeenAt: string; current: boolean };
 type AvatarDraft = { file: File; url: string; uploadedId?: string };
@@ -286,6 +288,7 @@ export default function AccountProfile({ engagementAvailable }: { engagementAvai
           {sections.map(section => <a key={section.id} href={"#" + section.id} aria-current={active === section.id ? "location" : undefined}>
             {section.icon}<span>{section.label}</span><ChevronRight className={styles.chevron} size={15} aria-hidden="true" />
           </a>)}
+          {profile?.platformRoles?.includes("platform_admin") && <a href="/admin"><ShieldCheck aria-hidden="true" size={22} strokeWidth={1.5} /><span>Betreiber-Dashboard</span><ChevronRight className={styles.chevron} size={15} aria-hidden="true" /></a>}
         </nav>
 
         <div className={styles.content}>
@@ -461,6 +464,8 @@ export default function AccountProfile({ engagementAvailable }: { engagementAvai
                 <button className={styles.primary} type="submit" disabled={busy || !hasChanges}>{busy ? "Bitte warten." : "Profil speichern"}</button>
               </div>
             </form>
+
+            {active === "konto" && <GmAccessSection />}
 
             <div id="sicherheit" tabIndex={-1} className={styles.security} hidden={active !== "sicherheit"}>
               <section className={styles.card} aria-labelledby="sessions-title">
