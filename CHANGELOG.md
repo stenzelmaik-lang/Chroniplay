@@ -2,6 +2,16 @@
 
 Was sich auf chroniplay.cc geändert hat, die neueste Version zuerst. Versionsschema `A.M.N` (siehe `docs/VERSIONIERUNG.md`). Technische Nachweise stehen in `docs/releases/`.
 
+## [2.8.13] – 05.12.2026: Login Phase 2 (vorbereitet, ausgeschaltet)
+Nachweis: `docs/releases/2026-12-05-v2.8.13-login-phase-2.md` · Worker `6fc19bfc` · Migration 0022 (nur neue Tabelle)
+- Registrierung, Passwort vergessen per Mail, Einladung per Mail und Google-Login sind eingebaut, bleiben aber aus, bis Mailversand und Google-Schlüssel eingerichtet sind (#159).
+
+## [2.8.12] – 05.12.2026: Reaktionspult und Betreiber-Dashboard
+Nachweis: `docs/releases/2026-12-05-v2.8.12-reaktionspult-betreiber.md` · Worker `941790fe` · Migration 0021 (nur neue Tabellen)
+- **Live-Regie als Reaktionspult** mit Wechselkarten (#160).
+- **SL-Zugang anfragen** im Profil und eigenes **Betreiber-Dashboard** `/admin` (#156). Zugang nur für das Eigentümerkonto.
+- Zwei veraltete Browser-Tests an heutige Bedienwege angepasst (#158).
+
 ## [2.8.11] – 05.12.2026: Regie-Führung
 Nachweis: `docs/releases/2026-12-05-v2.8.11-regie-cp001-cp002.md` · Worker `e8f3013c` · keine Migration
 - Rücksprung aus der Regie in Buch, Abend und Szene; Abendstatus im Regie-Kopf; Materialzustände; Pager und Atmosphäre neben der Erzählung (#154).
