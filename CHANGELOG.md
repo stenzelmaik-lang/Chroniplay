@@ -2,6 +2,12 @@
 
 Was sich auf chroniplay.cc geändert hat, die neueste Version zuerst. Versionsschema `A.M.N` (siehe `docs/VERSIONIERUNG.md`). Technische Nachweise stehen in `docs/releases/`.
 
+## [2.8.14] – 06.12.2026: Gegnerkatalog mit Bildern
+Nachweis: `docs/releases/2026-12-06-v2.8.14-gegnerkatalog.md` · Worker `2ab1e4bb` · keine Migration
+- **65 Gegner-Basisfiguren** in 10 Gruppen, Gefahr 1–5, Werte nach V20 geprüft, Vorschau in Vorbereitung und Regie (#164).
+- **Bilder je Figur:** Halbkörper nur für die SL, Ganzkörper erst am Tisch, wenn die SL die Figur ausspielt; Galeriebereich „Gegnerfiguren“ (#164).
+- Enthält die bereits live gestellte Zuflucht V2 (#163, Worker `c0c7b102`); nicht enthalten: #162.
+
 ## [2.8.13] – 05.12.2026: Login Phase 2 (vorbereitet, ausgeschaltet)
 Nachweis: `docs/releases/2026-12-05-v2.8.13-login-phase-2.md` · Worker `6fc19bfc` · Migration 0022 (nur neue Tabelle)
 - Registrierung, Passwort vergessen per Mail, Einladung per Mail und Google-Login sind eingebaut, bleiben aber aus, bis Mailversand und Google-Schlüssel eingerichtet sind (#159).
