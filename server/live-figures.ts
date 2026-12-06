@@ -3,6 +3,7 @@ import {readSetting,mutateSetting} from './settings-store';
 import {listFigureTemplates} from './figure-templates';
 import {resolveFigureTemplate} from '@/domain/figure-templates';
 import {readLiveRoom} from './live-game';
+import {figureImage,catalogFullbody} from '@/domain/standard-figure-images';
 import {resolveFigure,typeById,tierById,nextLabel,healthOf,MAX_LIVE_FIGURES,MAX_SPAWN,STANDARD_FIGURES_VERSION,type LiveFigure,type FigureStatePatch,type TierId} from '@/domain/standard-figures';
 
 /**
@@ -10,7 +11,7 @@ import {resolveFigure,typeById,tierById,nextLabel,healthOf,MAX_LIVE_FIGURES,MAX_
  * Everything is GM only: players never receive values, notes or images of a figure from here.
  */
 type State={rev:number;figures:LiveFigure[];requests:string[]};
-export type AssetLink={id:string;typeId:string;tierId:TierId|null;fileId:string;label:string;role:'fullbody'|'portrait'|'token'|'scene'};
+export type AssetLink={id:string;typeId:string;tierId:TierId|null;fileId:string;label:string;role:'fullbody'|'portrait'|'token'|'scene';catalog?:boolean};
 const figuresKey=(campaignId:string,sessionId:string)=>`live-figures:${campaignId}:${sessionId}`;
 const assetsKey=(campaignId:string)=>`standard-figure-assets:${campaignId}`;
 const empty=():State=>({rev:0,figures:[],requests:[]});
@@ -32,7 +33,27 @@ async function gate(a:Actor,sessionId:string){gmOnly(a);await readLiveRoom(a,ses
 export async function listFigures(a:Actor,sessionId:string){
  await gate(a,sessionId);
  const [raw,assets]=await Promise.all([readRaw(figuresKey(a.campaignId,sessionId)),readRaw(assetsKey(a.campaignId))]);
- return {figures:parseState(raw).figures,assets:parseAssets(assets),version:STANDARD_FIGURES_VERSION};
+ const links=parseAssets(assets);
+ // Figures inserted before their catalogue picture was linked show the full-body picture of their type as table picture.
+ const figures=parseState(raw).figures.map(f=>f.imageFileId?f:{...f,imageFileId:catalogFullbody(links,f.typeId,f.tierId)});
+ return {figures,assets:links,version:STANDARD_FIGURES_VERSION};
+}
+
+/** Picture links of the figure types for the GM (preparation and Regie); no evening needed. Players get 403. */
+export async function listFigureAssets(a:Actor){gmOnly(a);return {assets:parseAssets(await readRaw(assetsKey(a.campaignId)))};}
+
+/** Figures as the GM sees them: without an own picture, the full-body picture of the type is the table picture. */
+async function present(a:Actor,figures:LiveFigure[]){
+ const links=parseAssets(await readRaw(assetsKey(a.campaignId)));
+ return figures.map(f=>f.imageFileId?f:{...f,imageFileId:catalogFullbody(links,f.typeId,f.tierId)});
+}
+
+/** The cut-out full-body picture linked to a figure type, if its file still exists in this campaign; otherwise "". */
+async function linkedFullbody(a:Actor,typeId:string,tierId:string){
+ const fileId=catalogFullbody(parseAssets(await readRaw(assetsKey(a.campaignId))),typeId,tierId);
+ if(!fileId)return '';
+ const f=await database().prepare('SELECT mime FROM files WHERE id=? AND campaign_id=?').bind(fileId,a.campaignId).first<{mime:string}>();
+ return f?.mime.startsWith('image/')?fileId:'';
 }
 
 export type FigureCommand=
@@ -56,6 +77,9 @@ export async function changeFigures(a:Actor,c:FigureCommand){
   if(!type||!tier)throw new HttpError(400,'Unbekannte Figur oder Stufe.');
   if(!Number.isInteger(c.count)||c.count<1||c.count>MAX_SPAWN)throw new HttpError(400,`Anzahl 1 bis ${MAX_SPAWN}.`);
   await imageOwned(a,c.imageFileId||'');
+  // A picture chosen in the preparation or for this insertion wins; otherwise the catalogue's full-body picture of the type.
+  // It is only the picture the figure would show on the table; nothing goes to the table until the GM plays it there.
+  const imageFileId=c.imageFileId||await linkedFullbody(a,c.typeId,c.tierId);
   const template=c.templateId?(await listFigureTemplates(a)).find(item=>item.id===c.templateId):null;
   if(c.templateId&&!template)throw new HttpError(404,'Die gewählte Figurenvorlage ist nicht verfügbar.');
   if(template&&(template.typeId!==c.typeId||template.tierId!==c.tierId))throw new HttpError(400,'Vorlage und Basisfigur stimmen nicht überein.');
@@ -64,10 +88,10 @@ export async function changeFigures(a:Actor,c:FigureCommand){
    if(s.requests.includes(c.requestId))return s; // double click or retry: already created
    if(s.figures.length+c.count>MAX_LIVE_FIGURES)throw new HttpError(409,`Höchstens ${MAX_LIVE_FIGURES} Figuren gleichzeitig.`);
    const added:LiveFigure[]=[];
-   for(let i=0;i<c.count;i++)added.push({id:crypto.randomUUID(),typeId:type.id,tierId:tier.id,label:nextLabel(template?.name||type.name,[...s.figures,...added]),stats,hurt:0,willpower:stats.willpower,blood:stats.bloodMax,note:'',imageFileId:c.imageFileId||'',createdAt:stamp});
+   for(let i=0;i<c.count;i++)added.push({id:crypto.randomUUID(),typeId:type.id,tierId:tier.id,label:nextLabel(template?.name||type.name,[...s.figures,...added]),stats,hurt:0,willpower:stats.willpower,blood:stats.bloodMax,note:'',imageFileId,createdAt:stamp});
    return {rev:s.rev+1,figures:[...s.figures,...added],requests:[...s.requests,c.requestId].slice(-30)};
   });
-  return {figures:state.figures};
+  return {figures:await present(a,state.figures)};
  }
  if(c.action==='update'){
   const p=c.patch;
@@ -83,11 +107,11 @@ export async function changeFigures(a:Actor,c:FigureCommand){
    if(p.imageFileId!==undefined)next.imageFileId=p.imageFileId;
    return {...s,rev:s.rev+1,figures:s.figures.map(x=>x.id===c.id?next:x)};
   });
-  return {figures:state.figures};
+  return {figures:await present(a,state.figures)};
  }
  if(c.action==='retire'){
   const state=await mutate(key,parseState,s=>({...s,rev:s.rev+1,figures:s.figures.filter(x=>x.id!==c.id)}));
-  return {figures:state.figures};
+  return {figures:await present(a,state.figures)};
  }
  // Asset links only reference files that already exist in the gallery; unlinking never deletes the file.
  const ak=assetsKey(a.campaignId);
@@ -111,5 +135,38 @@ export async function readFigure(a:Actor,sessionId:string,figureId:string){
  await gate(a,sessionId);
  const figure=parseState(await readRaw(figuresKey(a.campaignId,sessionId))).figures.find(f=>f.id===figureId);
  if(!figure)throw new HttpError(404,'Figur nicht gefunden.');
- return figure;
+ // Figures inserted before the catalogue pictures were linked fall back to the full-body picture of their type.
+ return figure.imageFileId?figure:{...figure,imageFileId:await linkedFullbody(a,figure.typeId,figure.tierId)};
+}
+
+/**
+ * Catalogue pictures (Gegnerkatalog): the GM stores the half-body ("portrait") or full-body ("fullbody") picture of one figure
+ * type in the private gallery (R2 + `files`, visibility "sl", section "figuren") and links it to the type. The link of the same
+ * type and role is replaced; the previous file stays in the gallery (nothing is deleted). Uploading the same picture again
+ * changes nothing. Players never get these files from here; the table shows a full-body picture only when the GM plays it.
+ */
+export async function storeFigureImage(a:Actor,bucket:R2Bucket,input:{typeId:string;role:'portrait'|'fullbody';name:string;mime:string;bytes:Uint8Array<ArrayBuffer>}){
+ gmOnly(a);
+ const type=typeById(input.typeId);if(!type)throw new HttpError(400,'Unbekannte Figur: '+input.typeId.slice(0,60));
+ const digest=[...new Uint8Array(await crypto.subtle.digest('SHA-256',input.bytes))].map(b=>b.toString(16).padStart(2,'0')).join('');
+ const ak=assetsKey(a.campaignId),db=database();
+ const current=figureImage(parseAssets(await readRaw(ak)).filter(x=>x.catalog),type.id,null,input.role);
+ if(current){
+  const f=await db.prepare('SELECT key FROM files WHERE id=? AND campaign_id=?').bind(current,a.campaignId).first<{key:string}>();
+  const head=f?await bucket.head(f.key):null;
+  if(head?.customMetadata?.sha256===digest)return {fileId:current,unchanged:true,assets:parseAssets(await readRaw(ak))};
+ }
+ const id=crypto.randomUUID(),key=`users/${a.id}/figuren/${id}`,role=input.role==='portrait'?'Halbkörper':'Ganzkörper';
+ const ext=input.mime==='image/webp'?'webp':input.mime==='image/png'?'png':'jpg';
+ await bucket.put(key,input.bytes,{httpMetadata:{contentType:input.mime},customMetadata:{sha256:digest}});
+ try{
+  await db.prepare('INSERT INTO files(id,campaign_id,owner_id,visibility,name,mime,size,key,created_at) VALUES (?,?,?,?,?,?,?,?,?)')
+   .bind(id,a.campaignId,a.id,'sl',`${type.name} · ${role}.${ext}`.slice(0,200),input.mime,input.bytes.length,key,new Date().toISOString()).run();
+ }catch(e){await bucket.delete(key);throw e;}
+ const assets=await mutate(ak,parseAssets,list=>{
+  const rest=list.filter(x=>!(x.catalog&&x.typeId===type.id&&x.tierId===null&&x.role===input.role));
+  if(rest.length>=300)throw new HttpError(409,'Zu viele Bildverknüpfungen.');
+  return [...rest,{id:crypto.randomUUID(),typeId:type.id,tierId:null,fileId:id,label:`Katalog · ${role}`,role:input.role,catalog:true}];
+ });
+ return {fileId:id,unchanged:false,assets};
 }

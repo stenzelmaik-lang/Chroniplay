@@ -54,7 +54,9 @@ export async function stageSource(a:Actor,id:string,kind:'entity'|'file'|'record
   return {title:w.title,kind:'document' as const,sourceId:id,sourceKind:kind,sourceVersion:scene.version,ownerId:a.id,documentContent:w.text,presentation:w.kind,recipients:w.recipientIds,
    ...(imageIds.length?{media:'pages' as const,pages:imageIds.map((fileId,i)=>({id:crypto.randomUUID(),fileId,title:'Bild '+(i+1)}))}:{})};
  }
-  // Standard figures (live instances) appear on the table like an NPC; the picture is the file chosen for that instance.
+  // Standard figures (live instances) appear on the table like an NPC; the picture is the file chosen for that instance,
+  // else the catalogue's full-body picture of the figure type (readFigure). The catalogue's own picture files stay out of the
+  // free media list below: they are played through their figure.
  if(kind==='record'&&id.startsWith('standard-figure:')){
   gmOnly(a);const split=id.lastIndexOf(':'),figure=await readFigure(a,id.slice(16,split),id.slice(split+1));
   if(!figure.imageFileId)throw new HttpError(400,'Wähle zuerst ein Bild für diese Figur.');
@@ -143,7 +145,7 @@ export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=fals
  const catalog:{id:string;title:string;kind:string;sourceKind:'entity'|'file';image?:string;mime?:string}[]=[];
  let scenes:{id:string;title:string;image:string;version:number;storyId:string}[]=[],moreScenes:typeof scenes=[],evening:RegieEvening|null=null;
  if(a.gm&&includeCatalog){
-  const [entities,files,availableScenes,preparation]=await Promise.all([loadEntities(database(),a.campaignId),database().prepare('SELECT id,name,mime FROM files WHERE campaign_id=? AND (owner_id=? OR visibility IN (\'group\',\'sl\')) ORDER BY name LIMIT 300').bind(a.campaignId,a.id).all<{id:string;name:string;mime:string}>(),listScenes(database(),a,{search:false}),preparedSession(database(),a,sessionId).catch(()=>null)]);
+  const [entities,files,availableScenes,preparation]=await Promise.all([loadEntities(database(),a.campaignId),database().prepare('SELECT id,name,mime FROM files WHERE campaign_id=? AND (owner_id=? OR visibility IN (\'group\',\'sl\')) AND key NOT LIKE \'users/%/figuren/%\' ORDER BY name LIMIT 300').bind(a.campaignId,a.id).all<{id:string;name:string;mime:string}>(),listScenes(database(),a,{search:false}),preparedSession(database(),a,sessionId).catch(()=>null)]);
   for(const e of entities.filter(e=>['NPC','HANDOUT'].includes(e.type)))catalog.push({id:e.id,title:e.title,kind:e.type==='NPC'?'npc':'document',sourceKind:'entity',...(e.type==='NPC'?{image:'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&catalogId='+encodeURIComponent(e.id)}:{})});
   for(const f of files.results)if(/^(image\/|application\/pdf|audio\/|video\/)/.test(f.mime))catalog.push({id:f.id,title:f.name,kind:'document',sourceKind:'file',mime:f.mime});
   const split=liveSceneChoice(sessionId,preparation?.view.document.sceneIds||[],availableScenes),card=(s:SceneSummary)=>({id:s.id,title:s.title,image:'',version:s.version,storyId:s.storyId});

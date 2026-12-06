@@ -9,7 +9,7 @@ const ownerIsSl = `(EXISTS (SELECT 1 FROM campaign_memberships cm WHERE cm.campa
  OR (?<>'' AND NOT EXISTS (SELECT 1 FROM campaign_memberships cm WHERE cm.campaign_id=files.campaign_id AND cm.user_id=files.owner_id)
   AND EXISTS (SELECT 1 FROM members m WHERE m.id=files.owner_id AND m.campaign_id=files.campaign_id AND m.status='active' AND lower(trim(m.email))=lower(trim(?)))))`;
 
-const columns = "id,owner_id,visibility,name,mime,size,created_at,CASE WHEN key LIKE 'users/%/visionen/%' THEN 'visionen' WHEN key LIKE 'users/%/botschaften/%' THEN 'botschaften' END AS section";
+const columns = "id,owner_id,visibility,name,mime,size,created_at,CASE WHEN key LIKE 'users/%/visionen/%' THEN 'visionen' WHEN key LIKE 'users/%/botschaften/%' THEN 'botschaften' WHEN key LIKE 'users/%/figuren/%' THEN 'figuren' END AS section";
 
 export function fileListQuery(viewer:{id:string;gm:boolean;campaignId:string},gmEmail:string):{sql:string;binds:(string|number)[]}{
  if(viewer.gm)return {
