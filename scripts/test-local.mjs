@@ -116,6 +116,8 @@ const dropManagementResponse=inventoryAuditDemo&&process.env.CVK_TEST_DROP_MANAG
 let droppedManagementRequestId='',suppressedManagementReads=0;
 const dropFinanceResponse=inventoryAuditDemo&&process.env.CVK_TEST_DROP_FINANCE_RESPONSE_ONCE==='1';
 let droppedFinanceRequestId='',suppressedFinanceReads=0;
+const dropRepairResponse=inventoryAuditDemo&&process.env.CVK_TEST_DROP_REPAIR_RESPONSE_ONCE==='1';
+let droppedRepairRequestId='',suppressedRepairReads=0;
 try{
  localDb=await mf.getD1Database('DB');
  const schema=await localDb.prepare("SELECT COUNT(*) AS n FROM sqlite_master WHERE type='table' AND name IN ('entity_revision_releases','auth_member_links')").first();
@@ -144,6 +146,7 @@ try{
    }
    if(dropSaleResponse&&req.method==='GET'&&pathname==='/api/inventory/sell'&&requestUrl.searchParams.get('requestId')===droppedSaleRequestId&&suppressedSaleReads>0){suppressedSaleReads--;res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall bei Verkaufsprüfung.'}));return;}
    if(dropFinanceResponse&&req.method==='GET'&&pathname==='/api/commerce/finance-mapping'&&requestUrl.searchParams.get('requestId')===droppedFinanceRequestId&&suppressedFinanceReads>0){suppressedFinanceReads--;res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall bei Finanzprüfung.'}));return;}
+   if(dropRepairResponse&&req.method==='GET'&&pathname==='/api/inventory/repair'&&requestUrl.searchParams.get('requestId')===droppedRepairRequestId&&suppressedRepairReads>0){suppressedRepairReads--;res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall bei Reparaturprüfung.'}));return;}
    const response=await mf.dispatchFetch(url,{method:req.method,headers,body,redirect:'manual'});
    if(dropManagementResponse&&!droppedManagementRequestId&&req.method==='POST'&&pathname==='/api/commerce/manage'&&response.status===200){
     const attempted=JSON.parse(body?.toString('utf8')||'{}');
@@ -155,6 +158,7 @@ try{
    }
    if(dropSaleResponse&&!droppedSaleRequestId&&req.method==='POST'&&pathname==='/api/inventory/sell'&&response.status===200){const attempted=JSON.parse(body?.toString('utf8')||'{}');droppedSaleRequestId=attempted.clientRequestId;suppressedSaleReads=2;console.log('SYNTHETIC QA: committed sale response replaced by 503 once; next two receipt reads suppressed.');res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall nach Verkauf.'}));return;}
    if(dropFinanceResponse&&!droppedFinanceRequestId&&req.method==='POST'&&pathname==='/api/commerce/finance-mapping'&&response.status===200){const attempted=JSON.parse(body?.toString('utf8')||'{}');if(attempted.action==='approve'){droppedFinanceRequestId=attempted.clientRequestId;suppressedFinanceReads=2;console.log('SYNTHETIC QA: committed finance approval response replaced by 503 once; next two receipt reads suppressed.');res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall nach Finanzübernahme.'}));return;}}
+   if(dropRepairResponse&&!droppedRepairRequestId&&req.method==='POST'&&pathname==='/api/inventory/repair'&&response.status===200){const attempted=JSON.parse(body?.toString('utf8')||'{}');droppedRepairRequestId=attempted.clientRequestId;suppressedRepairReads=2;console.log('SYNTHETIC QA: committed legacy repair response replaced by 503 once; next two receipt reads suppressed.');res.statusCode=503;res.setHeader('Content-Type','application/json');res.end(JSON.stringify({error:'Synthetischer Antwortausfall nach Reparatur.'}));return;}
    res.statusCode=response.status;
    response.headers.forEach((value,key)=>res.setHeader(key,value));
    res.end(Buffer.from(await response.arrayBuffer()));

@@ -27,6 +27,7 @@ export async function campaignExport(db:D1Database,a:Actor){
     else if(name==='world_events'){
       const ownTrade="EXISTS(SELECT 1 FROM commerce_trades t WHERE t.campaign_id=world_events.campaign_id AND t.id=json_extract(world_events.payload,'$.tradeId') AND (t.seller_id=? OR t.recipient_id=?))";
       sql+=" AND ((entity_id IS NULL OR entity_id NOT IN (SELECT id FROM hidden_inventory)) OR (type LIKE 'commerce.trade.%' AND "+ownTrade+")) AND (type NOT LIKE 'inventory.%' OR actor_id=? OR EXISTS(SELECT 1 FROM records r WHERE r.campaign_id=world_events.campaign_id AND r.id=world_events.entity_id AND r.kind='inventar' AND (r.owner_id=? OR r.visibility IN ('sl','group')))) AND (type NOT LIKE 'commerce.%' OR type IN ('commerce.merchant','commerce.stock') OR (type LIKE 'commerce.trade.%' AND "+ownTrade+") OR EXISTS(SELECT 1 FROM commerce_receipts p WHERE p.id=world_events.id AND p.campaign_id=world_events.campaign_id AND "+receiptScope('p.')+'))';values.push(a.id,a.id,a.id,a.id,a.id,a.id,a.id,a.id);
+      sql+=" AND (type<>'inventory.legacy-repair' OR actor_id=?)";values.push(a.id);
     }else if(name==='recovery_records'){
       sql+=" AND (entity_id IS NULL OR entity_id NOT IN (SELECT id FROM hidden_inventory)) AND (legacy_id IS NULL OR legacy_id NOT IN (SELECT id FROM hidden_inventory)) AND NOT EXISTS(SELECT 1 FROM hidden_inventory h WHERE instr(metadata,h.id)>0)";
     }else if(name==='recovery_sources'||name==='recovery_conflicts')sql+=' AND NOT EXISTS(SELECT 1 FROM hidden_inventory h WHERE instr(metadata,h.id)>0)';

@@ -14,7 +14,7 @@ export async function GET(req: Request) {
       gmOnly(a);
       result = await campaignExport(db, a);
     } else {
-      const [entities, grants, records, files, favors, commerceAccounts, commerceReceipts, inventoryOperations, trades, tradeItems, tradeEvents, mediaGrants, cancellations] = await Promise.all([
+      const [entities, grants, records, files, favors, commerceAccounts, commerceReceipts, inventoryOperations, trades, tradeItems, tradeEvents, mediaGrants, cancellations, repairEvents] = await Promise.all([
         loadEntities(db, a.campaignId),
         grantsFor(db, a),
         db
@@ -38,6 +38,7 @@ export async function GET(req: Request) {
         db.prepare("SELECT e.* FROM world_events e JOIN commerce_trades t ON t.id=json_extract(e.payload,'$.tradeId') AND t.campaign_id=e.campaign_id WHERE e.campaign_id=? AND e.type LIKE 'commerce.trade.%' AND (t.seller_id=? OR t.recipient_id=?) ORDER BY e.created_at,e.id").bind(a.campaignId,a.id,a.id).all<{payload:string}>(),
         db.prepare('SELECT * FROM inventory_media_grants WHERE campaign_id=? AND owner_id=?').bind(a.campaignId,a.id).all(),
         db.prepare('SELECT * FROM commerce_purchase_cancellations WHERE campaign_id=? AND actor_id=?').bind(a.campaignId,a.id).all(),
+        db.prepare("SELECT * FROM world_events WHERE campaign_id=? AND actor_id=? AND type='inventory.legacy-repair' ORDER BY created_at,id").bind(a.campaignId,a.id).all(),
       ]);
       const index = new Map(entities.map((e) => [e.id, e]));
       result = {
@@ -59,6 +60,7 @@ export async function GET(req: Request) {
         favors: favors.obligations,
         commerce: {accounts:commerceAccounts.results,receipts:commerceReceipts.results},
         inventoryOperations:inventoryOperations.results,
+        inventoryRepairs:repairEvents.results,
         trades:{offers:trades.results,items:tradeItems.results,events:tradeEvents.results.map(row=>({...row,payload:projectTradePayload(row.payload)})),mediaGrants:mediaGrants.results},
         purchaseCancellations:cancellations.results,
       };

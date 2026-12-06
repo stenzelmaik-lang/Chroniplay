@@ -55,6 +55,10 @@ jobs:
         run: ./node_modules/.bin/eslint domain/finance-mapping.ts server/finance-mapping.ts server/finance-mapping-plan.ts app/api/commerce/finance-mapping/route.ts app/spielbereich/modules/finance-mapping.tsx tests/finance-mapping.test.mjs tests/finance-mapping-integration.mjs
       - name: ESLint inventory write integrity
         run: ./node_modules/.bin/eslint server/inventory-write.ts tests/inventory-write-integrity-integration.mjs
+      - name: ESLint explicit legacy repair
+        run: ./node_modules/.bin/eslint domain/inventory-legacy-repair.ts server/inventory-legacy-repair.ts server/inventory-legacy-repair-plan.ts app/api/inventory/repair/route.ts app/spielbereich/modules/inventory/legacy-repair.tsx tests/inventory-legacy-repair.test.mjs tests/inventory-legacy-repair-integration.mjs
+      - name: ESLint transferred acquisition values
+        run: ./node_modules/.bin/eslint server/inventory-value-chain.ts tests/inventory-value-chain.test.mjs tests/inventory-value-chain-integration.mjs
       - name: Unit and regression tests
         run: pnpm test
       - name: ESLint commerce management recovery

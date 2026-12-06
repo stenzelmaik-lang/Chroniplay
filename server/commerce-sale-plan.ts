@@ -1,3 +1,4 @@
+import {acquisitionValueSql} from './inventory-value-chain.ts';
 /** Internal atomic sale plan. Only server-derived, receipt-verified state is accepted. No personal item content is copied to merchant stock. */
 import {buybackValue} from '../domain/commerce-buyback.ts';
 import type { CommerceStatement } from "./commerce-purchase-plan.ts";
@@ -100,8 +101,8 @@ export function salePlan(s: SaleState) {
   const latch=statements[0];
   latch.sql+=` AND EXISTS(SELECT 1 FROM commerce_accounts WHERE id=? AND campaign_id=? AND owner_id=? AND character_id=? AND currency='EUR' AND version=? AND balance_minor=?)
    AND EXISTS(SELECT 1 FROM commerce_stock st JOIN commerce_merchants m ON m.id=st.merchant_id AND m.campaign_id=st.campaign_id WHERE st.id=? AND st.campaign_id=? AND st.catalog_item_id=? AND st.version=? AND st.quantity=? AND st.unit_price_minor=? AND st.status='active' AND m.id=? AND m.version=? AND m.buyback_basis_points=? AND m.status='active')
-   AND EXISTS(SELECT 1 FROM commerce_receipts p WHERE p.id=? AND p.campaign_id=? AND p.actor_id=? AND p.kind='purchase' AND json_extract(p.body,'$.itemId')=? AND json_extract(p.body,'$.characterId')=? AND json_extract(p.body,'$.catalogItemId')=? AND json_extract(p.body,'$.unitPriceMinor')=? AND json_extract(p.body,'$.quantity')>=?)`;
-  latch.params.push(s.account.id,s.campaignId,s.actorId,s.characterId,s.account.version,s.account.balanceMinor,s.stock.id,s.campaignId,String(body.catalogItemId),s.stock.version,s.stock.quantity,s.stock.unitPriceMinor,s.stock.merchantId,s.stock.merchantRevision,s.stock.basisPoints,s.purchaseReceiptId,s.campaignId,s.actorId,s.item.id,s.characterId,String(body.catalogItemId),s.originalUnitPriceMinor,s.quantityBefore);
+   AND EXISTS(${acquisitionValueSql} AND p.id=? AND json_extract(p.body,'$.unitPriceMinor')=?)`;
+  latch.params.push(s.account.id,s.campaignId,s.actorId,s.characterId,s.account.version,s.account.balanceMinor,s.stock.id,s.campaignId,String(body.catalogItemId),s.stock.version,s.stock.quantity,s.stock.unitPriceMinor,s.stock.merchantId,s.stock.merchantRevision,s.stock.basisPoints,s.item.id,s.campaignId,s.actorId,s.purchaseReceiptId,s.originalUnitPriceMinor);
   add(`UPDATE commerce_accounts SET balance_minor=balance_minor+?,version=version+1,updated_at=? WHERE id=? AND campaign_id=? AND version=? AND ${guard}`,value.totalMinor,s.now,s.account.id,s.campaignId,s.account.version,...guardArgs);
   add(`UPDATE commerce_stock SET quantity=quantity+?,version=version+1,updated_at=? WHERE id=? AND campaign_id=? AND version=? AND ${guard}`,s.amount,s.now,s.stock.id,s.campaignId,s.stock.version,...guardArgs);
   // 1: legacy inventories may not have a carry row yet (revision 0).

@@ -22,8 +22,7 @@ Isolierter Worktree chroniplay-inventory, Branch codex/inventory-economy, Basis 
 | Verkauf an Händler | Benutzbarer Rückkauf direkt nachgewiesener Händlerkäufe: Teilmengen, leere Taschen, atomare Buchung, private Belege und Wiederaufnahme nach verlorener Antwort; zusätzliche Bewertung von Altbeständen/Spielerhandel offen |
 | Migration | Additive Tabellen bis 0022 und isoliertes Upgrade/Dateirestore geprüft; kontrollierte Altfinanzübernahme mit Quellhash/Beleg lokal benutzbar; produktionsbezogene D1/R2-Wiederherstellung offen |
 
-Die 438 Motive zählen Bildgrößen nicht zusätzlich. Maßgeblich sind 400 unterschiedliche Objektarten: mindestens 100 weitere fehlen zum Bildziel. Der Bildproduktionsstand meldete zuletzt 19 konkrete Dienstablehnungen; diese sind nicht fertig und werden nicht durch Umbenennung ersetzt. Produktion und Einzelprüfung laufen getrennt weiter.
-
+Die 550 Motive zählen Bildgrößen nicht zusätzlich. 510 eigenständige Objektarten erfüllen das Mindestziel 500. Der vollständige 570er-Katalog enthält noch 20 konkret dokumentierte, vom Bilddienst abgelehnte IDs ohne Motiv. Diese zählen nicht als fertig; keine erneute Produktion oder Umbenennung. Vollständiger physischer Liefer- und Importaudit mit Hashes bestanden, siehe ASSET-IMPORT-FINAL-2026-12-06.md.
 
 ## Datenschutzentscheidung
 

@@ -1,0 +1,6 @@
+import {z} from 'zod';
+import {actor,database,failure,HttpError,input,json,sameOrigin} from '@/server/access';
+import {legacyRepairInput} from '@/domain/inventory-legacy-repair';
+import {legacyRepairSource,legacyRepairStatus,repairLegacyItem} from '@/server/inventory-legacy-repair';
+export async function GET(req:Request){try{const a=await actor(),url=new URL(req.url),requestId=url.searchParams.get('requestId');if(requestId){if(!z.string().uuid().safeParse(requestId).success)throw new HttpError(400,'Ungültige Kennung.');return json({receipt:(await legacyRepairStatus(database(),a,requestId))?.receipt??null});}const itemId=url.searchParams.get('itemId'),characterId=url.searchParams.get('characterId');if(!itemId||!characterId)throw new HttpError(400,'Altgegenstand und eigener Charakter fehlen.');return json(await legacyRepairSource(database(),a,characterId,itemId));}catch(e){return failure(e,req);}}
+export async function POST(req:Request){try{sameOrigin(req);const a=await actor(),parsed=legacyRepairInput.safeParse(await input(req));if(!parsed.success)throw new HttpError(400,'Bitte die bewusst korrigierten Angaben vollständig prüfen.');return json(await repairLegacyItem(database(),a,parsed.data));}catch(e){return failure(e,req);}}

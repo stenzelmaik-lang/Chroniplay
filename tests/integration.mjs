@@ -1,3 +1,5 @@
+import {valueChainIntegration} from './inventory-value-chain-integration.mjs';
+import {legacyRepairIntegration} from './inventory-legacy-repair-integration.mjs';
 import {inventoryWriteIntegrityIntegration} from './inventory-write-integrity-integration.mjs';
 import {financeMappingIntegration} from './finance-mapping-integration.mjs';
 import {characterTradeIntegration} from "./character-trade-integration.mjs";
@@ -650,6 +652,8 @@ await inventory2Integration({req,check,inventory,inventoryCreate,inventoryPatch,
 await commerceIntegration({req,check,inventory,characterBody,localSql,sqlQuote});
 await financeMappingIntegration({req,check,characterBody,localSql,sqlQuote});
 await inventoryWriteIntegrityIntegration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote});
+await legacyRepairIntegration({req,check,inventory,inventoryCreate,invPayload,characterBody,localSql,sqlQuote});
+await valueChainIntegration({req,check,inventory,inventoryCreate,invPayload,characterBody,localSql,sqlQuote});
 await characterTradeIntegration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote,base,ids});
 const imported=await req('/api/catalog','gm','POST',{});check(imported.s===200,'Legacy catalogue import works');
 check((await req('/api/catalog','gm','POST',{})).d.imported===0,'Legacy catalogue reimport is idempotent');
