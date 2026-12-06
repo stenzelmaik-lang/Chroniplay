@@ -1,18 +1,19 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Authenticated private image endpoints. */
 import {useEffect,useMemo,useRef,useState,type DragEvent} from 'react';
-import {Images,Search,Upload,Trash2,X,FileText,Music,Film,Image as ImageIcon,Lock,Users,ShieldCheck,Link2,Loader2,Eye,CloudFog,Mail,FolderOpen} from 'lucide-react';
+import {Images,Search,Upload,Trash2,X,FileText,Music,Film,Image as ImageIcon,Lock,Users,ShieldCheck,Link2,Loader2,Eye,CloudFog,Mail,FolderOpen,Swords} from 'lucide-react';
 import type {Actor} from '@/domain/types';
 import type {Upload as StoredFile} from '@/domain/legacy';
 import {api} from './api-client';
 import {LivePdf} from './live-pdf';
 import {ThumbImage} from './file-thumb';
+import {FigureImageImport} from './figure-image-import';
 import s from './material-library.module.css';
 
 type File_=StoredFile&{created_at?:string;section?:string|null};
 /** Own sections for visions and messages (GM only); everything else is the general gallery. */
-type Section='all'|'general'|'visionen'|'botschaften';
-const sections:{id:Section;label:string;icon:typeof Images}[]=[{id:'all',label:'Alle Bereiche',icon:Images},{id:'general',label:'Allgemein',icon:FolderOpen},{id:'visionen',label:'Visionen',icon:CloudFog},{id:'botschaften',label:'Botschaften',icon:Mail}];
+type Section='all'|'general'|'visionen'|'botschaften'|'figuren';
+const sections:{id:Section;label:string;icon:typeof Images}[]=[{id:'all',label:'Alle Bereiche',icon:Images},{id:'general',label:'Allgemein',icon:FolderOpen},{id:'visionen',label:'Visionen',icon:CloudFog},{id:'botschaften',label:'Botschaften',icon:Mail},{id:'figuren',label:'Gegnerfiguren',icon:Swords}];
 type Usage={kind:string;label:string;title:string|null};
 type UsageReport={usages:Usage[];history:number};
 type Kind='all'|'image'|'pdf'|'audio'|'video';
@@ -35,7 +36,7 @@ export function MediaLibrary({a,files,onRefresh,title='Galerie',intro}:{a:Actor;
  useEffect(()=>{if(open&&!dialog.current?.open)dialog.current?.showModal();},[open]);
  const manageable=(f:File_)=>f.owner_id===a.id||(a.gm&&f.visibility!=='private');
  const counts=useMemo(()=>{const c:Record<Kind,number>={all:all.length,image:0,pdf:0,audio:0,video:0};for(const f of all){const k=kindOf(f.mime);if(k!=='all')c[k]++;}return c;},[all]);
- const sectionCounts=useMemo(()=>{const c:Record<Section,number>={all:all.length,general:0,visionen:0,botschaften:0};for(const f of all)c[(f.section==='visionen'||f.section==='botschaften')?f.section:'general']++;return c;},[all]);
+ const sectionCounts=useMemo(()=>{const c:Record<Section,number>={all:all.length,general:0,visionen:0,botschaften:0,figuren:0};for(const f of all)c[(f.section==='visionen'||f.section==='botschaften'||f.section==='figuren')?f.section:'general']++;return c;},[all]);
  const uploadSection=a.gm&&(section==='visionen'||section==='botschaften')?section:'';
  const items=useMemo(()=>{const q=search.trim().toLocaleLowerCase('de');return all.filter(f=>(kind==='all'||kindOf(f.mime)===kind)&&(scope==='all'||(scope==='mine'?f.owner_id===a.id:f.visibility===scope))&&(section==='all'||(section==='general'?!f.section:f.section===section))&&(!q||f.name.toLocaleLowerCase('de').includes(q))).sort((x,y)=>sort==='name'?x.name.localeCompare(y.name,'de',{numeric:true}):sort==='size'?y.size-x.size:sort==='oldest'?all.indexOf(y)-all.indexOf(x):all.indexOf(x)-all.indexOf(y));},[all,kind,scope,section,search,sort,a.id]);
  const url=(f:File_)=>'/api/files?id='+encodeURIComponent(f.id);
@@ -65,6 +66,7 @@ export function MediaLibrary({a,files,onRefresh,title='Galerie',intro}:{a:Actor;
    <button className={s.primary} disabled={busy} onClick={()=>picker.current?.click()}>{busy?<Loader2 size={17} className={s.spin}/>:<Upload size={17}/>}Hochladen</button>
    <input ref={picker} hidden aria-label="Datei hochladen" type="file" multiple accept={accept} onChange={e=>{const list=[...(e.target.files||[])];e.target.value='';if(list.length)void upload(list);}}/>
   </div>
+  {a.gm&&section==='figuren'&&<FigureImageImport onDone={onRefresh}/>}
   {error&&<p className={s.error} role="alert">{error}<button aria-label="Hinweis schließen" onClick={()=>setError('')}><X size={15}/></button></p>}{notice&&<p className={s.notice} role="status">{notice}</p>}
   <div className={s.chips} role="group" aria-label="Dateiart">{kinds.map(k=><button key={k.id} aria-pressed={kind===k.id} onClick={()=>setKind(k.id)}><k.icon size={15} aria-hidden="true"/>{k.label}<span>{counts[k.id]}</span></button>)}</div>
   {a.gm&&<div className={s.chips} role="group" aria-label="Galeriebereich">{sections.map(k=><button key={k.id} aria-pressed={section===k.id} onClick={()=>setSection(k.id)}><k.icon size={15} aria-hidden="true"/>{k.label}<span>{sectionCounts[k.id]}</span></button>)}</div>}

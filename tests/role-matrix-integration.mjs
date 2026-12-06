@@ -16,6 +16,7 @@ export async function roleMatrixIntegration({req,check,base}){
     '/api/inventory/media?itemId='+item,
     '/api/live-deliveries/asset?sessionId='+session+'&runId='+run+'&fileId='+item,
     '/api/live-figures?sessionId='+session,
+    '/api/live-figures?view=assets',
     '/api/live-voice?sessionId='+session,
     '/api/locations/milestone',
     '/api/profile/avatar',
@@ -32,6 +33,7 @@ export async function roleMatrixIntegration({req,check,base}){
     ['/api/feedback','PATCH',{id:item,version:1,status:'erledigt'}],
     ['/api/live-figures','POST',{action:'spawn',sessionId:session,requestId:randomUUID(),typeId:'security_bouncer',tierId:'standard',count:1}],
     ['/api/live-voice','POST',{action:'join',sessionId:session,runId:run}],
+    ['/api/figure-images','POST',{role:'portrait'}],
     ['/api/locations/milestone','POST',{label:'SYNTHETIC',reason:'SYNTHETIC'}],
     ['/api/profile/style-reviews','PATCH',{memberId:'sprint1-a',style:'SYNTHETIC',decision:'approved'}],
   ];

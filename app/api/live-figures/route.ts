@@ -1,6 +1,6 @@
 import {z} from 'zod';
 import {actor,sameOrigin,input,json,failure,HttpError} from '@/server/access';
-import {listFigures,changeFigures,type FigureCommand} from '@/server/live-figures';
+import {listFigures,listFigureAssets,changeFigures,type FigureCommand} from '@/server/live-figures';
 export const dynamic='force-dynamic';
 // Standard figures are a GM tool: every path below ends in gmOnly(); players get 403/404, anonymous 401.
 const session=z.object({sessionId:z.string().min(1).max(160)});
@@ -14,7 +14,9 @@ const body=z.discriminatedUnion('action',[
  session.extend({action:z.literal('unlinkAsset'),assetId:z.string().uuid()}).strict(),
 ]);
 export async function GET(req:Request){try{
- const a=await actor(),id=new URL(req.url).searchParams.get('sessionId');
+ const a=await actor(),q=new URL(req.url).searchParams,id=q.get('sessionId');
+ // Preparation: only the picture links of the figure types (GM only), without an evening.
+ if(q.get('view')==='assets')return json(await listFigureAssets(a));
  if(!id||id.length>160)throw new HttpError(400,'Sitzung fehlt.');
  return json(await listFigures(a,id));
 }catch(e){return failure(e,req);}}
