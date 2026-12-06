@@ -53,3 +53,15 @@ Korrigiert gegenüber „entwurf-1“:
 ## Hausregel: Blut pro Runde der 7. Generation
 
 ChroniPlay erlaubt der 7. Generation bewusst 5 Blutpunkte pro Runde (`domain/character-vitals.ts`, eingeführt mit W10-Hybrid C1/E05-A, Live-Nachweis zu #63). Das V20-Grundregelwerk nennt 4. Die Abweichung ist eine Hausregel und bleibt so; Blutvorrat (20) und individuelle Overrides sind unverändert. Dieser PR ändert daran nichts.
+
+## Bilder der Gegnerfiguren (06.12.2026)
+
+Je Figuren-ID zwei Bilder im privaten Mediensystem der Kampagne (R2 + Tabelle `files`, Sichtbarkeit „SL-intern“, Galeriebereich „Gegnerfiguren“, Schlüssel `users/<SL>/figuren/<id>`). Die Zuordnung nutzt die bestehende Liste `standard-figure-assets:<Kampagne>` in `settings` (keine Migration):
+
+- **Halbkörper** (Rolle `portrait`): nur für die SL, als Vorschau in Vorbereitung (Szene → Beteiligte → Namenlose Figuren) und Regie (Auswahl und Figurenkarte).
+- **Ganzkörper** (Rolle `fullbody`, Kennzeichen `catalog`): Tischbild. Eine eingesetzte Figur ohne eigenes Bild nutzt es; Spieler sehen es erst, wenn die SL die Figur mit „Auftreten lassen“ an den Tisch spielt. „Abtreten“ nimmt Figur und Bild wieder weg.
+- Bestehende Zuordnungen bleiben: Ein in der Vorbereitung oder Regie gewähltes eigenes Bild hat Vorrang. Bilder, die die SL früher nur „für diese Figurenart gemerkt“ hat, werden nicht automatisch Tischbild.
+- Einspielen: Galerie → Gegnerfiguren → „Halbkörper“ bzw. „Ganzkörper“, mehrere Dateien auf einmal, Dateiname = Figuren-ID (z. B. `animal_wolf.webp`). Nur SL (`POST /api/figure-images`, Spieler 403, nicht angemeldet 401). Das gleiche Bild noch einmal ändert nichts; ein neues ersetzt die Verknüpfung, die alte Datei bleibt in der Galerie.
+- Die Bilddateien selbst liegen nicht im Repository.
+
+Prüfungen: `tests/standard-figure-images.test.mjs`, Abschnitt „FIGURE IMAGES“ in `tests/live-figures-integration.mjs`, Rollen-Matrix, Browser-Abnahme `tests/gegnerbilder-browser.mjs` (Fixture `--regie`, Port 8923; echte Bilder mit `CVK_FIGURE_IMAGES=<privater Ordner>`, sonst synthetische PNGs).

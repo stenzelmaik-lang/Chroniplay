@@ -1,5 +1,6 @@
 import {CATEGORIES,CHECK_LABELS,DAMAGE_LABELS,SPECIES_LABELS,FIGURE_TYPES,damageText,healthOf,threatDots,threatLabel,type FigureAction,type FigureStats,type FigureType} from '@/domain/standard-figures';
 import styles from './figure-preview.module.css';
+import {ThumbImage} from './file-thumb';
 
 /** Option text in the figure select: name plus danger dots, so the GM sees the range at a glance. */
 export const figureOptionLabel=(t:FigureType)=>`${t.name} ${threatDots(t.threat)}`;
@@ -14,11 +15,14 @@ export function soakText(stats:FigureStats){
  return `${DAMAGE_LABELS.bashing} ${s.bashing} · ${DAMAGE_LABELS.lethal} ${s.lethal} · ${DAMAGE_LABELS.aggravated} ${s.aggravated}`;
 }
 
-/** Compact statblock of a base figure before it is added or inserted. */
-export function FigurePreview({type,stats}:{type:FigureType;stats:FigureStats}){
+/** Compact statblock of a base figure before it is added or inserted. `portraitId`: the half-body picture of the catalogue,
+ *  only for the GM; `tableImage` says whether a full-body picture is ready for the table. */
+export function FigurePreview({type,stats,portraitId,tableImage}:{type:FigureType;stats:FigureStats;portraitId?:string;tableImage?:boolean}){
  const health=healthOf(stats),disciplines=Object.entries(stats.disciplines||{});
  const swarm=type.species==='schwarm';
  return <section className={styles.preview} aria-label={`Vorschau: ${type.name}`}>
+  {portraitId!==undefined&&<div className={styles.picture}>{portraitId?<ThumbImage id={portraitId} className={styles.portrait} alt={`Halbkörperbild: ${type.name}`}/>:<span className={styles.portrait} aria-hidden="true">kein Bild</span>}
+   <small className={styles.muted}>{portraitId?'Halbkörperbild, nur für dich.':'Für diese Figur ist noch kein Katalogbild hinterlegt.'} {tableImage?'Beim Ausspielen sehen die Spieler das Ganzkörperbild.':'Ohne eigenes Bild kann die Figur nicht an den Tisch.'}</small></div>}
   <div className={styles.head}><strong>{type.name}</strong><span className={styles.threat} title="Gefahr der Basisfigur">{threatDots(type.threat)} {threatLabel(type.threat)}</span><span className={styles.muted}>{SPECIES_LABELS[type.species]} · {CHECK_LABELS[type.check]}</span></div>
   <p className={styles.muted}>{type.description} {type.behavior}</p>
   {stats.encounter&&<p className={styles.encounter}>{stats.encounterHint}</p>}
