@@ -74,3 +74,31 @@
 :global(body):has(.dialog[data-slot="dialog-content"]) :global([data-slot="dialog-overlay"]){z-index:80}
 
 .embedded{color:#e8e1d4;font:15px/1.6 Arial,sans-serif;min-width:0}.embeddedHeader{border-bottom:1px solid #c6aa6b33;padding-bottom:18px;margin-bottom:18px}.embeddedHeader h3{font:27px Georgia,serif;margin:0 0 10px;color:#e3cfaa}.embeddedHeader p{color:#b9c2bc;font-size:13px}.embeddedHeader button{margin-top:8px}.embedded .compose{padding:0}.embedded textarea,.embedded input:not([type=checkbox]):not([type=file]),.embedded select{width:100%;max-width:100%;background:#0d171b;color:#eee4ce;border:1px solid #b9a16d55;border-radius:4px;padding:9px}.embedded .body{white-space:pre-wrap;overflow-wrap:anywhere}
+
+:global([data-room=postfach]) .embeddedHeader {display:flex;align-items:center;flex-wrap:wrap;gap:12px;padding:0 0 15px;border-color:var(--edge)}
+:global([data-room=postfach]) .embeddedHeader h3 {margin:0;color:var(--metal)}
+:global([data-room=postfach]) .embeddedHeader p {display:none}
+:global([data-room=postfach]) .embeddedHeader button {margin-left:auto}
+:global([data-room=postfach]) .mail {gap:18px}
+:global([data-room=postfach]) :is(.tabs,.list,.reader,.compose) {
+ background:var(--panel);box-shadow:var(--trim);border:1px solid var(--edge);border-radius:2px;padding:16px;min-width:0;
+}
+:global([data-room=postfach]) .tabs button {min-height:44px;color:#e8ddca;border-radius:1px}
+:global([data-room=postfach]) .tabs button:is([aria-pressed=true],:hover),:global([data-room=postfach]) .active {
+ background:linear-gradient(100deg,var(--wine),transparent);border-color:var(--edge);color:#fff0c8;
+}
+:global([data-room=postfach]) .tabs .composeButton {border:1px solid var(--metal);color:var(--metal);font:17px Georgia,serif}
+:global([data-room=postfach]) .placeholder {background:linear-gradient(transparent 32%,var(--stone) 88%),url('/graphics/haven/correspondence.webp') center/cover;min-height:350px;align-content:end;color:#f5ddaf;font:20px Georgia,serif;padding:24px}
+:global([data-room=postfach]) .placeholder svg {display:none}
+:global([data-room=postfach]) .letter {background:transparent;border:0;box-shadow:none}
+:global([data-room=postfach]) .body {max-width:74ch;font:18px/1.65 Georgia,serif;color:#efe6d6}
+@container (min-width:860px) {
+ :global([data-room=postfach]) .mail {grid-template-columns:210px minmax(0,1fr)}
+ :global([data-room=postfach]) .split {grid-template-columns:minmax(260px,32%) minmax(0,1fr)}
+ :global([data-room=postfach]) .reader {min-height:430px}
+}
+@container (max-width:600px){
+ :global([data-room=postfach]) .tabs {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));padding:10px;gap:4px}
+ :global([data-room=postfach]) .tabs button {padding:8px 4px;white-space:normal;overflow-wrap:anywhere}
+ :global([data-room=postfach]) .tabs .composeButton {grid-column:1/-1;justify-content:center}
+}

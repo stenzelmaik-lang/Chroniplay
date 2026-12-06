@@ -8,6 +8,33 @@ import styles from './player-gallery.module.css';
 
 type Gallery={characters:{id:string;name:string;images:{url:string;caption:string;portrait:boolean}[]}[]};
 
+type Artist = Gallery["characters"][number];
+
+function Collection({character,onOpen}:{character:Artist;onOpen:(index:number)=>void}) {
+ const [selected,select]=useState(0);
+ const images=character.images;
+ const index=Math.min(selected,images.length-1);
+ const image=images[index];
+ if(!image)return null;
+ const title=image.caption || (image.portrait?"Porträt":"Referenzbild");
+ return <section className={styles.character} aria-labelledby={'g-'+character.id}>
+   <h2 id={'g-'+character.id}>{character.name}</h2>
+   <div className={styles.exhibition}>
+     <button type="button" className={styles.feature} aria-label={title+" von "+character.name+" groß ansehen"} onClick={()=>onOpen(index)}>
+       <img src={image.url} alt={title}/><span>Vergrößern</span>
+     </button>
+     <div className={styles.catalogue}>
+       <div aria-live="polite"><small>Bild {index+1} von {images.length}</small><h3>{title}</h3></div>
+       {images.length>1&&<div className={styles.step}>
+         <button type="button" aria-label="Zurück in der Sammlung" onClick={()=>select((index+images.length-1)%images.length)}><ChevronLeft/></button>
+         <button type="button" aria-label="Weiter in der Sammlung" onClick={()=>select((index+1)%images.length)}><ChevronRight/></button>
+       </div>}
+       <ul>{images.map((img,i)=><li key={img.url}><button type="button" aria-pressed={index===i} aria-label={(img.caption||"Bild "+(i+1))+" auswählen"} onClick={()=>select(i)}><GalleryThumb url={img.url}/></button></li>)}</ul>
+     </div>
+   </div>
+ </section>;
+}
+
 /** Galerie: the player's personal gallery, the images of the own characters only (never other players' images; the server enforces it). */
 export function PlayerGallery({characterId:givenCharacterId}:{characterId?:string|null}){
  const [selectedId,setSelectedId]=useState<string|null>(null);
@@ -26,17 +53,14 @@ export function PlayerGallery({characterId:givenCharacterId}:{characterId?:strin
   finally{setBusy(false);}
  }
  const addButton=characterId?<div className={styles.add}><label className={styles.addButton} aria-disabled={busy||undefined}><ImagePlus size={18} aria-hidden="true"/><span>{busy?'Wird hochgeladen …':'Bild hinzufügen'}</span><input type="file" accept="image/jpeg,image/png,image/webp" disabled={busy} onChange={e=>{void add(e.target.files?.[0]);e.target.value='';}}/></label><span role="status" className={styles.hint}>{status||'Landet privat in deinem Charakterprofil unter „Porträt & Referenzen“. Dort änderst du Freigabe und Bildunterschrift.'}</span></div>:null;
- useEffect(()=>{if(!open||!data)return;const key=(e:KeyboardEvent)=>{const n=data.characters[open.c].images.length;if(e.key==='Escape')setOpen(null);if(e.key==='ArrowRight')setOpen({c:open.c,i:(open.i+1)%n});if(e.key==='ArrowLeft')setOpen({c:open.c,i:(open.i+n-1)%n});};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[open,data]);
+ useEffect(()=>{if(!open||!data)return;const key=(e:KeyboardEvent)=>{const n=data.characters[open.c]?.images.length;if(!n)return;if(e.key==='Escape')setOpen(null);if(e.key==='ArrowRight')setOpen({c:open.c,i:(open.i+1)%n});if(e.key==='ArrowLeft')setOpen({c:open.c,i:(open.i+n-1)%n});};window.addEventListener('keydown',key);return()=>window.removeEventListener('keydown',key);},[open,data]);
  if(error)return <p role="alert">{error}</p>;
  if(!data)return <p role="status">Galerie wird geladen …</p>;
  if(!data.characters.length)return <>{addButton}<section className={styles.empty}><p>Deine Galerie ist noch leer.</p><p className={styles.hint}>Hier liegen nur die Bilder deiner eigenen Charaktere. Du pflegst sie im Charakterprofil unter „Porträt & Referenzen“.</p></section></>;
  const current=open?data.characters[open.c]:null,image=current&&open?current.images[open.i]:null;
  return <div className={styles.gallery}>
   {addButton}
-  {data.characters.map((c,ci)=><section key={c.id} className={styles.character} aria-labelledby={'g-'+c.id}>
-   <h2 id={'g-'+c.id}>{c.name}</h2>
-   <ul>{c.images.map((img,ii)=><li key={img.url}><button type="button" onClick={()=>setOpen({c:ci,i:ii})} aria-label={(img.caption||(img.portrait?'Porträt':'Bild '+(ii+1)))+' von '+c.name+' groß ansehen'}><GalleryThumb url={img.url}/>{(img.caption||img.portrait)&&<span>{img.caption||'Porträt'}</span>}</button></li>)}</ul>
-  </section>)}
+  {data.characters.map((c,ci)=><Collection key={c.id} character={c} onOpen={i=>setOpen({c:ci,i})}/>)}
   {current&&image&&open&&<div className={styles.viewer} role="dialog" aria-modal="true" aria-label={current.name+' · Bild '+(open.i+1)+' von '+current.images.length}>
    <button type="button" className={styles.close} onClick={()=>setOpen(null)} aria-label="Schließen"><X size={20}/></button>
    <figure><img src={image.url} alt={image.caption||current.name}/><figcaption><strong>{current.name}</strong>{image.caption&&<> · {image.caption}</>} <small>{open.i+1} / {current.images.length}</small></figcaption></figure>

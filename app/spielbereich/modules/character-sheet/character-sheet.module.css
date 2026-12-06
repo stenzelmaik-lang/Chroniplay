@@ -54,3 +54,8 @@
 .sheet.narrow{padding:var(--cp-space-6) var(--cp-space-4) var(--cp-space-5)}
 .sheet.narrow .block h3::before,.sheet.narrow .block h3::after{max-width:70px}
 @media(max-width:560px){.sheet.wide{padding:var(--cp-space-6) var(--cp-space-4)}}
+
+:global([data-room=charaktere]) .sheet {background:var(--panel);border:1px solid var(--edge);box-shadow:var(--trim)}
+:global([data-room=charaktere]) .block h3 {color:var(--metal);font:26px Georgia,serif}
+:global([data-room=charaktere]) .group {background:#08090b80;border-top:1px solid var(--edge);padding:15px;min-width:0}
+:global([data-room=charaktere]) .dots i[data-on] {background:radial-gradient(circle at 35% 25%,#fff7d8,var(--metal) 45%,var(--edge));border-color:var(--metal)}

@@ -25,3 +25,29 @@
 .addButton[aria-disabled]{opacity:.6;cursor:default}
 .addButton input{position:absolute;inset:0;opacity:0;cursor:pointer}
 .add .hint{flex:1 1 280px}
+
+.character,.empty,.add {padding:clamp(16px,2vw,30px);border:1px solid var(--edge);background:var(--panel);box-shadow:var(--trim);min-width:0}
+.empty {max-width:none;min-height:340px;align-content:center;padding-right:52%;background:linear-gradient(90deg,var(--stone) 45%,transparent 72%),url('/graphics/haven/salon.webp') right center/auto 100% no-repeat,var(--stone)}
+.empty p:first-child {font:28px Georgia,serif;color:var(--metal)}
+.add {margin:0 0 16px}
+.addButton {background:linear-gradient(120deg,#120e10,var(--wine));color:#ffedcc;border-color:var(--metal)}
+.exhibition {display:grid;grid-template-columns:minmax(0,1.5fr) minmax(260px,1fr);gap:clamp(18px,3vw,52px);align-items:start}
+.character .feature {display:grid;place-items:center;background:radial-gradient(ellipse,#272427,#060608 76%);padding:12px;border:1px solid var(--metal);box-shadow:var(--trim);cursor:zoom-in}
+.character .feature img {width:100%;height:clamp(300px,46vh,620px);aspect-ratio:auto;object-fit:contain}
+.character .feature span {padding:24px 12px 12px;color:#ffebc1;text-align:right}
+.catalogue {min-width:0;overflow-wrap:anywhere}
+.catalogue small {color:var(--metal);text-transform:uppercase;letter-spacing:.14em}
+.catalogue h3 {margin:10px 0 20px;font:28px/1.25 Georgia,serif}
+.character .step {display:flex;gap:10px;margin-bottom:20px}
+.character .step button {width:44px;height:44px;display:grid;place-items:center;color:var(--metal)}
+.character ul {grid-template-columns:repeat(auto-fill,minmax(86px,1fr));max-height:38vh;overflow:auto;padding:4px}
+.character li button[aria-pressed=true] {outline:2px solid var(--metal);outline-offset:2px}
+@media(max-width:760px){
+ .exhibition {grid-template-columns:minmax(0,1fr)}
+ .empty {padding:230px 18px 24px;background:linear-gradient(transparent 145px,var(--stone) 225px),url('/graphics/haven/salon.webp') center top/100% 230px no-repeat,var(--stone)}
+ .viewer {padding:55px 12px 72px}
+ .viewer .prev,.viewer .next {top:auto;bottom:12px}
+}
+@media(min-width:761px){
+ .empty {background:linear-gradient(90deg,var(--stone) 38%,transparent 86%),url('/graphics/haven/salon.webp') right center/62% auto no-repeat,var(--stone)}
+}

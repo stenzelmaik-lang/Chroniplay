@@ -8,7 +8,8 @@ import { CharacterProfileEditor } from "./character-sheet/character-profile";
 import { IndividualInfo } from "./character-sheet/individual-info";
 import { CharacterProgression } from "./character-progression";
 import studio from "./character-studio.module.css";
-import { clanSymbolFor } from "./clan-symbol";
+import { sheetView } from "@/domain/character-sheet-view";
+import { clanSymbolFor, havenFor } from "./clan-symbol";
 import {
   AlertDialog,
   AlertDialogAction,
@@ -321,6 +322,7 @@ export function CharacterDetail({
       </section>
     );
 
+  const summary = inspection ? null : sheetView(projection.identity,projection.sheet,projection.progression);
   const i = projection.identity;
   const s = projection.sheet;
   const archived=!activeCharacterBody(active.body);
@@ -400,7 +402,7 @@ export function CharacterDetail({
           )}
           </div></details>
         </nav>
-      <header className={"character-hero "+studio.heroBlock}>
+      <header className={"character-hero "+studio.heroBlock} style={{"--portrait-room":`url("${havenFor(String(i.clan || ""))}")`} as React.CSSProperties}>
         <div className="character-portrait">
           {typeof i.portraitRef === "string" && i.portraitRef ? (
             <img src={i.portraitRef} alt="Charakterporträt" />
@@ -428,6 +430,13 @@ export function CharacterDetail({
         </div>
         {typeof i.clan==="string"&&i.clan.trim()&&<div className={studio.clanBanner} aria-label={"Clan "+i.clan}>{clanSymbolFor(i.clan.trim())&&<img src={clanSymbolFor(i.clan.trim())!} alt="" aria-hidden="true" width={48} height={48}/>}<span>{i.clan}</span></div>}
       </header>
+      {summary&&<dl className={studio.vitals} aria-label="Zustand laut Charakterbogen">
+        <div><dt>Blutvorrat</dt><dd>{summary.blood.current??"–"} / {summary.blood.max??"–"}</dd></div>
+        <div><dt>Willenskraft</dt><dd>{summary.willpower.temporary??"–"} / {summary.willpower.permanent??"–"}</dd></div>
+        <div><dt>Gesundheit</dt><dd>{summary.health.status||summary.health.level||"–"}</dd></div>
+        <div><dt>{summary.humanity.name}</dt><dd>{summary.humanity.value??"–"}</dd></div>
+        <div><dt>Freie XP</dt><dd>{summary.experience.free??"–"}</dd></div>
+      </dl>}
       <div className={studio.tabRow}>
       <nav className={studio.tabs} role="tablist" aria-label="Charakteransicht">
         {[{id:"sheet",label:"V20-Bogen"},{id:"presentation",label:"Charakterprofil"},{id:"individual",label:"Individuelle Angaben"},{id:"development",label:"Entwicklung"},...(inspection&&a.gm?[{id:"management",label:"Verwaltung"}]:[])].filter(tab=>!archived||!["development","management"].includes(tab.id)).map(tab=><button type="button" role="tab" aria-selected={view===tab.id} key={tab.id} onClick={()=>{if(view!==tab.id&&!leavePresentation())return;setView(tab.id);}}>{tab.label}</button>)}
