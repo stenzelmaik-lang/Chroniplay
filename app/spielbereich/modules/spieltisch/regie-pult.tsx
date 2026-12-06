@@ -5,7 +5,7 @@ import {Backpack,BookOpen,Check,ChevronRight,Dices,Eye,FileText,Film,Image as Im
 import {castPresenceLabels,castRoleLabels,materialHowLabels,type RegieCastRole} from '@/domain/regie-workshop';
 import {dialogueLine,dialogueLines,regieSearch,searchExcerpt,type RegieSearchItem} from '@/domain/regie-studio';
 import {damageMarks,stressMaximum,type DamageType} from '@/domain/character-vitals';
-import {tierById,typeById} from '@/domain/standard-figures';
+import {threatDots,threatLabel,tierById,typeById} from '@/domain/standard-figures';
 import {eventStateNames,type EventState,type MomentView} from '@/domain/command-workspace';
 import {stageEffects,type StageEffect} from '@/domain/live-stage';
 import {richTextToPlainText} from '@/domain/location-rich-text';
@@ -146,7 +146,7 @@ export function CastCards({npcs,objects,crew,materials,busy,onAppear,onLeave}:{n
 export function FoeCards({figures}:{figures:NonNullable<RegieContext['scene']['standardFigures']>}){
  const {openTool}=usePult();
  return <>{figures.map(f=>{const t=typeById(f.typeId),tier=tierById(f.tierId);return <article key={f.id} className={styles.person} data-person="foe" data-foe-card={f.id}>
-  <header><div><h3>{t?.name||f.typeId}{f.count>1?' ×'+f.count:''}</h3><small>Gegner · {tier?.label||f.tierId} · vorbereitet</small></div></header>
+  <header><div><h3>{t?.name||f.typeId}{f.count>1?' ×'+f.count:''}</h3><small>Gegner{t?` · ${threatDots(t.threat)} ${threatLabel(t.threat)}`:''} · {tier?.label||f.tierId} · vorbereitet</small></div></header>
   <div className={styles.actions}><button type="button" className={styles.primary} onClick={()=>openTool('figures')}><UserPlus size={14}/> Einsetzen</button><button type="button" onClick={()=>openTool('figures')}><Dices size={14}/> Würfeln & Schaden</button></div>
  </article>;})}</>;
 }

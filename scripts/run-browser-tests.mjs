@@ -42,6 +42,8 @@ export const plan = [
   { test: 'ultio-audio-browser.mjs', flag: '--ultio-pager', port: 8901, source: 'vermutet' },
   { test: 'regie-studio-browser.mjs', flag: '--regie', port: 8902, source: 'vermutet' },
   { test: 'live-regie-layout-browser.mjs', flag: '--regie', port: 8922, source: 'vermutet' },
+  // Real pictures only with CVK_FIGURE_IMAGES (private folder, never in the repo); otherwise synthetic PNGs.
+  { test: 'gegnerbilder-browser.mjs', flag: '--regie', port: 8923, source: 'Testkopf' },
   { test: 'spielpause-3d-browser.mjs', flag: null, port: null, prep: 'scripts/build-spielpause-preview.mjs', source: 'Generator' },
 ];
 

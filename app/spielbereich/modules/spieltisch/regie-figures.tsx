@@ -4,12 +4,14 @@ import {useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
 import {api} from '../api-client';
 import type {DiceEvent} from './types';
 import type {Audience} from './stage-client';
-import {CATEGORIES,FIGURE_TYPES,HEALTH_LEVELS,TIERS,effectivePool,resolveFigure,tierById,typeById,woundPenalty,type FigureStatePatch,type LiveFigure,type PreparedFigure} from '@/domain/standard-figures';
+import {CATEGORIES,FIGURE_TYPES,TIERS,damageText,effectivePool,healthOf,resolveFigure,threatDots,tierById,typeById,woundPenalty,type FigureStatePatch,type LiveFigure,type PreparedFigure} from '@/domain/standard-figures';
+import {FigurePreview,actionSource,figureOptionLabel,groupOptionLabel,soakText} from '../figure-preview';
 import styles from './regie-figures.module.css';
 import {ThumbImage} from '../file-thumb';
 import {FigureTemplateLibrary} from '../figure-template-library';
 import type {FigureTemplate} from '@/domain/figure-templates';
 import type {TierId} from '@/domain/standard-figures';
+import {FIGURE_IMAGE_ROLES,figureImages} from '@/domain/standard-figure-images';
 
 type Asset={id:string;typeId:string;tierId:string|null;fileId:string;label:string;role:string};
 type GalleryFile={id:string;name:string;mime:string};
@@ -43,18 +45,18 @@ export function RegieFigures({sessionId,prepared,busy,dice,actorId,run,table}:Pr
  };
  const lock=busy||working;
  return <div className={styles.wrap}>
-  <p className={styles.draft}>Entwurfswerte: Die Figurenwerte sind plausible Startwerte der SL, noch nicht gegen das V20-Regelwerk geprüft. Gewürfelt wird mit den bestehenden gemeinsamen Würfeln. Nichts erscheint automatisch am Tisch.</p>
+  <p className={styles.draft}>Werte nach dem V20-Grundregelwerk geprüft, Grundlage steht bei jeder Figur. Gewürfelt wird mit den bestehenden gemeinsamen Würfeln. Nichts erscheint automatisch am Tisch.</p>
   {!!prepared.length&&<ul className={styles.list} aria-label="Vorbereitete Figuren dieser Szene">{prepared.map(p=>{const t=typeById(p.typeId),tier=tierById(p.tierId);return <li key={p.id} className={styles.prepared}><span>{p.templateId?(templates.find(item=>item.id===p.templateId)?.name||"Eigene Vorlage"):t?.name||p.typeId} · {tier?.label||p.tierId} · ×{p.count}</span><button type="button" className={`${styles.btn} ${styles.primary}`} disabled={lock||!t} onClick={()=>void spawn(p.typeId,p.tierId,p.count,p.imageFileId,p.templateId)}>Einsetzen</button></li>;})}</ul>}
   <FigureTemplateLibrary typeId={typeId} tierId={tierId} selected={template} onSelect={selectTemplate} onLoaded={setTemplates} disabled={lock}/>
   <details className={styles.details}><summary>Weitere Figur einsetzen</summary>
    <div className={styles.picker}>
-    <label>Gruppe<select value={cat} onChange={e=>{setTemplate(null);setCat(e.target.value);setTypeId(FIGURE_TYPES.find(t=>t.category===e.target.value)!.id);}}>{CATEGORIES.map(c=><option key={c.id} value={c.id}>{c.label}</option>)}</select></label>
-    <label>Figur<select value={typeId} onChange={e=>{setTemplate(null);setTypeId(e.target.value);}}>{types.map(t=><option key={t.id} value={t.id}>{t.name}</option>)}</select></label>
+    <label>Gruppe<select value={cat} onChange={e=>{setTemplate(null);setCat(e.target.value);setTypeId(FIGURE_TYPES.find(t=>t.category===e.target.value)!.id);}}>{CATEGORIES.map(c=><option key={c.id} value={c.id}>{groupOptionLabel(c)}</option>)}</select></label>
+    <label>Figur<select value={typeId} onChange={e=>{setTemplate(null);setTypeId(e.target.value);}}>{types.map(t=><option key={t.id} value={t.id}>{figureOptionLabel(t)}</option>)}</select></label>
     <label>Stufe<select value={tierId} onChange={e=>{setTemplate(null);setTierId(e.target.value as TierId);}}>{TIERS.map(t=><option key={t.id} value={t.id}>{t.label}</option>)}</select></label>
     <label>Anzahl<input type="number" min={1} max={10} value={count} onChange={e=>setCount(Math.max(1,Math.min(10,Number(e.target.value)||1)))}/></label>
     <button type="button" className={`${styles.btn} ${styles.primary}`} disabled={lock} onClick={()=>void spawn(typeId,tierId,count,undefined,template?.id)}>Einsetzen</button>
    </div>
-   {typeById(typeId)?.note&&<p className={styles.note}>{typeById(typeId)!.note}</p>}
+   {(()=>{const t=typeById(typeId),st=resolveFigure(typeId,tierId),pic=figureImages(data.assets,typeId,tierId);return t&&st?<FigurePreview type={t} stats={st} portraitId={pic.portrait} tableImage={!!pic.fullbody}/>:null;})()}
   </details>
   {error&&<p className={styles.warn} role="alert">{error}</p>}
   {!data.figures.length?<p className={styles.empty}>Noch keine Figur eingesetzt. Eingesetzte Figuren sind nur für dich sichtbar.</p>:<ul className={styles.list} aria-label="Eingesetzte Standardfiguren">{data.figures.map(f=><FigureCard key={f.id} table={table?.(f)} f={f} assets={data.assets} files={files} rollEvent={dice.find(e=>e.id===rolls[f.id])} lock={lock} onPatch={p=>void patch(f.id,p)} onRetire={()=>void post({action:'retire',id:f.id})} onRoll={(a,pool,target,shared)=>void roll(f,a,pool,target,shared)} onLink={(fileId,label)=>void post({action:'linkAsset',typeId:f.typeId,tierId:null,fileId,label,role:'fullbody'})}/>)}</ul>}
@@ -63,30 +65,35 @@ export function RegieFigures({sessionId,prepared,busy,dice,actorId,run,table}:Pr
 
 function FigureCard({f,table,assets,files,rollEvent,lock,onPatch,onRetire,onRoll,onLink}:{f:LiveFigure;table?:ReactNode;assets:Asset[];files:GalleryFile[];rollEvent?:DiceEvent;lock:boolean;onPatch:(p:FigureStatePatch)=>void;onRetire:()=>void;onRoll:(a:{id:string;label:string},pool:number,target:number,shared:boolean)=>void;onLink:(fileId:string,label:string)=>void}){
  const [target,setTarget]=useState(6),[note,setNote]=useState(f.note),[label,setLabel]=useState(f.label);
- const tier=tierById(f.tierId),penalty=woundPenalty(f.hurt),level=f.hurt>0?HEALTH_LEVELS[Math.min(f.hurt,7)-1].label:'Unverletzt';
+ const tier=tierById(f.tierId),track=healthOf(f.stats),penalty=woundPenalty(f.hurt,track),level=f.hurt>0?track[Math.min(f.hurt,track.length)-1].label:'Unverletzt';
+ const type=typeById(f.typeId),swarm=type?.species==='schwarm',disciplines=Object.entries(f.stats.disciplines||{});
  const own=assets.filter(a=>a.typeId===f.typeId&&(a.tierId===null||a.tierId===f.tierId));
- const image=f.imageFileId?'/api/files?id='+encodeURIComponent(f.imageFileId):'';
+ // The GM card shows the half-body picture for orientation; the table gets the chosen picture (catalogue: full body) only when played.
+ const pic=figureImages(assets,f.typeId,f.tierId),thumb=pic.portrait||f.imageFileId;
  const fresh=resolveFigure(f.typeId,f.tierId);
  return <li className={styles.card} aria-label={f.label}>
-  <div className={styles.head}>{image?<ThumbImage className={styles.portrait} id={f.imageFileId!} />:<span className={styles.portrait} aria-hidden="true">kein Bild</span>}
-   <div className={styles.title}><strong>{f.label}</strong><small>{typeById(f.typeId)?.name} · {tier?.label} · {level}{penalty?` (−${penalty} Würfel)`:''}</small></div>
+  <div className={styles.head}>{thumb?<ThumbImage className={styles.portrait} id={thumb} alt={pic.portrait?`Halbkörperbild: ${type?.name||f.label}`:''}/>:<span className={styles.portrait} aria-hidden="true">kein Bild</span>}
+   <div className={styles.title}><strong>{f.label}</strong><small>{type?.name}{type?` · ${threatDots(type.threat)}`:''} · {tier?.label} · {level}{penalty?` (−${penalty} Würfel)`:''}</small></div>
    <button type="button" className={styles.btn} disabled={lock} onClick={onRetire} aria-label={`${f.label} entfernen`}>Entfernen</button></div>
   {f.stats.encounter&&<p className={styles.warn}>{f.stats.encounterHint}</p>}
   {table}
-  <div className={styles.track} role="group" aria-label={`Gesundheit ${f.label}`}>{HEALTH_LEVELS.map((h,i)=><button key={h.label} type="button" className={styles.box} aria-pressed={f.hurt>i} title={`${h.label}${h.penalty===null?'':` (−${h.penalty})`}`} aria-label={`${h.label}${f.hurt>i?' (verletzt)':''}`} disabled={lock} onClick={()=>onPatch({hurt:f.hurt===i+1?i:i+1})}>{i+1}</button>)}
-   <span className={styles.note}>Willenskraft</span><button type="button" className={styles.btn} disabled={lock||f.willpower<=0} onClick={()=>onPatch({willpower:f.willpower-1})} aria-label="Willenskraft senken">−</button><strong>{f.willpower}/{f.stats.willpower}</strong><button type="button" className={styles.btn} disabled={lock||f.willpower>=f.stats.willpower} onClick={()=>onPatch({willpower:f.willpower+1})} aria-label="Willenskraft erhöhen">+</button>
-   {f.blood!==null&&f.stats.bloodMax!==null&&<><span className={styles.note}>Blut</span><button type="button" className={styles.btn} disabled={lock||f.blood<=0} onClick={()=>onPatch({blood:f.blood!-1})} aria-label="Blut senken">−</button><strong>{f.blood}/{f.stats.bloodMax}</strong><button type="button" className={styles.btn} disabled={lock||f.blood>=f.stats.bloodMax} onClick={()=>onPatch({blood:f.blood!+1})} aria-label="Blut erhöhen">+</button></>}
+  <div className={styles.track} role="group" aria-label={`Gesundheit ${f.label}`}>{track.map((h,i)=><button key={i} type="button" className={styles.box} aria-pressed={f.hurt>i} title={`${h.label}${h.penalty===null?'':` (−${h.penalty})`}`} aria-label={`${h.label}${f.hurt>i?' (verletzt)':''}`} disabled={lock} onClick={()=>onPatch({hurt:f.hurt===i+1?i:i+1})}>{i+1}</button>)}
+   {!swarm&&<><span className={styles.note}>Willenskraft</span><button type="button" className={styles.btn} disabled={lock||f.willpower<=0} onClick={()=>onPatch({willpower:f.willpower-1})} aria-label="Willenskraft senken">−</button><strong>{f.willpower}/{f.stats.willpower}</strong><button type="button" className={styles.btn} disabled={lock||f.willpower>=f.stats.willpower} onClick={()=>onPatch({willpower:f.willpower+1})} aria-label="Willenskraft erhöhen">+</button></>}
+   {f.blood!==null&&f.stats.bloodMax!==null&&<><span className={styles.note}>{f.stats.resource||'Blut'}</span><button type="button" className={styles.btn} disabled={lock||f.blood<=0} onClick={()=>onPatch({blood:f.blood!-1})} aria-label={`${f.stats.resource||'Blut'} senken`}>−</button><strong>{f.blood}/{f.stats.bloodMax}</strong><button type="button" className={styles.btn} disabled={lock||f.blood>=f.stats.bloodMax} onClick={()=>onPatch({blood:f.blood!+1})} aria-label={`${f.stats.resource||'Blut'} erhöhen`}>+</button></>}
   </div>
   <div className={styles.tools}><label className={styles.note}>Schwierigkeit <select value={target} onChange={e=>setTarget(Number(e.target.value))} aria-label="Schwierigkeit der Probe">{[2,3,4,5,6,7,8,9,10].map(n=><option key={n} value={n}>{n}</option>)}</select></label></div>
-  <ul className={styles.actions} aria-label={`Schnellaktionen ${f.label}`}>{f.stats.actions.map(a=>{const pool=effectivePool(a.pool,f.hurt);return <li key={a.id} className={styles.action}><span>{a.label} <small className={styles.note}>({a.attribute}{a.ability?` + ${a.ability}`:''})</small></span><span className={styles.pool}>{pool} Würfel{pool!==a.pool?` (statt ${a.pool})`:''}</span>
+  <ul className={styles.actions} aria-label={`Schnellaktionen ${f.label}`}>{f.stats.actions.map(a=>{const pool=effectivePool(a.pool,f.hurt,track),dmg=damageText(a,f.stats.disciplines);return <li key={a.id} className={styles.action}><span>{a.label} <small className={styles.note}>({actionSource(a)}){dmg?` · ${dmg}`:''}</small></span><span className={styles.pool}>{pool} Würfel{pool!==a.pool?` (statt ${a.pool})`:''}</span>
    <button type="button" className={styles.btn} disabled={lock||pool<1} onClick={()=>onRoll(a,pool,target,false)}>Würfeln (nur SL)</button><button type="button" className={styles.btn} disabled={lock||pool<1} onClick={()=>onRoll(a,pool,target,true)}>Für alle</button></li>;})}</ul>
   {rollEvent&&<p className={styles.result} role="status">Letzter Wurf: {rollEvent.roll.pool} Würfel gegen {rollEvent.roll.target}: [{rollEvent.roll.dice.join(', ')}] → {rollEvent.result.netSuccesses} Erfolge ({rollEvent.result.outcome})</p>}
   <details className={styles.details}><summary>Werte, Verhalten, Bild und Notiz</summary>
-   <p className={styles.note}>{typeById(f.typeId)?.behavior}</p><p className={styles.note}>{fresh?.explanation}</p>
-   <div className={styles.grid}>{Object.entries(f.stats.attributes).map(([k,v])=><span key={k}><em>{k}</em><b>{v}</b></span>)}{Object.entries(f.stats.skills).filter(([,v])=>v>0).map(([k,v])=><span key={k}><em>{k}</em><b>{v}</b></span>)}</div>
+   <p className={styles.note}>{type?.behavior}</p><p className={styles.note}>{fresh?.explanation}</p>
+   <p className={styles.note}>Aufsaugen: {soakText(f.stats)} · Initiative 1W10 + {f.stats.initiative??f.stats.attributes.Geschick+f.stats.attributes.Geistesschärfe}{f.stats.soakNote?` · ${f.stats.soakNote}`:''}</p>
+   {!!disciplines.length&&<p className={styles.note}>Kräfte: {disciplines.map(([k,v])=>`${k} ${v}`).join(', ')}</p>}
+   {type?.traits.map(x=><p key={x} className={styles.note}>{x}</p>)}
+   <div className={styles.grid}>{(swarm?[]:Object.entries(f.stats.attributes)).map(([k,v])=><span key={k}><em>{k}</em><b>{v}</b></span>)}{Object.entries(f.stats.skills).filter(([,v])=>v>0).map(([k,v])=><span key={k}><em>{k}</em><b>{v}</b></span>)}</div>
    <div className={styles.picker}>
     <label>Name<input value={label} maxLength={60} onChange={e=>setLabel(e.target.value)} onBlur={()=>{if(label.trim()&&label!==f.label)onPatch({label});}}/></label>
-    <label>Bild<select value={f.imageFileId} onChange={e=>onPatch({imageFileId:e.target.value})}><option value="">kein Bild</option>{!!own.length&&<optgroup label="Bilder dieser Figur">{own.map(a=><option key={a.id} value={a.fileId}>{a.label}</option>)}</optgroup>}<optgroup label="Galerie">{files.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</optgroup></select></label>
+    <label>Bild am Tisch<select value={f.imageFileId===pic.fullbody?'':f.imageFileId} onChange={e=>onPatch({imageFileId:e.target.value})}><option value="">{pic.fullbody?'Katalogbild (Ganzkörper)':'kein Bild'}</option>{!!own.length&&<optgroup label="Bilder dieser Figur">{own.map(a=><option key={a.id} value={a.fileId}>{a.label}{a.role in FIGURE_IMAGE_ROLES?` · ${FIGURE_IMAGE_ROLES[a.role as keyof typeof FIGURE_IMAGE_ROLES]}`:''}</option>)}</optgroup>}<optgroup label="Galerie">{files.map(x=><option key={x.id} value={x.id}>{x.name}</option>)}</optgroup></select></label>
     {f.imageFileId&&!own.some(a=>a.fileId===f.imageFileId)&&<button type="button" className={styles.btn} disabled={lock} onClick={()=>onLink(f.imageFileId,files.find(x=>x.id===f.imageFileId)?.name||'Bild')}>Bild für diese Figurenart merken</button>}
    </div>
    <label className={styles.note}>SL-Notiz<textarea value={note} maxLength={2000} rows={2} onChange={e=>setNote(e.target.value)} onBlur={()=>{if(note!==f.note)onPatch({note});}}/></label>

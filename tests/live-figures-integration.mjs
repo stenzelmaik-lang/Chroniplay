@@ -49,7 +49,7 @@ export async function liveFiguresIntegration({req,check,base,testPassword,localS
  check(first.d.figures.map(f=>f.label).join('|')==='Türsteher 1|Türsteher 2|Türsteher 3','FIGURES distinct numbered labels');
  check((await req('/api/live-figures','gm','POST',spawn)).d.figures.length===3,'FIGURES same request id does not duplicate');
  const [one,two,three]=first.d.figures;
- check(two.stats.actions.length>=3&&two.stats.actions.every(a=>a.pool>=1)&&two.stats.status==='entwurf','FIGURES statblock with dice pools, marked as draft');
+ check(two.stats.actions.length>=3&&two.stats.actions.every(a=>a.pool>=1)&&two.stats.status==='v20'&&two.stats.health.length===7&&two.stats.soak.bashing>0,'FIGURES statblock with dice pools, V20 checked, health track and soak');
  // State is per instance.
  const hurt=await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:two.id,patch:{hurt:3,willpower:two.willpower-1,note:'SYNTHETIC note'}});
  const byId=Object.fromEntries(hurt.d.figures.map(f=>[f.id,f]));
@@ -65,6 +65,8 @@ export async function liveFiguresIntegration({req,check,base,testPassword,localS
  check(v.stats.bloodMax>0&&(await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:v.id,patch:{blood:v.stats.bloodMax-2}})).s===200,'FIGURES vampire blood pool is tracked');
  const rat=await req('/api/live-figures','gm','POST',{action:'spawn',sessionId,requestId:randomUUID(),typeId:'animal_rat',tierId:'extreme',count:1});
  check(rat.d.figures.at(-1).stats.encounter===true,'FIGURES extreme rat is flagged as an encounter, not a single super figure');
+ const ratFigure=rat.d.figures.at(-1);
+ check((await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:ratFigure.id,patch:{hurt:5}})).s===400&&(await req('/api/live-figures','gm','POST',{action:'update',sessionId,id:ratFigure.id,patch:{hurt:4}})).s===200,'FIGURES health is limited to the creature’s own V20 track (rat: 4 boxes)');
  // Image binding reuses a gallery file; no new upload path, unlinking never deletes the file.
  const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jRZkAAAAASUVORK5CYII=','base64'),form=new FormData();
  form.set('file',new Blob([png],{type:'image/png'}),'SYNTHETIC_FIGURE.png');form.set('visibility','sl');
@@ -106,4 +108,39 @@ export async function liveFiguresIntegration({req,check,base,testPassword,localS
  const gone=await req('/api/live-figures','gm','POST',{action:'retire',sessionId,id:three.id});
  check(gone.s===200&&!gone.d.figures.some(f=>f.id===three.id)&&gone.d.figures.some(f=>f.id===one.id),'FIGURES retire removes only that instance');
  check((await req('/api/live-figures?sessionId='+randomUUID(),'gm')).s===404,'FIGURES unknown evening is not found');
+
+ // Catalogue pictures: half body for the GM, full body only on the table and only after the GM plays the figure there.
+ const webp=(n)=>{const b=Buffer.alloc(40);b.write('RIFF',0);b.writeUInt32LE(32,4);b.write('WEBPVP8L',8);b[39]=n;return b;};
+ const picture=async(cookie,typeId,role,n,name=typeId+'.webp')=>{const form=new FormData();form.set('file',new Blob([webp(n)],{type:'image/webp'}),name);form.set('role',role);if(cookie==='gm')return req('/api/figure-images','gm','POST',form);const r=await fetch(base+'/api/figure-images',{method:'POST',headers:{...(cookie?{Cookie:cookie}:{}),Origin:base},body:form});return {s:r.status,d:await r.json().catch(()=>({}))};};
+ check((await picture(null,'animal_wolf','portrait',1)).s===401,'FIGURE IMAGES anonymous cannot store a catalogue picture');
+ check((await picture(players[0],'animal_wolf','portrait',1)).s===403,'FIGURE IMAGES a player cannot store a catalogue picture');
+ check((await call('/api/live-figures?view=assets',players[0])).s===403&&(await call('/api/live-figures?view=assets')).s===401,'FIGURE IMAGES players and anonymous get no picture links');
+ check((await picture('gm','nope_figure','portrait',1)).s===400&&(await picture('gm','animal_wolf','token',1)).s===400,'FIGURE IMAGES unknown figure or role refused');
+ const half=await picture('gm','animal_wolf','portrait',1),full=await picture('gm','animal_wolf','fullbody',2);
+ check(half.s===200&&full.s===200&&half.d.fileId!==full.d.fileId,'FIGURE IMAGES half and full body stored as two private files ('+half.s+' '+full.s+')');
+ const again=await picture('gm','animal_wolf','fullbody',2);
+ check(again.s===200&&again.d.unchanged===true&&again.d.fileId===full.d.fileId,'FIGURE IMAGES the same picture again changes nothing');
+ const assets=(await req('/api/live-figures?view=assets','gm')).d.assets||[];
+ check(assets.filter(x=>x.typeId==='animal_wolf'&&x.role==='portrait').length===1&&assets.some(x=>x.fileId===full.d.fileId&&x.role==='fullbody'),'FIGURE IMAGES preparation sees one half-body and one full-body link');
+ const gallery=(await req('/api/files','gm')).d.files||[];
+ check(gallery.some(f=>f.id===half.d.fileId&&f.visibility==='sl'&&f.section==='figuren'),'FIGURE IMAGES pictures sit SL-internal in the gallery section "Gegnerfiguren"');
+ check([403,404].includes((await call('/api/files?id='+encodeURIComponent(full.d.fileId),players[0])).s)&&!((await call('/api/files',players[0])).d.files||[]).some(f=>f.id===full.d.fileId),'FIGURE IMAGES players cannot open or list the catalogue pictures');
+ // Spontaneous insertion from the catalogue: the table picture is the full body of the same figure id, nothing is on the table yet.
+ const wolf=(await req('/api/live-figures','gm','POST',{action:'spawn',sessionId,requestId:randomUUID(),typeId:'animal_wolf',tierId:'standard',count:1})).d.figures.at(-1);
+ check(wolf.imageFileId===full.d.fileId,'FIGURE IMAGES an inserted wolf uses the catalogue full-body picture');
+ const beforeStage=JSON.stringify((await call(stageUrl,players[0])).d);
+ check(!beforeStage.includes(full.d.fileId)&&!beforeStage.includes(half.d.fileId)&&!beforeStage.includes(wolf.label),'FIGURE IMAGES nothing about the figure reaches players before it is played');
+ const play=await gmCommand({action:'add',kind:'npc',sourceId:sid(wolf.id),sourceKind:'record',visible:true,recipients:null});
+ const wolfObject=((await call(stageUrl,players[0])).d.objects||[]).find(o=>o.sourceId===sid(wolf.id));
+ check(play.s===200&&wolfObject&&wolfObject.title===wolf.label,'FIGURE IMAGES played wolf appears at the player table ('+play.s+')');
+ const asset=await fetch(base+'/api/live-stage/asset?sessionId='+sessionId+'&objectId='+encodeURIComponent(wolfObject?.id||''),{headers:{Cookie:players[0]}});
+ const bytes=Buffer.from(await asset.arrayBuffer());
+ check(asset.status===200&&asset.headers.get('content-type')==='image/webp'&&bytes.equals(webp(2)),'FIGURE IMAGES the player gets exactly the full-body picture, not the half body');
+ check(!JSON.stringify(wolfObject||{}).includes(half.d.fileId),'FIGURE IMAGES the half-body picture never reaches players');
+ const back=await gmCommand({action:'remove',id:wolfObject?.id});
+ const afterRemove=await fetch(base+'/api/live-stage/asset?sessionId='+sessionId+'&objectId='+encodeURIComponent(wolfObject?.id||''),{headers:{Cookie:players[0]}});
+ check(back.s===200&&!((await call(stageUrl,players[0])).d.objects||[]).some(o=>o.sourceId===sid(wolf.id))&&afterRemove.status===404,'FIGURE IMAGES taking the wolf back removes it and its picture from the player table');
+ // A picture chosen in the preparation (existing assignment) still wins over the catalogue picture.
+ const ownWolf=(await req('/api/live-figures','gm','POST',{action:'spawn',sessionId,requestId:randomUUID(),typeId:'animal_wolf',tierId:'standard',count:1,imageFileId:fileId})).d.figures.at(-1);
+ check(ownWolf.imageFileId===fileId,'FIGURE IMAGES an own prepared picture is kept');
 }
