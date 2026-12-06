@@ -17,3 +17,16 @@ test("clan emblems follow the actual character clan and have local image files",
   assert.equal(clanSymbolFor("Unbekannt"), null);
   assert.equal(clanSymbolFor(""), null);
 });
+
+test("Zuflucht uses local WebP rooms and a safe default", async () => {
+  const {havenFor} = await import("../app/spielbereich/modules/clan-symbol.ts");
+  assert.equal(havenFor("../private"),havenFor(""));
+  assert.equal(havenFor(" MALKAVIANER "),havenFor("Malkavian"));
+  assert.equal(havenFor("Assamiten"),havenFor("Banu Haqim"));
+  const paths = ["","Malkavian","Banu Haqim","Brujah","Ventrue","Tzimisce","Tremere","Toreador","The Ministry","Ravnos","Nosferatu"].map(havenFor);
+  assert.equal(new Set(paths).size,11);
+  for (const path of paths) {
+    const image = await readFile(new URL(`../public${path}`,import.meta.url));
+    assert.equal(image.toString("ascii",8,12),"WEBP");
+  }
+});

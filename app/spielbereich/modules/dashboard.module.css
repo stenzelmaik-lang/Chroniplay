@@ -295,3 +295,157 @@ button.recapLink{border:0;background:none;padding:0;cursor:pointer;font:inherit}
 .recapLinks{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px;margin-top:auto}
 button.recapMore{border:0;background:none;padding:0;color:var(--hub-muted);font:13px Arial,sans-serif;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
 button.recapMore:hover{color:var(--hub-text)}
+
+/* Zuflucht. The room is decorative. All actions remain native controls. */
+.overview {
+  --hub-surface:#100f10; --hub-edge:#705735; --hub-gold:#e4be79;
+  --hub-text:#fff1d8; --hub-muted:#d2c6b7;
+  gap:16px; padding:clamp(10px,2vw,30px);
+  background:radial-gradient(ellipse at top,#37231e,transparent 65%),#080a0c;
+  color-scheme:dark;
+}
+.overview .heading {border:0;padding:0 0 12px}
+.heading h1 {color:#f5d49a;letter-spacing:.04em;font-size:clamp(30px,3vw,48px)}
+.heading p,.greeting {letter-spacing:.12em;text-transform:uppercase;font-size:12px;overflow-wrap:anywhere}
+.overview .heading::after {opacity:1;bottom:-4px}
+.overview :is(.character,.next,.info,.preparationLinks a) {
+  position:relative;border:1px solid #987647;border-radius:3px;
+  background:linear-gradient(145deg,#191719,#090e11 75%);
+  box-shadow:inset 0 0 0 3px #100e0c,inset 0 0 0 4px #876b414d,0 6px 18px #0006;
+}
+.overview :is(.character,.next,.info,.preparationLinks a)::after {
+  content:"";position:absolute;inset:-1px;pointer-events:none;z-index:3;
+  border:28px solid transparent;
+  border-image:url("/graphics/haven/frame.svg") 32 stretch;
+}
+.overview .character {--clan-banner-width:clamp(76px,7vw,110px);min-height:420px;padding-bottom:82px;justify-content:center}
+.room,.character::before {position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.room {object-fit:cover;object-position:65% center;z-index:-2}
+.character::before {content:"";z-index:-1;background:linear-gradient(90deg,#07090afc,#090a0be8 36%,#08090aa8 57%,transparent 81%),linear-gradient(0deg,#070608bc,transparent 35%)}
+.overview .character .identity {max-width:660px;gap:clamp(14px,2vw,28px)}
+.characterCopy {text-shadow:0 1px 5px #000}
+.character .portrait {border:1px solid #dfb96e;box-shadow:0 0 0 4px #160f0b,0 0 0 5px #856239,0 12px 28px #0009}
+.identityFacts {border-top:1px solid #ac874977;padding-top:14px;gap:12px}
+.identityFacts dt {color:#edcf97}
+.characterBackground[open] {background:#0c0c0df5;padding:12px}
+.overview .character .enter {
+  position:absolute;bottom:22px;left:28px;max-width:calc(100% - 210px);
+  flex-wrap:wrap;gap:8px;border:1px solid #edc57e;border-radius:2px;
+  background:linear-gradient(100deg,#370812,#80182a,#380912);
+  box-shadow:inset 0 0 0 3px #360912,inset 0 0 0 4px #bc925b,0 4px 16px #0009;
+  font:normal 18px Georgia,serif;color:#fff1cf;
+}
+.overview .character .enter:hover {background:#962839}
+.roomButton,.roomDialog button {
+  position:absolute;right:20px;bottom:24px;display:flex;align-items:center;gap:8px;
+  min-height:44px;padding:10px 14px;background:#080809e8;color:#ffe1aa;border:1px solid #987647;cursor:pointer;font-size:13px;
+}
+.roomButton:hover,.roomDialog button:hover {background:#422f20}
+.roomDialog {margin:auto;padding:0;border:1px solid #ad8854;background:#08090b;max-width:96vw;max-height:96dvh}
+.roomDialog::backdrop {background:#030406f5}
+.roomDialog img {display:block;max-width:95vw;max-height:94dvh;object-fit:contain}
+.roomDialog button {top:10px;right:10px;bottom:auto}
+.overview :is(.next,.info,.preparation)>h2 {font:normal 21px/1.3 Georgia,serif;color:#f2d39a;padding-bottom:11px;border-bottom:1px solid #795e39}
+.overview .preparationLinks a {overflow:hidden;justify-content:flex-start;gap:4px;padding:0 0 15px}
+.itemArt {display:block;width:100%;aspect-ratio:2.25;object-fit:cover;mask-image:linear-gradient(black 72%,transparent)}
+.preparationLinks strong {font:normal 20px Georgia,serif;color:#f6d597}
+.preparationLinks span {padding:0 10px}
+.overview .preparationLinks a:hover {border-color:#ffda90;background:#291d19}
+.overview a:focus-visible {outline:2px solid #ffe2a0;outline-offset:3px}
+@media(max-width:1050px) {
+  .overview .top {grid-template-columns:minmax(0,1fr)}
+  .overview .information {grid-template-columns:repeat(auto-fit,minmax(min(100%,260px),1fr))}
+}
+@media(max-width:720px) {
+  .overview .character {padding:20px 18px;gap:20px;justify-content:flex-start}
+  .overview .character:has(.characterSwitch) {padding-top:74px}
+  .overview .character .identity {padding:0;gap:24px}
+  .character .portrait {width:104px}
+  .room {height:265px;object-position:right center}
+  .character::before {background:linear-gradient(transparent 75px,#090a0b 260px)}
+  .overview .character .enter,.roomButton {position:static;max-width:none;width:100%;justify-content:center}
+  .roomButton {order:4}
+  .characterCopy {background:linear-gradient(#090a0bc9,#090a0b);padding:10px 4px}
+  .clanBanner {max-height:152px}
+  .characterSwitch select {min-height:44px}
+}
+
+/* The skyline belongs to Kleve. Other campaigns keep their own room. */
+.overview {position:relative;isolation:isolate;background:#08090b}
+.ambience {position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.27;pointer-events:none;z-index:-1;mask-image:linear-gradient(#000,#0007)}
+.overview .heading {
+  display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:4px;
+  padding:18px clamp(16px,3vw,42px);min-height:114px;
+  border-block:1px solid #997644;background:linear-gradient(90deg,#09090af5,#09090a44);
+  text-shadow:0 2px 6px #000,0 0 18px #000;
+}
+.overview .heading[data-kleve] {
+  background:linear-gradient(90deg,#07090bf5,#080a0cbc 24%,transparent 55%,#08070844),
+    url("/images/chronik-von-kleve-banner.webp") center 19%/cover;
+}
+.heading p {color:#f1d394;font-size:11px;letter-spacing:.2em}
+.overview .heading::after {bottom:-7px;opacity:.85}
+.overview .next,.overview .info {background:linear-gradient(120deg,#141316f5,#080e10f5)}
+.overview .preparation>h2 {display:flex;align-items:center;gap:16px;border:0;padding:0}
+.preparation>h2::after {content:"";height:1px;flex:1;background:linear-gradient(90deg,#ab8954,transparent)}
+.overview .preparationLinks a:is(:hover,:focus-visible) .itemArt {filter:brightness(1.18)}
+@media(prefers-reduced-motion:no-preference) {
+  .itemArt {transition:filter .2s,transform .25s}
+  .preparationLinks a:hover .itemArt {transform:scale(1.04)}
+}
+@media(max-width:720px) {
+  .overview .heading[data-kleve] {background-position:center,65% 18%;background-size:cover,auto 180%}
+  .heading p {max-width:70%;font-size:10px}
+  .overview .heading {min-height:96px}
+}
+
+/* Continuous city horizon and room light, including the outer margins. */
+.overview {--gutter:clamp(16px,2.4vw,56px);padding:0 var(--gutter) 32px;gap:clamp(16px,1.2vw,26px)}
+.overview .ambience {opacity:.42;mask-image:linear-gradient(#000b,#000 42%,#0006)}
+.overview .heading {
+  margin-inline:calc(-1 * var(--gutter));padding:22px var(--gutter);
+  min-height:clamp(128px,9vw,176px);border-top:0;
+}
+.overview .heading[data-kleve] {
+  background-image:linear-gradient(90deg,#07080ae8,transparent 46%,#08050833),
+    linear-gradient(0deg,#06060999,transparent 38%),url("/images/chronik-von-kleve-banner.webp");
+  background-position:center,center,center 14%;
+}
+.overview .heading h1 {font-size:clamp(38px,3.3vw,66px);letter-spacing:.035em}
+.overview .heading p {display:flex;align-items:center;gap:12px;letter-spacing:.24em;color:#ffe0a1}
+.heading p::before {content:"";width:28px;height:1px;background:#c59954}
+.overview .heading::after {left:var(--gutter);right:var(--gutter)}
+.overview .character {--clan-banner-width:clamp(128px,9.6vw,190px);--clan-banner-right:clamp(16px,2.1vw,42px)}
+.overview .clanBanner {
+  top:0;aspect-ratio:887/1765;max-height:none;padding:0;gap:0;
+  background:url("/graphics/haven/pennant.webp") center top/100% 100% no-repeat;
+  filter:drop-shadow(3px 9px 8px #000c);
+}
+.overview .clanBanner img {
+  position:absolute;top:18%;left:29%;width:42%;height:24%;object-fit:contain;
+  filter:brightness(0) saturate(100%) invert(88%) sepia(37%) saturate(549%) hue-rotate(345deg) brightness(103%) drop-shadow(0 2px 2px #180405);
+}
+.overview .clanBanner span {
+  position:absolute;top:45%;width:50%;left:25%;font:normal clamp(12px,1vw,19px)/1.15 Georgia,serif;
+  color:#ffe1a2;text-shadow:0 2px 3px #190307;hyphens:auto;
+}
+.overview .clanBanner span::after {content:"◆";display:block;font-size:10px;color:#d4a65b;margin-top:9px}
+.overview .clanBanner:not(:has(img)) span {top:33%}
+.overview .characterSwitch select {background:#120e10;color:#ffe3af;border:1px solid #967040;border-radius:1px}
+@media(min-width:1051px) {
+  .overview .top {grid-template-columns:minmax(0,1fr) clamp(340px,29%,530px)}
+  .overview .character .identity {max-width:min(82%,850px)}
+  .overview .character .portrait {width:clamp(156px,12vw,246px)}
+  .overview .character {padding-left:clamp(26px,2.6vw,56px)}
+  .overview .character .enter {left:clamp(26px,2.6vw,56px)}
+}
+@media(max-width:720px) {
+  .overview {--gutter:12px}
+  .overview .heading {padding:14px 20px;min-height:106px}
+  .overview .heading[data-kleve] {background-size:cover,cover,auto 210%;background-position:center,center,64% 10%}
+  .overview .heading p {max-width:85%;letter-spacing:.15em}
+  .overview .character {--clan-banner-width:clamp(87px,24vw,112px);--clan-banner-right:12px}
+  .overview .clanBanner span {font-size:clamp(10px,2.6vw,12px)}
+  .overview .clanBanner span::after {margin-top:4px;font-size:7px}
+  .overview .character:not(:has(.characterSwitch)):has(.clanBanner) .characterCopy {padding-top:42px}
+}

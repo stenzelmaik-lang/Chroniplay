@@ -2,7 +2,7 @@
 "use client";
 
 import { Skeleton } from "@/components/ui/skeleton";
-import { ArrowRight, CalendarDays, CheckSquare, BookOpen, UserRound, Repeat2, Images, Scale, Coins } from "lucide-react";
+import { ArrowRight, CalendarDays, CheckSquare, BookOpen, UserRound, Repeat2, Images, Expand, X } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 
 import type { Entry } from "@/domain/legacy";
@@ -12,7 +12,7 @@ import { api } from "./api-client";
 import styles from "./dashboard.module.css";
 import { RichTextView } from "./rich-text";
 import {DashboardCalendar} from "./dashboard-calendar";
-import { clanSymbolFor } from "./clan-symbol";
+import { clanSymbolFor, havenFor } from "./clan-symbol";
 import { useLive } from "./live-state";
 import { GalleryPreview } from "./gallery-preview";
 import { DashboardPoll } from "./dashboard-poll";
@@ -54,6 +54,19 @@ type DashboardData = {
   message: Entry | null;
 };
 type Result = { key: string; data?: DashboardData; error: Error | null; loading: boolean; refreshing: boolean };
+
+function RoomView({src}: {src: string}) {
+  const dialog = useRef<HTMLDialogElement>(null);
+  return <>
+    <button type="button" className={styles.roomButton} aria-haspopup="dialog" onClick={()=>dialog.current?.showModal()}>
+      <Expand size={16} aria-hidden="true"/> Raum ansehen
+    </button>
+    <dialog ref={dialog} className={styles.roomDialog} aria-label="Zuflucht im Vollbild" onClick={e=>{if(e.target===e.currentTarget) dialog.current?.close()}}>
+      <img src={src} alt="Raumansicht der Zuflucht"/>
+      <button type="button" aria-label="Raumansicht schließen" onClick={()=>dialog.current?.close()}><X aria-hidden="true"/></button>
+    </dialog>
+  </>;
+}
 
 function Portrait({ src, name }: {src:string|undefined;name:string}) {
   const [failed,setFailed]=useState(false);
@@ -172,21 +185,24 @@ export function DashboardPanel({
   const clanSymbol = clanSymbolFor(clanName);
   return (
     <div className={styles.overview}>
+      <img className={styles.ambience} src={havenFor(clanName)} alt=""/>
       {refreshing && <p role="status" className="muted">Wird aktualisiert …</p>}
       {error && <div role="alert" className="error-box"><strong>{describeDataError(error).title}</strong><p>{error.message}</p><button className="button" onClick={retry}>Erneut versuchen</button></div>}
-      <header className={styles.heading}><h1>Zuflucht</h1><p>Dein Platz in der Nacht.</p></header>
+      <header className={styles.heading} data-kleve={/kleve/i.test(view.campaignName) || undefined}><p>{view.campaignName}</p><h1>Zuflucht</h1></header>
       <div className={styles.top}>
         <section className={styles.character} aria-labelledby="overview-character">
+          <img className={styles.room} src={havenFor(clanName)} alt="" fetchPriority="high"/>
+          <RoomView src={havenFor(clanName)}/>
           {view.characterCount>1&&<label className={styles.characterSwitch}><Repeat2 size={15} aria-hidden="true"/><span className="sr-only">Charakter wechseln</span><select aria-label="Aktiver Charakter" value={activeCharacterId||''} onChange={event=>onActiveCharacterChange(event.target.value||null)}><option value="">Charakter wechseln …</option>{view.characters.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label>}
           {clanName && <div className={styles.clanBanner} aria-label={`Clan ${clanName}`}>{clanSymbol && <img src={clanSymbol} alt="" aria-hidden="true" width={48} height={48}/>}<span>{clanName}</span></div>}
           <div className={styles.identity}>
             <Portrait key={portrait || 'neutral'} src={portrait} name={char?.title || 'deinem Charakter'}/>
             <div className={styles.characterCopy}>
-              <p className={styles.greeting}>Willkommen zurück in deiner Chronik.</p>
+              <p className={styles.greeting}>{clanName || "Deine Figur"}</p>
               <h2 id="overview-character">{char?.title || (view.characterCount > 1 ? 'Wähle deinen Charakter' : 'Deine Geschichte beginnt hier')}</h2>
-              {char ? <p className={styles.concept}>{[char.body.clan,char.body.concept].filter(v=>typeof v==='string'&&v.trim()).join(' · ') || 'Deine Geschichte wartet.'}</p> : <p className={styles.concept}>{view.characterCount > 1 ? 'Wähle deinen aktiven Bogen für diesen Abend.' : 'Lege deinen Charakter an und finde deinen Platz in der Chronik.'}</p>}
+              {char ? <p className={styles.concept}>{[char.body.concept].filter(v=>typeof v==='string'&&v.trim()).join(' · ') || 'Deine Geschichte wartet.'}</p> : <p className={styles.concept}>{view.characterCount > 1 ? 'Wähle deinen aktiven Bogen für diesen Abend.' : 'Lege deinen Charakter an und finde deinen Platz in der Chronik.'}</p>}
 
-              {char&&<dl className={styles.identityFacts}>{[['Generation',char.body.generation],['Wesen',char.body.nature],['Verhalten',char.body.demeanor],['Erzeuger',char.body.sire],['Chronik',view.campaignName]].filter(([,value])=>value!==undefined&&value!==null&&value!=='').map(([label,value])=><div key={String(label)}><dt>{String(label)}</dt><dd>{String(value)}</dd></div>)}</dl>}
+              {char&&<dl className={styles.identityFacts}>{[['Generation',char.body.generation],['Wesen',char.body.nature],['Verhalten',char.body.demeanor],['Erzeuger',char.body.sire]].filter(([,value])=>value!==undefined&&value!==null&&value!=='').map(([label,value])=><div key={String(label)}><dt>{String(label)}</dt><dd>{String(value)}</dd></div>)}</dl>}
               {typeof char?.body.text==='string'&&char.body.text.trim()&&<details className={styles.characterBackground}><summary>Charakterhintergrund</summary><RichTextView value={char.body.text}/></details>}
             </div>
           </div>
@@ -225,12 +241,12 @@ export function DashboardPanel({
       <section className={styles.preparation} aria-labelledby="overview-preparation">
         <h2 id="overview-preparation">Meine Vorbereitung</h2>
         <div className={styles.preparationLinks}>
-          <a href={preparationHref('charaktere')}><img className={styles.tileIcon} src="/graphics/spielerzentrale-v01/08-icon-charakter.svg" alt="" aria-hidden="true"/><strong>Charakter</strong><span>{char ? 'Bogen & Entwicklung' : 'Auswählen oder erstellen'}</span></a>
-          <a href={preparationHref('inventar')}><img className={styles.tileIcon} src="/graphics/spielerzentrale-v01/09-icon-inventar.svg" alt="" aria-hidden="true"/><strong>Inventar</strong><span>Ausrüstung & Besitz</span></a>
-          <a href={preparationHref('postfach')}><img className={styles.tileIcon} src="/graphics/spielerzentrale-v01/10-icon-postfach.svg" alt="" aria-hidden="true"/><strong>Postfach</strong><span>Persönliche Nachrichten</span></a>
-          <a href={preparationHref('notizen')}><img className={styles.tileIcon} src="/graphics/spielerzentrale-v01/11-icon-archiv.svg" alt="" aria-hidden="true"/><strong>Notizbuch</strong><span>Notizen, Vorbereitung, Archiv</span></a>
-          <a href={preparationHref('gefallen')}><Scale className={styles.tileIcon} aria-hidden="true"/><strong>Gefallen</strong><span>Schulden und Versprechen</span></a>
-          <a href={preparationHref('wirtschaft')}><Coins className={styles.tileIcon} aria-hidden="true"/><strong>Wirtschaft</strong><span>Vermögen und Ausgaben</span></a>
+          <a href={preparationHref('charaktere')}><img className={styles.itemArt} src="/graphics/haven/charaktere.webp" alt="" loading="lazy"/><strong>Charakter</strong><span>{char ? 'Bogen & Entwicklung' : 'Auswählen oder erstellen'}</span></a>
+          <a href={preparationHref('inventar')}><img className={styles.itemArt} src="/graphics/haven/inventar.webp" alt="" loading="lazy"/><strong>Inventar</strong><span>Ausrüstung & Besitz</span></a>
+          <a href={preparationHref('postfach')}><img className={styles.itemArt} src="/graphics/haven/postfach.webp" alt="" loading="lazy"/><strong>Postfach</strong><span>Persönliche Nachrichten</span></a>
+          <a href={preparationHref('notizen')}><img className={styles.itemArt} src="/graphics/haven/notizen.webp" alt="" loading="lazy"/><strong>Notizbuch</strong><span>Notizen, Vorbereitung, Archiv</span></a>
+          <a href={preparationHref('gefallen')}><img className={styles.itemArt} src="/graphics/haven/gefallen.webp" alt="" loading="lazy"/><strong>Gefallen</strong><span>Schulden und Versprechen</span></a>
+          <a href={preparationHref('wirtschaft')}><img className={styles.itemArt} src="/graphics/haven/wirtschaft.webp" alt="" loading="lazy"/><strong>Wirtschaft</strong><span>Vermögen und Ausgaben</span></a>
         </div>
       </section>
     </div>
