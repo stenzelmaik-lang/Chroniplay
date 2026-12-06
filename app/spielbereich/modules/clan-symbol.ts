@@ -19,16 +19,23 @@ const symbols = new Map<string, string>([
   ["the ministry", "the-ministry"],
 ]);
 
-export function clanSymbolFor(value: string): string | null {
-  const symbol = symbols.get(value.trim().toLocaleLowerCase("de-DE"));
-  return symbol ? `/graphics/spielerzentrale-v01/clans/${symbol}.png` : null;
+const aliases = new Map([
+  ["assamit","banu-haqim"],["assamiten","banu-haqim"],["banu-haqim","banu-haqim"],
+  ["setiten","the-ministry"],["jünger des set","the-ministry"],["juenger-des-set","the-ministry"],
+  ["the-ministry","the-ministry"],["dünnblütige","thinblood"],["dünnblüter","thinblood"],
+]);
+
+// Only known local artwork may enter an asset URL. Giovanni has a room but no approved emblem.
+export function roomKey(value: string): string {
+  const key = value.trim().toLocaleLowerCase("de-DE");
+  return key === "giovanni" ? key : symbols.get(key) ?? aliases.get(key) ?? "neutral";
 }
 
-// Only request art that ships with this release. Never build URLs from free text.
-const rooms = new Set(["malkavian","banu-haqim","brujah","ventrue","tzimisce","tremere","toreador","the-ministry","ravnos","nosferatu"]);
-const aliases = new Map([["assamit","banu-haqim"],["assamiten","banu-haqim"],["setiten","the-ministry"],["jünger des set","the-ministry"]]);
+export function clanSymbolFor(value: string): string | null {
+  const symbol = roomKey(value);
+  return symbol === "neutral" || symbol === "giovanni" ? null : `/graphics/spielerzentrale-v01/clans/${symbol}.png`;
+}
+
 export function havenFor(value: string): string {
-  const key = value.trim().toLocaleLowerCase("de-DE");
-  const room = symbols.get(key) ?? aliases.get(key) ?? "";
-  return `/graphics/haven/${rooms.has(room) ? room : "neutral"}.webp`;
+  return `/graphics/haven/${roomKey(value)}.webp`;
 }

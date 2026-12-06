@@ -8,6 +8,7 @@ import {commandCenterLinks,worldSections} from './navigation';
 import {MessageCenter} from './message-center';
 import {api} from './api-client';
 import styles from './player-hub-shell.module.css';
+import {isRoom} from './game-room';
 
 /** Fired after the active character changes so the header name follows it. */
 export const HEADER_NAME_EVENT='chroniplay:header-name';
@@ -31,7 +32,7 @@ export function WorkspaceShell({a,section,navigate,children}:{a:Actor;section:st
  const world=section==='weltkarte'||worldSections.some(s=>s.id===section);
  const editorOnly=!a.gm&&a.status==='active'&&a.role==='campaign_editor';
  async function logout(){try{await api('/api/auth/logout','POST',{});window.location.assign('/anmelden');}catch{window.alert('Abmeldung fehlgeschlagen. Bitte erneut versuchen.');}}
- return <div data-haven={section==='dashboard'||undefined} className={`player-shell ${world?'worldShell':'tableShell'} ${preferences.reducedMotion?'user-reduced-motion':''} ${preferences.compactView?'user-compact-view':''}`}>
+ return <div data-haven={section==='dashboard'||isRoom(section)||undefined} className={`player-shell ${world?'worldShell':'tableShell'} ${preferences.reducedMotion?'user-reduced-motion':''} ${preferences.compactView?'user-compact-view':''}`}>
   {a.status==='active'&&section!=='postfach'&&<MessageCenter key={a.campaignId+a.id} a={a} showTrigger={false}/>}
   <header className={styles.header}>
    <button className={styles.brand} type="button" onClick={()=>navigate('dashboard')} aria-label="ChroniPlay – Zuflucht">ChroniPlay</button><span className={styles.campaign}>{campaignName}</span><a className={styles.campaigns} href="/kampagne"><Users size={16} aria-hidden="true"/><span>Kampagnen</span></a>

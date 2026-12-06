@@ -30,3 +30,16 @@ test("Zuflucht uses local WebP rooms and a safe default", async () => {
     assert.equal(image.toString("ascii",8,12),"WEBP");
   }
 });
+
+test("every classic clan and additional supported bloodline has distinct room art", async () => {
+  const {clansForCampaign}=await import("../domain/clan-config.ts");
+  const {havenFor,roomKey}=await import("../app/spielbereich/modules/clan-symbol.ts");
+  const clans=[...clansForCampaign("chronik-von-kleve").map(c=>c.label),"Salubri","Caitiff","Thinblood"];
+  const art=clans.map(havenFor);
+  assert.equal(new Set(art).size,clans.length);
+  assert.ok(!art.includes(havenFor("")));
+  assert.equal(roomKey("Jünger des Set"),roomKey("The Ministry"));
+  assert.equal(clanSymbolFor("Assamiten"),clanSymbolFor("Banu Haqim"));
+  assert.equal(clanSymbolFor("Giovanni"),null);
+  for(const path of art)assert.equal((await readFile(new URL("../public"+path,import.meta.url))).toString("ascii",8,12),"WEBP");
+});
