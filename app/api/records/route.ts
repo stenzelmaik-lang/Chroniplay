@@ -141,6 +141,7 @@ export async function POST(req: Request) {
     if (!parsed.success)
       throw new HttpError(400, parsed.error.issues[0].message);
     const d = parsed.data;
+    if(d.id?.startsWith("finance-map.")||d.body.context==="finance-mapping")throw new HttpError(400,"Finanzzuordnungen bitte über die bestätigte Kontoübernahme bearbeiten.");
     const db = database();
     if (campaignKinds.includes(d.kind) && !a.gm)
       throw new HttpError(
@@ -294,6 +295,7 @@ export async function DELETE(req: Request) {
     sameOrigin(req);
     const a = await actor();
     const d = await input(req);
+    if(String(d.id).startsWith("finance-map."))throw new HttpError(400,"Finanzzuordnungen bleiben als Nachweis erhalten. Bitte den Antrag zurückziehen oder ablehnen.");
     const db = database();
     const r = await db
       .prepare("SELECT * FROM records WHERE id=? AND campaign_id=?")

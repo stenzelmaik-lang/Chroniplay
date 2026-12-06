@@ -1,6 +1,6 @@
 # Inventar, Ausrüstung, Taschen, Handel und Economy
 
-Stand 2026-11-24. Projekt läuft lokal; kein Gesamtabschluss, keine Veröffentlichung oder Produktionsmigration.
+Stand 2026-12-06. Projekt läuft lokal; kein Gesamtabschluss, keine Veröffentlichung oder Produktionsmigration.
 
 ## Auftrag und Arbeitsbereich
 
@@ -20,9 +20,10 @@ Isolierter Worktree chroniplay-inventory, Branch codex/inventory-economy, Basis 
 | Verbrauch | Claudes Kern integriert, echter Besitzerpfad, Einheitenverbrauch und Belege, vollständiger Verbrauch archiviert; Wiederherstellung aufgebrauchter Ware gesperrt |
 | Spielerhandel | Angebot, Reservierung, Ablehnen/Abbruch, atomare Annahme, Teilstapel, Taschen und Bildweitergabe integriert; 32 Bilder pro Paket über echtes lokales D1 geprüft; bezahlter Zwei-Spieler-Handel im Browser beobachtet |
 | Verkauf an Händler | Benutzbarer Rückkauf direkt nachgewiesener Händlerkäufe: Teilmengen, leere Taschen, atomare Buchung, private Belege und Wiederaufnahme nach verlorener Antwort; zusätzliche Bewertung von Altbeständen/Spielerhandel offen |
-| Migration | Additive Tabellen/Indizes bis 0022 lokal geprüft; alte Daten und Salden werden nicht automatisch umgedeutet; echter Übernahme-/Rollbackablauf bleibt offen |
+| Migration | Additive Tabellen bis 0022 und isoliertes Upgrade/Dateirestore geprüft; kontrollierte Altfinanzübernahme mit Quellhash/Beleg lokal benutzbar; produktionsbezogene D1/R2-Wiederherstellung offen |
 
-Die 361 Motive enthalten Varianten und den Referenzrucksack genau einmal. Maßgeblich ist die Zahl 328 unterschiedlicher Objektarten: mindestens 172 weitere fehlen zum Bildziel. Geplante Motive und andere Bildgrößen zählen nicht zusätzlich. Fünf aktuelle Dienstblockaden sind nicht als fertig gezählt: springmesser-alt, kampfmesser-feststehend, pistole-gross-45, machete-buschmesser, katana-deko. Andere Motive werden unabhängig weiterproduziert; keine Doppelproduktion.
+Die 438 Motive zählen Bildgrößen nicht zusätzlich. Maßgeblich sind 400 unterschiedliche Objektarten: mindestens 100 weitere fehlen zum Bildziel. Der Bildproduktionsstand meldete zuletzt 19 konkrete Dienstablehnungen; diese sind nicht fertig und werden nicht durch Umbenennung ersetzt. Produktion und Einzelprüfung laufen getrennt weiter.
+
 
 ## Datenschutzentscheidung
 
@@ -50,9 +51,13 @@ Angemeldete Claude Desktop Code-App, eigener bereinigter Arbeitsbereich C:/Users
 
 ## Noch zu erfüllen
 
-Bewertung von Altbeständen und aus Spielerhandel erhaltenen Gegenständen für den Händlerrückkauf; Itemaktionen an der vorhandenen W10-/Check-Engine; endgültige Regel-/Katalogabnahme; mindestens 500 passende eigenständige Bilder; gezielte Reparatur beschädigter Altbestände; wiederholbare Zuordnung alter Finanzprofile mit Quellhash und Importbeleg; vollständiger isolierter Migrations-/Rückrollnachweis; abschließende Desktop-/Mobilprüfung und konkret vorbereitete, gesondert zu autorisierende Veröffentlichung.
+Bewertung von Altbeständen und aus Spielerhandel erhaltenen Gegenständen für den Händlerrückkauf; endgültige Regel-/Katalogabnahme; mindestens 500 passende eigenständige Bilder; gezielte Reparatur beschädigter Altbestände; vollständiger D1-/R2-Wiederherstellungsnachweis für einen später gesondert freizugebenden Release; abschließende Desktop-/Mobil-/Performanceprüfung und konkret vorbereitete, gesondert zu autorisierende Veröffentlichung.
 
 Vorhandene weightKg-Werte behalten ihre mehrdeutige ursprüngliche Bedeutung. Keine neuen Traglastmali, keine automatische Kampfregel aus Entwurfskatalogen, keine frei erfundenen Blut-/Heilwerte und keine automatische Umrechnung von Gefallen in Euro.
 
 
 Aktueller Rückkaufnachweis: 696 Pakettests, zusätzlich 795 vollständige Tests, 2458 HTTP-Prüfungen plus 46 Rollen-/Rückrollprüfungen bestanden. Typprüfung, Lint und Build erfolgreich; beobachtete Browser-Wiederaufnahme mit genau einmaligem Erlös. Einzelheiten und Grenzen in [BUYBACK-HANDOFF-2026-11-24.md](BUYBACK-HANDOFF-2026-11-24.md).
+
+## Fortsetzung 6. Dezember
+
+Die kontrollierte Altfinanzzuordnung besitzt jetzt Eigentümerantrag, bewusste SL-Bestätigung, unveränderte Quellbytes, SHA-256-Quellnachweis und genau einen Eröffnungsbeleg. Keine automatische Deutung des Altbetrags. Browserprüfung einschließlich verlorener Antwort und Neuladen: genau 220 Euro, ein Beleg. Prüfdetails und Grenzen in FINANCE-MAPPING-HANDOFF-2026-12-06.md. Die Itemaktionsanbindung ist seit 77ed6f9 vorhanden und separat nachgewiesen; die ältere offene Liste oben beschreibt den historischen Plan und ist in diesem Punkt überholt.

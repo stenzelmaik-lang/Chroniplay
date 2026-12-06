@@ -1,3 +1,5 @@
+import {inventoryWriteIntegrityIntegration} from './inventory-write-integrity-integration.mjs';
+import {financeMappingIntegration} from './finance-mapping-integration.mjs';
 import {characterTradeIntegration} from "./character-trade-integration.mjs";
 import {commerceIntegration} from "./commerce-integration.mjs";
 import {inventory2Integration} from "./inventory-integration.mjs";
@@ -646,6 +648,8 @@ const createContractRegression=await inventoryCreate('a',invPayload(carryCharact
 check(createContractRegression.s===201&&(await carryInventory()).d.items.some(i=>i.id===createContractRegression.d.id),'INV-B-C09 Version 30 Create Item contract remains functional');
 await inventory2Integration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote,base,ids});
 await commerceIntegration({req,check,inventory,characterBody,localSql,sqlQuote});
+await financeMappingIntegration({req,check,characterBody,localSql,sqlQuote});
+await inventoryWriteIntegrityIntegration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote});
 await characterTradeIntegration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote,base,ids});
 const imported=await req('/api/catalog','gm','POST',{});check(imported.s===200,'Legacy catalogue import works');
 check((await req('/api/catalog','gm','POST',{})).d.imported===0,'Legacy catalogue reimport is idempotent');

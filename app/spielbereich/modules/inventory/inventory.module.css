@@ -1,4 +1,4 @@
-.root, .editorDialog, .slotDialog {
+.root, .editorDialog, .slotDialog, .financePanel {
   --ink: #080f1b; --panel: #101b2b; --line: #b69a642c; --brass: #d7b577;
   --paper: #eee8dd; --muted: #a5b0bd; --navy: #0b1421;
   color: var(--paper);
@@ -339,3 +339,9 @@
 .tradeSourceFields{display:grid;gap:14px;}
 .tradeSourceFields[hidden]{display:none;}
 .tradeTerms>.button{margin:8px 10px 0 0;}
+
+.financePanel { display:grid; gap:16px; min-width:0; }
+.financePanel form, .financePanel fieldset { display:grid; gap:14px; }
+.financePanel p { margin:0; line-height:1.6; font-size:13px; }
+.financePanel h2 { margin:0; }
+.financePanel .receiptRow { overflow-wrap:anywhere; }

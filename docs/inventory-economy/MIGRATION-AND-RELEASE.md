@@ -2,6 +2,8 @@
 
 Stand 2026-11-18. Keine Produktionsmigration, kein Push und keine Veröffentlichung ausgeführt. Dies ist eine prüfbare Vorbereitung, keine Releasefreigabe.
 
+Fortsetzung 2026-12-06: Die folgenden offenen Punkte beschreiben den ursprünglichen Plan. Kontrollierte Altfinanzübernahme mit unveränderten Quellbytes, Quellhash und Importbeleg ist inzwischen lokal benutzbar; siehe [Finanzübergabe](FINANCE-MAPPING-HANDOFF-2026-12-06.md). Direkter Händlerrückkauf, reservierter Spielerhandel und Itemaktionsvorschläge am vorhandenen Probenweg sind in eigenen Übergaben nachgewiesen. Isolierter SQLite-Upgrade-/Dateiwiederherstellungsnachweis liegt in `tests/inventory-upgrade-restore.test.mjs`; er ersetzt keine reale Remote-D1-/R2-Wiederherstellung. Beschädigte Altinventarreparatur, zusätzliche Rückkaufbewertungen und Gesamt-/Bildabnahme bleiben offen. Bestehende Quellen und Freigaben werden weiterhin nicht automatisch umgedeutet.
+
 ## Bereits ausgeführt
 
 `0019_inventory_commerce_foundation.sql` legt ausschließlich neue Tabellen/Indizes an. Sie schreibt weder `records`, `entities`, Beziehungen, Trageprofile, Medien noch alte Finanzprofile um. Grammgewichte werden nicht aus dem mehrdeutigen alten `weightKg` abgeleitet. Alte Europrofile ergeben kein automatisch gewähltes Charakterkonto.

@@ -48,6 +48,23 @@ export async function writeInventoryItem(db: D1Database, a: Actor, incoming: Inv
       : db.prepare("INSERT INTO relationships(id,campaign_id,source_id,target_id,type,visibility,created_at) SELECT ?,?,?,?,?,?,? WHERE " + guard).bind(crypto.randomUUID(), a.campaignId, data.characterId, id, "character.owns", data.visibility, now, ...guardArgs),
     db.prepare("DELETE FROM inventory_media_grants WHERE campaign_id=? AND item_id=? AND (file_id<>? OR ? IS NULL) AND EXISTS(SELECT 1 FROM records i WHERE i.id=? AND i.campaign_id=? AND i.owner_id=? AND i.body=?) AND "+guard).bind(a.campaignId,id,data.imageFileId??null,data.imageFileId??null,id,a.campaignId,owner,body,...guardArgs),
     db.prepare("INSERT INTO world_events(id,campaign_id,entity_id,actor_id,type,payload,created_at) SELECT ?,?,?,?,?,?,? WHERE " + guard).bind(op, a.campaignId, id, a.id, old ? "inventory." + action : "inventory.created", JSON.stringify({ characterId: data.characterId, revision: nextRevision }), now, ...guardArgs),
+    // A successful batch must include every projection and its audit. Checking
+    // changes only after batch() has returned cannot roll back an ignored write.
+    // SQLite evaluates the invalid JSON branch only on an inconsistent result;
+    // its error aborts the same D1 transaction, including the carry latch.
+    db.prepare(`SELECT CASE WHEN NOT (${guard}) OR (
+      EXISTS(SELECT 1 FROM records WHERE id=? AND campaign_id=? AND owner_id=? AND title=? AND visibility=? AND body=? AND version=?)
+      AND EXISTS(SELECT 1 FROM entities WHERE id=? AND campaign_id=? AND owner_id=? AND type='ITEM' AND canon_status='WORKING' AND title=? AND visibility=? AND content=? AND version=?)
+      AND (SELECT count(*) FROM relationships WHERE campaign_id=? AND target_id=? AND type='character.owns')=1
+      AND EXISTS(SELECT 1 FROM relationships WHERE campaign_id=? AND source_id=? AND target_id=? AND type='character.owns' AND visibility=?)
+      AND NOT EXISTS(SELECT 1 FROM inventory_media_grants WHERE campaign_id=? AND item_id=? AND (file_id<>? OR ? IS NULL))
+      AND EXISTS(SELECT 1 FROM world_events WHERE id=? AND campaign_id=? AND entity_id=? AND actor_id=? AND type=?)
+    ) THEN 1 ELSE json('inventory write consistency failure') END AS verified`).bind(...guardArgs,
+      id,a.campaignId,owner,data.name,data.visibility,body,nextRevision,
+      id,a.campaignId,owner,data.name,data.visibility,body,nextRevision,
+      a.campaignId,id,a.campaignId,data.characterId,id,data.visibility,
+      a.campaignId,id,data.imageFileId??null,data.imageFileId??null,
+      op,a.campaignId,id,a.id,old?'inventory.'+action:'inventory.created'),
   ];
   const results = await db.batch(statements);
   if (!results[1].meta.changes || !results[2].meta.changes) throw new HttpError(409, "Konflikt: Gegenstand oder Trageprofil wurde inzwischen geändert. Deine Eingabe wurde nicht übernommen. Bitte neu laden.");

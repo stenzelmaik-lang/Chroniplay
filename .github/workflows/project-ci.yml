@@ -51,6 +51,10 @@ jobs:
           ./node_modules/.bin/eslint "${files[@]}"
       - name: ESLint merchant buyback
         run: ./node_modules/.bin/eslint domain/commerce-buyback.ts domain/commerce-sale-intent.ts server/commerce-sale.ts server/commerce-sale-plan.ts app/api/inventory/sell/route.ts app/spielbereich/modules/inventory/item-sale.tsx tests/commerce-buyback.test.mjs tests/commerce-value-proof.test.mjs tests/commerce-sale-transactions.test.mjs tests/inventory-upgrade-restore.test.mjs
+      - name: ESLint finance mapping
+        run: ./node_modules/.bin/eslint domain/finance-mapping.ts server/finance-mapping.ts server/finance-mapping-plan.ts app/api/commerce/finance-mapping/route.ts app/spielbereich/modules/finance-mapping.tsx tests/finance-mapping.test.mjs tests/finance-mapping-integration.mjs
+      - name: ESLint inventory write integrity
+        run: ./node_modules/.bin/eslint server/inventory-write.ts tests/inventory-write-integrity-integration.mjs
       - name: Unit and regression tests
         run: pnpm test
       - name: ESLint commerce management recovery
