@@ -61,6 +61,7 @@ import { NPCPanel } from "./modules/npc-panel";
 import { CodexPanel } from "./modules/codex-panel";
 import { InventoryPanel } from "./modules/inventory";
 import { SLWorkspaceShell } from "./modules/sl-workspace-shell";
+import { GameRoom, isRoom } from "./modules/game-room";
 import { HEADER_NAME_EVENT, WorkspaceShell } from "./modules/shell";
 import { useNavigation } from "./modules/use-navigation";
 import { useWorkspaceData } from "./modules/use-workspace-data";
@@ -280,8 +281,9 @@ export default function Workspace({
   return (
     <Shell a={a} section={section} navigate={navigate} {...(surface === "sl" ? { preparationDirty } : {})}>
 
+      <GameRoom section={surface==="player" ? section : ""} scope={dataScope} characterId={activeCharacterId} navigate={navigate}>
       {selectionError&&<p className="error-box" role="alert">Charakterwechsel nicht gespeichert: {selectionError}</p>}
-      {!worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
+      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
         <div>
           <p className="eyebrow">
             {surface === "sl" && a.gm ? "DIE CHRONIK IN DEINER HAND" : "DEIN ORT IN DER NACHT"}
@@ -602,6 +604,7 @@ export default function Workspace({
           </AlertDialogFooter>
         </AlertDialogContent>
       </AlertDialog>
+      </GameRoom>
     </Shell>
   );
 }

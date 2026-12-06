@@ -237,3 +237,49 @@
 .framed .purchase{max-width:760px;width:100%;margin:var(--cp-space-4) auto}
 .framed .purchase label{color:var(--cp-gold);font:var(--cp-size-xs)/1.4 var(--cp-font-text);letter-spacing:var(--cp-tracking-caps);text-transform:uppercase}
 .framed .form{max-width:760px;width:100%;margin-left:auto;margin-right:auto}
+
+.vitals {display:none}
+:global([data-room=charaktere]) .studio {max-width:none;min-width:0}
+:global([data-room=charaktere]) .heroBlock {
+ background:linear-gradient(90deg,#06070af7,#090a0bec 35%,#070709aa 56%,transparent 85%),var(--portrait-room) center/cover !important;
+ border:1px solid var(--edge)!important;box-shadow:var(--trim)!important;min-height:280px;
+}
+:global([data-room=charaktere]) .heroBlock :global(.character-portrait) {border:1px solid var(--metal);box-shadow:0 0 0 4px #120e0c,0 0 0 5px var(--edge)}
+:global([data-room=charaktere]) .heroBlock .clanBanner {display:none}
+:global([data-room=charaktere]) .heroBlock :global(.character-hero-copy) {max-width:720px;text-shadow:0 2px 6px #000}
+:global([data-room=charaktere]) .vitals {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:16px 0}
+.vitals div {padding:16px 20px;background:var(--panel);box-shadow:var(--trim);border:1px solid var(--edge);overflow-wrap:anywhere}
+.vitals dt {font-size:13px;color:var(--metal);letter-spacing:.04em}
+.vitals dd {margin:6px 0 0;color:#fff1d8;font:23px Georgia,serif}
+.vitals div:first-child {border-bottom:3px solid #a83140}
+:global([data-room=charaktere]) :is(.actionBar,.tabRow) {background:var(--panel);border:1px solid var(--edge);padding:10px;flex-wrap:wrap}
+:global([data-room=charaktere]) .tabs button[aria-selected=true] {background:linear-gradient(transparent,var(--wine));color:#fff0ce;border-bottom-color:var(--metal)}
+@media(max-width:760px) {
+ :global([data-room=charaktere]) .vitals {grid-template-columns:repeat(2,minmax(0,1fr))}
+ .vitals div {padding:13px}
+ .vitals dd {font-size:19px}
+ :global([data-room=charaktere]) .heroBlock {background:linear-gradient(#08090a44,#090a0bf7 220px),var(--portrait-room) center top/auto 260px no-repeat,#090a0b!important}
+}
+:global([data-room=charaktere]) .studio .heroBlock {
+ grid-template-columns:clamp(140px,14vw,220px) minmax(0,1fr);align-items:center;
+ gap:clamp(18px,2.5vw,42px);padding:clamp(20px,2.2vw,40px);
+}
+:global([data-room=charaktere]) .studio .heroBlock :global(.character-portrait) {
+ width:100%;height:auto;aspect-ratio:4/5;display:flex;flex-direction:column;align-items:center;
+ background:radial-gradient(ellipse at top,var(--wine),var(--stone));position:relative;
+}
+:global([data-room=charaktere]) .heroBlock :global(.character-portrait)::after {
+ content:"";position:absolute;inset:0;pointer-events:none;background:url('/graphics/spielerzentrale-v01/02-portraet-rahmen.svg') center/100% 100%;
+}
+:global([data-room=charaktere]) .heroBlock :global(.character-portrait img) {width:100%;height:100%;object-fit:cover}
+:global([data-room=charaktere]) .heroBlock .identityGrid {max-width:620px;gap:14px 20px}
+:global([data-room=charaktere]) .studio .vitals {grid-template-columns:repeat(5,minmax(0,1fr))}
+@media(max-width:980px){
+ :global([data-room=charaktere]) .heroBlock .identityGrid {grid-template-columns:repeat(2,minmax(0,1fr))}
+ :global([data-room=charaktere]) .studio .vitals {grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:760px){
+ :global([data-room=charaktere]) .studio .heroBlock {grid-template-columns:minmax(0,1fr)}
+ :global([data-room=charaktere]) .studio .heroBlock :global(.character-portrait) {width:112px}
+ :global([data-room=charaktere]) .studio .heroBlock h2 {font-size:28px!important;overflow-wrap:anywhere}
+}

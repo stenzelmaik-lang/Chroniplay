@@ -148,3 +148,12 @@
 @media(prefers-reduced-motion:reduce){.gallery>li,.hover,.dropzone{transition:none}.gallery>li:hover{transform:none}.spin{animation:none}}
 .navRow{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin-bottom:24px}.navRow .materialNav{margin-bottom:0}
 .templateHint{margin:0 0 12px;padding:8px 12px;border-left:2px solid #c5a46a;background:#c5a46a12;font-size:13px;line-height:1.5}
+
+:global([data-room=notizen]) .navRow {background:var(--panel);padding:12px;border:1px solid var(--edge);margin-bottom:22px}
+:global([data-room=notizen]) .materialNav button[aria-pressed=true] {background:var(--wine);color:#fff0ce;border-color:var(--metal)}
+:global([data-room=notizen]) .header:has(:global(#notebook-title)) {display:none}
+:global([data-room=notizen]) .materialNav button {border-radius:1px;color:#eee2cf}
+:global([data-room=notizen]) .materialNav button:not([aria-pressed=true]) {background:#0b0b0d;border-color:var(--edge)}
+@media(max-width:650px){
+ :global([data-room=notizen]) .materialNav {display:grid;width:100%}
+}

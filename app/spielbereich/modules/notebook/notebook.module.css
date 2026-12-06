@@ -87,3 +87,11 @@
 @media(max-width:860px){.wide{grid-template-columns:minmax(0,1fr)}.notebook.wide .pageList{max-height:40vh}}
 @media(max-width:480px){.notebook .paper{grid-template-columns:24px minmax(0,1fr)}.notebook .spiral{background-size:24px 23px,auto;background-position:0 4px,0 0}.notebook .sheet{padding:12px 12px 12px 10px}}
 @media(prefers-reduced-motion:reduce){.notebook *{transition:none!important}}
+
+:global([data-room=notizen]) .notebook {--nb-gold:var(--metal);--nb-frame-line:var(--edge);--nb-frame:var(--stone)}
+:global([data-room=notizen]) .index {background:var(--panel);border:1px solid var(--edge);box-shadow:var(--trim);padding:18px}
+:global([data-room=notizen]) .newPage {background:linear-gradient(100deg,#100c0d,var(--wine));color:#ffebc7;border:1px solid var(--metal)}
+:global([data-room=notizen]) .placeholder {min-height:380px;padding:24px;align-items:end;color:#ffebc7;font:21px Georgia,serif;text-align:center;border:1px solid var(--edge);box-shadow:var(--trim);background:linear-gradient(transparent 45%,#08090afa),url('/graphics/haven/journal.webp') center/cover}
+:global([data-room=notizen]) .paper {outline:5px solid var(--stone);outline-offset:1px;box-shadow:0 0 0 8px var(--edge),0 16px 42px #000a}
+:global([data-room=notizen]) .sheet {box-shadow:inset 12px 0 24px #51371618}
+:global([data-room=notizen]) .topic {font-family:Georgia,serif}
