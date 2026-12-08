@@ -7,7 +7,7 @@
 
 /* HUD mit Waage */
 .hud { display: grid; grid-template-columns: minmax(0, 1fr) 260px minmax(0, 1fr); align-items: center; gap: 24px; padding: 18px 26px;
-  border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(180deg, #111c2cf2, #0a121ef2), url(/graphics/haven/gefallen.webp) center/cover; }
+  border: 1px solid var(--line); border-radius: 4px; background: linear-gradient(90deg, #0a121ef5 0%, #0a121ed9 40%, #0a121e8c 100%), url(/graphics/game-ui/szene-gefallen.webp) center/cover; position: relative; }
 .title { display: grid; gap: 6px; }
 .title h1 { margin: 0; font: 400 34px/1.1 Georgia, serif; }
 .scale { margin: 0; display: grid; justify-items: center; gap: 2px; }
@@ -194,3 +194,11 @@
 @media (prefers-reduced-motion: reduce) {
   .threadOwes, .threadOwed { animation: none; } .beam, .scale g, .letter, .node .sigil { transition: none; } .letter:focus-visible { transform: none; }
 }
+
+/* D.I.T.O.-Grafiken: echtes Wachssiegel, Münzen, Leerbild */
+.seal { background: url(/graphics/game-ui/icon-siegel.webp) center/contain no-repeat; clip-path: none; box-shadow: none; filter: drop-shadow(0 3px 4px #0007); color: #fde6dc; text-shadow: 0 1px 2px #5a0f0c, 0 0 6px #5a0f0c; }
+.letter[data-direction="owed"] .seal { background: url(/graphics/game-ui/icon-siegel.webp) center/contain no-repeat; filter: sepia(1) saturate(2.4) hue-rotate(5deg) brightness(1.15) drop-shadow(0 3px 4px #0007); color: #3a2a10; text-shadow: 0 1px 1px #f4dc9a; }
+.choiceCard[data-tier="3"] .seal { box-shadow: none; filter: drop-shadow(0 0 8px #d2554caa); }
+.coins i[data-open], .letter[data-direction="owes"] .coins i[data-open] { border: 0; background: url(/graphics/game-ui/icon-muenze.webp) center/cover; box-shadow: 0 1px 2px #0006; }
+.letter[data-direction="owes"] .coins i[data-open] { filter: sepia(.6) saturate(2.6) hue-rotate(-28deg) brightness(.85); }
+.webEmpty img { width: 180px; height: 180px; object-fit: cover; -webkit-mask: radial-gradient(circle, #000 52%, transparent 70%); mask: radial-gradient(circle, #000 52%, transparent 70%); }

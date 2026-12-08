@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Small local decorative art, no remote images. */
 import { useCallback, useEffect, useState } from "react";
 import { PackageOpen } from "lucide-react";
 import type { InventoryItem, InventoryProjection } from "@/domain/inventory";
@@ -24,7 +25,7 @@ export function MerchantSell({ characterId, scope, merchantName, onSold }: { cha
       <p className={ui.eyebrow}>DEINE TASCHEN</p>
       {error && <p role="alert" className={ui.notice}>{error}</p>}
       {!data && !error && <p className={ui.muted} role="status">Inventar wird geladen …</p>}
-      {data && !items.length && <div className={ui.waresEmpty}><PackageOpen size={30} aria-hidden="true"/><p>Nichts zum Verkaufen. Angelegte Ausrüstung zuerst ablegen.</p></div>}
+      {data && !items.length && <div className={ui.waresEmpty}><img className={ui.emptyArt} src="/graphics/game-ui/leer-theke.webp" alt="" width={512} height={512} loading="lazy"/><p>Nichts zum Verkaufen. Angelegte Ausrüstung zuerst ablegen.</p></div>}
       <div className={ui.waresGrid}>{items.map(i => <button type="button" data-nav key={i.id} data-category={i.category} className={ui.ware} aria-pressed={selectedId === i.id} onClick={() => setSelectedId(i.id)}>
         <ItemImage item={i}/><span className={ui.wareStock}>×{i.quantity}</span><span className={ui.wareName}>{i.name}</span><span className={ui.wareMeta}>{i.location === "STORED" ? "Lager" : "Rucksack"}</span>
       </button>)}</div>

@@ -443,3 +443,10 @@
 .root[data-game-ui] .lockedSlot::after{content:"";position:absolute;inset:0;margin:auto;width:16px;height:16px;background:currentColor;color:#8a8a8a;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2'%3E%3Crect x='4' y='11' width='16' height='10' rx='2'/%3E%3Cpath d='M8 11V7a4 4 0 0 1 8 0v4'/%3E%3C/svg%3E") center/contain no-repeat}
 .root[data-game-ui] .tabPanel .itemGrid{grid-template-columns:repeat(4,minmax(0,1fr))}
 @media (max-width:560px){.root[data-game-ui] .tabPanel .itemGrid{grid-template-columns:repeat(3,minmax(0,1fr))}}
+
+/* D.I.T.O.-Grafiken: Slotrahmen, Schlüssel für gesperrte Plätze, Lager- und Leerbilder */
+.root[data-game-ui] .itemTile::after{content:"";position:absolute;inset:0;border:6px solid transparent;border-image:url(/graphics/game-ui/slot-rahmen.webp) 18 stretch;opacity:.42;pointer-events:none;z-index:1}
+.root[data-game-ui] .itemTile:focus-visible::after,.root[data-game-ui] .selectedTile::after{opacity:.75}
+.root[data-game-ui] .lockedSlot::after{width:26px;height:26px;background:url(/graphics/game-ui/icon-schluessel.webp) center/contain no-repeat;mask:none;-webkit-mask:none;opacity:.7}
+.root[data-game-ui] .tabPanel[data-tab=storage]{background:linear-gradient(180deg,#0a111c99,#0a111ce6),url(/graphics/game-ui/hintergrund-lager.webp) center/cover}
+.emptyZone{flex-direction:column;padding-top:150px;background:url(/graphics/game-ui/leer-rucksack.webp) center 16px/130px no-repeat}

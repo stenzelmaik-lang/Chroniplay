@@ -216,3 +216,8 @@
 @media (max-width: 1100px) { .shopBody { grid-template-columns: minmax(0, 1fr) 300px; } .shopkeeper { grid-template-columns: 100px minmax(0, 1fr) auto; } .shopkeeper .back { grid-column: 1/-1; justify-self: start; } .keeperPortrait { width: 100px; height: 100px; } }
 @media (max-width: 760px) { .shopBody { grid-template-columns: 1fr; } .tooltip { position: static; } .shopkeeper { grid-template-columns: 76px minmax(0, 1fr); gap: 12px; } .keeperPortrait { width: 76px; height: 76px; } .purse { grid-column: 1/-1; justify-items: start; } .speech { font-size: 14px; } .merchantGrid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; } .cardPlate > span { display: none; } .waresGrid { grid-template-columns: repeat(3, minmax(0, 1fr)); } .catTabs button span { display: none; } }
 @media (prefers-reduced-motion: reduce) { .merchantCard, .merchantCard .cardPortrait, .cardPlate b, .ware { transition: none; } .merchantCard:is(:hover, :focus-visible), .ware:is(:hover, :focus-visible) { transform: none; } .merchantCard:is(:hover, :focus-visible) .cardPortrait { transform: none; } }
+
+/* D.I.T.O.-Grafiken: Slotrahmen im Regal, Münze am Preis, Leerbilder */
+.ware::after { content: ""; position: absolute; inset: 0; border: 6px solid transparent; border-image: url(/graphics/game-ui/slot-rahmen.webp) 18 stretch; opacity: .38; pointer-events: none; }
+.ware:focus-visible::after, .ware[aria-pressed="true"]::after { opacity: .7; }
+.emptyArt { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%); mask: radial-gradient(circle, #000 55%, transparent 71%); }

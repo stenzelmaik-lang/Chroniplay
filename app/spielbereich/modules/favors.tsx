@@ -1,4 +1,5 @@
 "use client";
+/* eslint-disable @next/next/no-img-element -- Small local decorative art, no remote images. */
 
 import { useCallback, useEffect, useMemo, useRef, useState, type CSSProperties } from 'react';
 import { useGameInput, useHotkeys, useSpatialNav } from './game-ui/use-game-controls';
@@ -241,7 +242,7 @@ export function FavorPanel({ sl }: { sl: boolean }) {
     : draft.kind === 'debt' ? `${draft.amount} ∆` : 'einen Handschlag';
 
   return <div ref={gameRef} className={`feature-stack ${ui.page}`} data-game-ui>
-    <header className={ui.hud} data-room-panel>
+    <header className={ui.hud} data-room-panel data-room-scene data-ornate style={{ '--scene': 'url(/graphics/game-ui/szene-gefallen.webp)' } as CSSProperties}>
       <div className={ui.title}>
         <p className={ui.eyebrow}>{sl ? 'Spielleitung · Prestation' : 'Prestation · Netz der Schuld'}</p>
         <h1 data-room-hide>Gefallen &amp; Schulden</h1>
@@ -283,11 +284,11 @@ export function FavorPanel({ sl }: { sl: boolean }) {
       </details>}
 
       <div className={ui.layout}>
-        <section className={ui.webPanel} data-room-panel aria-labelledby="favor-web">
+        <section className={ui.webPanel} data-room-panel data-ornate aria-labelledby="favor-web">
           <header className={ui.panelHead}><h2 id="favor-web">Netz der Schuld</h2>
             <span className={ui.legend}><i data-tone="owes" />{sl ? 'Figuren schulden' : 'du schuldest'} <i data-tone="owed" />{sl ? 'NSCs schulden' : 'dir geschuldet'}</span></header>
           {nodes.length ? <DebtWeb nodes={nodes} center={center} focus={focus} onFocus={setFocus} />
-            : <div className={ui.webEmpty}><Scale size={30} aria-hidden="true" /><p>Noch keine Fäden. Niemand schuldet hier gerade jemandem etwas. Das kann sich in einer Nacht ändern.</p></div>}
+            : <div className={ui.webEmpty}><img src="/graphics/game-ui/leer-schulden.webp" alt="" width={512} height={512} loading="lazy" /><p>Noch keine Fäden. Niemand schuldet hier gerade jemandem etwas. Das kann sich in einer Nacht ändern.</p></div>}
           <p className={ui.hint}>Ein Knoten filtert die Schuldbriefe. Die Dicke des Fadens zeigt, wie schwer die Schuld wiegt.</p>
         </section>
 

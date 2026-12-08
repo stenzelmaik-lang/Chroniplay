@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Reviewed local catalog thumbnails. */
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type CSSProperties} from 'react';
 import {useGameInput,useHotkeys,useSpatialNav} from './game-ui/use-game-controls';
 import {KeyHints} from './game-ui/key-hints';
 import {api,ApiError} from './api-client';
@@ -106,7 +106,7 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
   }:{},!loading);
   const receiptAmount=(r:View['receipts'][number])=>r.body.deltaMinor!==undefined?r.body.deltaMinor:r.kind==='purchase'&&r.body.totalMinor!==undefined?-r.body.totalMinor:r.kind==='sale'&&r.body.totalMinor!==undefined?r.body.totalMinor:r.body.priceMinor!==undefined&&r.body.priceMinor>0?(r.body.direction==='outgoing'?r.body.priceMinor:r.body.direction==='incoming'?-r.body.priceMinor:null):null;
   return <div ref={rootRef} className={`${styles.root} ${ui.page}`} data-game-ui aria-busy={loading||saving}>
-    <header className={ui.banner} data-room-banner style={{backgroundImage:`url(/graphics/haven/wirtschaft.webp)`}}>
+    <header className={ui.banner} data-room-banner data-room-scene style={{backgroundImage:`url(/graphics/haven/wirtschaft.webp)`,'--scene':`url(/graphics/game-ui/${mode==='merchant'?'szene-theke':'szene-konto'}.webp)`} as CSSProperties}>
       <div className={ui.bannerText} data-room-hide><p className={ui.eyebrow}>{mode==='merchant'?'Die Welt · Händler':'Mein Charakter · Konto'}</p><h1>{mode==='merchant'?'Kontakte für die Nacht':'Dein Konto'}</h1><span>{view?.selectedCharacter?.name||'Wähle deinen Charakter.'}</span></div>
       <div className={ui.bannerSide}>
         {view?.selectedCharacter&&<div className={ui.balance}><Wallet size={16} aria-hidden="true"/><span>Guthaben</span><strong>{view.wallet?euros(view.wallet.balanceMinor):'kein Konto'}</strong></div>}
@@ -129,7 +129,7 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
       </section>}
     </>}
     {mode==='merchant'&&view?.selectedMerchant&&<section className={ui.shopScreen} aria-labelledby="merchant-title">
-      <header className={ui.shopkeeper} data-room-panel>
+      <header className={ui.shopkeeper} data-room-panel data-ornate>
         <button type="button" className={ui.back} disabled={saving||!!pending} onClick={()=>openMerchant('')}><ArrowLeft size={16} aria-hidden="true"/>Kontakte</button>
         <MerchantPortrait name={view.selectedMerchant.name} className={ui.keeperPortrait}/>
         <div className={ui.keeperText}>{merchantCard?.role&&<p className={ui.eyebrow}>{merchantCard.role}</p>}<h2 id="merchant-title">{view.selectedMerchant.name}</h2><blockquote className={ui.speech}>{merchantGreeting(view.selectedMerchant.name)}</blockquote></div>
@@ -144,7 +144,7 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
         <section className={ui.wares} data-room-panel aria-label="Sortiment">
           {categories.length>1&&<nav className={ui.catTabs} role="group" aria-label="Kategorie">{['',...categories].map(c=>{const Icon=CATEGORY_ICONS[c]??Package;return <button type="button" key={c||'alle'} aria-pressed={category===c} title={c||'Alles'} onClick={()=>setCategory(c)}><Icon size={16} aria-hidden="true"/><span>{c||'Alles'}</span></button>;})}</nav>}
           <label className={ui.search}><Search size={16} aria-hidden="true"/><input aria-label="Händlerangebote durchsuchen" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Sortiment durchsuchen …"/></label>
-          {!view.stock.length&&<div className={ui.waresEmpty}><Store size={30} aria-hidden="true"/><p>Gerade liegt nichts auf der Theke.</p></div>}
+          {!view.stock.length&&<div className={ui.waresEmpty}><img className={ui.emptyArt} src="/graphics/game-ui/leer-theke.webp" alt="" width={512} height={512} loading="lazy"/><p>Gerade liegt nichts auf der Theke.</p></div>}
           {view.stock.length>0&&!visible.length&&<p className={ui.muted}>Kein Angebot passt zur Suche.</p>}
           <div className={ui.waresGrid}>{visible.slice(0,60).map(s=><button type="button" data-nav data-stock-id={s.id} data-category={s.category} data-soldout={s.quantity<=0||undefined} data-expensive={view.wallet&&s.unitPriceMinor>balance||undefined} className={ui.ware} aria-pressed={selectedId===s.id} disabled={saving||!!pending} key={s.id} onClick={()=>{setSelectedId(s.id);setQuantity(1);}}>
             {s.asset?<img src={s.asset.thumbnailPath} alt="" width={128} height={128} loading="lazy" decoding="async"/>:<span className={ui.noImage} aria-hidden="true">{s.name.slice(0,1)}</span>}
@@ -154,7 +154,7 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
           </button>)}</div>
           {visible.length>60&&<p className={ui.muted}>Die ersten 60 passenden Angebote. Grenze die Auswahl über Suche oder Kategorie ein.</p>}
         </section>
-        <aside className={ui.tooltip} data-room-panel aria-live="polite">{!selected?<div className={ui.offerEmpty}><Store size={26} aria-hidden="true"/><p>Zeig auf etwas im Regal. {view.selectedMerchant.name} nennt dir den Preis.</p></div>:<>
+        <aside className={ui.tooltip} data-room-panel aria-live="polite">{!selected?<div className={ui.offerEmpty}><img className={ui.emptyArt} src="/graphics/game-ui/leer-theke.webp" alt="" width={512} height={512} loading="lazy"/><p>Zeig auf etwas im Regal. {view.selectedMerchant.name} nennt dir den Preis.</p></div>:<>
           <div className={ui.tooltipImage} data-category={selected.category}>{selected.asset?<img src={selected.asset.detailPath} alt={selected.name} width={240} height={240}/>:<span className={ui.noImageLarge} aria-hidden="true">{selected.name.slice(0,1)}</span>}</div>
           <p className={ui.eyebrow}>{selected.category}</p><h3>{selected.name}</h3><p className={ui.flavor}>{selected.description}</p>
           <dl className={ui.facts}><div><dt>Stückpreis</dt><dd>{euros(selected.unitPriceMinor)}</dd></div><div><dt>Gewicht</dt><dd>{(selected.unitWeightGrams/1000).toLocaleString('de-DE')} kg</dd></div><div><dt>Vorrat</dt><dd>{selected.quantity}</dd></div></dl>

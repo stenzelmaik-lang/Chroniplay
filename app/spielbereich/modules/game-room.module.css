@@ -85,3 +85,5 @@
  .rail {flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
  .rail button {flex:0 0 auto;min-width:76px}
 }
+/* Szenenbild statt Leder, wenn ein Paneel es verlangt (data-room-scene + --scene). */
+.content :global([data-room-scene]) {background:linear-gradient(90deg,#070b12eb 0%,#070b12a6 38%,#070b1200 78%),var(--scene) center 40%/cover !important;min-height:140px !important;align-items:center !important}
