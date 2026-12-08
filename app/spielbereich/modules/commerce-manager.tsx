@@ -6,6 +6,7 @@ import {managementIntent,readManagementIntent,type ManagementPayload,type Pendin
 import styles from './inventory/inventory.module.css';
 import {CommerceShelf,type CustomWare} from './commerce-shelf';
 import {SalaryPanel} from './commerce-salary-panel';
+import {EstateManager} from './estate-manager';
 type Status='draft'|'active'|'archived';
 type Merchant={id:string;name:string;role:string;description:string;gm_notes:string;status:Status;buyback_basis_points:number;version:number};
 type Stock={id:string;catalog_item_id:string;name:string;category?:string;custom?:boolean;unit_price_minor:number|null;quantity:number;status:Status;version:number;asset?:{thumbnailPath:string}};
@@ -104,6 +105,7 @@ export function CommerceManager(){
       onEdit={row=>{chooseStock(row);document.getElementById('stock-editor')?.scrollIntoView({block:'center',behavior:'smooth'});}}
       onChanged={text=>{newStock();setMessage(text);setRevision(n=>n+1);}}/></section>}
     <section className={styles.storagePanel}><h2>Gehalt aus Ressourcen</h2><SalaryPanel/></section>
+    <section className={styles.storagePanel}><h2>Makler · Immobilien</h2><EstateManager/></section>
     <section className={styles.storagePanel}><h2>Begründete Kontobuchung</h2><p>Ein positiver Betrag schreibt Guthaben gut, ein negativer belastet das Konto. Alte Finanzprofile werden dabei nicht überschrieben. Spieler sehen Betrag und Begründung auf ihrem Beleg; fremde Kontostände werden hier nicht angezeigt.</p><form className={styles.managementForm} onSubmit={e=>{e.preventDefault();void save({action:'adjustment',characterId,deltaMinor:minor(amount),reason},'Kontobuchung mit Beleg');}}><label className={styles.field}><span>Charakter für die Buchung</span><select required value={characterId} onChange={e=>setCharacterId(e.target.value)}><option value="">Charakter auswählen …</option>{view?.characters.map(c=><option key={c.id} value={c.id}>{c.name}</option>)}</select></label><label className={styles.field}><span>Betrag (€), mit Minus für Belastung</span><input required inputMode="decimal" value={amount} onChange={e=>setAmount(e.target.value)} placeholder="z. B. 25,00"/></label><label className={styles.field}><span>Für den Spieler sichtbare Begründung</span><textarea required minLength={3} maxLength={2000} value={reason} onChange={e=>setReason(e.target.value)}/></label><button className="button primary" disabled={saving||!characterId||!Number.isSafeInteger(minor(amount))||minor(amount)===0||reason.trim().length<3}>Betrag buchen</button></form></section></fieldset><FinanceMappingPanel manage/>
   </div>;
 }
