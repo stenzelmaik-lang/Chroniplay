@@ -37,6 +37,8 @@ export function LiveSession({a}:{a:Actor}){
  const dialog=useRef<HTMLDialogElement>(null),boardDirty=useRef(false),flight=useRef<Promise<void>|null>(null),alive=useRef(true),request=useRef<{signature:string;id:string}|null>(null),newSession=useRef<string|null>(null);
  const latestRoll=useRef<number[]>([]);
  const cursor=useRef(''),activeRoom=useRef(false),lastCheck=useRef(0);
+ // While the stage is open it polls its own state (/api/live-stage); this list check then only runs as a slow safety net.
+ const stageShown=useRef(false);
  const loadCatalog=useCallback(async()=>{if(!a.gm)return;const [c,f]=await Promise.all([api<typeof catalog>('/api/command-center'),api<{files:LiveMedia[]}>('/api/files')]);setCatalog(c);setFiles(f.files);},[a.gm]);
  useEffect(()=>{queueMicrotask(()=>void loadCatalog().catch(issue=>setError(issue.message)));},[loadCatalog]);
  const refresh=useCallback(async function update(force=false):Promise<void>{
@@ -47,10 +49,11 @@ export function LiveSession({a}:{a:Actor}){
   flight.current=task;try{await task;}finally{if(flight.current===task)flight.current=null;}
  },[]);
  const refreshShared=useCallback(()=>refresh(true),[refresh]);
- useEffect(()=>{alive.current=true;const check=()=>{if(document.visibilityState==='visible'&&Date.now()-lastCheck.current>=(activeRoom.current?1200:3000))void refresh();};queueMicrotask(()=>void refresh());const timer=window.setInterval(check,100);const focus=()=>void refresh(true);window.addEventListener('focus',focus);document.addEventListener('visibilitychange',focus);return()=>{alive.current=false;window.clearInterval(timer);window.removeEventListener('focus',focus);document.removeEventListener('visibilitychange',focus);};},[refresh]);
+ useEffect(()=>{alive.current=true;const check=()=>{if(document.visibilityState==='visible'&&Date.now()-lastCheck.current>=(stageShown.current?15000:activeRoom.current?1200:3000))void refresh();};queueMicrotask(()=>void refresh());const timer=window.setInterval(check,100);const focus=()=>void refresh(true);window.addEventListener('focus',focus);document.addEventListener('visibilitychange',focus);return()=>{alive.current=false;window.clearInterval(timer);window.removeEventListener('focus',focus);document.removeEventListener('visibilitychange',focus);};},[refresh]);
  useEffect(()=>{if(!sceneId)return;let current=true;api<{scene:SceneView}>('/api/command-center/scenes?id='+encodeURIComponent(sceneId)).then(r=>{if(current)setScene(r.scene);}).catch(issue=>current&&setError(issue.message));return()=>{current=false;};},[sceneId]);
  const running=!!(sessionId&&data?.room?.open&&data.room.started),events=data?.events||[],currentScene=events.findLast(e=>e.kind==='scene'),media=events.findLast(e=>e.kind==='media');
  useEffect(()=>{if(running)newSession.current=null;},[running]);
+ useEffect(()=>{stageShown.current=running&&stageOpen;},[running,stageOpen]);
  const selectedFile=media?.files?.[media.index||0];
  useEffect(()=>{const element=dialog.current;if(media&&!media.hidden&&selectedFile&&dismissed!==media.id){if(element&&!element.open)element.showModal();}else if(element?.open)element.close();},[media,selectedFile,dismissed]);
  async function command(action:string,extra:Record<string,unknown>={},id=sessionId){
