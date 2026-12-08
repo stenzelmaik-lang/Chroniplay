@@ -1,0 +1,15 @@
+.help{display:grid;gap:4px}
+.lead{margin:0 0 6px;font:17px/1.55 'Spectral',Georgia,serif;color:#eadfc6}
+.help h2{margin:18px 0 10px!important;font:600 11px/1.3 'IBM Plex Sans',Arial,sans-serif!important;letter-spacing:.16em;text-transform:uppercase;color:#d6b36f}
+.areas{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.areas li{display:grid;grid-template-columns:38px 1fr;gap:12px;align-items:start;padding:11px 12px;border:1px solid #c5a46a2e;border-radius:8px;background:linear-gradient(135deg,#17262bcc,#0f191dcc)}
+.areas span{display:grid;place-items:center;width:34px;height:34px;border:1px solid #d6b36f88;border-radius:50%;color:#f0d9a6;font:600 12px 'IBM Plex Sans',Arial,sans-serif}
+.areas strong{display:block;font:18px/1.2 'Spectral',Georgia,serif;color:#f0e5cd}
+.areas p{margin:4px 0 0;font-size:13px;line-height:1.55;color:#c8ccc3}
+.keys{display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;margin:0;border:0!important;padding:0!important}
+.keys>div{display:flex;align-items:center;gap:9px;min-width:0}
+.keys dt{display:flex;gap:4px;flex:none}
+.keys dd{margin:0;font-size:12px;color:#d9d3c4}
+.keys kbd{display:inline-grid;place-items:center;min-width:24px;height:24px;padding:0 6px;border:1px solid #c6ab7480;border-bottom-width:2px;border-radius:5px;background:#1a2636;color:#f1dfb5;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.tips{margin:0;padding-left:18px;display:grid;gap:8px;font-size:13px;line-height:1.55;color:#d6d3c9}
+@media(max-width:520px){.keys{grid-template-columns:1fr}}

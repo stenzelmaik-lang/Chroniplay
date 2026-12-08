@@ -164,3 +164,9 @@
  :global([data-chroniplay-stage]):has(:global([data-spielpause]:not([data-blocked=true]):not([data-suspended=true]))) .hudBox>:not(.hudTitle){display:none}
  :global([data-chroniplay-stage]):has(:global([data-spielpause]:not([data-blocked=true]):not([data-suspended=true]))) .hudName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+/* Game-UI (08.12.2026): HUD cards framed like the table's drawers and dock. */
+.hudBox{border-top:2px solid #d6b36fcc;border-radius:4px 4px 12px 12px;background:linear-gradient(165deg,#15252bf7,#0b1417f7);box-shadow:0 14px 34px #0008,inset 0 1px 0 #ffffff0d}
+.hudTitle{font-family:'Spectral',Georgia,serif;font-size:16px;color:#f3e8cf}
+.hudHandle{font-family:'Spectral',Georgia,serif}
+.roundRow>:first-child{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.roundRow>:first-child *{white-space:nowrap}

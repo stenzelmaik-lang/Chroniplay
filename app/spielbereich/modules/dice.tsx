@@ -3,7 +3,10 @@ import { Dices } from "lucide-react";
 import { useState } from "react";
 import {rollD10Pool,evaluateNormalV20,v20OutcomeLabel,type W10LogEntry} from "../../../domain/w10";
 
-export function DicePanel({sharedRoll,disabled=false,onResult,mode='raw',history=[],sharedLabel='Würfeln & Zielgruppe zeigen',onShowRoll}:{sharedLabel?:string;onShowRoll?:(id:string)=>void;sharedRoll?:(pool:number,target:number)=>Promise<number[]>;disabled?:boolean;onResult?:(dice:readonly number[],target:number)=>void;mode?:'raw'|'v20-normal';history?:readonly W10LogEntry[]}={}) {
+/** V20 difficulty names (table variant chips). */
+const difficulties:[number,string][]=[[3,'einfach'],[4,'Routine'],[5,'unkom\u00adpliziert'],[6,'normal'],[7,'heraus\u00adfordernd'],[8,'schwierig'],[9,'extrem']];
+
+export function DicePanel({sharedRoll,disabled=false,onResult,mode='raw',history=[],sharedLabel='Würfeln & Zielgruppe zeigen',onShowRoll,variant='default'}:{variant?:'default'|'table';sharedLabel?:string;onShowRoll?:(id:string)=>void;sharedRoll?:(pool:number,target:number)=>Promise<number[]>;disabled?:boolean;onResult?:(dice:readonly number[],target:number)=>void;mode?:'raw'|'v20-normal';history?:readonly W10LogEntry[]}={}) {
   const [pool, setPool] = useState(5),
     [target, setTarget] = useState(6),
     [dice, setDice] = useState<number[]>([]);
@@ -15,28 +18,35 @@ export function DicePanel({sharedRoll,disabled=false,onResult,mode='raw',history
   return (
     <section className="panel dice-panel">
       <h2>{mode==='v20-normal'?'V20 · normale Probe':'W10-Würfelpool'}</h2>
-      <div className="form-grid">
+      {variant==='table'&&<div className="dice-tray" aria-hidden="true">
+        {Array.from({length:Math.min(Math.max(Number.isInteger(pool)?pool:0,0),12)},(_,i)=><span key={i} className="dice-tray-die">10</span>)}
+        {pool>12&&<span className="dice-tray-more">+{pool-12}</span>}
+      </div>}
+      <div className={variant==='table'?'form-grid dice-steppers':'form-grid'}>
         <label className="field">
           <span>Anzahl Würfel · 1 bis 30</span>
-          <input
+          {variant==='table'?<span className="dice-stepper"><button type="button" aria-label="Einen Würfel weniger" disabled={pool<=1} onClick={()=>setPool(v=>Math.max(1,(Number.isInteger(v)?v:1)-1))}>−</button><input type="number" min="1" max="30" value={pool} onChange={(e) => setPool(Number(e.target.value))}/><button type="button" aria-label="Einen Würfel mehr" disabled={pool>=30} onClick={()=>setPool(v=>Math.min(30,(Number.isInteger(v)?v:0)+1))}>+</button></span>:<input
             type="number"
             min="1"
             max="30"
             value={pool}
             onChange={(e) => setPool(Number(e.target.value))}
-          />
+          />}
         </label>
         <label className="field">
           <span>Erfolg ab · 2 bis 10</span>
-          <input
+          {variant==='table'?<span className="dice-stepper"><button type="button" aria-label="Schwierigkeit senken" disabled={target<=2} onClick={()=>setTarget(v=>Math.max(2,(Number.isInteger(v)?v:6)-1))}>−</button><input type="number" min="2" max="10" value={target} onChange={(e) => setTarget(Number(e.target.value))}/><button type="button" aria-label="Schwierigkeit erhöhen" disabled={target>=10} onClick={()=>setTarget(v=>Math.min(10,(Number.isInteger(v)?v:6)+1))}>+</button></span>:<input
             type="number"
             min="2"
             max="10"
             value={target}
             onChange={(e) => setTarget(Number(e.target.value))}
-          />
+          />}
         </label>
       </div>
+      {variant==='table'&&<div className="dice-difficulty" role="group" aria-label="Schwierigkeit wählen">
+        {difficulties.map(([value,label])=><button key={value} type="button" aria-pressed={target===value} onClick={()=>setTarget(value)}><b>{value}</b><small>{label}</small></button>)}
+      </div>}
       <button
         className="button primary"
         disabled={
