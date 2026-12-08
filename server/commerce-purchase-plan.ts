@@ -17,7 +17,7 @@ export function purchasePlan(s:PurchaseState) {
   const totalMinor=s.stock.unitPriceMinor*s.quantity;integer(totalMinor,1,moneyMax);
   if(totalMinor>s.account.balanceMinor)throw Error('Das Guthaben reicht nicht.');
   const body=JSON.parse(s.itemBody);
-  if(body.characterId!==s.characterId||body.quantity!==s.quantity||body.location!=='STORED'||body.lifecycleStatus!=='ACTIVE'||body.catalogItemId!==s.stock.catalogItemId||body.parentContainerId||body.imageFileId)throw Error('Kaufgegenstand muss aus dem serverseitigen Katalog im Lager angelegt werden.');
+  if(body.characterId!==s.characterId||body.quantity!==s.quantity||body.location!=='STORED'||body.lifecycleStatus!=='ACTIVE'||(body.catalogItemId??body.merchantItemId)!==s.stock.catalogItemId||body.parentContainerId||body.imageFileId)throw Error('Kaufgegenstand muss aus dem serverseitigen Katalog im Lager angelegt werden.');
   integer(body.unitWeightGrams,0,100000000);
   const itemBody=JSON.stringify({...body,acquisition:{kind:'purchase',receiptId:s.receiptId}});
   if(!s.clientRequestId||!s.requestHash||!s.receiptId||!s.itemId.startsWith('item.'))throw Error('Vollständige Transaktionsidentität erforderlich.');
