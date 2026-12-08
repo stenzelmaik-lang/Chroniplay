@@ -262,7 +262,7 @@ export function validateQuest(q: Quest) {
 export type DialogueLine = { speaker: string | null; text: string };
 /** Zerlegt einen Knotentext in Novel-Zeilen: "Name: „…“" spricht eine Figur, alles andere der Erzähler. */
 export function dialogue(text: string): DialogueLine[] {
-  return text.split('\n').map(l => l.trim()).filter(Boolean).flatMap(l => {
+  return text.split('\n').map(l => l.trim()).filter(Boolean).flatMap((l): DialogueLine[] => {
     const m = /^([A-ZÄÖÜ][\p{L} .'-]{0,30}):\s+(„.+)$/u.exec(l);
     if (m) return [{ speaker: m[1], text: m[2] }];
     // Lange Erzählabsätze in lesbare Häppchen teilen (an Satzenden, höchstens ~220 Zeichen).
