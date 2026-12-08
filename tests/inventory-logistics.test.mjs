@@ -53,7 +53,7 @@ test('archive entries add neither weight nor slot usage',()=>{
  assert.equal(r.carried.knownGrams,0);assert.equal(r.complete,true);
 });
 test('carrying and storing a loaded bag applies existing slots to every entry at its effective location',()=>{
- const entries=[bag({location:'STORED',status:'Gelagert',slotCost:2}),item({parentContainerId:'item.bag',unitWeightGrams:200,slotCost:3})];
+ const entries=[bag({location:'STORED',status:'Gelagert',slotCost:2,catalogItemId:'item.rucksack-tagesrucksack'}),item({parentContainerId:'item.bag',unitWeightGrams:200,slotCost:5})];
  assert.equal(deriveCarry('BODY_ONLY',0,entries).used,0);
  const candidate={...entries[0],location:'BACKPACK',status:'Mitgeführt'};
  assert.match(placementIssue(deriveCarry('BODY_ONLY',0,entries),entries,candidate),/überschritten/);

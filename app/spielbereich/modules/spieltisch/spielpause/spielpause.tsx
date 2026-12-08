@@ -2,8 +2,7 @@
 
 import {useCallback, useEffect, useRef, useState} from 'react';
 import {createPortal} from 'react-dom';
-import {mountToys} from './toys-runtime.js';
-import {mountWatch} from './watch-runtime.js';
+// The 3D runtimes (three.js) load only when a toy or the watch view actually opens, not with the table.
 import {BASIC_MOVES,SLICES} from './cube-moves.js';
 import styles from './spielpause.module.css';
 
@@ -133,9 +132,13 @@ export function ToyTable({toy,keyboardFocus,personalKey,blocked,watch,sessionId,
     const node=root.current;
     if(!node)return;
     node.dataset.input=keyboardFocus?'keyboard':'pointer';
-    const dispose=mountToys(node,toy,personalKey,{...services,onCubeChange:(feed:CubeFeed)=>broadcastRef.current(feed)});
-    node.querySelector<HTMLCanvasElement>(`[data-toy-motion="${toy}"] canvas`)?.focus({preventScroll:true});
-    return dispose;
+    let live=true,dispose:(()=>void)|undefined;
+    void import('./toys-runtime.js').then(({mountToys})=>{
+      if(!live)return;
+      dispose=mountToys(node,toy,personalKey,{...services,onCubeChange:(feed:CubeFeed)=>broadcastRef.current(feed)});
+      node.querySelector<HTMLCanvasElement>(`[data-toy-motion="${toy}"] canvas`)?.focus({preventScroll:true});
+    });
+    return()=>{live=false;dispose?.();};
   },[toy,personalKey,keyboardFocus,services]);
   return <div ref={root} className={styles.table} data-spielpause={toy} data-blocked={blocked} onKeyDown={e=>{
     if(e.key==='Escape' && !e.defaultPrevented){e.preventDefault();e.stopPropagation();onClose();}
@@ -235,9 +238,9 @@ function WatchTable({host,sessionId,blocked,onClose}:{host:Person;sessionId:stri
   useEffect(()=>{
     const node=root.current;
     if(!node)return;
-    const view=mountWatch(node);
-    node.querySelector<HTMLCanvasElement>('canvas')?.focus({preventScroll:true});
+    let view:{update:(feed:CubeFeed|null,age:number)=>void;dispose:()=>void}|null=null;
     let alive=true,inFlight=false,tick=0;
+    void import('./watch-runtime.js').then(({mountWatch})=>{if(!alive)return;view=mountWatch(node);node.querySelector<HTMLCanvasElement>('canvas')?.focus({preventScroll:true});});
     const url=watchUrl+'?sessionId='+encodeURIComponent(sessionId)+'&host='+encodeURIComponent(host.id);
     const poll=async()=>{
       if(inFlight||document.visibilityState!=='visible')return;
@@ -246,13 +249,13 @@ function WatchTable({host,sessionId,blocked,onClose}:{host:Person;sessionId:stri
         const r=await fetch(url,{credentials:'same-origin',cache:'no-store'});
         if(!alive)return;
         if(r.status===404||r.status===409){setEnded(true);window.clearInterval(tick);return;}
-        if(r.ok){const d=await r.json() as {feed:CubeFeed|null;ageMs:number|null};view.update(d.feed,d.ageMs||0);}
+        if(r.ok){const d=await r.json() as {feed:CubeFeed|null;ageMs:number|null};view?.update(d.feed,d.ageMs||0);}
       }catch{/* try again with the next tick */}
       finally{inFlight=false;}
     };
     tick=window.setInterval(()=>void poll(),700);
     void poll();
-    return()=>{alive=false;window.clearInterval(tick);view.dispose();};
+    return()=>{alive=false;window.clearInterval(tick);view?.dispose();};
   },[host.id,sessionId]);
   return <div ref={root} className={styles.table} data-spielpause="watch" data-watch-host={host.id} data-watch-ended={ended} data-blocked={blocked} onKeyDown={e=>{
     if(e.key==='Escape' && !e.defaultPrevented){e.preventDefault();e.stopPropagation();onClose();}

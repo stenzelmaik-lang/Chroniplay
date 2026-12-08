@@ -10,9 +10,11 @@ import ui from './commerce.module.css';
 import {MerchantPortrait,merchantGreeting} from './merchant-portrait';
 import {ArrowLeft,BriefcaseMedical,Coins,Cookie,Cpu,FileText,HandCoins,KeyRound,LayoutGrid,Minus,Package,Plus,Search,Shield,Shirt,ShoppingBag,Store,Sword,Wallet,Wrench,type LucideIcon} from 'lucide-react';
 import {MerchantSell} from './commerce-sell';
+import {EstateOffice} from './estate-office';
 type Stock={id:string;catalogItemId:string;name:string;category:string;description:string;unitWeightGrams:number;stackLimit:number;unitPriceMinor:number;quantity:number;revision:number;asset?:{thumbnailPath:string;detailPath:string}};
 type PurchaseReceipt={id:string;itemId:string;itemName?:string;quantity:number;totalMinor:number};
-type View={scope:string;characters:{id:string;name:string}[];selectedCharacter:{id:string;name:string}|null;wallet:{balanceMinor:number;currency:string;revision:number}|null;merchants:{id:string;name:string;role:string;description:string}[];selectedMerchant:{id:string;name:string;description:string}|null;stock:Stock[];receipts:{id:string;kind:string;createdAt:string;body:{priceMinor?:number;direction?:string;items?:{name:string;quantity:number}[];totalMinor?:number;deltaMinor?:number;reason?:string;itemName?:string;quantity?:number;catalogItemId?:string;balanceAfterMinor?:number}}[]};
+type Salary={resources:number;monthlyMinor:number;startMinor:number;nextPayday:string;nextLabel:string;last:{label:string;outcome:string;amountMinor:number}|null};
+type View={estateListings?:number;salary?:Salary|null;scope:string;characters:{id:string;name:string}[];selectedCharacter:{id:string;name:string}|null;wallet:{balanceMinor:number;currency:string;revision:number}|null;merchants:{id:string;name:string;role:string;description:string}[];selectedMerchant:{id:string;name:string;description:string}|null;stock:Stock[];receipts:{id:string;kind:string;createdAt:string;body:{priceMinor?:number;direction?:string;items?:{name:string;quantity:number}[];totalMinor?:number;deltaMinor?:number;reason?:string;itemName?:string;quantity?:number;catalogItemId?:string;balanceAfterMinor?:number}}[]};
 const CATEGORY_ICONS:Record<string,LucideIcon>={'':LayoutGrid,Waffe:Sword,'Schutz / Rüstung':Shield,Kleidung:Shirt,Elektronik:Cpu,Werkzeug:Wrench,Medizin:BriefcaseMedical,Schlüssel:KeyRound,Dokument:FileText,Verbrauchsgegenstand:Cookie,Sonstiges:Package};
 const euros=(minor:number)=>(minor/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
 const pendingKey=(scope:string)=>'chroniplay:purchase-pending:'+scope;
@@ -27,7 +29,7 @@ async function exclusivePurchase(scope:string,work:()=>Promise<void>){
 }
 const receiptText=(receipt:PurchaseReceipt,name:string)=>`${receipt.quantity} × ${receipt.itemName??name} liegt im Lager. ${euros(receipt.totalMinor)} gebucht. Den Kaufbeleg findest du in deinem Eurokonto.`;
 export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mode:'merchant'|'account';characterId:string|null;onCharacterChange:(id:string|null)=>void;onRefresh:()=>void}){
-  const [view,setView]=useState<View|null>(null),[merchantId,setMerchantId]=useState(''),[selectedId,setSelectedId]=useState(''),[quantity,setQuantity]=useState(1),[query,setQuery]=useState('');
+  const [estateOpen,setEstateOpen]=useState(false),[view,setView]=useState<View|null>(null),[merchantId,setMerchantId]=useState(''),[selectedId,setSelectedId]=useState(''),[quantity,setQuantity]=useState(1),[query,setQuery]=useState('');
   const [category,setCategory]=useState(''),[shopTab,setShopTab]=useState<'buy'|'sell'>('buy'),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[pending,setPending]=useState<PendingPurchase|null>(null);
   const request=useRef<PendingPurchase|null>(null);
   useEffect(()=>{
@@ -118,14 +120,18 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
     {message&&<p role="status" className={styles.feedback}>{message}</p>}
     {loading&&!view&&<p role="status" className={ui.muted}>{mode==='merchant'?'Angebote':'Konto'} werden geladen …</p>}
     {view?.selectedCharacter&&!view.wallet&&<p className={ui.notice}>Für diesen Charakter gibt es noch kein Konto. {mode==='account'?'Die Spielleitung eröffnet es mit einer begründeten Buchung, oder du lässt unten ein altes Finanzprofil zuordnen.':'Die Spielleitung eröffnet es mit einer begründeten Buchung.'} Bis dahin kannst du Angebote ansehen, aber nicht kaufen.</p>}
-    {mode==='merchant'&&view&&!view.selectedMerchant&&<>
-      {!view.merchants.length?<section className={ui.empty} data-room-panel><Store size={30} aria-hidden="true"/><h2>Noch keine Kontakte</h2><p>Die Spielleitung hat für diese Chronik noch keine Händler freigegeben.</p></section>:
+    {mode==='merchant'&&view&&!view.selectedMerchant&&estateOpen&&<EstateOffice mode="office" characterId={view.selectedCharacter?.id??null} balanceMinor={view.wallet?.balanceMinor??null} onBack={()=>setEstateOpen(false)} onChanged={()=>{setRevision(n=>n+1);onRefresh();}}/>}
+    {mode==='merchant'&&view&&!view.selectedMerchant&&!estateOpen&&<>
+      {!view.merchants.length&&!view.estateListings?<section className={ui.empty} data-room-panel><Store size={30} aria-hidden="true"/><h2>Noch keine Kontakte</h2><p>Die Spielleitung hat für diese Chronik noch keine Händler freigegeben.</p></section>:
       <section className={ui.contacts} aria-labelledby="contacts-title">
         <header className={ui.contactsHead}><p className={ui.eyebrow}>Deine Kontakte</p><h2 id="contacts-title">Wen suchst du heute Nacht auf?</h2></header>
         <div className={ui.merchantGrid}>{view.merchants.map(m=><button type="button" data-nav className={ui.merchantCard} disabled={saving||!!pending} key={m.id} onClick={()=>openMerchant(m.id)}>
           <MerchantPortrait name={m.name} className={ui.cardPortrait}/>
           <span className={ui.cardPlate}><em>{m.role}</em><strong>{m.name}</strong><span>{m.description}</span><b>Laden betreten</b></span>
-        </button>)}</div>
+        </button>)}{!!view.estateListings&&<button type="button" data-nav className={ui.merchantCard} disabled={saving||!!pending} onClick={()=>setEstateOpen(true)}>
+          <MerchantPortrait name="Van Laak Immobilien" className={ui.cardPortrait}/>
+          <span className={ui.cardPlate}><em>Makler</em><strong>Van Laak Immobilien</strong><span>Wohnungen, Lofts, Lager und Anwesen am Niederrhein. Mieten oder kaufen. {view.estateListings} Objekte im Fenster.</span><b>Büro betreten</b></span>
+        </button>}</div>
       </section>}
     </>}
     {mode==='merchant'&&view?.selectedMerchant&&<section className={ui.shopScreen} aria-labelledby="merchant-title">
@@ -165,6 +171,8 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
         </>}</aside>
       </div>}
     </section>}
+    {mode==='account'&&view?.salary&&<section className={ui.salary} data-room-panel><h2>Gehalt</h2><p><strong>Ressourcen {view.salary.resources}</strong> · {view.salary.monthlyMinor?<>{euros(view.salary.monthlyMinor)} am 1. jedes Monats. Nächster Zahltag: {new Date(view.salary.nextPayday+'T12:00:00').toLocaleDateString('de-DE',{dateStyle:'long'})}.</>:<>Ohne Ressourcen gibt es kein Gehalt. Wie deine Figur an Geld kommt, erzählst du der Spielleitung.</>}</p>{view.salary.monthlyMinor>0&&<p className={ui.muted}>Das Gehalt kommt nur, wenn du im Monat davor mindestens einmal an einem Tag ohne Spielabend hier warst. Sonst verfällt es.</p>}{view.salary.last&&<p className={ui.muted}>Zuletzt ({view.salary.last.label}): {view.salary.last.outcome==='paid'?`${euros(view.salary.last.amountMinor)} ausgezahlt`:view.salary.last.outcome==='absent'?'verfallen, weil du nicht online warst':'kein Gehalt'}.</p>}</section>}
+    {mode==='account'&&view?.selectedCharacter&&<EstateOffice mode="holdings" characterId={view.selectedCharacter.id} balanceMinor={view.wallet?.balanceMinor??null} onChanged={()=>{setRevision(n=>n+1);onRefresh();}}/>}
     {mode==='account'&&view&&<section className={ui.ledger} data-room-panel><h2>Buchungsbelege</h2>{view.receipts.length?<ol>{view.receipts.map(r=>{const amount=receiptAmount(r);return <li key={r.id}><div><strong>{r.kind==='purchase'?'Händlerkauf':r.kind==='sale'?'Verkauf an Händler':r.kind==='trade'?(r.body.priceMinor===0?'Geschenk':'Spielerhandel'):'Kontobuchung'}</strong><small>{r.body.reason??(r.body.items?.length?r.body.items.map(i=>`${i.quantity} × ${i.name}`).join(' · '):r.body.itemName?`${r.body.quantity??1} × ${r.body.itemName}`:'Gespeicherter Vorgang')}</small></div><time dateTime={r.createdAt}>{new Date(r.createdAt).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'})}</time><span className={amount===null?ui.amount:amount<0?ui.minus:ui.plus}>{amount===null?(r.body.totalMinor!==undefined?euros(r.body.totalMinor):'Beleg'):`${amount>0?'+':'−'}${euros(Math.abs(amount))}`}</span></li>;})}</ol>:<p className={ui.muted}>Noch keine Buchungen für diesen Charakter.</p>}</section>}
     {mode==='account'&&<nav className={ui.links} aria-label="Weiter"><a className="button" href="/spielbereich?bereich=haendler">Zu den Händlern</a><a className="button" href="/spielbereich?bereich=gefallen">Gefallen und Schulden</a></nav>}
     {mode==='merchant'&&view&&!view.selectedMerchant&&<KeyHints mode={inputMode} hints={[{keys:['↑','↓','←','→'],pad:'DPAD',label:'Bewegen'},{keys:['Enter'],pad:'A',label:'Händler besuchen'}]}/>}

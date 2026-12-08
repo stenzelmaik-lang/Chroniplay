@@ -1,7 +1,4 @@
 "use client";
-import {MediaLibrary} from "./modules/media-library";
-import {PlayerArchive} from "./modules/player-archive";
-import {MaterialPreparation} from "./modules/material-preparation";
 /* eslint-disable @next/next/no-img-element -- Private authenticated R2 URLs and original legacy assets are served directly; no public image optimizer cache. */
 
 import {
@@ -29,7 +26,7 @@ import {
   Shield,
 } from "lucide-react";
 import Link from "next/link";
-import { useCallback, useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useCallback, useEffect, useRef, useState } from "react";
 import { toast } from "sonner";
 
 import type { Entry } from "@/domain/legacy";
@@ -37,44 +34,51 @@ import type { Actor } from "@/domain/types";
 import { withCreationBaseValues } from "@/domain/character-engine";
 
 import { api } from "./modules/api-client";
-import { ChroniclePanel } from "./modules/chronicle";
-import { CMSPanel } from "./modules/cms";
-import { LocationCMS } from "./modules/location-cms";
-import {SessionRecap} from "./modules/session-recap";
-import {MvpVotePanel} from "./modules/mvp-vote-panel";
 import { DashboardPanel } from "./modules/dashboard";
 import { EngagementTracker } from './modules/engagement-activity';
-import { MessageCenter } from './modules/message-center';
-import { AppointmentsPanel } from "./modules/appointments";
-import { DicePanel } from "./modules/dice";
-import { EconomyPanel } from "./modules/economy";
-import { FavorPanel } from "./modules/favors";
-import { MerchantPanel } from "./modules/merchant";
 import { personal, sections } from "./modules/navigation";
 import { RecordEditor } from "./modules/record-editor";
-import { CommerceManager } from "./modules/commerce-manager";
-import { CommandCenter } from "./modules/command-center";
-import { XpModule } from "./modules/xp-access";
 import { safeImage, visibilityNames } from "./modules/shared";
-import { PlayerCharacterManagement } from "./modules/player-character-management";
-import { CharacterDetail } from "./modules/character-detail";
-import { NPCPanel } from "./modules/npc-panel";
-import { CodexPanel } from "./modules/codex-panel";
-import { InventoryPanel } from "./modules/inventory";
 import { SLWorkspaceShell } from "./modules/sl-workspace-shell";
 import { GameRoom, isRoom } from "./modules/game-room";
 import { HEADER_NAME_EVENT, WorkspaceShell } from "./modules/shell";
 import { useNavigation } from "./modules/use-navigation";
 import { useWorkspaceData } from "./modules/use-workspace-data";
-import { WorldExperience } from "./modules/world-experience";
-import { PlayerGallery } from "./modules/player-gallery";
-import { RecapDesk } from "./modules/recap-desk";
 import {
   activatePlayerDataScope,
   clearPlayerDataScope,
   describeDataError,
   invalidatePlayerData,
 } from "./modules/player-data-cache";
+/** Performance (Spieltisch-Game-UI, 08.12.2026): sections load on first visit instead of all inside the start bundle. */
+const MediaLibrary = lazy(() => import("./modules/media-library").then((m) => ({ default: m.MediaLibrary })));
+const PlayerArchive = lazy(() => import("./modules/player-archive").then((m) => ({ default: m.PlayerArchive })));
+const MaterialPreparation = lazy(() => import("./modules/material-preparation").then((m) => ({ default: m.MaterialPreparation })));
+const ChroniclePanel = lazy(() => import("./modules/chronicle").then((m) => ({ default: m.ChroniclePanel })));
+const CMSPanel = lazy(() => import("./modules/cms").then((m) => ({ default: m.CMSPanel })));
+const LocationCMS = lazy(() => import("./modules/location-cms").then((m) => ({ default: m.LocationCMS })));
+const SessionRecap = lazy(() => import("./modules/session-recap").then((m) => ({ default: m.SessionRecap })));
+const MvpVotePanel = lazy(() => import("./modules/mvp-vote-panel").then((m) => ({ default: m.MvpVotePanel })));
+const AppointmentsPanel = lazy(() => import("./modules/appointments").then((m) => ({ default: m.AppointmentsPanel })));
+const DicePanel = lazy(() => import("./modules/dice").then((m) => ({ default: m.DicePanel })));
+const EconomyPanel = lazy(() => import("./modules/economy").then((m) => ({ default: m.EconomyPanel })));
+const FavorPanel = lazy(() => import("./modules/favors").then((m) => ({ default: m.FavorPanel })));
+const MerchantPanel = lazy(() => import("./modules/merchant").then((m) => ({ default: m.MerchantPanel })));
+const NightJobs = lazy(() => import("./modules/night-jobs").then((m) => ({ default: m.NightJobs })));
+const CommerceManager = lazy(() => import("./modules/commerce-manager").then((m) => ({ default: m.CommerceManager })));
+const CommandCenter = lazy(() => import("./modules/command-center").then((m) => ({ default: m.CommandCenter })));
+const XpModule = lazy(() => import("./modules/xp-access").then((m) => ({ default: m.XpModule })));
+const PlayerCharacterManagement = lazy(() => import("./modules/player-character-management").then((m) => ({ default: m.PlayerCharacterManagement })));
+const CharacterDetail = lazy(() => import("./modules/character-detail").then((m) => ({ default: m.CharacterDetail })));
+const NPCPanel = lazy(() => import("./modules/npc-panel").then((m) => ({ default: m.NPCPanel })));
+const CodexPanel = lazy(() => import("./modules/codex-panel").then((m) => ({ default: m.CodexPanel })));
+const InventoryPanel = lazy(() => import("./modules/inventory").then((m) => ({ default: m.InventoryPanel })));
+const WorldExperience = lazy(() => import("./modules/world-experience").then((m) => ({ default: m.WorldExperience })));
+const PlayerGallery = lazy(() => import("./modules/player-gallery").then((m) => ({ default: m.PlayerGallery })));
+const RecapDesk = lazy(() => import("./modules/recap-desk").then((m) => ({ default: m.RecapDesk })));
+const MessageCenter = lazy(() => import("./modules/message-center").then((m) => ({ default: m.MessageCenter })));
+const sectionFallback = <div className="entry-grid" role="status" aria-label="Bereich wird geladen"><Skeleton className="h-56 w-full" /></div>;
+
 export default function Workspace({
   actor: a,
   initialSection = "dashboard",
@@ -284,7 +288,7 @@ export default function Workspace({
 
       <GameRoom section={surface==="player" ? section : ""} scope={dataScope} characterId={activeCharacterId} navigate={navigate}>
       {selectionError&&<p className="error-box" role="alert">Charakterwechsel nicht gespeichert: {selectionError}</p>}
-      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "gefallen" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
+      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "auftraege" && section !== "gefallen" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
         <div>
           <p className="eyebrow">
             {surface === "sl" && a.gm ? "DIE CHRONIK IN DEINER HAND" : "DEIN ORT IN DER NACHT"}
@@ -303,6 +307,7 @@ export default function Workspace({
           "weltkarte",
           "wirtschaft",
           "haendler",
+          "auftraege",
           "gefallen",
           "inventar",
           "nscs",
@@ -325,6 +330,7 @@ export default function Workspace({
           <button className="button" onClick={reload}>Erneut versuchen</button>
         </div>
       )}
+      <Suspense fallback={sectionFallback}>
       {worldExperienceActive ? (
         <WorldExperience a={a} dataScope={dataScope} playerOnly />
       ) : section === "ortscms" ? (
@@ -477,6 +483,8 @@ export default function Workspace({
         <EconomyPanel entries={entries} onRefresh={reload} activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
       ) : section === "haendler" ? (
         surface === "sl" && a.gm ? <CommerceManager /> : <MerchantPanel entries={entries} onRefresh={reload} activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
+      ) : section === "auftraege" ? (
+        <NightJobs activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
       ) : section === "gefallen" ? (
         <FavorPanel key={dataScope} sl={surface === "sl"} />
       ) : (
@@ -567,6 +575,7 @@ export default function Workspace({
           )}
         </>
       )}
+      </Suspense>
       {surface === 'player' && engagementAvailable && <EngagementTracker key={`engagement:${dataScope}`} section={section} scope={`${a.campaignId}:${a.id}`} enabled={engagementTracking} onPulse={refreshEngagement} />}
       <RecordEditor
         edit={edit}

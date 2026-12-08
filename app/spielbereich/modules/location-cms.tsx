@@ -15,7 +15,7 @@ import { LocationStructureControls } from "./location-structure-controls";
 import { LocationOutline } from "./location-outline";
 import libraryStyles from "./location-library.module.css";
 import { Check,ChevronRight,ExternalLink,Eye,Plus,Save,Send,ShieldCheck,Slash } from "lucide-react";
-import { type FormEvent,useCallback,useEffect,useMemo,useRef,useState } from "react";
+import { type FormEvent,lazy,Suspense,useCallback,useEffect,useMemo,useRef,useState } from "react";
 import { toast } from "sonner";
 import { api } from "./api-client";
 import { useLocationDialog } from "./location-dialog";
@@ -25,7 +25,7 @@ import { LocationPreparedActions } from "./location-prepared-actions";
 import { LocationMilestoneLink } from "./location-milestone-link";
 import { WebsiteHint } from "./website-release";
 import { openLocationPreviewChannel,type LocationPreviewMessage } from "./location-preview-channel";
-import { WorldMapLibre } from "./world-maplibre";
+const WorldMapLibre = lazy(async () => ({ default: (await import("./world-maplibre")).WorldMapLibre }));
 import type { WorldMapMarker } from "./world-map-contract";
 import mapStyles from "./world-experience.module.css";
 import cmsStyles from "./location-cms.module.css";
@@ -474,7 +474,7 @@ export function LocationCMS({a,dataScope}:{a:Actor;dataScope:string}){
               <p className={cmsStyles.mapInstruction}>{editable?"Klicke auf die Karte, um einen Marker vorzumerken. Für eine Speicherung musst du danach die Genauigkeit und Herkunft bestätigen.":"Die Karte ist für diesen genehmigten Stand schreibgeschützt."}</p>
               <div className={cmsStyles.editorMapStage} data-map-state={mapState} data-map-disabled={!editable||busy}>
                 <div className={mapStyles.mapImage} aria-hidden="true"/><div className={mapStyles.mapVignette} aria-hidden="true"/>
-                <WorldMapLibre places={mapMarkerPlaces} visibleIds={mapMarkerIds} selectedId={mapMarkerIds[0]||""} hoveredId={null} onSelect={()=>{}} onHover={()=>{}} onFocusPlace={()=>{}} onStateChange={setMapState} onMapClick={coordinates=>{if(!editable||busy)return;if(geo.status==="unknown")setPickedCoordinates(coordinates);else setGeo({...geo,coordinates,reviewedAt:new Date().toISOString()});}}/>
+                <Suspense fallback={<p role="status">Karte wird geladen …</p>}><WorldMapLibre places={mapMarkerPlaces} visibleIds={mapMarkerIds} selectedId={mapMarkerIds[0]||""} hoveredId={null} onSelect={()=>{}} onHover={()=>{}} onFocusPlace={()=>{}} onStateChange={setMapState} onMapClick={coordinates=>{if(!editable||busy)return;if(geo.status==="unknown")setPickedCoordinates(coordinates);else setGeo({...geo,coordinates,reviewedAt:new Date().toISOString()});}}/></Suspense>
                 {mapState!=="ready"&&<p className={cmsStyles.mapMessage} role="status">{mapState==="loading"?"Die OpenStreetMap wird geladen …":"Die Basiskarte ist gerade nicht erreichbar. Es wurde keine Position übernommen."}</p>}
               </div>
               {geo.status!=="unknown"&&!geographyValid&&<p className="error-box" role="alert">Vor dem Speichern bitte eine gültige Herkunft und Genauigkeit ergänzen. Ohne diese Angaben bleibt der Marker unbestätigt.</p>}

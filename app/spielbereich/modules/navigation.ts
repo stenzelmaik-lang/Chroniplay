@@ -4,6 +4,7 @@ import {
   CalendarDays,
   ClipboardList,
   Coins,
+  Moon,
   Compass,
   Dices,
   Images,
@@ -47,6 +48,7 @@ export const sections: Section[] = [
   { id: "inventar", name: "Inventar", icon: ShoppingBag, desc: "Ausrüstung, Waffen und Dinge mit Geschichte.", group: "Mein Charakter" },
   { id: "gefallen", name: "Gefallen", icon: Scale, desc: "Schulden und Versprechen der Nacht.", group: "Mein Charakter" },
   { id: "wirtschaft", name: "Konto", icon: Coins, desc: "Guthaben, Belege und Ausgaben deines Charakters.", group: "Mein Charakter" },
+  { id: "auftraege", name: "Nachtgeschäfte", icon: Moon, desc: "Drei Aufträge pro Woche zwischen den Spielabenden.", group: "Mein Charakter" },
   // Meine Seiten
   { id: "notizen", name: "Notizbuch", icon: NotebookPen, desc: "Dein Notizbuch, deine Spielabendvorbereitung und dein persönliches Archiv.", group: "Meine Seiten" },
   { id: "postfach", name: "Postfach", icon: Mail, desc: "Deine persönlichen Nachrichten zur Chronik.", group: "Meine Seiten" },

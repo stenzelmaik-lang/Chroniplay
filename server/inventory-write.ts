@@ -3,12 +3,13 @@ import { foreignPlacementIssue, foreignPlacementMessage, preserveInventoryOption
 import type { Actor } from "@/domain/types";
 import { HttpError } from "./access";
 import { tradeInventoryLocks } from "@/domain/character-trade";
+import { carryGear } from "@/domain/inventory";
 import { assertPlacement, inventoryInputSchema, inventoryWriteContext, itemBody, recordBody, validateImage, type InventoryInput, type InventoryRecord } from "./inventory";
 
 /** One character carry CAS guards every item/entity/ownership/audit write in the
  * same D1 transaction. A unique operation ID prevents a losing request from
  * borrowing the winner's incremented revision. No ownership transfer here. */
-export async function writeInventoryItem(db: D1Database, a: Actor, incoming: InventoryInput, expectedCarryRevision: number, old?: InventoryRecord, action: "update" | "archive" | "restore" = "update") {
+export async function writeInventoryItem(db: D1Database, a: Actor, incoming: InventoryInput, expectedCarryRevision: number, old?: InventoryRecord, action: "update" | "archive" | "restore" = "update", options: { storageOverflow?: boolean } = {}) {
   if(old&&action==='restore'&&await db.prepare("SELECT 1 FROM commerce_receipts WHERE campaign_id=? AND kind='sale' AND json_extract(body,'$.itemId')=? AND json_extract(body,'$.quantityAfter')=0").bind(a.campaignId,old.id).first())throw new HttpError(409,'Dieser Bestand wurde verkauft. Der Verkaufsbeleg bleibt im Archiv.');
   const previous = old ? recordBody(old) : {};
   if(old&&action==='restore'&&await db.prepare("SELECT 1 ok FROM inventory_operations WHERE campaign_id=? AND item_id=? AND kind='consumption' AND json_extract(body,'$.quantityAfter')=0").bind(a.campaignId,old.id).first())throw new HttpError(409,"Dieser Eintrag ist vollständig aufgebraucht. Sein Beleg bleibt im Archiv; er kann nicht als neue Ware wiederhergestellt werden.");
@@ -24,6 +25,8 @@ export async function writeInventoryItem(db: D1Database, a: Actor, incoming: Inv
   if(!(await db.prepare('SELECT 1 ok WHERE '+reservationFree).bind(...reservationArgs).first()))throw new HttpError(409,"Dieser Gegenstand oder seine Tasche ist für einen Handel reserviert. Beende zuerst das Angebot.");
   const foreign = context.character.owner_id !== a.id;
   if (foreign) expectedCarryRevision = context.carry.revision;
+  // Taschen und Rucksäcke erwirbt man (Händler, Handel, Spielleitung); selbst anlegen oder umetikettieren geht nicht.
+  if (!foreign && !a.gm && data.catalogItemId && carryGear[data.catalogItemId] && previous.catalogItemId !== data.catalogItemId) throw new HttpError(403, "Taschen und Rucksäcke bekommst du beim Händler, im Handel oder von der Spielleitung.");
   if (context.character.owner_id !== a.id && data.visibility === "private") throw new HttpError(403, "Die Spielleitung darf fremde Gegenstände nicht privat an sich ziehen.");
   if (old && previous.characterId !== data.characterId) throw new HttpError(400, "Die Character-Zuordnung darf nicht geändert werden.");
   await validateImage(db, a, data.imageFileId, data.visibility, previous.imageFileId);
@@ -33,7 +36,8 @@ export async function writeInventoryItem(db: D1Database, a: Actor, incoming: Inv
   const lifecycleStatus: "ACTIVE" | "ARCHIVED" = action === "archive" ? "ARCHIVED" : action === "restore" ? "ACTIVE" : previous.lifecycleStatus === "ARCHIVED" ? "ARCHIVED" : "ACTIVE";
   const candidate = { ...data, id, imageFileId: data.imageFileId || undefined, location: data.status === "Gelagert" ? "STORED" as const : data.location ?? "BACKPACK" as const, lifecycleStatus, revision: old?.version ?? 0, createdAt: now, updatedAt: now, canEdit: true };
   if (foreign && foreignPlacementIssue(context.items.find(i=>i.id===id), candidate)) throw new HttpError(409, foreignPlacementMessage);
-  try { assertPlacement(context.carry, context.items, candidate); } catch (e) { if (foreign) throw new HttpError(409, foreignPlacementMessage); throw e; }
+  // Die SL darf ins Lager legen, auch wenn es voll ist (Belohnungen, Funde); das Limit bremst nur den Spieler selbst.
+  try { assertPlacement(foreign || options.storageOverflow ? { ...context.carry, storageCapacity: undefined } : context.carry, context.items, candidate); } catch (e) { if (foreign) throw new HttpError(409, foreignPlacementMessage); throw e; }
   const body = itemBody(data, lifecycleStatus, previous), nextRevision = (old?.version ?? 0) + 1;
   const guard = "EXISTS(SELECT 1 FROM records c WHERE c.id=? AND c.campaign_id=? AND c.owner_id=? AND c.kind='inventory_carry' AND json_extract(c.body,'$._inventoryMutation')=?)";
   const guardArgs = [carryId, a.campaignId, context.character.owner_id, op];

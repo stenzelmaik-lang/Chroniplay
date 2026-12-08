@@ -2,10 +2,11 @@ import {z} from 'zod';
 import type {D1Database} from '@cloudflare/workers-types';
 import {gmOnly,HttpError,type Actor} from './access';
 import {characterRecord,selectCharacter} from './inventory';
-import {catalogAsset,catalogTradable,findCatalogItem} from './item-catalog';
+import {catalogTradable,findCatalogItem} from './item-catalog';
 import templates from '@/data/item-catalog/merchants.json';
 import {merchantPlan,stockPlan,adjustmentPlan} from './commerce-management-plan';
 import {managementInput} from '../domain/commerce-management-intent';
+import {listCustomWares,wareResolver} from './commerce-wares';
 export {managementInput};
 
 type Receipt={id:string;request_hash:string;body:string};
@@ -28,10 +29,12 @@ export async function manageCommerce(db:D1Database,a:Actor,input:z.infer<typeof 
   let plan;
   if(input.action==='merchant'){
     if((input.expectedRevision>0)!==!!input.id)throw new HttpError(400,'Händlerkennung und Stand passen nicht zusammen.');
+    const twin=input.id?null:await db.prepare("SELECT id FROM commerce_merchants WHERE campaign_id=? AND lower(trim(name))=lower(trim(?)) AND status<>'archived'").bind(a.campaignId,input.name).first<{id:string}>();
+    if(twin)throw new HttpError(409,'Einen Händler mit diesem Namen gibt es bereits. Bearbeite den vorhandenen oder archiviere ihn zuerst.');
     plan=merchantPlan({...base,...input,id:input.id??'merchant.'+crypto.randomUUID()});
   }else if(input.action==='stock'){
     if((input.expectedRevision>0)!==!!input.id)throw new HttpError(400,'Angebotskennung und Stand passen nicht zusammen.');
-    if(!findCatalogItem(input.catalogItemId)||!catalogTradable(input.catalogItemId))throw new HttpError(400,'Dieser Katalogeintrag ist keine reguläre Handelsware.');
+    if(!(await wareResolver(db,a.campaignId))(input.catalogItemId))throw new HttpError(400,'Dieser Katalogeintrag ist keine reguläre Handelsware.');
     if(input.status==='active'&&input.unitPriceMinor===null)throw new HttpError(400,'Ein freigegebenes Angebot benötigt einen bewusst festgelegten Preis.');
     plan=stockPlan({...base,...input,id:input.id??'stock.'+crypto.randomUUID()});
   }else{
@@ -54,8 +57,9 @@ export async function commerceManagementView(db:D1Database,a:Actor,merchantId:st
     selectCharacter(db,a,null),
   ]);
   const selected=merchants.results.find(row=>row.id===merchantId);
-  const stock=selected?(await db.prepare('SELECT id,catalog_item_id,unit_price_minor,quantity,status,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? ORDER BY catalog_item_id').bind(a.campaignId,merchantId).all<{id:string;catalog_item_id:string;unit_price_minor:number|null;quantity:number;status:string;version:number}>()).results.map(row=>({...row,name:findCatalogItem(row.catalog_item_id)?.name??row.catalog_item_id,asset:catalogAsset(row.catalog_item_id)})):[];
-  return {scope:a.campaignId+':'+a.id,merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates:templateView()};
+  const resolve=await wareResolver(db,a.campaignId);
+  const stock=selected?(await db.prepare('SELECT id,catalog_item_id,unit_price_minor,quantity,status,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? ORDER BY catalog_item_id').bind(a.campaignId,merchantId).all<{id:string;catalog_item_id:string;unit_price_minor:number|null;quantity:number;status:string;version:number}>()).results.map(row=>{const ware=resolve(row.catalog_item_id,false);return {...row,name:ware?.name??row.catalog_item_id,category:ware?.category??'Sonstiges',custom:!!ware?.custom,asset:ware?.asset};}):[];
+  return {scope:a.campaignId+':'+a.id,merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates:templateView(),customWares:await listCustomWares(db,a.campaignId)};
 }
 
 export async function managementReceipt(db:D1Database,a:Actor,requestId:string){

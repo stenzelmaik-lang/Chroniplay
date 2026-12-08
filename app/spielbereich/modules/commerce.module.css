@@ -221,3 +221,6 @@
 .ware::after { content: ""; position: absolute; inset: 0; border: 6px solid transparent; border-image: url(/graphics/game-ui/slot-rahmen.webp) 18 stretch; opacity: .38; pointer-events: none; }
 .ware:focus-visible::after, .ware[aria-pressed="true"]::after { opacity: .7; }
 .emptyArt { width: 150px; height: 150px; object-fit: cover; border-radius: 50%; -webkit-mask: radial-gradient(circle, #000 55%, transparent 71%); mask: radial-gradient(circle, #000 55%, transparent 71%); }
+.salary { display: grid; gap: 6px; padding: 18px 24px; border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: 6px; background: linear-gradient(180deg, #13203a, #0e1828); }
+.salary h2 { margin: 0; font: 400 20px Georgia, serif; }
+.salary p { margin: 0; font-size: 14px; line-height: 1.55; }
