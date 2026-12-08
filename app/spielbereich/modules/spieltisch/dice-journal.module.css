@@ -2,7 +2,7 @@
   --journal-brass: #e4c48b;
   --journal-paper: #f2e9d7;
   --journal-muted: #bdc4b9;
-  --journal-felt: #24160d;
+  --journal-felt: #182a29;
   --journal-line: #bfa5744d;
   --journal-success: #b5dcbd;
   --journal-failure: #ead2a9;
@@ -56,7 +56,7 @@
   padding: 7px 10px;
   border: 1px solid var(--journal-line);
   border-radius: 5px;
-  background: #120a05;
+  background: #101e20;
   color: var(--journal-paper);
   color-scheme: dark;
 }
@@ -72,7 +72,7 @@
 .group {
   border: 1px solid var(--journal-line);
   border-radius: 7px;
-  background: #140c07;
+  background: #101c1e;
 }
 
 .person, .distribution header {
@@ -120,7 +120,7 @@
   text-align: left;
 }
 
-.roll:hover { background: #3a2414; }
+.roll:hover { background: #22342f; }
 .rollIdentity { display: grid; min-width: 0; }
 .rollIdentity strong { font-size: 13px; line-height: 1.4; overflow-wrap: anywhere; }
 .rollIdentity small { color: var(--journal-muted); font-size: 11px; }
@@ -194,7 +194,7 @@
 .journal .clear {
   min-height: 40px;
   border-color: var(--journal-line);
-  background: #140c07;
+  background: #101c1e;
   color: var(--journal-paper);
 }
 
