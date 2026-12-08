@@ -468,3 +468,5 @@
 .merchantActions :global(.button) { padding:6px 10px; font-size:12px; }
 .twinWarn { margin:12px 0 0; padding:10px 12px; border:1px solid #b3473a66; border-radius:6px; background:#b3473a1a; color:#f0c4b9; font-size:13px; }
 .boardHint { margin:12px 0 0; color:var(--muted); font-size:12px; }
+.merchantCardHead { display:flex; align-items:center; gap:12px; }
+.merchantFace { width:46px; height:46px; flex:0 0 46px; border-radius:50%; object-fit:cover; object-position:50% 20%; border:1px solid var(--line); display:grid; place-items:center; background:#ffffff0d; color:var(--brass); font-size:15px; }
