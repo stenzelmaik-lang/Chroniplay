@@ -1,6 +1,6 @@
 "use client";
 import { useState } from "react";
-import { Archive, ArrowDownToLine, Backpack, Pencil, RotateCcw, Shirt, X } from "lucide-react";
+import { Archive, ArrowDownToLine, Backpack, Hand, Pencil, RotateCcw, Shirt, Sparkles, X } from "lucide-react";
 import type { BodySlot, InventoryItem, InventoryProjection } from "@/domain/inventory";
 import { bodySlots } from "@/domain/inventory";
 import { inventoryLogistics, formatInventoryMass } from "@/domain/inventory-logistics";
@@ -10,7 +10,7 @@ import {ItemConsumption} from "./item-consumption";
 import { ItemImage } from "./item-tile";
 import { bodySlotLabels, concealmentLabels, placementText, visibilityLabels } from "./shared";
 import styles from "./inventory.module.css";
-export function ItemInspector({ item, projection, busy, dataScope, onConsumed, onTrade, onEdit, onMove, onArchive, onRestore, onClose }: { item: InventoryItem; projection: InventoryProjection; busy: boolean; dataScope:string; onConsumed:(message:string)=>Promise<void>; onTrade?:()=>void; onEdit: () => void; onMove: (location: "STORED" | "BACKPACK" | "BODY", slot?: BodySlot) => void; onArchive: () => void; onRestore: () => void; onClose: () => void }) {
+export function ItemInspector({ item, projection, busy, dataScope, onConsumed, onTrade, onShowAtTable, onEdit, onMove, onArchive, onRestore, onClose }: { item: InventoryItem; projection: InventoryProjection; busy: boolean; dataScope:string; onConsumed:(message:string)=>Promise<void>; onTrade?:()=>void; onShowAtTable?:(use:boolean)=>void; onEdit: () => void; onMove: (location: "STORED" | "BACKPACK" | "BODY", slot?: BodySlot) => void; onArchive: () => void; onRestore: () => void; onClose: () => void }) {
   const [archive, setArchive] = useState(false), [slot, setSlot] = useState<BodySlot | "">("");
   const logistics = inventoryLogistics(projection.items).items[item.id];
   const parent = projection.items.find(i => i.id === item.parentContainerId);
@@ -30,6 +30,7 @@ export function ItemInspector({ item, projection, busy, dataScope, onConsumed, o
       {archived ? item.sold?<p>Verkauft. Der Verkaufsbeleg bleibt erhalten.</p>:item.consumed?<p>Aufgebraucht. Der Verbrauchsbeleg bleibt erhalten.</p>:<button className="button" disabled={busy} onClick={onRestore}><RotateCcw size={16}/>Ins Lager wiederherstellen</button> : <>
         <div className={styles.moveButtons}><button className="button" disabled={busy || (!item.parentContainerId && item.location === "BACKPACK")} onClick={() => onMove("BACKPACK")}><Backpack size={15}/>{item.location === "BODY" ? "Ablegen" : "Mitnehmen"}</button><button className="button" disabled={busy || (!item.parentContainerId && item.location === "STORED")} onClick={() => onMove("STORED")}><ArrowDownToLine size={15}/>Einlagern</button></div>
         <div className={styles.equipControls}><label className={styles.field}><span>Anlegen / Platz wechseln</span><select aria-label="Ausrüstungsplatz" value={slot} disabled={busy} onChange={e => setSlot(e.target.value as BodySlot)}><option value="">Körperplatz auswählen …</option>{bodySlots.map(s => { const occupied = projection.items.some(i => i.id !== item.id && i.lifecycleStatus === "ACTIVE" && i.location === "BODY" && i.bodySlot === s), issue = slotCategoryIssue(item.category, s); return <option key={s} value={s} disabled={occupied || !!issue}>{bodySlotLabels[s]}{occupied ? " · belegt" : issue ? " · nicht passend" : ""}</option>; })}</select></label><button className="button primary" disabled={busy || !slot} onClick={() => { if (slot) onMove("BODY", slot); }}><Shirt size={16}/>Anlegen</button></div>
+        {onShowAtTable&&<div className={styles.tableActions}><p className={styles.eyebrow}>AM SPIELTISCH</p>{(item.location === "STORED" || parent?.location === "STORED")?<p>Was im Lager liegt, hast du nicht dabei. Nimm es zuerst mit.</p>:<><button type="button" className="button" disabled={busy} onClick={()=>onShowAtTable(false)}><Hand size={15}/>Allen zeigen</button><button type="button" className="button" disabled={busy} onClick={()=>onShowAtTable(true)}><Sparkles size={15}/>Einsetzen</button></>}</div>}
         {onTrade&&<button type="button" className="button" disabled={busy} onClick={onTrade}>An Mitspieler anbieten</button>}
         {item.canConsume&&<ItemConsumption item={item} scope={dataScope} carryRevision={projection.carry.revision} onDone={onConsumed}/>}
         <button className="button" disabled={busy} onClick={onEdit}><Pencil size={15}/>Details bearbeiten</button>

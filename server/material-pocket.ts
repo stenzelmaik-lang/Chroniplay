@@ -37,7 +37,7 @@ export async function pocketItem(a:Actor,o:TableObject){
  try{created=await writeInventoryItem(db,a,input,(await inventoryWriteContext(db,a,character.id)).carry.revision);}
  catch(e){
   if(!(e instanceof HttpError)||e.status!==409)throw e;
-  created=await writeInventoryItem(db,a,{...input,status:'Gelagert',location:'STORED'},(await inventoryWriteContext(db,a,character.id)).carry.revision);
+  created=await writeInventoryItem(db,a,{...input,status:'Gelagert',location:'STORED'},(await inventoryWriteContext(db,a,character.id)).carry.revision,undefined,'update',{storageOverflow:true});
  }
  await db.prepare("UPDATE records SET body=json_set(body,'$.tableObject',json(?)) WHERE id=? AND campaign_id=? AND owner_id=? AND kind='inventar'").bind(JSON.stringify(snapshotOf(o)),created.id,a.campaignId,a.id).run();
  return {itemId:created.id,characterName:character.name};

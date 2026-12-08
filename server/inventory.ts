@@ -102,10 +102,10 @@ export function itemBody(incoming: InventoryInput, lifecycleStatus: "ACTIVE" | "
 export const emptyCarry = deriveCarry("BODY_ONLY", 0, []);
 export async function carryState(db: D1Database, a: Actor, characterId: string, items: InventoryItem[], ownerId = a.id, complete = true) {
   const row = await db.prepare("SELECT body,version FROM records WHERE campaign_id=? AND owner_id=? AND kind='inventory_carry' AND title=?").bind(a.campaignId, ownerId, characterId).first<{ body: string; version: number }>();
-  const parsed = z.object({ profile: z.enum(["BODY_ONLY", "BACKPACK_SMALL", "BACKPACK_MEDIUM", "BACKPACK_LARGE"]) }).safeParse(row ? recordBody(row) : null);
-  return deriveCarry(parsed.success ? parsed.data.profile : "BODY_ONLY", row?.version ?? 0, items, complete);
+  const parsed = z.object({ profile: z.enum(["BODY_ONLY", "BACKPACK_SMALL", "BACKPACK_MEDIUM", "BACKPACK_LARGE"]), storageTier: z.number().int().min(0).max(2).optional() }).safeParse(row ? recordBody(row) : null);
+  return deriveCarry(parsed.success ? parsed.data.profile : "BODY_ONLY", row?.version ?? 0, items, complete, parsed.success ? parsed.data.storageTier ?? 0 : 0);
 }
-export function assertPlacement(carry: { capacity: number; used: number }, items: InventoryItem[], candidate: InventoryItem) { const error = placementIssue(carry, items, candidate); if (error) throw new HttpError(409, error); }
+export function assertPlacement(carry: { capacity: number; used: number; storageCapacity?: number }, items: InventoryItem[], candidate: InventoryItem) { const error = placementIssue(carry, items, candidate); if (error) throw new HttpError(409, error); }
 export async function inventoryWriteContext(db: D1Database, a: Actor, characterId: string) {
   const character = await characterRecord(db, a, characterId);
   const rows = await itemRows(db, a, characterId), items = rows.map(parseItem);
@@ -144,6 +144,6 @@ export async function inventoryProjection(db: D1Database, a: Actor, characterId:
   return { scope:a.campaignId+':'+a.id, characters, selectedCharacter: selected, requiresCharacterSelection: false,
     inventorySummary: { active: active.length, archived: all.length - active.length, equipped: active.filter(i => summaryStatus(i) === "Ausgerüstet").length, carried: active.filter(i => summaryStatus(i) === "Mitgeführt").length, stored: active.filter(i => summaryStatus(i) === "Gelagert").length },
     legacyIssues, items: includeArchived ? all : active, carry: { ...await carryState(db, a, selected.id, all, character.owner_id, selected.own && legacyIssues.length === 0), ...(selected.own ? {} : { revision: 0 }) },
-    permissions: { canCreate: true, canEdit: true, canChangeProfile: selected.own, allowedVisibilities: selected.own ? ["private", "sl", "group"] : ["sl", "group"] } };
+    permissions: { canCreate: !selected.own, canEdit: true, canChangeProfile: selected.own, allowedVisibilities: selected.own ? ["private", "sl", "group"] : ["sl", "group"] } };
 }
 export { carryProfiles };

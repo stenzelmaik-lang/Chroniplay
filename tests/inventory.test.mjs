@@ -13,7 +13,7 @@ test('quantity and optional weight preserve the existing per-entry slot rule',()
 test('moving the same item deducts its previous capacity instead of double counting',()=>{
  const old=item({slotCost:4}); const carry=deriveCarry('BODY_ONLY',1,[old]);
  assert.equal(placementIssue(carry,[old],{...old,location:'BODY',bodySlot:'HAND_LEFT'}),null);
- assert.equal(placementIssue(carry,[old],{...old,location:'STORED',slotCost:20}),null);
+ assert.equal(placementIssue(carry,[old],{...old,location:'STORED',slotCost:4}),null);
 });
 test('body slot collision is rejected; moving that slot owner remains possible',()=>{
  const old=item({location:'BODY',bodySlot:'HAND_LEFT'}),carry=deriveCarry('BODY_ONLY',1,[old]);
@@ -62,4 +62,23 @@ test('capacity decreases are reflected immediately without changing any item',()
  assert.equal(deriveCarry('BACKPACK_SMALL',2,entries).used,8);
  assert.ok(placementIssue(deriveCarry('BODY_ONLY',3,entries),entries,item({id:'item.b'})));
  assert.deepEqual(entries,before);
+});
+test('Gepäck: ohne gekaufte Tasche bleibt es körpernah, eine mitgeführte Katalogtasche schaltet das Profil frei',()=>{
+ const loose=[1,2,3,4,5].map(n=>item({id:'item.l'+n}));
+ assert.equal(deriveCarry('BACKPACK_LARGE',1,loose).capacity,4);
+ const pack=item({id:'item.pack',catalogItemId:'item.rucksack-tagesrucksack',container:{maxContentWeightGrams:8000}});
+ const carry=deriveCarry('BACKPACK_SMALL',1,[...loose,pack]);
+ assert.equal(carry.unlocked,'BACKPACK_SMALL');assert.equal(carry.capacity,8);
+ assert.equal(deriveCarry('BACKPACK_SMALL',1,[...loose,{...pack,location:'STORED',status:'Gelagert'}]).capacity,4);
+ assert.match(placementIssue(carry,[...loose,pack],{...pack,location:'STORED',status:'Gelagert'}),/überschritten/,'die Tasche abzulegen, während sie gebraucht wird, ist gesperrt');
+ const over=deriveCarry('BACKPACK_LARGE',1,[...loose,item({id:'item.l6'})]);
+ assert.equal(placementIssue(over,[...loose,item({id:'item.l6'})],{...loose[0],location:'STORED',status:'Gelagert'}),null,'wer über dem Limit liegt, darf abbauen');
+});
+test('Lager: 4/8/12 Plätze, voll blockiert nur das Dazulegen',()=>{
+ const stored=[1,2,3,4].map(n=>item({id:'item.s'+n,location:'STORED',status:'Gelagert'}));
+ const carry=deriveCarry('BODY_ONLY',1,stored);
+ assert.equal(carry.storageCapacity,4);assert.equal(carry.storageUsed,4);
+ assert.match(placementIssue(carry,[...stored,item({id:'item.x'})],item({id:'item.x',location:'STORED',status:'Gelagert'})),/Lager ist voll/);
+ assert.equal(placementIssue(deriveCarry('BODY_ONLY',1,stored,true,1),[...stored,item({id:'item.x'})],item({id:'item.x',location:'STORED',status:'Gelagert'})),null);
+ assert.equal(deriveCarry('BODY_ONLY',1,[],true,2).storageCapacity,12);
 });

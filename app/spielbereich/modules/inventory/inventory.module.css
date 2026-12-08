@@ -236,6 +236,8 @@
 .detailActions { display: grid; gap: 10px; margin-top: 17px; }
 .moveButtons { display: flex; gap: 8px; }
 .moveButtons > button { flex: 1; }
+.tableActions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border: 1px solid color-mix(in srgb, var(--gold, #c9a45c) 45%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--gold, #c9a45c) 7%, transparent); }
+.tableActions > p { grid-column: 1 / -1; margin: 0; }
 .equipControls { display: flex; gap: 9px; align-items: end; }
 .equipControls > label { flex: 1; }
 .equipControls select { font-size: 11px; }
@@ -470,3 +472,8 @@
 .boardHint { margin:12px 0 0; color:var(--muted); font-size:12px; }
 .merchantCardHead { display:flex; align-items:center; gap:12px; }
 .merchantFace { width:46px; height:46px; flex:0 0 46px; border-radius:50%; object-fit:cover; object-position:50% 20%; border:1px solid var(--line); display:grid; place-items:center; background:#ffffff0d; color:var(--brass); font-size:15px; }
+.storageBar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:0 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:#d7b5770a; font-size:13px; }
+.storageBar > span { display:inline-flex; align-items:center; gap:7px; color:var(--muted); }
+.storageBar > strong { font-weight:500; font-size:16px; margin-right:auto; } .storageBar > strong small { color:var(--muted); font-size:12px; font-weight:400; }
+.storageBar :global(.button) { padding:6px 11px; font-size:12px; }
+.profilePicker button[data-locked] { opacity:.55; } .profilePicker button[data-locked] svg { margin-right:3px; vertical-align:-1px; }

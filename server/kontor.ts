@@ -24,7 +24,7 @@ function summarize(kind: string, raw: string): Omit<KontorReceipt, 'id' | 'at' |
   if (kind === 'purchase') return { characterId, label: `Kauf: ${String(b.itemName ?? 'Ware')}${num(b.quantity) > 1 ? ` × ${num(b.quantity)}` : ''}`, deltaMinor: -num(b.totalMinor), flow: 'purchase' };
   if (kind === 'sale') return { characterId, label: `Verkauf: ${String(b.itemName ?? 'Gegenstand')}`, deltaMinor: num(b.totalMinor), flow: 'sale' };
   if (kind !== 'adjustment') return null;
-  const flow: Flow = b.automatic === 'quest' ? 'quest' : b.automatic === 'salary' || b.automatic === 'start-capital' ? 'salary' : b.estate ? 'rent' : 'gm';
+  const flow: Flow = b.automatic === 'storage' ? 'purchase' : b.automatic === 'quest' ? 'quest' : b.automatic === 'salary' || b.automatic === 'start-capital' ? 'salary' : b.estate ? 'rent' : 'gm';
   return { characterId, label: String(b.reason ?? 'Buchung'), deltaMinor: num(b.deltaMinor), flow };
 }
 
