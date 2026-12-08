@@ -1,7 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from 'react';
-import { HeartHandshake } from 'lucide-react';
+import { HeartHandshake, Scale } from 'lucide-react';
+import ui from './favors.module.css';
 import { favorDirections, favorKinds, type FavorAction, type FavorKind, type FavorDirection } from '@/domain/favors-ledger';
 import type { favorsOverview } from '@/server/favors-ledger';
 import { api } from './api-client';
@@ -59,16 +60,17 @@ export function FavorPanel({ sl }: { sl: boolean }) {
   }
 
   function entry(row: Obligation) {
-    return <article key={row.id} className="panel stack-form">
-      <h3>{row.character} {row.direction === 'owes' ? 'schuldet' : 'hat eine Forderung an'} {row.npc}</h3>
-      <p><strong>{statusLabel[row.status]}</strong> · {kindLabel[row.kind]}
-        {row.tier ? ' · Stufe ' + row.tier : row.kind === 'debt' ? ' · ' + row.remaining + ' von ' + row.markers + ' ∆ offen' : ''}
-      </p>
-      <p>{row.description}</p>
-      {row.terms && <p>Bedingungen · {row.terms}</p>}
-      {row.dueOn && <p>Fällig · <time dateTime={row.dueOn}>{new Date(row.dueOn + 'T12:00:00Z').toLocaleDateString('de-DE')}</time></p>}
-      {sl && row.gmNote && <p>SL-Notiz · {row.gmNote}</p>}
-      <div className="flex flex-wrap gap-2">
+    return <article key={row.id} className={ui.card} data-status={row.status} data-direction={row.direction}>
+      <header className={ui.cardHead}>
+        <div><p className={ui.kind}>{kindLabel[row.kind]}</p><h3>{row.direction === 'owes' ? <>{row.character} <span>schuldet</span> {row.npc}</> : <>{row.npc} <span>schuldet</span> {row.character}</>}</h3></div>
+        <span className={ui.status}>{statusLabel[row.status]}</span>
+      </header>
+      {row.kind === 'debt' && row.markers > 0 && <p className={ui.markers} aria-label={row.remaining + ' von ' + row.markers + ' ∆ offen'}>{Array.from({ length: Math.min(row.markers, 20) }, (_, i) => <i key={i} data-open={i < row.remaining || undefined} />)}<small>{row.remaining} von {row.markers} ∆ offen</small></p>}
+      {row.tier ? <p className={ui.markers} aria-label={'Gefallen der Stufe ' + row.tier}>{[1, 2, 3].map(i => <i key={i} data-open={i <= (row.tier ?? 0) || undefined} />)}<small>Stufe {row.tier}</small></p> : null}
+      <p className={ui.text}>{row.description}</p>
+      {(row.terms || row.dueOn) && <dl className={ui.meta}>{row.terms && <div><dt>Bedingungen</dt><dd>{row.terms}</dd></div>}{row.dueOn && <div><dt>Fällig</dt><dd><time dateTime={row.dueOn}>{new Date(row.dueOn + 'T12:00:00Z').toLocaleDateString('de-DE')}</time></dd></div>}</dl>}
+      {sl && row.gmNote && <p className={ui.gmNote}>SL-Notiz · {row.gmNote}</p>}
+      <div className={ui.actions}>
         {row.actions.map(action => <button key={action} type="button" className="button" disabled={busy} onClick={() => begin(row, action)}>{actionLabel[action]}</button>)}
         <button type="button" className="button" onClick={() => {
           if (history?.id === row.id) { setHistory(null); return; }
@@ -117,7 +119,14 @@ export function FavorPanel({ sl }: { sl: boolean }) {
     </article>;
   }
 
-  return <div className="feature-stack">
+  const open = data?.obligations.filter(row => !closed(row)) ?? [];
+  const owes = open.filter(row => row.direction === 'owes'), owed = open.filter(row => row.direction !== 'owes');
+  const openMarkers = owes.reduce((sum, row) => sum + (row.kind === 'debt' ? row.remaining : 0), 0);
+  return <div className={`feature-stack ${ui.page}`}>
+    <header className={ui.banner} style={{ backgroundImage: 'url(/graphics/haven/gefallen.webp)' }}>
+      <div><p className={ui.eyebrow}>{sl ? 'Spielleitung · Verpflichtungen' : 'Mein Charakter · Verpflichtungen'}</p><h1>Gefallen &amp; Schulden</h1><span>Wer wem etwas schuldet. Jede Änderung bleibt im Verlauf nachvollziehbar.</span></div>
+      {data && <dl className={ui.stats}><div><dt>{sl ? 'Figuren schulden' : 'Du schuldest'}</dt><dd>{owes.length}</dd></div><div><dt>{sl ? 'NSCs schulden' : 'Dir wird geschuldet'}</dt><dd>{owed.length}</dd></div><div><dt>∆ offen</dt><dd>{openMarkers}</dd></div></dl>}
+    </header>
     {error && <p role="alert" className="error-box">{error} <button className="button" type="button" onClick={() => {
       setError(''); void load().catch(error => setError((error as Error).message));
     }}>Erneut laden</button></p>}
@@ -144,8 +153,14 @@ export function FavorPanel({ sl }: { sl: boolean }) {
           <ul>{data.crises.filter(crisis => crisis.closedAt).map(crisis => <li key={crisis.id}>{crisis.character} · {crisis.npc}{crisis.decision && ' · ' + crisis.decision}</li>)}</ul>
         </details>}
       </section>}
-      <section className="panel">
-        <h2>Verpflichtung vorschlagen</h2>
+      {!open.length ? <section className={ui.empty}><Scale size={28} aria-hidden="true" /><h2>Keine offenen Verpflichtungen</h2><p>Niemand schuldet hier gerade jemandem etwas. Das kann sich in einer Nacht ändern.</p></section> :
+      <div className={ui.columns}>
+        <section aria-labelledby="favors-owes"><h2 id="favors-owes">{sl ? 'Figuren schulden' : 'Du schuldest'} <span>{owes.length}</span></h2>{owes.length ? owes.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
+        <section aria-labelledby="favors-owed"><h2 id="favors-owed">{sl ? 'NSCs schulden' : 'Dir wird geschuldet'} <span>{owed.length}</span></h2>{owed.length ? owed.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
+      </div>}
+      <details className={ui.propose} open={!open.length || !!draft.legacyKey || undefined}>
+        <summary><HeartHandshake size={17} aria-hidden="true" /> Neue Verpflichtung vorschlagen</summary>
+        <p className={ui.hint}>{sl ? 'Du kannst Verpflichtungen direkt anlegen und nur für die Spielleitung sichtbar halten.' : 'Dein Vorschlag geht an die Spielleitung. Erst nach ihrer Bestätigung gilt er.'}</p>
         {(!data.characters.length || !data.npcs.length) && <p>Für einen Vorschlag brauchst du eine verfügbare Figur und einen bekannten NSC.</p>}
         <form className="favor-form" onSubmit={e => {
           e.preventDefault();
@@ -176,11 +191,9 @@ export function FavorPanel({ sl }: { sl: boolean }) {
           {draft.legacyKey && <button type="button" className="button wide" onClick={() => setDraft(empty)}>Übernahme abbrechen</button>}
           <button className="button primary wide" disabled={busy || !data.characters.length || !data.npcs.length}><HeartHandshake size={17} /> Vorschlag speichern</button>
         </form>
-      </section>
-      <h2>Offene Verpflichtungen</h2>
-      {data.obligations.some(row => !closed(row)) ? data.obligations.filter(row => !closed(row)).map(entry) : <p>Keine offenen Verpflichtungen.</p>}
-      {data.obligations.some(closed) && <details><summary>Archiv</summary>{data.obligations.filter(closed).map(entry)}</details>}
-      {data.legacy.length > 0 && <details className="panel"><summary>Alte private Einträge</summary>
+      </details>
+      {data.obligations.some(closed) && <details className={ui.archive}><summary>Archiv · erfüllt, erlassen oder abgelehnt</summary><div className={ui.archiveList}>{data.obligations.filter(closed).map(entry)}</div></details>}
+      {data.legacy.length > 0 && <details className={ui.archive}><summary>Alte private Einträge</summary>
         <ul>{data.legacy.map(old => <li key={old.key}>
           <strong>{old.npc || 'Kontakt'} · {old.value > 0 ? '+' : ''}{old.value}</strong>
           <p>{[old.date, old.status, old.note].filter(Boolean).join(' · ')}</p>

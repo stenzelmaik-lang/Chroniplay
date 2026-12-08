@@ -1,0 +1,51 @@
+/* Gefallen & Schulden: Verpflichtungen als Karten, Richtung auf einen Blick. */
+.page { --paper: #eee8dd; --muted: #a5b0bd; --brass: #d7b577; --line: #b69a642c; --blood: #a8433e; color: var(--paper); gap: 22px; }
+.eyebrow { margin: 0; color: var(--brass); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; }
+.hint { margin: 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.banner { position: relative; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 20px; min-height: 190px; padding: 28px 30px; border: 1px solid var(--line); border-radius: 6px; background-size: cover; background-position: center; overflow: hidden; isolation: isolate; }
+.banner::before { content: ""; position: absolute; inset: 0; z-index: -1; background: linear-gradient(90deg, #070d18f2 0%, #070d18cc 50%, #070d1866 100%), linear-gradient(0deg, #070d18e6, transparent 70%); }
+.banner > div { display: grid; gap: 6px; max-width: 60ch; }
+.banner h1 { margin: 0; font: 400 40px/1.1 Georgia, serif; }
+.banner span { color: var(--muted); font-size: 14px; line-height: 1.5; }
+.stats { display: flex; gap: 10px; margin: 0; }
+.stats div { min-width: 96px; padding: 10px 14px; border: 1px solid #d7b57744; border-radius: 4px; background: #0b1421cc; }
+.stats dt { color: var(--muted); font-size: 10px; letter-spacing: .08em; text-transform: uppercase; }
+.stats dd { margin: 2px 0 0; font: 400 26px/1.2 Georgia, serif; }
+.columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; align-items: start; }
+.columns > section { display: grid; gap: 12px; }
+.columns h2 { display: flex; align-items: center; gap: 10px; margin: 0; font: 400 22px Georgia, serif; }
+.columns h2 span { display: grid; place-items: center; min-width: 26px; height: 26px; padding: 0 6px; border: 1px solid var(--line); border-radius: 999px; font: 500 12px system-ui, sans-serif; color: var(--brass); }
+.card { display: grid; gap: 12px; padding: 18px 20px; border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: 6px; background: linear-gradient(160deg, #132033, #0b1421); }
+.card[data-direction="owes"] { border-left-color: var(--blood); }
+.card[data-status="disputed"] { border-left-color: #c9853f; }
+.card[data-status="fulfilled"], .card[data-status="forgiven"], .card[data-status="rejected"] { opacity: .75; border-left-color: #5d6b78; }
+.cardHead { display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; }
+.cardHead h3 { margin: 2px 0 0; font: 400 19px/1.35 Georgia, serif; }
+.cardHead h3 span { color: var(--muted); font: italic 400 15px Georgia, serif; }
+.kind { margin: 0; color: var(--brass); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; }
+.status { flex: none; padding: 4px 10px; border: 1px solid var(--line); border-radius: 999px; color: var(--paper); font-size: 11px; white-space: nowrap; }
+.card[data-status="proposed"] .status { border-style: dashed; color: var(--muted); }
+.card[data-status="called"] .status { border-color: var(--blood); color: #f0b3a8; }
+.markers { display: flex; flex-wrap: wrap; align-items: center; gap: 5px; margin: 0; }
+.markers i { width: 11px; height: 11px; border: 1px solid #d7b57788; transform: rotate(45deg); }
+.markers i[data-open] { background: var(--brass); border-color: var(--brass); }
+.card[data-direction="owes"] .markers i[data-open] { background: var(--blood); border-color: #d06a62; }
+.markers small { margin-left: 8px; color: var(--muted); font-size: 12px; }
+.text { margin: 0; font-size: 14px; line-height: 1.6; }
+.meta { display: flex; flex-wrap: wrap; gap: 8px 24px; margin: 0; font-size: 13px; }
+.meta dt { color: var(--muted); font-size: 11px; }
+.meta dd { margin: 2px 0 0; }
+.gmNote { margin: 0; padding: 8px 12px; background: #d7b57712; color: var(--muted); font-size: 12px; }
+.actions { display: flex; flex-wrap: wrap; gap: 8px; }
+.empty { display: grid; justify-items: center; gap: 8px; padding: 40px 20px; border: 1px dashed var(--line); border-radius: 6px; text-align: center; }
+.empty svg { color: var(--brass); }
+.empty h2 { margin: 0; font: 400 22px Georgia, serif; }
+.empty p { margin: 0; color: var(--muted); font-size: 13px; }
+.propose, .archive { border: 1px solid var(--line); border-radius: 6px; background: #0b1421; }
+.propose > summary, .archive > summary { display: flex; align-items: center; gap: 10px; padding: 16px 20px; cursor: pointer; font: 400 17px Georgia, serif; list-style: none; }
+.propose > summary svg { color: var(--brass); }
+.propose > :not(summary) { margin: 0 20px 20px; }
+.archive > summary { color: var(--muted); font-size: 15px; }
+.archiveList { display: grid; gap: 12px; padding: 0 20px 20px; }
+@media (max-width: 900px) { .columns { grid-template-columns: 1fr; } }
+@media (max-width: 560px) { .banner { padding: 20px; } .banner h1 { font-size: 30px; } .stats { width: 100%; } .stats div { flex: 1; min-width: 0; } }

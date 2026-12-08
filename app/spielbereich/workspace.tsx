@@ -284,7 +284,7 @@ export default function Workspace({
 
       <GameRoom section={surface==="player" ? section : ""} scope={dataScope} characterId={activeCharacterId} navigate={navigate}>
       {selectionError&&<p className="error-box" role="alert">Charakterwechsel nicht gespeichert: {selectionError}</p>}
-      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
+      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "gefallen" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
         <div>
           <p className="eyebrow">
             {surface === "sl" && a.gm ? "DIE CHRONIK IN DEINER HAND" : "DEIN ORT IN DER NACHT"}

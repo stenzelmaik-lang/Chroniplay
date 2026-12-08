@@ -246,7 +246,7 @@ export function DashboardPanel({
           <a href={preparationHref('postfach')}><img className={styles.itemArt} src="/graphics/haven/postfach.webp" alt="" loading="lazy"/><strong>Postfach</strong><span>Persönliche Nachrichten</span></a>
           <a href={preparationHref('notizen')}><img className={styles.itemArt} src="/graphics/haven/notizen.webp" alt="" loading="lazy"/><strong>Notizbuch</strong><span>Notizen, Vorbereitung, Archiv</span></a>
           <a href={preparationHref('gefallen')}><img className={styles.itemArt} src="/graphics/haven/gefallen.webp" alt="" loading="lazy"/><strong>Gefallen</strong><span>Schulden und Versprechen</span></a>
-          <a href={preparationHref('wirtschaft')}><img className={styles.itemArt} src="/graphics/haven/wirtschaft.webp" alt="" loading="lazy"/><strong>Wirtschaft</strong><span>Vermögen und Ausgaben</span></a>
+          <a href={preparationHref('wirtschaft')}><img className={styles.itemArt} src="/graphics/haven/wirtschaft.webp" alt="" loading="lazy"/><strong>Konto</strong><span>Guthaben, Belege, Händler</span></a>
         </div>
       </section>
     </div>

@@ -27,7 +27,7 @@ export async function seedInventoryDemo(base,cookie,characterId){
  const bag=await create({name:'Gewachster Stadtrucksack',description:'Schwarzes Canvas, dunkelrotes Leder und Messingverschlüsse. Synthetischer Testbestand; das Bild ist eine einzelne Gestaltungsreferenz.',unitWeightGrams:900,container:{maxContentWeightGrams:8000},imageFileId:media.id});
  const pouch=await create({name:'Kleine Dokumententasche',unitWeightGrams:120,container:{maxContentWeightGrams:1000},parentContainerId:bag.id});
  const view=await call('/api/inventory?characterId='+characterId),book=view.items.find(i=>i.name==='Notizbuch');
- await call('/api/inventory','PATCH',{...book,action:'update',id:book.id,expectedRevision:book.revision,expectedCarryRevision:view.carry.revision,unitWeightGrams:180,parentContainerId:pouch.id,...Object.fromEntries(['revision','createdAt','updatedAt','canEdit','lifecycleStatus','acquisition','catalogAssetPath','canConsume','consumed','reserved'].map(k=>[k,undefined]))});
+ await call('/api/inventory','PATCH',{...book,action:'update',id:book.id,expectedRevision:book.revision,expectedCarryRevision:view.carry.revision,unitWeightGrams:180,parentContainerId:pouch.id,...Object.fromEntries(['revision','createdAt','updatedAt','canEdit','lifecycleStatus','acquisition','catalogAssetPath','canConsume','consumed','reserved','sold'].map(k=>[k,undefined]))});
  // A small valid PNG remains available for a real file-picker upload; no media
  // are made public or injected directly into the item persistence layer.
  return {png,characterId};

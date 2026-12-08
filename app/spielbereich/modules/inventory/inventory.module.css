@@ -252,7 +252,7 @@
 .pageFooter { display: flex; flex-wrap: wrap; gap: 10px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 13px; font-size: 9px; color: #74879b; }
 .pageFooter > span:first-child { letter-spacing: .17em; color: #b79963; }
 .pageFooter i { padding: 0 8px; }
-.emptyPage { display: grid; justify-items: center; gap: 15px; padding: 60px 25px; border: 1px solid #b5996140; color: #bfbdba; background: #0e1b29; text-align: center; border-radius: 5px; }
+.emptyPage { --paper: #eee8dd; --muted: #a5b0bd; --brass: #d7b577; --line: #b69a642c; display: grid; justify-items: center; gap: 15px; padding: 60px 25px; border: 1px solid #b5996140; color: #bfbdba; background: #0e1b29; text-align: center; border-radius: 5px; }
 .emptyPage > svg { color: #c0a06c; }
 .emptyPage h2 { margin: 0; font: 400 28px Georgia,serif; }
 .emptyPage p { margin: 0; max-width: 480px; line-height: 1.7; font-size: 13px; }
@@ -345,3 +345,6 @@
 .financePanel p { margin:0; line-height:1.6; font-size:13px; }
 .financePanel h2 { margin:0; }
 .financePanel .receiptRow { overflow-wrap:anywhere; }
+.templateOffer { display:grid; gap:12px; margin-bottom:18px; padding:16px; border:1px dashed var(--brass); border-radius:6px; background:#d7b5770d; font-size:13px; line-height:1.6; }
+.templateOffer p { margin:0; color:var(--muted); }
+.templateOffer strong { color:var(--paper); font-weight:500; }

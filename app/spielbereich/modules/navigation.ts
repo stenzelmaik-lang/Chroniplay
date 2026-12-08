@@ -46,7 +46,7 @@ export const sections: Section[] = [
   { id: "charaktere", name: "Charakter", icon: Users, desc: "Dein Charakterbogen, dein Charakterprofil und deine Entwicklung.", group: "Mein Charakter" },
   { id: "inventar", name: "Inventar", icon: ShoppingBag, desc: "Ausrüstung, Waffen und Dinge mit Geschichte.", group: "Mein Charakter" },
   { id: "gefallen", name: "Gefallen", icon: Scale, desc: "Schulden und Versprechen der Nacht.", group: "Mein Charakter" },
-  { id: "wirtschaft", name: "Wirtschaft", icon: Coins, desc: "Vermögen, Ausgaben und die Ökonomie der Nacht.", group: "Mein Charakter", wip: true },
+  { id: "wirtschaft", name: "Konto", icon: Coins, desc: "Guthaben, Belege und Ausgaben deines Charakters.", group: "Mein Charakter" },
   // Meine Seiten
   { id: "notizen", name: "Notizbuch", icon: NotebookPen, desc: "Dein Notizbuch, deine Spielabendvorbereitung und dein persönliches Archiv.", group: "Meine Seiten" },
   { id: "postfach", name: "Postfach", icon: Mail, desc: "Deine persönlichen Nachrichten zur Chronik.", group: "Meine Seiten" },
@@ -58,7 +58,7 @@ export const sections: Section[] = [
   { id: "archiv", name: "Überlieferungen", icon: Library, desc: "Dokumente und Handouts, die die Spielleitung freigegeben hat.", group: "Die Welt" },
   { id: "regelwerk", name: "Codex Noctis", icon: ScrollText, desc: "Das Wissen für euren Spielabend.", group: "Die Welt" },
   { id: "neuigkeiten", name: "Neuigkeiten", icon: Newspaper, desc: "Nachrichten aus der Domäne.", group: "Die Welt", wip: true },
-  { id: "haendler", name: "Händler", icon: Store, desc: "Angebote und Kontakte.", group: "Die Welt", wip: true },
+  { id: "haendler", name: "Händler", icon: Store, desc: "Kontakte, die liefern, was die Nacht verlangt.", group: "Die Welt" },
   // Spielleitung
   { id: "vorbereitung", name: "Materialvorbereitung", icon: Library, desc: "Eigene Dokumente und Material für den Tisch vorbereiten.", group: "Spielleitung", gmOnly: true },
   { id: "cms", name: "Chronik-CMS", icon: LayoutDashboard, desc: "Inhalte kuratieren, freigeben und ordnen.", group: "Spielleitung", gmOnly: true },

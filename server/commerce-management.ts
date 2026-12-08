@@ -9,6 +9,12 @@ import {managementInput} from '../domain/commerce-management-intent';
 export {managementInput};
 
 type Receipt={id:string;request_hash:string;body:string};
+/** Merchant templates with the tradable catalog offers the SL can take over as draft stock (prices are catalog suggestions). */
+let templateCache:ReturnType<typeof buildTemplates>|undefined;
+function buildTemplates(){
+  return templates.map(t=>({...t,offers:t.catalogItemIds.flatMap(id=>{const item=findCatalogItem(id);if(!item||!catalogTradable(id))return [];return [{id,name:item.name,priceMinor:item.price.minorUnits>0?item.price.minorUnits:null,availability:item.availability,stackLimit:item.stackLimit}];})}));
+}
+function templateView(){return templateCache??=buildTemplates();}
 async function existing(db:D1Database,a:Actor,requestId:string,hash:string){
   const row=await db.prepare('SELECT id,request_hash,body FROM commerce_receipts WHERE campaign_id=? AND actor_id=? AND client_request_id=?').bind(a.campaignId,a.id,requestId).first<Receipt>();
   if(row&&row.request_hash!==hash)throw new HttpError(409,'Diese Anfragekennung gehört bereits zu einem anderen Auftrag.');
@@ -49,7 +55,7 @@ export async function commerceManagementView(db:D1Database,a:Actor,merchantId:st
   ]);
   const selected=merchants.results.find(row=>row.id===merchantId);
   const stock=selected?(await db.prepare('SELECT id,catalog_item_id,unit_price_minor,quantity,status,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? ORDER BY catalog_item_id').bind(a.campaignId,merchantId).all<{id:string;catalog_item_id:string;unit_price_minor:number|null;quantity:number;status:string;version:number}>()).results.map(row=>({...row,name:findCatalogItem(row.catalog_item_id)?.name??row.catalog_item_id,asset:catalogAsset(row.catalog_item_id)})):[];
-  return {scope:a.campaignId+':'+a.id,merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates};
+  return {scope:a.campaignId+':'+a.id,merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates:templateView()};
 }
 
 export async function managementReceipt(db:D1Database,a:Actor,requestId:string){
