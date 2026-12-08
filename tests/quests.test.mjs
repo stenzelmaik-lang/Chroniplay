@@ -76,3 +76,20 @@ test('Dialogzeilen: Sprecher erkannt, lange Erzählung geteilt, nichts geht verl
     assert.equal(joined, n.text.replace(/\s+/g, ''), q.id);
   }
 });
+
+test('Nachtgeschäfte-Darstellung: jede Quest bekommt Kulisse, Wetter, Siegel und Papier aus festen Listen', async () => {
+  const { questLook, SCENERIES, WEATHERS, SEALS, PAPERS } = await import('../domain/quests/presentation.ts');
+  const { QUESTS } = await import('../domain/quests/index.ts');
+  const used = new Set();
+  for (const q of QUESTS) {
+    const look = questLook(q);
+    assert.ok(SCENERIES.includes(look.scenery), q.id + ' Kulisse');
+    assert.ok(WEATHERS.includes(look.weather), q.id + ' Wetter');
+    assert.ok(SEALS.includes(look.seal), q.id + ' Siegel');
+    assert.ok(PAPERS.includes(look.paper), q.id + ' Papier');
+    assert.deepEqual(questLook(q), look, q.id + ' stabil');
+    used.add(look.scenery);
+  }
+  assert.ok(used.size >= 9, 'die Startquests verteilen sich auf viele Kulissen');
+  assert.equal(questLook({ id: 'x', kind: 'Raub', place: 'Irgendwo', look: { scenery: 'hafen' } }).scenery, 'hafen', 'Quest kann ihr Aussehen festlegen');
+});

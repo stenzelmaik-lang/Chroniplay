@@ -6,6 +6,7 @@
  * Sterben ist ausgeschlossen: Bei 6 Schadensstufen ist die Figur außer Gefecht, die Quest endet ohne Beute.
  */
 import { resolveFigure, type TierId } from './standard-figures.ts';
+import type { QuestLook } from './quests/presentation.ts';
 
 export const ATTRIBUTE_NAMES = ['Körperkraft', 'Geschick', 'Widerstandsfähigkeit', 'Charisma', 'Manipulation', 'Erscheinungsbild', 'Wahrnehmung', 'Intelligenz', 'Geistesschärfe'] as const;
 const TALENTS = ['Aufmerksamkeit', 'Ausdruck', 'Ausflüchte', 'Einschüchtern', 'Empathie', 'Führungsqualitäten', 'Handgemenge', 'Magiegespür', 'Sportlichkeit', 'Szenekenntnis'];
@@ -35,6 +36,8 @@ export type Quest = {
   id: string; title: string; kind: string; place: string; teaser: string;
   /** 1 leicht bis 5 extrem, nur für die Ziehung, nie sichtbar */
   tier: 1 | 2 | 3 | 4 | 5; image?: string; start: string; nodes: Record<string, QuestNode>;
+  /** Darstellung (Kulisse, Wetter, Siegel). Fehlt sie, wird sie aus Art und Ort abgeleitet. */
+  look?: Partial<QuestLook>;
 };
 
 export type Sheet = { attributes: Record<string, number>; skills: Record<string, number>; disciplines: Record<string, number>; willpower: number; blood: number | null; damage: number };
