@@ -10,7 +10,7 @@ export async function inventory2Integration({req,check,inventory,inventoryCreate
   const bypass=await req('/api/records','a','POST',{id:shirt.d.id,version:1,kind:'inventar',title:'INV2 bypass',visibility:'sl',body:{characterId:id,location:'BODY',bodySlot:'TORSO',slotCost:99}});
   check(bypass.s===403,'INV2 generic record writer cannot bypass Item placement and carry concurrency');
   check((await req('/api/records','a','DELETE',{id:shirt.d.id,version:1})).s===403,'INV2 generic deletion cannot destroy structured Item identity and history');
-  const carryRecord=(await req('/api/export?scope=campaign','gm')).d.records.find(r=>r.kind==='inventory_carry'&&r.title===id);
+  const carryRecord=(await req('/api/export','a')).d.records.find(r=>r.kind==='inventory_carry'&&r.title===id);
   check((await req('/api/records','a','DELETE',{id:carryRecord.id,version:carryRecord.version})).s===403,'INV2 generic deletion cannot reset the carry version guard');
   const gmView=(await inventory('gm',id,true)).d;
   check(gmView.carry.profile==='BACKPACK_LARGE'&&gmView.carry.capacity===20&&gmView.carry.complete===false,'INV2 GM reads character owner carry profile and an explicit incomplete excerpt');
@@ -79,8 +79,68 @@ export async function inventory2Integration({req,check,inventory,inventoryCreate
   check(rolled.carry.revision===beforeRollback.carry.revision&&rolled.items.length===beforeRollback.items.length&&!rolled.items.some(i=>i.name==='INV2 FORCE_ROLLBACK'),'INV2 injected transaction failure rolls back carry and Item writes atomically');
   const archived=await inventoryPatch('a',rolled.items.find(i=>i.id===imaged.d.id),invPayload(id,{name:'INV2 image retained',visibility:'sl',location:'STORED',status:'Gelagert',imageFileId:image.d.id}),'archive');
   const archivedItem=(await inventory('a',id,true)).d.items.find(i=>i.id===imaged.d.id);
-  const restored=await inventoryPatch('a',archivedItem,invPayload(id,{name:'INV2 restored image kit',visibility:'sl',location:'STORED',status:'Gelagert',imageFileId:image.d.id}));
+  const restored=await inventoryPatch('a',archivedItem,invPayload(id,{name:'INV2 restored image kit',visibility:'sl',location:'STORED',status:'Gelagert',imageFileId:image.d.id}),'restore');
   check(archived.s===200&&restored.s===200&&(await inventory('a',id)).d.items.find(i=>i.id===imaged.d.id).lifecycleStatus==='ACTIVE','INV2 archive and restoration preserve item identity, image and ownership');
   const final=(await req('/api/export?scope=campaign','gm')).d;
   check(final.relationships.some(r=>r.type==='character.owns'&&r.source_id===id&&r.target_id===imaged.d.id)&&final.records.find(r=>r.id===imaged.d.id).owner_id==='sprint1-a','INV2 stable identity and ownership remain ready for a future authorized transfer workflow');
+  // Real local HTTP -> authorization -> complete forest -> character CAS -> D1.
+  const bagPayload=invPayload(id,{name:'LOG private bag',location:'STORED',status:'Gelagert',unitWeightGrams:800,container:{maxContentWeightGrams:1000}});
+  const bagCreated=await inventoryCreate('a',bagPayload);
+  check(bagCreated.s===201,'LOG bag definition persists through normal inventory endpoint');
+  const bagId=bagCreated.d.id;
+  const contentPayload=invPayload(id,{name:'LOG supplies',quantity:4,unitWeightGrams:200,parentContainerId:bagId});
+  const content=await inventoryCreate('a',contentPayload);
+  check(content.s===201,'LOG quantities and parent container persist together');
+  const bagView=(await inventory('a',id,true)).d,storedBag=bagView.items.find(i=>i.id===bagId),packedItem=bagView.items.find(i=>i.id===content.d.id);
+  check(storedBag.container.maxContentWeightGrams===1000&&storedBag.unitWeightGrams===800&&packedItem.parentContainerId===bagId&&packedItem.quantity===4,'LOG read projection retains explicit weights and container identity');
+  const capacityRevision=bagView.carry.revision;
+  const overweight=await inventoryPatch('a',packedItem,{...contentPayload,quantity:6});
+  check(overweight.s===409&&(await inventory('a',id)).d.carry.revision===capacityRevision,'LOG over-capacity update changes neither contents nor carry revision');
+  check((await inventoryPatch('a',storedBag,bagPayload,'archive')).s===409,'LOG filled bag cannot archive and orphan its contents');
+  check((await inventoryPatch('a',storedBag,{...bagPayload,container:null})).s===409,'LOG filled bag cannot lose container capability');
+  check((await inventoryPatch('a',storedBag,{...bagPayload,parentContainerId:bagId})).s===409,'LOG self-nesting is rejected on the server');
+  check((await inventoryPatch('a',packedItem,{...contentPayload,visibility:'sl'})).s===409,'LOG shared item cannot expose a private container reference');
+  check((await req('/api/inventory','b','PATCH',{...contentPayload,id:packedItem.id,expectedRevision:packedItem.revision,expectedCarryRevision:capacityRevision,action:'update'})).s===404,'LOG unrelated player cannot move bag contents');
+  const gmLog=(await inventory('gm',id,true)).d;
+  check(!JSON.stringify(gmLog).includes(bagId)&&!JSON.stringify(gmLog).includes(content.d.id),'LOG private bag, contents and identifiers remain absent from SL projection');
+  for (const unitWeightGrams of [-1,0.5,100000001]) check((await inventoryCreate('a',invPayload(id,{name:'LOG invalid grams',location:'STORED',status:'Gelagert',unitWeightGrams}))).s===400,'LOG rejects invalid integer gram mass '+unitWeightGrams);
+  const beforeMove=(await inventory('a',id,true)).d;
+  const movedBag=await inventoryPatch('a',beforeMove.items.find(i=>i.id===bagId),{...bagPayload,location:'BACKPACK',status:'Mitgeführt'});
+  const afterMove=(await inventory('a',id,true)).d;
+  check(movedBag.s===200&&afterMove.carry.used===beforeMove.carry.used+2&&afterMove.items.find(i=>i.id===content.d.id).revision===packedItem.revision,'LOG moving a bag moves contents in effective load without rewriting their identities');
+  const parent=afterMove.items.find(i=>i.id===bagId),child=afterMove.items.find(i=>i.id===content.d.id);
+  const shrinkRace=await Promise.all([
+    inventoryPatch('a',parent,{...bagPayload,location:'BACKPACK',status:'Mitgeführt',container:{maxContentWeightGrams:800}},'update',afterMove.carry.revision),
+    inventoryPatch('a',child,{...contentPayload,quantity:5},'update',afterMove.carry.revision),
+  ]);
+  const afterRace=(await inventory('a',id,true)).d;
+  check(shrinkRace.filter(r=>r.s===200).length===1&&shrinkRace.filter(r=>r.s===409).length===1&&afterRace.carry.revision===afterMove.carry.revision+1,'LOG parallel capacity and quantity changes commit one coherent forest');
+  localSql(`UPDATE records SET body=json_set(body,'$.weightKg',2) WHERE id=${sqlQuote(content.d.id)};`);
+  const currentChild=(await inventory('a',id,true)).d.items.find(i=>i.id===content.d.id);
+  const sparse={...contentPayload,quantity:currentChild.quantity,description:'LOG metadata only'};delete sparse.parentContainerId;delete sparse.unitWeightGrams;
+  const retained=await inventoryPatch('a',currentChild,sparse),retainedItem=(await inventory('a',id,true)).d.items.find(i=>i.id===content.d.id);
+  check(retained.s===200&&retainedItem.weightKg===2&&retainedItem.unitWeightGrams===200&&retainedItem.parentContainerId===bagId,'AUDIT omitted mapped optionals retain legacy weight, explicit mass and parent association');
+  const detached=await inventoryPatch('a',retainedItem,{...sparse,parentContainerId:null,location:'BACKPACK',status:'Mitgeführt'});
+  const detachedItem=(await inventory('a',id,true)).d.items.find(i=>i.id===content.d.id);
+  check(detached.s===200&&!detachedItem.parentContainerId&&detachedItem.weightKg===2,'AUDIT explicit null detaches without deleting the old weight note');
+  check((await inventoryPatch('a',detachedItem,{...sparse,parentContainerId:null,location:'BACKPACK',unitWeightGrams:null})).s===400,'AUDIT an established piece weight cannot be silently removed');
+  const noSecret=await req('/api/records','a','POST',{kind:'charaktere',title:'AUDIT public-only character',visibility:'sl',body:{...characterBody,testData:true}});
+  const hiddenProbe=await inventoryCreate('gm',invPayload(id,{name:'AUDIT blind probe',visibility:'sl',location:'BACKPACK'}));
+  const emptyProbe=await inventoryCreate('gm',invPayload(noSecret.d.id,{name:'AUDIT blind probe',visibility:'sl',location:'BACKPACK'}));
+  check(hiddenProbe.s===409&&emptyProbe.s===409&&JSON.stringify(hiddenProbe.d)===JSON.stringify(emptyProbe.d),'AUDIT identical SL placement denial reveals neither private presence nor occupied capacity');
+  check((await inventory('gm',id,true)).d.carry.revision===0,'AUDIT SL projection exposes no private carry revision counter');
+  const bad=await inventoryCreate('a',invPayload(noSecret.d.id,{name:'AUDIT_PRIVATE_UNREADABLE',location:'STORED',status:'Gelagert'}));
+  localSql(`UPDATE records SET body=json_set(body,'$.quantity',0) WHERE id=${sqlQuote(bad.d.id)};`);
+  const badOwner=(await inventory('a',noSecret.d.id,true)).d,badGM=(await inventory('gm',noSecret.d.id,true)).d;
+  check(!badOwner.carry.complete&&badOwner.legacyIssues.some(i=>i.id===bad.d.id),'AUDIT unreadable owner data are explicitly visible as unresolved rather than silently complete');
+  check(!JSON.stringify(badGM).includes(bad.d.id)&&!JSON.stringify(badGM).includes('AUDIT_PRIVATE_UNREADABLE'),'AUDIT unresolved private record ID and title remain hidden from SL');
+  const archiveCandidate=(await inventory('a',id,true)).d.items.find(i=>i.id===detachedItem.id);
+  check((await inventoryPatch('a',archiveCandidate,{...sparse,parentContainerId:null,location:'STORED',status:'Gelagert'},'archive')).s===200,'AUDIT archive setup');
+  const archiveRow=(await inventory('a',id,true)).d.items.find(i=>i.id===archiveCandidate.id);
+  const archiveEdit=await inventoryPatch('a',archiveRow,{...sparse,parentContainerId:null,location:'STORED',status:'Gelagert',description:'Archive description edit'});
+  const stillArchived=(await inventory('a',id,true)).d.items.find(i=>i.id===archiveCandidate.id);
+  check(archiveEdit.s===200&&stillArchived.lifecycleStatus==='ARCHIVED','AUDIT metadata edit in archive does not implicitly restore physical equipment');
+  check((await inventoryPatch('a',stillArchived,{...sparse,parentContainerId:null,location:'STORED',status:'Gelagert'},'restore')).s===200,'AUDIT restoration requires explicit restore action');
+  check((await req('/api/inventory','a','POST',{...invPayload(id),action:'create',container:{maxContentWeightGrams:1000},unitWeightGrams:undefined})).s===400,'AUDIT newly created containers require an explicit validated piece weight');
+  check((await inventoryCreate('a',invPayload(id,{category:'Sonstiges',catalogItemId:'item.kurierttasche',quantity:2,location:'STORED',status:'Gelagert'}))).s===400,'AUDIT catalog stack limit is enforced on inventory entry creation');
 }

@@ -44,6 +44,7 @@ pnpm install --frozen-lockfile
 pnpm run typecheck
 pnpm run lint
 pnpm test
+node --experimental-strip-types --test tests/*.test.mjs
 pnpm run build
 pnpm run test:integration:run
 ```

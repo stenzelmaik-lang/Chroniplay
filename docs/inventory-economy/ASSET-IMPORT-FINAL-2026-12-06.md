@@ -1,0 +1,11 @@
+# Finaler gelieferter Bildstand im Inventar-Checkout
+
+Branch `codex/inventory-economy`, vorheriger Funktionscheckpoint `fd16c30`. Import über den vorhandenen `scripts/import-item-assets.mjs --source-root <eigenes Lieferverzeichnis> --replace-reviewed`, tatsächlicher Exit 0 (`outputs/assets-final-import.log`). **550 Einzelmotive / 510 eigenständige Objektarten** im Anwendungspaket. Das Mindestziel 500 Objektarten ist damit erreicht; Katalogziel weiterhin 570 IDs/527 Arten. Bildgrößen und Varianten gleicher Objektart werden nicht zusätzlich gezählt.
+
+Die getrennte Assetproduktion lieferte `UEBERGABE-2026-12-06.md` und den vollständigen physischen Bericht `integrity-audit-5fb149dc8475.json` im eigenen Verzeichnis `outputs/Inventar-Assets`. Diese Unterlagen wurden gelesen: Status passed, 2200 Bilddateien einschließlich Original-PNGs, 550 Prompts, Formate/Dimensionen/Alpha und Hashes, eindeutige Originalhashes. Root-Manifest SHA-256 `5fb149dc8475cf7a19295735fd3f235655647c456307a50c74c2739b238579cd`.
+
+Zusätzlich gelesen: `application-import-audit-3ff501dc2bc1.json`, Status passed, 1650 importierte WebPs und 550 Prompts bytegenau gegen die Quellen geprüft, 86648124 Bytes WebPs, keine Fehler. Appmanifest SHA-256 `3ff501dc2bc1a2eed8a2280152f3a697f24c6b2afec0240e5b3a24c705c7d650`. Die Original-PNGs verbleiben im Lieferpaket; die Anwendung übernimmt über ihren bestehenden Import drei WebP-Rollen pro Motiv.
+
+Dies sind vollständige Liefer-/Importprüfungen, keine persönliche Bildabnahme Maiks und kein Produktionsnachweis. Die individuelle Sichtprüfung stammt aus der getrennten Bildproduktion, nicht aus einer zweiten vollständigen Sichtung hier. Moderne Urban-Noir-/John-Wick-Vorgabe bleibt maßgeblich. Kein Claude-Zugriff und keine neue Bildproduktion im Anwendungsbereich.
+
+Für 20 konkret dokumentierte Katalog-IDs fehlen aufgrund tatsächlicher Ablehnung durch den Bilddienst weiterhin Motive; die genaue Liste steht im Lieferpaket `OPEN.md` und Integritätsbericht. Diese werden im Produkt weiter als nicht bebildert behandelt, nicht durch Platzhalter als fertig gezählt oder heimlich umbenannt. Die Anwendungsgesamtprüfung folgt getrennt; der Bildimport allein ist kein Gesamtabschluss.

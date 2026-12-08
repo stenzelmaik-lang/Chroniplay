@@ -1,0 +1,1513 @@
+[
+  {
+    "id": "item.pistole-kompakt-9mm",
+    "name": "Kompakte Polymerpistole",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Moderne Dienstpistole in Kompaktgröße mit Polymergriffstück. Zuverlässig, verbreitet und gut verdeckt zu tragen. In der Spielwelt eingeschränkt erhältlich; jede Patronenhülse am Tatort ist eine Spur.",
+    "unitWeightGrams": 620,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 65000,
+      "status": "draft",
+      "basis": "Fachhandel, Schwarzmarkt deutlich teurer"
+    },
+    "availability": "restricted",
+    "assetId": "item.pistole-kompakt-9mm",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "Entwurf nach V20-Muster leichte Pistole: 4 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pistole",
+      "polymer",
+      "kompakt",
+      "dienstwaffe"
+    ]
+  },
+  {
+    "id": "item.pistole-gross-45",
+    "name": "Großkalibrige Stahlpistole",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Schwere Ganzstahlpistole klassischer Bauart mit großem Kaliber. Starker Rückstoß, laute Präsenz und wenige Schuss pro Magazin. Im Holster unter der Jacke deutlich zu spüren.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 90000,
+      "status": "draft",
+      "basis": "Sammler- und Sportschützenwaffe, Schwarzmarktaufschlag"
+    },
+    "availability": "restricted",
+    "assetId": "item.pistole-gross-45",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 5
+      },
+      "note": "Entwurf: schwere Pistole 5 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pistole",
+      "stahl",
+      "großkaliber",
+      "schwer"
+    ]
+  },
+  {
+    "id": "item.pistole-taschen-380",
+    "name": "Taschenpistole",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Winzige Selbstladepistole für Hosentasche oder Knöchelholster. Wenig Reichweite, wenig Präzision, aber fast überall versteckbar. Ein Werkzeug für die letzte Notlösung.",
+    "unitWeightGrams": 380,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 48000,
+      "status": "draft",
+      "basis": "Kleinwaffe, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.pistole-taschen-380",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 3
+      },
+      "note": "Entwurf: 3 tödlich, kurze Reichweite."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "taschenpistole",
+      "klein",
+      "backup",
+      "verdeckt"
+    ]
+  },
+  {
+    "id": "item.pistole-wehrmacht-alt",
+    "name": "Alte Armeepistole mit Kriegsgeschichte",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Eine Pistole mit Kniegelenkverschluss aus der Mitte des 20. Jahrhunderts, nachweislich durch mehrere Hände gegangen. Funktionsfähig, aber launisch. Für Ermittler ist die Seriennummer interessanter als der Schuss.",
+    "unitWeightGrams": 880,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 120000,
+      "status": "draft",
+      "basis": "Sammlerstück, Echtheit ungeprüft"
+    },
+    "availability": "unique",
+    "assetId": "item.pistole-wehrmacht-alt",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "Entwurf: 4 tödlich; Ladehemmungen nach SL."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pistole",
+      "antik",
+      "militaria",
+      "sammler",
+      "seriennummer"
+    ]
+  },
+  {
+    "id": "item.revolver-kurzlauf",
+    "name": "Kurzlaufrevolver",
+    "category": "Waffe",
+    "subcategory": "Revolver",
+    "description": "Fünfschüssiger Revolver mit Zwei-Zoll-Lauf, verdecktem Hahn und keiner auswerfenden Hülse. Klassische Detektivwaffe: simpel, verlässlich und schnell leer.",
+    "unitWeightGrams": 640,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 55000,
+      "status": "draft",
+      "basis": "Gebraucht, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.revolver-kurzlauf",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "Entwurf: leichter Revolver 4 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "revolver",
+      "kurzlauf",
+      "detektiv",
+      "fünfschüsser"
+    ]
+  },
+  {
+    "id": "item.revolver-magnum",
+    "name": "Schwerer Magnum-Revolver",
+    "category": "Waffe",
+    "subcategory": "Revolver",
+    "description": "Revolver mit langem Lauf und Patronen, die mehr Lärm machen als manche Schrotflinte. Kaum verdeckt tragbar, aber eindrucksvoll. Wer ihn zieht, will gesehen werden.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 110000,
+      "status": "draft",
+      "basis": "Sportschützenwaffe, Aufschlag für Schwarzmarktquelle"
+    },
+    "availability": "restricted",
+    "assetId": "item.revolver-magnum",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 6
+      },
+      "note": "Entwurf: schwerer Revolver 6 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "revolver",
+      "magnum",
+      "schwer",
+      "langlauf"
+    ]
+  },
+  {
+    "id": "item.jagdgewehr-repetier",
+    "name": "Repetier-Jagdgewehr mit Zielfernrohr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Kammerverschlussgewehr mit Holzschaft und vierfachem Zielfernrohr, wie es auf jedem Hochsitz zu finden ist. Präzise auf weite Distanz, im Innenraum unhandlich. In der Stadt nur eingeschränkt zu bekommen.",
+    "unitWeightGrams": 3900,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 160000,
+      "status": "draft",
+      "basis": "Jagdfachhandel"
+    },
+    "availability": "restricted",
+    "assetId": "item.jagdgewehr-repetier",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "Entwurf: Gewehr 8 tödlich, Feuerrate 1."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "jagdgewehr",
+      "repetierer",
+      "zielfernrohr",
+      "jagd"
+    ]
+  },
+  {
+    "id": "item.flinte-pump",
+    "name": "Vorderschaftrepetierflinte",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Robuste Pumpflinte mit Kunststoffschaft. Auf kurze Distanz verheerend, laut und unverwechselbar im Klang. Nur in einer großen Tasche oder unter einem langen Mantel zu verbergen.",
+    "unitWeightGrams": 3400,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 70000,
+      "status": "draft",
+      "basis": "Sportschützenbedarf, Schwarzmarktaufschlag"
+    },
+    "availability": "restricted",
+    "assetId": "item.flinte-pump",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "Entwurf: Schrotflinte 8 tödlich, Abzug auf Distanz nach SL."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "flinte",
+      "pumpgun",
+      "schrot",
+      "nahdistanz"
+    ]
+  },
+  {
+    "id": "item.flinte-abgesaegt",
+    "name": "Abgesägte Doppelflinte",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Alte Bockflinte mit gekürzten Läufen und Schaft – grob und erkennbar gekürzt. Zwei Schuss, dann ist Schluss. Unter einem Mantel tragbar, aber jeder, der sie sieht, weiß, was sie ist.",
+    "unitWeightGrams": 2100,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 40000,
+      "status": "draft",
+      "basis": "Abgeänderte Hehlerware"
+    },
+    "availability": "restricted",
+    "assetId": "item.flinte-abgesaegt",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "Entwurf: 8 tödlich, nur 2 Schuss."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "abgesägt",
+      "doppelflinte",
+      "schwarzmarkt",
+      "schrot"
+    ]
+  },
+  {
+    "id": "item.karabiner-halbautomat",
+    "name": "Halbautomatischer Sportkarabiner",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Kurzer Selbstladekarabiner, wie ihn Sportschützen verwenden. Moderne Optik-Schiene, Kunststoffschaft, abnehmbare Magazine. Für Straßenkonflikte überdimensioniert und extrem auffällig.",
+    "unitWeightGrams": 3100,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 150000,
+      "status": "draft",
+      "basis": "Sportschützenbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.karabiner-halbautomat",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 7
+      },
+      "note": "Entwurf: 7 tödlich; Halbautomatik-Regel offen."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "karabiner",
+      "halbautomat",
+      "sportschütze",
+      "modern"
+    ]
+  },
+  {
+    "id": "item.kleinkaliber-gewehr",
+    "name": "Kleinkalibergewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Leichtes Einzellader-Gewehr aus dem Schützenverein. Leise, präzise auf kurze Distanz und vergleichsweise harmlos. Taugt gegen Ratten besser als gegen Menschen.",
+    "unitWeightGrams": 2400,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Schützenverein, gebraucht"
+    },
+    "availability": "specialist",
+    "assetId": "item.kleinkaliber-gewehr",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 3
+      },
+      "note": "Entwurf: 3 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kleinkaliber",
+      "schützenverein",
+      "leicht",
+      "einzellader"
+    ]
+  },
+  {
+    "id": "item.schreckschusspistole",
+    "name": "Schreckschusspistole",
+    "category": "Waffe",
+    "subcategory": "Signal- & Schreckschusswaffen",
+    "description": "Sieht aus wie eine echte Pistole, verschießt aber nur Knallpatronen. Wer sie offen trägt, wird schnell für bewaffnet gehalten. Bei Dunkelheit ist sie von einer scharfen Waffe kaum zu unterscheiden – mit allen Folgen.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.schreckschusspistole",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "abfeuern",
+        "label": "Abfeuern",
+        "kind": "narrative",
+        "note": "Lauter Knall oder Leuchtsignal; Schaden nicht vorgesehen, SL entscheidet Folgen."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schreckschuss",
+      "knall",
+      "knallpistole",
+      "attrappe"
+    ]
+  },
+  {
+    "id": "item.signalpistole-leuchtkugel",
+    "name": "Signalpistole",
+    "category": "Waffe",
+    "subcategory": "Signal- & Schreckschusswaffen",
+    "description": "Orangefarbene Leuchtpistole aus dem Bootsbedarf. Verschießt farbige Signalkugeln, die minutenlang den Himmel erhellen. Als Waffe ungeeignet, als Ablenkung oder Brandgefahr eindrucksvoll.",
+    "unitWeightGrams": 850,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Bootsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.signalpistole-leuchtkugel",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "abfeuern",
+        "label": "Abfeuern",
+        "kind": "narrative",
+        "note": "Lauter Knall oder Leuchtsignal; Schaden nicht vorgesehen, SL entscheidet Folgen."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "signalpistole",
+      "leuchtkugel",
+      "boot",
+      "notsignal"
+    ]
+  },
+  {
+    "id": "item.munition-pistole-schachtel",
+    "name": "Schachtel Pistolenpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Fünfzig Vollmantelpatronen in gängigem Pistolenkaliber. Die SL legt fest, zu welcher Waffe sie passen. Erwerb nur mit Berechtigung, jede Schachtel hat eine Losnummer.",
+    "unitWeightGrams": 600,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2200,
+      "status": "draft",
+      "basis": "Fachhandelspreis, Schwarzmarkt doppelt"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-pistole-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "patronen",
+      "pistole",
+      "schachtel"
+    ]
+  },
+  {
+    "id": "item.munition-revolver-schachtel",
+    "name": "Schachtel Revolverpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Fünfzig Randpatronen für Revolver, mit Bleirundkopf. Hülsen bleiben in der Trommel und nicht am Tatort liegen – ein Detail, das Ermittler kennen.",
+    "unitWeightGrams": 520,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2600,
+      "status": "draft",
+      "basis": "Fachhandel, Bedarf gering"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-revolver-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "revolver",
+      "randpatrone",
+      "blei"
+    ]
+  },
+  {
+    "id": "item.munition-buechse-schachtel",
+    "name": "Schachtel Büchsenpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Zwanzig Jagdpatronen für Repetiergewehre. Lang, schwer und für weite Distanzen gedacht. Jäger kaufen sie in kleinen Mengen.",
+    "unitWeightGrams": 480,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3800,
+      "status": "draft",
+      "basis": "Jagdfachhandel"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-buechse-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "büchse",
+      "jagd",
+      "gewehr"
+    ]
+  },
+  {
+    "id": "item.munition-schrot-schachtel",
+    "name": "Schachtel Schrotpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "25 Schrotpatronen mit roten Kunststoffhülsen. Für Tontauben gedacht, in der Flinte gefährlich. Leere Hülsen sind auffällig bunt.",
+    "unitWeightGrams": 900,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1400,
+      "status": "draft",
+      "basis": "Schießstandbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-schrot-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "schrot",
+      "patronen",
+      "flinte"
+    ]
+  },
+  {
+    "id": "item.munition-knall-schachtel",
+    "name": "Schachtel Knallpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Fünfzig Platzpatronen für Schreckschusswaffen. Erzeugen Lärm und Rauch, keine Geschosse. Im Fachhandel gut zu bekommen.",
+    "unitWeightGrams": 150,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.munition-knall-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "knallpatronen",
+      "platzpatronen",
+      "schreckschuss",
+      "lärm"
+    ]
+  },
+  {
+    "id": "item.munition-leuchtkugeln",
+    "name": "Satz Signalkugeln",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Sechs rote und grüne Signalpatronen für die Signalpistole. Brennen heiß und hell; in Innenräumen gefährlich.",
+    "unitWeightGrams": 320,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Bootsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.munition-leuchtkugeln",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "signalkugeln",
+      "leuchtmunition",
+      "notsignal",
+      "boot"
+    ]
+  },
+  {
+    "id": "item.munition-armbrustbolzen-holz",
+    "name": "Holzbolzen für Pistolenarmbrust",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Zwölf handgefertigte Bolzen aus Hartholz statt Aluminium, passend zur Pistolenarmbrust. Einmalverwendung wahrscheinlich, die SL entscheidet über Bruch.",
+    "unitWeightGrams": 120,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1600,
+      "status": "draft",
+      "basis": "Kleinserie, Eigenbau eines Händlers"
+    },
+    "availability": "specialist",
+    "assetId": "item.munition-armbrustbolzen-holz",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bolzen",
+      "armbrust",
+      "holz",
+      "munition"
+    ]
+  },
+  {
+    "id": "item.holster-iwb",
+    "name": "Innenbund-Holster",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Kydex-Holster für den Hosenbund. Hält eine Kompaktpistole unter einem T-Shirt verborgen, drückt aber im Sitzen. Ohne Holster ist verdecktes Tragen kaum verlässlich.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.holster-iwb",
+    "equipmentSlots": [
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "holster",
+      "iwb",
+      "verdeckt",
+      "kydex"
+    ]
+  },
+  {
+    "id": "item.holster-schulter",
+    "name": "Schulterholster aus Leder",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Klassisches Lederschulterholster mit Magazintasche auf der Gegenseite. Unter einem Sakko oder Mantel nahezu unsichtbar, wenn der Schnitt stimmt.",
+    "unitWeightGrams": 420,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Sattlerarbeit"
+    },
+    "availability": "specialist",
+    "assetId": "item.holster-schulter",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schulterholster",
+      "leder",
+      "verdeckt",
+      "film-noir"
+    ]
+  },
+  {
+    "id": "item.ersatzmagazin",
+    "name": "Ersatzmagazin",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Zusätzliches Stahlmagazin für eine gängige Pistole. Spart im Ernstfall wertvolle Sekunden. Passt nur zum zugehörigen Modell.",
+    "unitWeightGrams": 90,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Herstellerzubehör"
+    },
+    "availability": "restricted",
+    "assetId": "item.ersatzmagazin",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "magazin",
+      "ersatz",
+      "pistole",
+      "nachladen"
+    ]
+  },
+  {
+    "id": "item.schnelllader-revolver",
+    "name": "Revolver-Schnelllader",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Drehverschluss-Ring, der sechs Patronen gleichzeitig in die Trommel setzt. Ohne Übung fummelig, mit Übung schnell.",
+    "unitWeightGrams": 40,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.schnelllader-revolver",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schnelllader",
+      "revolver",
+      "nachladen",
+      "speedloader"
+    ]
+  },
+  {
+    "id": "item.waffenreinigungsset",
+    "name": "Waffenreinigungsset",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Koffer mit Putzstock, Bürsten, Öl und Lappen. Eine gepflegte Waffe versagt seltener; ein gefundenes Set verrät aber auch, dass jemand eine besitzt.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3900,
+      "status": "draft",
+      "basis": "Fachhandel, Standardset"
+    },
+    "availability": "specialist",
+    "assetId": "item.waffenreinigungsset",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "reinigung",
+      "waffenpflege",
+      "öl",
+      "koffer"
+    ]
+  },
+  {
+    "id": "item.schalldaempfer-attrappe",
+    "name": "Schalldämpfer-Attrappe",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Ein Rohr ohne Innenleben aus dem Airsoft-Bereich, das auf manche Läufe passt. Dämpft nichts, sieht aber in einer Drohszene überzeugend aus.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Airsoft-Zubehör"
+    },
+    "availability": "specialist",
+    "assetId": "item.schalldaempfer-attrappe",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "bluffen",
+        "label": "Mit der Attrappe bluffen",
+        "kind": "narrative",
+        "note": "Nur erzählerische Wirkung; der Schuss bleibt laut."
+      },
+      {
+        "id": "erkennen",
+        "label": "Attrappe erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Schusswaffen",
+        "note": "Für Kundige auf kurze Distanz erkennbar."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "attrappe",
+      "airsoft",
+      "schalldämpfer",
+      "bluff"
+    ]
+  },
+  {
+    "id": "item.waffenkoffer-abschliessbar",
+    "name": "Abschließbarer Waffenkoffer",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Hartschalenkoffer mit Schaumstoffeinsatz für eine Langwaffe, mit zwei Schlössern verschließbar. Transportiert eine Waffe geordnet und verschlossen, sieht aber genau nach dem aus, was er ist.",
+    "unitWeightGrams": 2800,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.waffenkoffer-abschliessbar",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "verschliessen",
+        "label": "Waffe sicher verwahren",
+        "kind": "narrative",
+        "note": "Hält die Waffe verschlossen und geordnet."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 6000,
+      "capacityStatus": "draft",
+      "note": "Für eine Langwaffe mit Zubehör; Schaumstoffeinsatz begrenzt die Form."
+    },
+    "tags": [
+      "waffenkoffer",
+      "transport",
+      "schloss",
+      "hartschale"
+    ]
+  }
+]

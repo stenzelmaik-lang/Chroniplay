@@ -1,2 +1,7 @@
 # Historical originals must retain exact bytes across Windows checkouts and ZIPs.
 recovery/inputs/raw/* -text
+# Preserve catalog/provenance bytes across Windows checkouts.
+data/item-catalog/** text eol=lf
+data/item-assets/manifest.json text eol=lf
+data/item-assets/prompts/*.txt -text
+public/images/items/*.webp -text

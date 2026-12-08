@@ -1,4 +1,5 @@
 import { carryProfiles, type BodySlot, type CarryProfile, type CarryState, type InventoryCategory, type InventoryItem, type ItemLocation } from "./inventory.ts";
+import { inventoryLogistics, logisticsIssue } from "./inventory-logistics.ts";
 
 export const bodySlotLabels: Record<BodySlot, string> = {
   HAND_LEFT: "Linke Hand", HAND_RIGHT: "Rechte Hand", BELT_HOLSTER: "Gürtel / Holster",
@@ -37,16 +38,19 @@ export function openlyCarried(item: InventoryItem): boolean {
     (item.bodySlot === "BACK_EXTERNAL" || item.bodySlot === "HAND_LEFT" || item.bodySlot === "HAND_RIGHT" || item.weaponProfile?.concealmentClass === "N" || concealmentWarning(item));
 }
 export function deriveCarry(profile: CarryProfile, revision: number, items: InventoryItem[], complete = true): CarryState {
-  const active = items.filter(i => i.lifecycleStatus === "ACTIVE" && i.location !== "STORED");
+  const logistics = inventoryLogistics(items);
+  const active = items.filter(i => i.lifecycleStatus === "ACTIVE" && logistics.items[i.id].effectiveLocation !== "STORED");
   const warningItems = active.filter(concealmentWarning).map(i => i.id);
   const openVisibleItems = active.filter(openlyCarried).map(i => i.id);
   return { profile, revision, capacity: carryProfiles[profile].capacity, used: active.reduce((sum, i) => sum + i.slotCost, 0),
-    attention: warningItems.length ? "SEHR_AUFFAELLIG" : carryProfiles[profile].attention, openVisibleItems, warningItems, complete };
+    attention: warningItems.length ? "SEHR_AUFFAELLIG" : carryProfiles[profile].attention, openVisibleItems, warningItems, complete: complete && logistics.issues.length === 0 };
 }
 export function placementIssue(carry: Pick<CarryState, "capacity" | "used">, items: InventoryItem[], candidate: InventoryItem): string | null {
-  const isCarried = (i: InventoryItem) => i.lifecycleStatus === "ACTIVE" && i.location !== "STORED";
-  const old = items.find(i => i.id === candidate.id);
-  const used = carry.used - (old && isCarried(old) ? old.slotCost : 0) + (isCarried(candidate) ? candidate.slotCost : 0);
+  const issue = logisticsIssue(items, candidate);
+  if (issue) return issue;
+  const next = [...items.filter(i => i.id !== candidate.id), candidate];
+  const logistics = inventoryLogistics(next);
+  const used = next.reduce((sum, i) => sum + (i.lifecycleStatus === "ACTIVE" && logistics.items[i.id].effectiveLocation !== "STORED" ? i.slotCost : 0), 0);
   if (candidate.lifecycleStatus === "ACTIVE" && candidate.location === "BODY") {
     const categoryError = slotCategoryIssue(candidate.category, candidate.bodySlot);
     if (categoryError) return categoryError;

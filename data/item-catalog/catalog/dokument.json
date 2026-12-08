@@ -1,0 +1,2411 @@
+[
+  {
+    "id": "item.personalausweis-eigen",
+    "name": "Eigener Personalausweis",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Gültiger Ausweis der Figur mit Foto und Adresse. Nötig für Banken, Hotels und Polizeikontrollen. Ein Ausweis eines eigentlich Verstorbenen wirft sehr unangenehme Fragen auf.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3700,
+      "status": "draft",
+      "basis": "Behördengebühr"
+    },
+    "availability": "common",
+    "assetId": "item.personalausweis-eigen",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "pruefen",
+        "label": "Echtheit prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Gesetzeskenntnis",
+        "note": "Erkennt grobe Unstimmigkeiten; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "personalausweis",
+      "identität",
+      "amt",
+      "kontrolle"
+    ]
+  },
+  {
+    "id": "item.ausweis-falsch-gut",
+    "name": "Hochwertiger Falschausweis",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Eine Ausweiskarte, die flüchtigen Kontrollen standhält und eine erfundene Identität stützt. Bei einer Datenbankabfrage fliegt sie auf. In der Spielwelt eingeschränkt verfügbar; wer damit auffliegt, bekommt ernsthafte Probleme mit den Behörden.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 250000,
+      "status": "draft",
+      "basis": "Schwarzmarkt, Spitzenqualität"
+    },
+    "availability": "restricted",
+    "assetId": "item.ausweis-falsch-gut",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "bluffen",
+        "label": "Identität überzeugend vertreten",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Nur gegen flüchtige Kontrollen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "falschausweis",
+      "identität",
+      "schwarzmarkt",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.ausweis-falsch-billig",
+    "name": "Billiger Falschausweis",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Eine grobe Fälschung mit falscher Haptik und unscharfen Sicherheitsmerkmalen. Reicht für Türsteher im Halbdunkel, nicht für Polizisten.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Schwarzmarkt, Billigqualität"
+    },
+    "availability": "restricted",
+    "assetId": "item.ausweis-falsch-billig",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "pruefen",
+        "label": "Echtheit prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Gesetzeskenntnis",
+        "note": "Erkennt grobe Unstimmigkeiten; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "falschausweis",
+      "billig",
+      "türsteher",
+      "schwarzmarkt"
+    ]
+  },
+  {
+    "id": "item.reisepass-fremd",
+    "name": "Fremder Reisepass",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Reisepass eines unbekannten Menschen, verloren oder gestohlen. Visa-Stempel erzählen von Reisen; das Foto passt zu niemandem am Tisch.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück, ohne regulären Marktwert"
+    },
+    "availability": "restricted",
+    "assetId": "item.reisepass-fremd",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "pruefen",
+        "label": "Echtheit prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Gesetzeskenntnis",
+        "note": "Erkennt grobe Unstimmigkeiten; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "reisepass",
+      "fremd",
+      "visum",
+      "identität"
+    ]
+  },
+  {
+    "id": "item.presseausweis",
+    "name": "Presseausweis",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Ausweis eines Journalistenverbands. Öffnet manchmal Absperrungen und Gesprächsbereitschaft; prüft jemand nach, muss eine echte Mitgliedschaft dahinterstehen.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Verbandsbeitrag"
+    },
+    "availability": "specialist",
+    "assetId": "item.presseausweis",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "presse",
+        "label": "Als Presse auftreten",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Ausdruck",
+        "note": "Wirkt bei Veranstaltern und Zeugen, nicht bei Behörden."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "presseausweis",
+      "journalist",
+      "absperrung",
+      "zugang"
+    ]
+  },
+  {
+    "id": "item.fuehrerschein",
+    "name": "Führerschein",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Fahrerlaubnis-Karte der Figur. Ohne sie wird jede Verkehrskontrolle zum Risiko. Als persönliches Dokument ist sie keine Ladenware; der Wert ist nur die Gebühr für Ausstellung oder Ersatz, nicht die Fahrausbildung.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4000,
+      "status": "draft",
+      "basis": "Gebühr Ausstellung/Ersatz, redaktionelle Annahme"
+    },
+    "availability": "common",
+    "assetId": "item.fuehrerschein",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "pruefen",
+        "label": "Echtheit prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Gesetzeskenntnis",
+        "note": "Erkennt grobe Unstimmigkeiten; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "führerschein",
+      "fahrerlaubnis",
+      "auto",
+      "kontrolle"
+    ]
+  },
+  {
+    "id": "item.waffenbesitzkarte",
+    "name": "Waffenbesitzkarte",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Grünes Behördendokument, das in der Spielwelt den offiziellen Besitz bestimmter Waffen belegt. Einträge müssen zur Waffe passen.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 10000,
+      "status": "draft",
+      "basis": "Behördengebühr"
+    },
+    "availability": "specialist",
+    "assetId": "item.waffenbesitzkarte",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "pruefen",
+        "label": "Echtheit prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Gesetzeskenntnis",
+        "note": "Erkennt grobe Unstimmigkeiten; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "waffenbesitzkarte",
+      "erlaubnis",
+      "waffe",
+      "behörde"
+    ]
+  },
+  {
+    "id": "item.dienstausweis-privatdetektiv",
+    "name": "Detekteiausweis",
+    "category": "Dokument",
+    "subcategory": "Ausweise & Legitimationen",
+    "description": "Visitenkartengroßer Ausweis einer kleinen Detektei. Kein Hoheitsdokument, aber ein Erklärungsansatz, warum man Fragen stellt.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Eigendruck mit Gewerbeanmeldung"
+    },
+    "availability": "specialist",
+    "assetId": "item.dienstausweis-privatdetektiv",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "vorzeigen",
+        "label": "Vorzeigen",
+        "kind": "narrative",
+        "note": "Gültigkeit und Wirkung hängen von Kontrolle und Gegenüber ab."
+      },
+      {
+        "id": "befragen",
+        "label": "Zeugen befragen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Nachforschungen",
+        "note": "Gegenüber muss nicht antworten."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "detektei",
+      "ausweis",
+      "ermittler",
+      "privat"
+    ]
+  },
+  {
+    "id": "item.stadtplan-gefaltet",
+    "name": "Gefalteter Stadtplan",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Papierstadtplan mit handschriftlichen Markierungen. Funktioniert ohne Akku und ohne Ortungsspuren.",
+    "unitWeightGrams": 90,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Buchhandel"
+    },
+    "availability": "common",
+    "assetId": "item.stadtplan-gefaltet",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "orientieren",
+        "label": "Weg planen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Hilft bei Routenwahl und Fluchtwegen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stadtplan",
+      "papier",
+      "karte",
+      "offline"
+    ]
+  },
+  {
+    "id": "item.kanalisationsplan",
+    "name": "Kanalnetzplan",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Kopie eines Kanalisationsplans aus dem Tiefbauamt mit Schächten und Sammlern. Nicht öffentlich, aber nicht geheim. Ältere Abschnitte fehlen.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Behördenkopie, kein Handelswert"
+    },
+    "availability": "specialist",
+    "assetId": "item.kanalisationsplan",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "route",
+        "label": "Unterirdische Route planen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Zustand der Gänge ist unbekannt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kanalisation",
+      "plan",
+      "tiefbau",
+      "untergrund"
+    ]
+  },
+  {
+    "id": "item.grundriss-villa",
+    "name": "Grundrisspläne einer Villa",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Bauzeichnungen aus der Bauakte eines Stadtpalais, Stand 1912. Spätere Umbauten fehlen – was in einem alten Haus viel bedeuten kann.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Archivkopie"
+    },
+    "availability": "specialist",
+    "assetId": "item.grundriss-villa",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "orientieren",
+        "label": "Weg planen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Hilft bei Routenwahl und Fluchtwegen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "grundriss",
+      "villa",
+      "bauakte",
+      "architektur"
+    ]
+  },
+  {
+    "id": "item.u-bahn-netzplan-alt",
+    "name": "Historischer U-Bahn-Plan",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Netzplan aus den Sechzigern mit stillgelegten Stationen, die heute nur noch Wartungsräume sind.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Sammlermarkt"
+    },
+    "availability": "specialist",
+    "assetId": "item.u-bahn-netzplan-alt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "orientieren",
+        "label": "Weg planen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Hilft bei Routenwahl und Fluchtwegen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "u-bahn",
+      "plan",
+      "historisch",
+      "geisterbahnhof"
+    ]
+  },
+  {
+    "id": "item.seekarte-hafen",
+    "name": "Hafenkarte",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Nautische Karte des städtischen Hafenbeckens mit Liegeplätzen, Tiefen und Sperrgebieten.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2900,
+      "status": "draft",
+      "basis": "Nautikbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.seekarte-hafen",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "orientieren",
+        "label": "Weg planen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Hilft bei Routenwahl und Fluchtwegen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "seekarte",
+      "hafen",
+      "liegeplatz",
+      "nautik"
+    ]
+  },
+  {
+    "id": "item.revierkarte-handgezeichnet",
+    "name": "Handgezeichnete Revierkarte",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Eine von Hand gezeichnete Skizze eines Stadtviertels mit Symbolen, Grenzen und Zeichen, die nur Eingeweihte verstehen. Wem sie gehört, wird sie suchen.",
+    "unitWeightGrams": 15,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat, unverkäuflich"
+    },
+    "availability": "unique",
+    "assetId": "item.revierkarte-handgezeichnet",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "symbole",
+        "label": "Symbole entschlüsseln",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Szenekenntnis",
+        "note": "Hängt von Kontakten zur Szene ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "karte",
+      "revier",
+      "skizze",
+      "grenzen"
+    ]
+  },
+  {
+    "id": "item.polizeiakte-kopie",
+    "name": "Kopierte Ermittlungsakte",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Fotokopien einer Ermittlungsakte mit Vernehmungsprotokollen und Tatortfotos. Wer sie besitzt, sollte sie besser nicht vorzeigen; ihr Inhalt kann eine Spur völlig verändern.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Ohne regulären Marktwert"
+    },
+    "availability": "restricted",
+    "assetId": "item.polizeiakte-kopie",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "akte",
+      "ermittlung",
+      "polizei",
+      "kopie"
+    ]
+  },
+  {
+    "id": "item.krankenakte",
+    "name": "Krankenakte",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Patientenakte mit Diagnosen, Blutwerten und Behandlungsverläufen. Streng vertraulich; unerklärliche Werte darin könnten auf etwas Ungewöhnliches deuten.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Ohne regulären Marktwert"
+    },
+    "availability": "restricted",
+    "assetId": "item.krankenakte",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "medizin",
+        "label": "Befunde deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Liefert medizinische Einordnung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "krankenakte",
+      "patient",
+      "diagnose",
+      "blutwerte"
+    ]
+  },
+  {
+    "id": "item.mietvertrag",
+    "name": "Mietvertrag",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Ein mehrseitiger Mietvertrag für eine Wohnung oder Gewerbefläche. Nennt Mieter, Bürgen und Zahlungswege.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.mietvertrag",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "mietvertrag",
+      "wohnung",
+      "mieter",
+      "bürge"
+    ]
+  },
+  {
+    "id": "item.gesellschaftsvertrag-briefkasten",
+    "name": "Gesellschaftsunterlagen einer Briefkastenfirma",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Notariell beglaubigte Gründungsurkunde einer GmbH ohne erkennbares Geschäft. Ein Baustein in einem Netz aus Beteiligungen.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert, Informationswert hoch"
+    },
+    "availability": "specialist",
+    "assetId": "item.gesellschaftsvertrag-briefkasten",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gmbh",
+      "briefkastenfirma",
+      "notar",
+      "beteiligung"
+    ]
+  },
+  {
+    "id": "item.testament-notariell",
+    "name": "Notarielles Testament",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Testament eines vermögenden Erblassers mit einer überraschenden Begünstigten-Klausel. Ein Motiv für mehr als einen Streit.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat"
+    },
+    "availability": "unique",
+    "assetId": "item.testament-notariell",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "testament",
+      "erbe",
+      "notar",
+      "motiv"
+    ]
+  },
+  {
+    "id": "item.dienstplan-krankenhaus",
+    "name": "Dienstplan einer Klinikstation",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Ausgedruckter Wochendienstplan einer Station. Zeigt, wann wenig Personal da ist – und wer nachts allein arbeitet.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.dienstplan-krankenhaus",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "dienstplan",
+      "klinik",
+      "nachtdienst",
+      "personal"
+    ]
+  },
+  {
+    "id": "item.tagebuch-fremd",
+    "name": "Fremdes Tagebuch",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Ledergebundenes Tagebuch eines vermissten Menschen. Die letzten Einträge werden fahrig, berichten von Nächten, an die er sich nicht erinnert.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat"
+    },
+    "availability": "unique",
+    "assetId": "item.tagebuch-fremd",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tagebuch",
+      "vermisst",
+      "einträge",
+      "hinweis"
+    ]
+  },
+  {
+    "id": "item.kontoauszuege",
+    "name": "Stapel Kontoauszüge",
+    "category": "Dokument",
+    "subcategory": "Finanzpapiere",
+    "description": "Ein Jahr Kontoauszüge mit Daueraufträgen, Barabhebungen um vier Uhr morgens und Überweisungen an eine Stiftung.",
+    "unitWeightGrams": 150,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.kontoauszuege",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "finanzen",
+        "label": "Geldflüsse nachvollziehen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Finanzen",
+        "note": "Ergebnis hängt von Vollständigkeit ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kontoauszüge",
+      "bank",
+      "überweisung",
+      "spur"
+    ]
+  },
+  {
+    "id": "item.inhaberschuldverschreibung",
+    "name": "Alte Inhaberschuldverschreibung",
+    "category": "Dokument",
+    "subcategory": "Finanzpapiere",
+    "description": "Ein verziertes Wertpapier einer längst fusionierten Bank aus den Zwanzigern. Ob sie noch etwas einbringt, ist offen; historisch auf jeden Fall wertvoll.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 150000,
+      "status": "draft",
+      "basis": "Sammlerschätzung, Einlösbarkeit offen"
+    },
+    "availability": "unique",
+    "assetId": "item.inhaberschuldverschreibung",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "finanzen",
+        "label": "Geldflüsse nachvollziehen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Finanzen",
+        "note": "Ergebnis hängt von Vollständigkeit ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wertpapier",
+      "anleihe",
+      "historisch",
+      "bank"
+    ]
+  },
+  {
+    "id": "item.schuldschein-privat",
+    "name": "Handschriftlicher Schuldschein",
+    "category": "Dokument",
+    "subcategory": "Finanzpapiere",
+    "description": "Ein Zettel, auf dem jemand eine größere Summe schuldet, unterschrieben und datiert. Als Beweis zweifelhaft, sozial ein Druckmittel.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.schuldschein-privat",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "finanzen",
+        "label": "Geldflüsse nachvollziehen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Finanzen",
+        "note": "Ergebnis hängt von Vollständigkeit ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schuldschein",
+      "schulden",
+      "druckmittel",
+      "handschrift"
+    ]
+  },
+  {
+    "id": "item.grundbuchauszug",
+    "name": "Grundbuchauszug",
+    "category": "Dokument",
+    "subcategory": "Finanzpapiere",
+    "description": "Amtlicher Auszug über Eigentum und Belastungen eines Grundstücks. Zeigt, wem ein Haus wirklich gehört.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2000,
+      "status": "draft",
+      "basis": "Amtsgebühr"
+    },
+    "availability": "common",
+    "assetId": "item.grundbuchauszug",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "finanzen",
+        "label": "Geldflüsse nachvollziehen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Finanzen",
+        "note": "Ergebnis hängt von Vollständigkeit ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "grundbuch",
+      "eigentum",
+      "grundstück",
+      "amt"
+    ]
+  },
+  {
+    "id": "item.kassenbuch-bar",
+    "name": "Kassenbuch einer Bar",
+    "category": "Dokument",
+    "subcategory": "Finanzpapiere",
+    "description": "Handgeführtes Kassenbuch mit zwei Spalten: eine für das Finanzamt, eine für alle anderen. Brisant in den falschen Händen.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert, Erpressungswert hoch"
+    },
+    "availability": "specialist",
+    "assetId": "item.kassenbuch-bar",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "finanzen",
+        "label": "Geldflüsse nachvollziehen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Finanzen",
+        "note": "Ergebnis hängt von Vollständigkeit ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kassenbuch",
+      "bar",
+      "schwarzgeld",
+      "doppelte buchführung"
+    ]
+  },
+  {
+    "id": "item.rechnungsbeleg-lager",
+    "name": "Rechnung eines Lagerraums",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Quittung für einen angemieteten Selfstorage-Raum, bar bezahlt. Nennt Standort und Fachnummer.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.rechnungsbeleg-lager",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nutzen",
+        "label": "Einlösen",
+        "kind": "narrative",
+        "note": "Gültigkeit nach Datum und Kontext."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "quittung",
+      "lagerraum",
+      "selfstorage",
+      "beleg"
+    ]
+  },
+  {
+    "id": "item.bahnfahrkarte",
+    "name": "Fernzug-Fahrkarte",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Ausgedrucktes Ticket für einen Nachtzug in eine andere Stadt. Mit Sitzplatzreservierung – und dem Namen des Käufers.",
+    "unitWeightGrams": 3,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7900,
+      "status": "draft",
+      "basis": "Normalpreis"
+    },
+    "availability": "common",
+    "assetId": "item.bahnfahrkarte",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nutzen",
+        "label": "Einlösen",
+        "kind": "narrative",
+        "note": "Gültigkeit nach Datum und Kontext."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fahrkarte",
+      "zug",
+      "nachtzug",
+      "reise"
+    ]
+  },
+  {
+    "id": "item.konzertkarte",
+    "name": "Konzertkarte",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Karte für ein ausverkauftes Konzert im alten Theater. Ein Grund, an einem bestimmten Abend an einem bestimmten Ort zu sein.",
+    "unitWeightGrams": 3,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Vorverkaufspreis"
+    },
+    "availability": "common",
+    "assetId": "item.konzertkarte",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nutzen",
+        "label": "Einlösen",
+        "kind": "narrative",
+        "note": "Gültigkeit nach Datum und Kontext."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "konzert",
+      "ticket",
+      "theater",
+      "abend"
+    ]
+  },
+  {
+    "id": "item.pfandschein-leihhaus",
+    "name": "Pfandschein eines Leihhauses",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Beleg über einen verpfändeten Gegenstand mit Auslösefrist. Wer den Schein hat, kann das Pfand auslösen.",
+    "unitWeightGrams": 3,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.pfandschein-leihhaus",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nutzen",
+        "label": "Einlösen",
+        "kind": "narrative",
+        "note": "Gültigkeit nach Datum und Kontext."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pfandschein",
+      "leihhaus",
+      "pfand",
+      "frist"
+    ]
+  },
+  {
+    "id": "item.parkticket",
+    "name": "Zerknülltes Parkticket",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Parkschein eines Klinikparkhauses mit Einfahrtszeit kurz nach Mitternacht. Ein winziger, aber genauer Zeitstempel.",
+    "unitWeightGrams": 2,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück"
+    },
+    "availability": "common",
+    "assetId": "item.parkticket",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nutzen",
+        "label": "Einlösen",
+        "kind": "narrative",
+        "note": "Gültigkeit nach Datum und Kontext."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "parkticket",
+      "zeitstempel",
+      "parkhaus",
+      "spur"
+    ]
+  },
+  {
+    "id": "item.visitenkarte-anwalt",
+    "name": "Visitenkarte einer Kanzlei",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Hochwertige Karte mit Prägedruck, auf der Rückseite eine handschriftliche Telefonnummer. Wer gab sie wem?",
+    "unitWeightGrams": 2,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.visitenkarte-anwalt",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nutzen",
+        "label": "Einlösen",
+        "kind": "narrative",
+        "note": "Gültigkeit nach Datum und Kontext."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "visitenkarte",
+      "anwalt",
+      "kanzlei",
+      "kontakt"
+    ]
+  },
+  {
+    "id": "item.streichholzbriefchen-club",
+    "name": "Streichholzbriefchen eines Clubs",
+    "category": "Dokument",
+    "subcategory": "Tickets & Belege",
+    "description": "Werbe-Streichhölzer eines Nachtclubs mit abstraktem Symbol, innen eine Notiz. Ein Hinweis darauf, wo jemand gestern war.",
+    "unitWeightGrams": 5,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Werbegeschenk"
+    },
+    "availability": "common",
+    "assetId": "item.streichholzbriefchen-club",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "zuordnen",
+        "label": "Club identifizieren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Szenekenntnis",
+        "note": "Kennt man die Szene, kennt man das Symbol."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Etwas anzünden",
+        "kind": "narrative",
+        "note": "Zwanzig Streichhölzer."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "streichhölzer",
+      "club",
+      "werbung",
+      "hinweis"
+    ]
+  },
+  {
+    "id": "item.bibel-familie",
+    "name": "Familienbibel mit Stammbaum",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Schwere Lutherbibel von 1890, auf dem Vorsatz ein Stammbaum über fünf Generationen. Ein Name darin taucht verdächtig oft auf.",
+    "unitWeightGrams": 2200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Antiquariatspreis"
+    },
+    "availability": "specialist",
+    "assetId": "item.bibel-familie",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "genealogie",
+        "label": "Stammbaum auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Verbindet Namen mit Archiven."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bibel",
+      "stammbaum",
+      "familie",
+      "antiquariat"
+    ]
+  },
+  {
+    "id": "item.grimoire-faksimile",
+    "name": "Faksimile eines Zauberbuchs",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Hochwertiger Nachdruck eines Renaissance-Grimoires mit Siegeln und Anrufungen. Für Okkultismusforscher interessant, magisch wirkungslos.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Fachverlag"
+    },
+    "availability": "common",
+    "assetId": "item.grimoire-faksimile",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "deuten",
+        "label": "Historisch oder okkult einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Kontext, keine automatische Magie."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "grimoire",
+      "faksimile",
+      "okkultismus",
+      "renaissance"
+    ]
+  },
+  {
+    "id": "item.manuskript-latein",
+    "name": "Lateinisches Manuskriptfragment",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Einige lose Pergamentblätter in mittelalterlicher Minuskel, ein Bericht über eine Stadt, die nachts von etwas regiert wird. Echtheit ungeprüft; keine Magie.",
+    "unitWeightGrams": 80,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 85000,
+      "status": "draft",
+      "basis": "Gutachterschätzung offen"
+    },
+    "availability": "unique",
+    "assetId": "item.manuskript-latein",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "deuten",
+        "label": "Historisch oder okkult einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Kontext, keine automatische Magie."
+      },
+      {
+        "id": "uebersetzen",
+        "label": "Übersetzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Latein- und Paläographiekenntnis nötig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "manuskript",
+      "pergament",
+      "latein",
+      "mittelalter"
+    ]
+  },
+  {
+    "id": "item.telefonbuch-alt",
+    "name": "Altes Telefonbuch",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Örtliches Telefonbuch von 1994. Verzeichnet Adressen, die heute nirgends mehr auftauchen – auch die von Leuten, die angeblich nie existierten.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 500,
+      "status": "draft",
+      "basis": "Flohmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.telefonbuch-alt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "deuten",
+        "label": "Historisch oder okkult einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Kontext, keine automatische Magie."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "telefonbuch",
+      "adressen",
+      "archiv",
+      "1994"
+    ]
+  },
+  {
+    "id": "item.fachbuch-forensik",
+    "name": "Lehrbuch Rechtsmedizin",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Standardwerk über Todeszeitbestimmung, Verletzungsmuster und Leichenveränderungen. Hilft beim Verstehen eines Befunds.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8900,
+      "status": "draft",
+      "basis": "Fachbuchhandel"
+    },
+    "availability": "common",
+    "assetId": "item.fachbuch-forensik",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "nachschlagen",
+        "label": "Befund nachschlagen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Erleichtert medizinische Einordnung erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rechtsmedizin",
+      "lehrbuch",
+      "forensik",
+      "todeszeit"
+    ]
+  },
+  {
+    "id": "item.gedichtband-signiert",
+    "name": "Signierter Gedichtband",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Erstausgabe eines Expressionisten mit Widmung an eine Unbekannte. Für Sammler wertvoll, für Historiker eine Spur.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Antiquariatspreis"
+    },
+    "availability": "specialist",
+    "assetId": "item.gedichtband-signiert",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "deuten",
+        "label": "Historisch oder okkult einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Kontext, keine automatische Magie."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gedichtband",
+      "erstausgabe",
+      "widmung",
+      "expressionismus"
+    ]
+  },
+  {
+    "id": "item.stadtchronik",
+    "name": "Stadtchronik",
+    "category": "Dokument",
+    "subcategory": "Bücher & Schriften",
+    "description": "Lokalhistorischer Band über Brände, Seuchen und Skandale der letzten 300 Jahre. Manche Jahreszahlen wiederholen sich auffällig.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Lokalbuchhandel"
+    },
+    "availability": "common",
+    "assetId": "item.stadtchronik",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "deuten",
+        "label": "Historisch oder okkult einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Kontext, keine automatische Magie."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stadtchronik",
+      "geschichte",
+      "lokal",
+      "archiv"
+    ]
+  },
+  {
+    "id": "item.foto-polaroid-tatort",
+    "name": "Polaroid eines Hinterhofs",
+    "category": "Dokument",
+    "subcategory": "Fotos & Erinnerungen",
+    "description": "Ein Sofortbild eines Hinterhofs mit einer verschwommenen Gestalt am Rand. Auf der Rückseite eine Uhrzeit.",
+    "unitWeightGrams": 10,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück"
+    },
+    "availability": "common",
+    "assetId": "item.foto-polaroid-tatort",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "erkennen",
+        "label": "Personen oder Orte erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt Vergleichsmaterial oder Ortskenntnis."
+      },
+      {
+        "id": "erinnern",
+        "label": "Erinnerung wecken",
+        "kind": "narrative",
+        "note": "Rein erzählerische Bedeutung für Figuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "polaroid",
+      "foto",
+      "hinterhof",
+      "spur"
+    ]
+  },
+  {
+    "id": "item.fotoalbum-familie",
+    "name": "Familienfotoalbum",
+    "category": "Dokument",
+    "subcategory": "Fotos & Erinnerungen",
+    "description": "Album mit Schwarzweißfotos von 1930 bis 1970. Eine Person altert in keinem der Bilder.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat"
+    },
+    "availability": "unique",
+    "assetId": "item.fotoalbum-familie",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "erkennen",
+        "label": "Personen oder Orte erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt Vergleichsmaterial oder Ortskenntnis."
+      },
+      {
+        "id": "erinnern",
+        "label": "Erinnerung wecken",
+        "kind": "narrative",
+        "note": "Rein erzählerische Bedeutung für Figuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fotoalbum",
+      "familie",
+      "schwarzweiß",
+      "rätsel"
+    ]
+  },
+  {
+    "id": "item.liebesbriefe-buendel",
+    "name": "Bündel alter Liebesbriefe",
+    "category": "Dokument",
+    "subcategory": "Fotos & Erinnerungen",
+    "description": "Mit Band verschnürte Briefe aus den Fünfzigern, ein Absender, keine Antwort. Erinnerung, Erpressungsmaterial oder Schlüssel zu einer Identität.",
+    "unitWeightGrams": 150,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat"
+    },
+    "availability": "unique",
+    "assetId": "item.liebesbriefe-buendel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "erkennen",
+        "label": "Personen oder Orte erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt Vergleichsmaterial oder Ortskenntnis."
+      },
+      {
+        "id": "erinnern",
+        "label": "Erinnerung wecken",
+        "kind": "narrative",
+        "note": "Rein erzählerische Bedeutung für Figuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "liebesbriefe",
+      "bündel",
+      "vergangenheit",
+      "identität"
+    ]
+  },
+  {
+    "id": "item.negativstreifen",
+    "name": "Filmnegative",
+    "category": "Dokument",
+    "subcategory": "Fotos & Erinnerungen",
+    "description": "Ein Streifen Kleinbild-Negative in Pergaminhülle. Erst nach dem Entwickeln wird sichtbar, was jemand für wichtig hielt.",
+    "unitWeightGrams": 15,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück"
+    },
+    "availability": "common",
+    "assetId": "item.negativstreifen",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "erkennen",
+        "label": "Personen oder Orte erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt Vergleichsmaterial oder Ortskenntnis."
+      },
+      {
+        "id": "erinnern",
+        "label": "Erinnerung wecken",
+        "kind": "narrative",
+        "note": "Rein erzählerische Bedeutung für Figuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "negative",
+      "film",
+      "entwickeln",
+      "fotolabor"
+    ]
+  },
+  {
+    "id": "item.portraet-miniatur",
+    "name": "Porträtminiatur im Medaillon",
+    "category": "Dokument",
+    "subcategory": "Fotos & Erinnerungen",
+    "description": "Handgemalte Miniatur einer Frau aus dem 18. Jahrhundert in einem goldenen Klappmedaillon. Das Gesicht ähnelt jemandem, der heute lebt.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Kunsthandel, Schätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.portraet-miniatur",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "erkennen",
+        "label": "Personen oder Orte erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt Vergleichsmaterial oder Ortskenntnis."
+      },
+      {
+        "id": "erinnern",
+        "label": "Erinnerung wecken",
+        "kind": "narrative",
+        "note": "Rein erzählerische Bedeutung für Figuren."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "medaillon",
+      "miniatur",
+      "porträt",
+      "18. jahrhundert"
+    ]
+  },
+  {
+    "id": "item.zeitungsausschnitte",
+    "name": "Mappe mit Zeitungsausschnitten",
+    "category": "Dokument",
+    "subcategory": "Fotos & Erinnerungen",
+    "description": "Eine Sammlung vergilbter Artikel über ungeklärte Todesfälle über vier Jahrzehnte, sorgfältig chronologisch eingeklebt.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.zeitungsausschnitte",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "muster",
+        "label": "Muster erkennen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Verbindungen sind Interpretation."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zeitung",
+      "ausschnitte",
+      "todesfälle",
+      "recherche"
+    ]
+  },
+  {
+    "id": "item.satzung-loge",
+    "name": "Satzung einer Freimaurerloge",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Gedruckte Satzung einer städtischen Loge mit Mitgliederverzeichnis im Anhang, Stand vor zwanzig Jahren. Namen darin sitzen heute in Stadtrat und Aufsichtsräten.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "specialist",
+    "assetId": "item.satzung-loge",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "netzwerk",
+        "label": "Einflussnetz nachzeichnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Politik",
+        "note": "Verbindungen sind Indizien, keine Beweise."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "satzung",
+      "loge",
+      "mitglieder",
+      "netzwerk"
+    ]
+  },
+  {
+    "id": "item.bauantrag-akte",
+    "name": "Bauantragsunterlagen",
+    "category": "Dokument",
+    "subcategory": "Karten & Pläne",
+    "description": "Kopien eines aktuellen Bauantrags für einen Umbau im Altbauviertel mit Statik, Lageplan und Gutachten. Zeigt, wo bald Wände fallen und Keller geöffnet werden.",
+    "unitWeightGrams": 500,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.bauantrag-akte",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "orientieren",
+        "label": "Weg planen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Hilft bei Routenwahl und Fluchtwegen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bauantrag",
+      "umbau",
+      "statik",
+      "lageplan"
+    ]
+  },
+  {
+    "id": "item.fahrtenbuch-taxi",
+    "name": "Fahrtenbuch eines Taxis",
+    "category": "Dokument",
+    "subcategory": "Akten & Unterlagen",
+    "description": "Handschriftlich geführtes Fahrtenbuch mit Uhrzeiten, Startpunkten und Zielen der letzten drei Monate. Eine Fahrt um vier Uhr morgens wiederholt sich jeden Dienstag.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.fahrtenbuch-taxi",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Schriftstück ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "auswerten",
+        "label": "Inhalt auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Was genau darin steht, legt die SL fest."
+      },
+      {
+        "id": "recht",
+        "label": "Rechtlich einordnen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Gesetzeskenntnis",
+        "note": "Klärt Bedeutung und Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fahrtenbuch",
+      "taxi",
+      "zeiten",
+      "muster"
+    ]
+  }
+]

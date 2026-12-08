@@ -1,0 +1,6 @@
+import { z } from 'zod';
+import { actor,database,failure,HttpError,input,json,sameOrigin } from '@/server/access';
+import {commerceView,purchase,purchaseReceipt,cancelPurchase} from '@/server/commerce';
+const purchaseInput=z.object({action:z.enum(['purchase','cancel-purchase']),characterId:z.string().min(1).max(160),stockId:z.string().min(1).max(160),expectedStockRevision:z.number().int().positive().max(Number.MAX_SAFE_INTEGER),quantity:z.number().int().min(1).max(100000),clientRequestId:z.string().uuid()}).strict();
+export async function GET(req:Request){try{const a=await actor(),params=new URL(req.url).searchParams;const requestId=params.get('requestId');if(requestId){if(!z.string().uuid().safeParse(requestId).success)throw new HttpError(400,'Ungültige Kaufkennung.');return json({receipt:await purchaseReceipt(database(),a,requestId)});}return json(await commerceView(database(),a,params.get('characterId'),params.get('merchantId')));}catch(e){return failure(e,req);}}
+export async function POST(req:Request){try{sameOrigin(req);const a=await actor(),data=purchaseInput.safeParse(await input(req));if(!data.success)throw new HttpError(400,'Ungültiger Kaufauftrag. Preise und Eigentümer werden vom Server bestimmt.');return json(await (data.data.action==='cancel-purchase'?cancelPurchase:purchase)(database(),a,data.data));}catch(e){return failure(e,req);}}

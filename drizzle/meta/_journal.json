@@ -169,6 +169,34 @@
       "when": 1796499119195,
       "tag": "0023_contributor_applications",
       "breakpoints": true
+    },
+    {
+      "idx": 24,
+      "version": "6",
+      "when": 1796720000000,
+      "tag": "0024_inventory_commerce_foundation",
+      "breakpoints": true
+    },
+    {
+      "idx": 25,
+      "version": "6",
+      "when": 1796720001000,
+      "tag": "0025_character_trade_reservations",
+      "breakpoints": true
+    },
+    {
+      "idx": 26,
+      "version": "6",
+      "when": 1796720002000,
+      "tag": "0026_inventory_operations",
+      "breakpoints": true
+    },
+    {
+      "idx": 27,
+      "version": "6",
+      "when": 1796720003000,
+      "tag": "0027_purchase_cancellations",
+      "breakpoints": true
     }
   ]
 }
