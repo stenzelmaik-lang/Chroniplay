@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useState,type CSSProperties,type ReactNode} from "react";
-import {BookOpen,Images,Mail,NotebookPen} from "lucide-react";
+import {Backpack,BookOpen,Images,Mail,NotebookPen,Scale,Store,Wallet} from "lucide-react";
 import {api} from "./api-client";
 import {clanSymbolFor,havenFor,roomKey} from "./clan-symbol";
 import {readPlayerData,requestPlayerData} from "./player-data-cache";
@@ -12,6 +12,10 @@ const rooms = [
   {id:"postfach",title:"Postfach",label:"Postfach",icon:Mail},
   {id:"notizen",title:"Notizbuch",label:"Notizbuch",icon:NotebookPen},
   {id:"galerie",title:"Galerie",label:"Galerie",icon:Images},
+  {id:"inventar",title:"Ausrüstung",label:"Ausrüstung",icon:Backpack},
+  {id:"haendler",title:"Händler",label:"Händler",icon:Store},
+  {id:"wirtschaft",title:"Konto",label:"Konto",icon:Wallet},
+  {id:"gefallen",title:"Gefallen & Schulden",label:"Gefallen",icon:Scale},
 ];
 export const isRoom = (section:string) => rooms.some(room=>room.id===section);
 type Props = {section:string;scope:string;characterId:string|null;navigate:(id:string)=>void;children:ReactNode};

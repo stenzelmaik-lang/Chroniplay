@@ -66,3 +66,22 @@
  .filigree {width:116px;height:13px}
  .room[data-room=charaktere][data-kleve] .horizon {background-position:center,68% top}
 }
+
+/* Ausrüstung, Händler, Konto, Gefallen: gleiche Clan-Materialien wie Postfach und Notizbuch.
+   Eigene Namen, weil die Module --panel/--line lokal neu belegen. */
+.room {--room-panel:var(--panel);--room-trim:var(--trim);--room-edge:var(--edge)}
+.rail {flex-wrap:wrap}
+.rail button {padding-inline:clamp(10px,1.6vw,34px)}
+.content :global([data-room-hide]) {display:none !important}
+.content :global([data-room-banner]) {min-height:0 !important;padding:14px 18px !important;background:var(--room-panel) !important;box-shadow:var(--room-trim) !important;border:1px solid var(--room-edge) !important;border-radius:2px !important;justify-content:flex-end !important}
+.content :global([data-room-banner])::before,.content :global([data-room-banner])::after {display:none !important}
+.content :global([data-room-panel]) {background:var(--room-panel) !important;border:1px solid var(--room-edge) !important;border-radius:2px !important;box-shadow:var(--room-trim) !important}
+.content :global([data-room-panel])::before,.content :global([data-room-panel])::after {border-color:var(--metal) !important}
+.content :global([data-room-panel]) :is(h2,h3) {color:#fff0d4}
+.content :global([data-room-panel]) :is(p,small,span)[class*=eyebrow] {color:var(--metal)}
+.content :global([data-room-panel][aria-pressed=true]),.content :global([data-room-panel]:focus-visible) {box-shadow:var(--room-trim),0 0 0 2px var(--metal),0 0 22px color-mix(in srgb,var(--metal) 40%,transparent) !important}
+.content :global([data-game-ui]) {--glow:var(--metal);--brass:var(--metal);--slot:color-mix(in srgb,var(--stone) 80%,#000);--slot-edge:color-mix(in srgb,var(--room-edge) 55%,#000)}
+@media(max-width:700px){
+ .rail {flex-wrap:nowrap;overflow-x:auto;justify-content:flex-start;scrollbar-width:none}
+ .rail button {flex:0 0 auto;min-width:76px}
+}

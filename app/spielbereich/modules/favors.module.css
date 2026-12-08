@@ -53,6 +53,6 @@
 /* Game-UI: Schuldkarten fokussierbar wie Quest-Einträge */
 .page[data-game-ui] { padding-bottom: 72px; }
 .page[data-game-ui] .card { box-shadow: inset 0 1px 0 #ffffff08, 0 10px 26px #0006; transition: border-color .18s, transform .18s, box-shadow .18s; }
-.page[data-game-ui] .card:focus-visible { outline: none; border-color: #e8c47f; box-shadow: 0 0 0 2px #e8c47f55, 0 0 20px #e8c47f40; transform: translateX(3px); }
+.page[data-game-ui] .card:focus-visible { outline: none; border-color: var(--glow,#e8c47f); box-shadow: 0 0 0 2px color-mix(in srgb,var(--glow,#e8c47f) 33%,transparent), 0 0 20px color-mix(in srgb,var(--glow,#e8c47f) 25%,transparent); transform: translateX(3px); }
 .page[data-game-ui] .markers i[data-open] { box-shadow: 0 0 6px currentColor; }
 @media (prefers-reduced-motion: reduce) { .page[data-game-ui] .card, .page[data-game-ui] .card:focus-visible { transition: none; transform: none; } }

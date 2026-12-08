@@ -62,7 +62,7 @@ export function FavorPanel({ sl }: { sl: boolean }) {
   }
 
   function entry(row: Obligation) {
-    return <article key={row.id} tabIndex={0} data-nav aria-label={(row.direction === 'owes' ? row.character + ' schuldet ' + row.npc : row.npc + ' schuldet ' + row.character) + ', ' + statusLabel[row.status]} className={ui.card} data-status={row.status} data-direction={row.direction}>
+    return <article key={row.id} tabIndex={0} data-nav aria-label={(row.direction === 'owes' ? row.character + ' schuldet ' + row.npc : row.npc + ' schuldet ' + row.character) + ', ' + statusLabel[row.status]} data-room-panel className={ui.card} data-status={row.status} data-direction={row.direction}>
       <header className={ui.cardHead}>
         <div><p className={ui.kind}>{kindLabel[row.kind]}</p><h3>{row.direction === 'owes' ? <>{row.character} <span>schuldet</span> {row.npc}</> : <>{row.npc} <span>schuldet</span> {row.character}</>}</h3></div>
         <span className={ui.status}>{statusLabel[row.status]}</span>
@@ -133,8 +133,8 @@ export function FavorPanel({ sl }: { sl: boolean }) {
   const owes = open.filter(row => row.direction === 'owes'), owed = open.filter(row => row.direction !== 'owes');
   const openMarkers = owes.reduce((sum, row) => sum + (row.kind === 'debt' ? row.remaining : 0), 0);
   return <div ref={gameRef} className={`feature-stack ${ui.page}`} data-game-ui>
-    <header className={ui.banner} style={{ backgroundImage: 'url(/graphics/haven/gefallen.webp)' }}>
-      <div><p className={ui.eyebrow}>{sl ? 'Spielleitung · Verpflichtungen' : 'Mein Charakter · Verpflichtungen'}</p><h1>Gefallen &amp; Schulden</h1><span>Wer wem etwas schuldet. Jede Änderung bleibt im Verlauf nachvollziehbar.</span></div>
+    <header className={ui.banner} data-room-banner style={{ backgroundImage: 'url(/graphics/haven/gefallen.webp)' }}>
+      <div data-room-hide><p className={ui.eyebrow}>{sl ? 'Spielleitung · Verpflichtungen' : 'Mein Charakter · Verpflichtungen'}</p><h1>Gefallen &amp; Schulden</h1><span>Wer wem etwas schuldet. Jede Änderung bleibt im Verlauf nachvollziehbar.</span></div>
       {data && <dl className={ui.stats}><div><dt>{sl ? 'Figuren schulden' : 'Du schuldest'}</dt><dd>{owes.length}</dd></div><div><dt>{sl ? 'NSCs schulden' : 'Dir wird geschuldet'}</dt><dd>{owed.length}</dd></div><div><dt>∆ offen</dt><dd>{openMarkers}</dd></div></dl>}
     </header>
     {error && <p role="alert" className="error-box">{error} <button className="button" type="button" onClick={() => {
@@ -168,7 +168,7 @@ export function FavorPanel({ sl }: { sl: boolean }) {
         <section data-column="owes" aria-labelledby="favors-owes"><h2 id="favors-owes">{sl ? 'Figuren schulden' : 'Du schuldest'} <span>{owes.length}</span></h2>{owes.length ? owes.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
         <section data-column="owed" aria-labelledby="favors-owed"><h2 id="favors-owed">{sl ? 'NSCs schulden' : 'Dir wird geschuldet'} <span>{owed.length}</span></h2>{owed.length ? owed.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
       </div>}
-      <details data-propose className={ui.propose} open={!open.length || !!draft.legacyKey || undefined}>
+      <details data-propose data-room-panel className={ui.propose} open={!open.length || !!draft.legacyKey || undefined}>
         <summary><HeartHandshake size={17} aria-hidden="true" /> Neue Verpflichtung vorschlagen</summary>
         <p className={ui.hint}>{sl ? 'Du kannst Verpflichtungen direkt anlegen und nur für die Spielleitung sichtbar halten.' : 'Dein Vorschlag geht an die Spielleitung. Erst nach ihrer Bestätigung gilt er.'}</p>
         {(!data.characters.length || !data.npcs.length) && <p>Für einen Vorschlag brauchst du eine verfügbare Figur und einen bekannten NSC.</p>}

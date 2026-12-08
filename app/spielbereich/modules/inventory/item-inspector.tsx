@@ -15,7 +15,7 @@ export function ItemInspector({ item, projection, busy, dataScope, onConsumed, o
   const logistics = inventoryLogistics(projection.items).items[item.id];
   const parent = projection.items.find(i => i.id === item.parentContainerId);
   const archived = item.lifecycleStatus === "ARCHIVED", warning = projection.carry.warningItems.includes(item.id);
-  return <section className={styles.inspector} aria-label="Gegenstandsdetails">
+  return <section className={styles.inspector} data-room-panel aria-label="Gegenstandsdetails">
     <header><p className={styles.eyebrow}>GEGENSTAND · {item.category}</p><button type="button" className={styles.iconButton} aria-label="Gegenstandsdetails schließen" onClick={onClose}><X size={18}/></button></header>
     <div className={styles.detailIdentity}><ItemImage key={`${item.id}:${item.revision}`} item={item}/><div><h3>{item.name}</h3><span className={`${styles.stateBadge} ${archived ? styles.archiveBadge : ""}`}>{item.sold?"Verkauft":item.consumed?"Aufgebraucht":archived ? "Archiviert" : placementText(item)}</span><small>{visibilityLabels[item.visibility]}</small></div></div>
     <p className={styles.description}>{item.description || "Keine Beschreibung hinterlegt."}</p>
