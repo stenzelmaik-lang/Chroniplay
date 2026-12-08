@@ -5,6 +5,7 @@ import { catalogDraftInventory } from '@/domain/item-catalog';
 import { dialogue, options, readSheet, startRun, step, KNOCKOUT_LEVELS, type Action, type QuestNode, type RunState } from '@/domain/quest-engine';
 import { nextWeekStart, questWeek, weeklyQuests } from '@/domain/quest-board';
 import { questById } from '@/domain/quests/index';
+import { questLook } from '@/domain/quests/presentation';
 import { characterRecord, inventoryInputSchema, itemBody, selectCharacter } from './inventory';
 import { findCatalogItem } from './item-catalog';
 import { favorNpcChoices, proposeFavor } from './favors-ledger';
@@ -33,7 +34,7 @@ function runView(row: RunRow, body: Record<string, unknown>) {
   const taken = state.damageTaken.reduce((n, d) => n + d.levels, 0);
   const items = (state.reward?.items ?? []).map(id => findCatalogItem(id)?.name ?? 'Gegenstand');
   return {
-    id: row.id, questId: quest.id, title: quest.title, kind: quest.kind, place: quest.place, image: quest.image ?? null, status: state.status, revision: row.version,
+    id: row.id, questId: quest.id, title: quest.title, kind: quest.kind, place: quest.place, image: quest.image ?? null, look: questLook(quest), status: state.status, revision: row.version,
     node: node ? nodeView(node, state) : null,
     options: options(quest, state, sheet).map(o => ({ index: o.index, label: o.label, enabled: o.enabled, bloodCost: o.cost?.blood ?? 0, dice: o.dice })),
     log: state.log.slice(-40), logTotal: state.log.length, jokerUsed: state.jokerUsed, canJoker: !state.jokerUsed && !!node && (node.kind === 'check' || node.kind === 'fight') && state.status === 'active',
@@ -58,7 +59,7 @@ export async function questBoard(db: D1Database, a: Actor, characterId: string |
   const byQuest = new Map(runs.map(r => [r.quest_id, r]));
   const quests = weeklyQuests(selected.id, week).map(q => {
     const r = byQuest.get(q.id), s = r ? JSON.parse(r.state) as RunState : null;
-    return { id: q.id, title: q.title, kind: q.kind, place: q.place, teaser: q.teaser, image: q.image ?? null,
+    return { id: q.id, title: q.title, kind: q.kind, place: q.place, teaser: q.teaser, image: q.image ?? null, look: questLook(q),
       run: r && s ? { id: r.id, status: s.status, euroMinor: s.reward?.euroMinor ?? 0, items: (s.reward?.items ?? []).map(id => findCatalogItem(id)?.name ?? 'Gegenstand') } : null };
   });
   const activeRow = runs.find(r => r.status === 'active');

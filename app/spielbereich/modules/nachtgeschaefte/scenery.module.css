@@ -1,0 +1,67 @@
+/* Kulisse der Nachtgeschäfte: Himmel, drei Parallax-Ebenen, Wetter, Licht. */
+.scenery{--px:0;--py:0;position:absolute;inset:0;overflow:hidden;background:#05080d;isolation:isolate}
+.sky{position:absolute;inset:0;background:linear-gradient(180deg,#0a1220 0%,#16243a 48%,#2a2c3a 66%,#0a0d14 100%)}
+.scenery[data-scenery=kirmes] .sky{background:linear-gradient(180deg,#0b0f22 0%,#1f1d3e 50%,#4a2a3a 68%,#0c0b12 100%)}
+.scenery[data-scenery=bar] .sky{background:linear-gradient(180deg,#0b0a14 0%,#1c1426 55%,#0a080c 100%)}
+.scenery[data-scenery=friedhof] .sky,.scenery[data-scenery=wald] .sky{background:linear-gradient(180deg,#070c14 0%,#122033 50%,#24323e 66%,#06090d 100%)}
+.scenery[data-scenery=hafen] .sky{background:linear-gradient(180deg,#081019 0%,#152637 50%,#3a3326 67%,#05080b 100%)}
+.scenery[data-scenery=land] .sky{background:linear-gradient(180deg,#060b14 0%,#14233a 50%,#2e3442 66%,#07090d 100%)}
+.scenery[data-scenery=parkhaus] .sky{background:#0b0f15}
+
+.layer{position:absolute;inset:-3%;width:106%;height:106%;transform:translate3d(calc(var(--px) * var(--depth) * -14px),calc(var(--py) * var(--depth) * -8px),0);transition:transform .25s ease-out;will-change:transform}
+.far{filter:blur(.6px)}
+.mid{filter:drop-shadow(0 -1px 0 #9fb4d022) drop-shadow(0 0 18px #00000088)}
+.far{opacity:.95}
+.near{filter:drop-shadow(0 0 12px #000)}
+
+.painting{position:absolute;inset:-3%;width:106%;height:106%;object-fit:cover;filter:brightness(.62) saturate(.85) contrast(1.05);
+  transform:translate3d(calc(var(--px) * -10px),calc(var(--py) * -6px),0) scale(1.02);transition:transform .25s ease-out;animation:kenburns 50s ease-in-out infinite alternate}
+@keyframes kenburns{to{scale:1.07;translate:-1.5% -1%}}
+
+.ground{position:absolute;left:0;right:0;bottom:0;height:34%;background:linear-gradient(180deg,transparent,#0b111a99 30%,#05070bee);mix-blend-mode:normal}
+.ground::after{content:"";position:absolute;inset:0;background:repeating-linear-gradient(90deg,#ffffff03 0 2px,transparent 2px 46px),repeating-linear-gradient(0deg,#ffffff04 0 1px,transparent 1px 22px);transform:perspective(500px) rotateX(55deg);transform-origin:bottom;opacity:.7}
+.scenery[data-weather=rain] .ground{background:linear-gradient(180deg,transparent,#14223355 25%,#05070bee),radial-gradient(40% 30% at 30% 40%,#f3b5621c,transparent 70%),radial-gradient(40% 30% at 75% 40%,#f3b56214,transparent 70%)}
+
+.particles{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.fogBack,.fogFront{position:absolute;left:-30%;right:-30%;pointer-events:none}
+.fogBack{bottom:22%;height:30%;background:radial-gradient(50% 60% at 30% 60%,#9db0c414,transparent 70%),radial-gradient(40% 50% at 70% 50%,#9db0c410,transparent 70%);animation:fogDrift 40s ease-in-out infinite alternate}
+.fogFront{bottom:-5%;height:34%;background:radial-gradient(45% 55% at 25% 80%,#a8b8c814,transparent 70%),radial-gradient(50% 60% at 80% 90%,#a8b8c812,transparent 70%);animation:fogDrift 26s ease-in-out infinite alternate-reverse}
+.scenery[data-weather=fog] .fogBack{height:45%;background:radial-gradient(50% 60% at 30% 60%,#a7bacd2e,transparent 70%),radial-gradient(40% 50% at 70% 50%,#a7bacd26,transparent 70%)}
+.scenery[data-weather=fog] .fogFront{height:45%;background:radial-gradient(45% 55% at 25% 80%,#b4c4d424,transparent 70%),radial-gradient(50% 60% at 80% 90%,#b4c4d420,transparent 70%)}
+@keyframes fogDrift{to{transform:translateX(12%)}}
+
+.moodLight{position:absolute;inset:0;pointer-events:none;transition:background 1.2s,opacity 1.2s;opacity:.0}
+.scenery[data-mood=fight] .moodLight{opacity:1;background:radial-gradient(70% 60% at 50% 35%,#b0181833,transparent 70%),linear-gradient(180deg,#3a000022,transparent 40%)}
+.scenery[data-mood=won] .moodLight{opacity:1;background:radial-gradient(60% 50% at 50% 40%,#f1dfb52a,transparent 70%)}
+.scenery[data-mood=lost] .moodLight{opacity:1;background:linear-gradient(180deg,#00000066,#20000055);backdrop-filter:grayscale(.6)}
+.grain{position:absolute;inset:-50%;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
+@keyframes grain{0%{transform:translate(0,0)}20%{transform:translate(-3%,2%)}40%{transform:translate(2%,-3%)}60%{transform:translate(-2%,-1%)}80%{transform:translate(3%,3%)}}
+.vignette{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 85% 75% at 50% 42%,transparent 40%,#000c 100%)}
+
+/* kleine Animationen in den Zeichnungen */
+.moon{animation:moonGlow 9s ease-in-out infinite alternate}
+@keyframes moonGlow{to{opacity:.8}}
+.twinkle{animation:twinkle 3s ease-in-out infinite}
+@keyframes twinkle{50%{opacity:.1}}
+.flicker{animation:flicker 5s infinite}
+@keyframes flicker{0%,18%,22%,62%,64%,100%{opacity:inherit}20%,63%{opacity:.25}}
+.flickerHard{animation:flickerHard 2.8s infinite}
+@keyframes flickerHard{0%,40%,44%,46%,100%{opacity:1}42%,45%{opacity:.1}}
+.lampCone{animation:cone 6s ease-in-out infinite alternate}
+@keyframes cone{to{opacity:.4}}
+.lampBulb{animation:flicker 7s infinite}
+.neon{animation:neon 4s infinite}
+@keyframes neon{0%,8%,10%,55%,57%,100%{opacity:1}9%,56%{opacity:.35}}
+.wheel{animation:spin 90s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.rotor{animation:spin 10s linear infinite}
+.bulb{animation:bulb 1.6s ease-in-out infinite alternate}
+@keyframes bulb{to{opacity:.35}}
+.blink{animation:blink 1.4s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+
+.scenery[data-still] .layer,.scenery[data-still] .painting{transform:none}
+@media (prefers-reduced-motion:reduce){
+  .painting,.fogBack,.fogFront,.grain,.moon,.twinkle,.flicker,.flickerHard,.lampCone,.lampBulb,.neon,.wheel,.rotor,.bulb,.blink{animation:none!important}
+  .layer,.painting{transform:none!important}
+}

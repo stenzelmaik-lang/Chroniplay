@@ -5,3 +5,4 @@ data/item-catalog/** text eol=lf
 data/item-assets/manifest.json text eol=lf
 data/item-assets/prompts/*.txt -text
 public/images/items/*.webp -text
+public/images/quests/**/*.webp -text
