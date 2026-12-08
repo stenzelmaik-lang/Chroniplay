@@ -26,7 +26,15 @@ const stageMaterial=z.object({type:z.enum(materialTypes),display:z.enum(material
  // Pocketing: off only when the GM switched it off for this material.
  takeable:z.literal(false).optional()}).strict();
 export type StageMaterial=z.infer<typeof stageMaterial>;
-const object=z.object({...base,kind:z.enum(['npc','document']),visibility:z.enum(['sl','group']),sourceId:z.string().min(1).max(160),sourceKind:z.enum(['entity','file','record']),presentation:z.enum(['vision','letter']).optional(),sourceVersion:z.number().int().positive().optional(),sourceToken:z.string().regex(/^[a-f0-9]{64}$/).optional(),media:z.enum(stageMediaKinds).optional(),ownerId:z.string().min(1).optional(),documentContent:z.string().max(50000).optional(),documentRevision:z.number().int().positive().optional(),sourceFileId:z.string().max(160).optional(),pages:z.array(handoutPageSchema).min(1).max(handoutPagesMax).optional(),material:stageMaterial.optional(),recipients:z.array(z.string()).max(30).nullable()}).strict();
+/**
+ * Ausrüstung am Spieltisch: a player shows a carried inventory item to the whole round ("zeigen") or uses it
+ * ("einsetzen"). The item stays in the inventory; the table object is only its card. The image is the public
+ * catalog picture (assetPath) or the item's own file (sourceFileId + media 'image'). Contents list a bag's items.
+ */
+export const stageItem=z.object({itemId:z.string().startsWith('item.').max(160),holder:z.string().max(200),category:z.string().max(60),quantity:z.number().int().min(0).max(100000),
+ assetPath:z.string().regex(/^\/[A-Za-z0-9/_.-]{1,300}$/).optional(),used:z.boolean().optional(),contents:z.array(z.string().max(200)).max(40).optional()}).strict();
+export type StageItem=z.infer<typeof stageItem>;
+const object=z.object({...base,kind:z.enum(['npc','document']),visibility:z.enum(['sl','group']),sourceId:z.string().min(1).max(160),sourceKind:z.enum(['entity','file','record']),presentation:z.enum(['vision','letter']).optional(),sourceVersion:z.number().int().positive().optional(),sourceToken:z.string().regex(/^[a-f0-9]{64}$/).optional(),media:z.enum(stageMediaKinds).optional(),ownerId:z.string().min(1).optional(),documentContent:z.string().max(50000).optional(),documentRevision:z.number().int().positive().optional(),sourceFileId:z.string().max(160).optional(),pages:z.array(handoutPageSchema).min(1).max(handoutPagesMax).optional(),material:stageMaterial.optional(),item:stageItem.optional(),recipients:z.array(z.string()).max(30).nullable()}).strict();
 // The scene backdrop is the shared ground of the table for the whole round. It is
 // separate from released photos and from the narration event.
 // Optional transition (Spielmaterial 3.0): the same choice as for materials, applied to the backdrop layer only.

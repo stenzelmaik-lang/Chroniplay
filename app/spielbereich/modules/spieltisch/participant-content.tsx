@@ -78,7 +78,7 @@ export function ParticipantContent({a,sessionId,memberId,action,initialCharacter
   
   {action==='sheet'?(data.projection?<CharacterReadOnly projection={data.projection} live={liveCharacters?.find(c=>c.id===data.projection?.identity.id)}/>:<p>Kein berechtigter Charakterbogen vorhanden.</p>):
    data.selectedCharacter?<Suspense fallback={<p role="status">Inventar wird geladen …</p>}>
-    <Inventory embedded inspection={a.gm&&memberId!==a.id} dataScope={a.campaignId+':'+a.id+':'+a.role+':stage:'+memberId} activeCharacterId={data.selectedCharacter} onActiveCharacterChange={select}/>
+    <Inventory embedded inspection={a.gm&&memberId!==a.id} tableSessionId={!a.gm&&memberId===a.id?sessionId:undefined} dataScope={a.campaignId+':'+a.id+':'+a.role+':stage:'+memberId} activeCharacterId={data.selectedCharacter} onActiveCharacterChange={select}/>
    </Suspense>:<p>Kein zugängliches Inventar vorhanden.</p>}
  </>;
 }

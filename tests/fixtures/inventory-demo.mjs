@@ -1,9 +1,18 @@
 import assert from 'node:assert/strict';
 import {readFileSync} from 'node:fs';
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8T8AAAAASUVORK5CYII=','base64');
-export async function seedInventoryDemo(base,cookie,characterId){
+export async function seedInventoryDemo(base,cookie,characterId,gmCookie){
  assert.equal(new URL(base).hostname,'127.0.0.1');
  const call=async(path,method='GET',body)=>{const r=await fetch(base+path,{method,headers:{Cookie:cookie,Origin:base,...(body instanceof FormData?{}:body?{'Content-Type':'application/json'}:{})},body:body instanceof FormData?body:body?JSON.stringify(body):undefined});const result=await r.json();if(!r.ok)throw new Error(`Isolated inventory fixture failed: ${path} ${r.status} ${result.error}`);return result;};
+ // Gepäck: einen Trekkingrucksack stellt die Spielleitung ins Lager, die Figur nimmt ihn mit (Spieler legen Taschen nicht selbst an).
+ if(gmCookie){
+  const gm=await fetch(base+'/api/inventory?view=sl&characterId='+characterId,{headers:{Cookie:gmCookie,Origin:base}}).then(r=>r.json());
+  const pack={characterId,name:'Trekkingrucksack 45 l',category:'Sonstiges',catalogItemId:'item.rucksack-trekking',description:'Robuster Rucksack mit Hüftgurt.',quantity:1,status:'Gelagert',location:'STORED',visibility:'sl',tags:['TEST_DATA'],testData:true,slotCost:2,unitWeightGrams:1600};
+  const given=await fetch(base+'/api/inventory',{method:'POST',headers:{Cookie:gmCookie,Origin:base,'Content-Type':'application/json'},body:JSON.stringify({...pack,action:'create',expectedCarryRevision:gm.carry.revision})});
+  if(!given.ok)throw new Error('Isolated inventory fixture failed: GM backpack '+given.status+' '+await given.text());
+  const id=(await given.json()).id,mine=await call('/api/inventory?characterId='+characterId),item=mine.items.find(i=>i.id===id);
+  await call('/api/inventory','PATCH',{...pack,action:'update',id,expectedRevision:item.revision,expectedCarryRevision:mine.carry.revision,status:'Mitgeführt',location:'BACKPACK'});
+ }
  const current=await call('/api/inventory?characterId='+characterId);
  await call('/api/inventory/profile','PATCH',{characterId,profile:'BACKPACK_MEDIUM',expectedRevision:current.carry.revision});
  const entries=[

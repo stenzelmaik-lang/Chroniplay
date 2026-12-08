@@ -1,6 +1,7 @@
 import { actor, database, failure, HttpError, input, json, sameOrigin } from "@/server/access";
 import { carryProfiles, inventoryProjection, inventoryWriteContext } from "@/server/inventory";
 import { z } from "zod";
+import { profileRank } from "@/domain/inventory-rules";
 const schema = z.object({ characterId: z.string().min(1).max(160), profile: z.enum(["BODY_ONLY", "BACKPACK_SMALL", "BACKPACK_MEDIUM", "BACKPACK_LARGE"]), expectedRevision: z.number().int().min(0) }).strict();
 export async function PATCH(req: Request) {
   try {
@@ -10,6 +11,7 @@ export async function PATCH(req: Request) {
     const data = raw.data, db = database(), context = await inventoryWriteContext(db, a, data.characterId);
     if (context.character.owner_id !== a.id) throw new HttpError(403, "Das persönliche Trageprofil ändert nur der Eigentümer.");
     if (context.carry.revision !== data.expectedRevision) throw new HttpError(409, "Konflikt: Das Trageprofil wurde inzwischen geändert.");
+    if (profileRank(data.profile) > profileRank(context.carry.unlocked)) throw new HttpError(409, `Für „${carryProfiles[data.profile].label}“ brauchst du eine passende Tasche oder einen Rucksack. Kaufe sie beim Händler und trag sie bei dir.`);
     if (context.carry.used > carryProfiles[data.profile].capacity) throw new HttpError(409, `${context.carry.used - carryProfiles[data.profile].capacity} Slots müssen zuerst abgelegt oder gelagert werden.`);
     const now = new Date().toISOString(), carryId = "carry." + data.characterId;
     const result = await db.batch([
