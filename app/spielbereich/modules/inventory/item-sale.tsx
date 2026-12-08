@@ -7,7 +7,7 @@ import styles from './inventory.module.css';
 type Offer={stockId:string;stockRevision:number;merchantName:string;merchantRevision:number;unitPriceMinor:number};
 type Pending={request:SaleInput;name:string;unitPriceMinor:number};
 const euros=(n:number)=>(n/100).toLocaleString('de-DE',{style:'currency',currency:'EUR'});
-export function ItemSale({item,scope,carryRevision,onDone}:{item?:InventoryItem;scope:string;carryRevision:number;onDone:(message:string)=>Promise<void>}){
+export function ItemSale({item,scope,carryRevision,onDone,merchantName}:{item?:InventoryItem;scope:string;carryRevision:number;onDone:(message:string)=>Promise<void>;merchantName?:string}){
  const [offers,setOffers]=useState<Offer[]|null>(null),[stock,setStock]=useState(''),[quantity,setQuantity]=useState(1),[pending,setPending]=useState<Pending|null>(null),[busy,setBusy]=useState(false),[error,setError]=useState('');
  const request=useRef<Pending|null>(null),key='chroniplay:sale:'+scope;
  function persist(p:Pending|null){request.current=p;setPending(p);try{if(p)localStorage.setItem(key,JSON.stringify(p));else localStorage.removeItem(key);}catch{}}
@@ -16,7 +16,7 @@ export function ItemSale({item,scope,carryRevision,onDone}:{item?:InventoryItem;
  // Recovery belongs to the authenticated account, including an already archived sold item.
  // eslint-disable-next-line react-hooks/exhaustive-deps
  },[key]);
- async function load(){if(!item)return;setError('');setBusy(true);try{const result=await api<{offers:Offer[]}>('/api/inventory/sell?itemId='+encodeURIComponent(item.id));setOffers(result.offers);setStock(result.offers[0]?.stockId??'');setQuantity(1);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
+ async function load(){if(!item)return;setError('');setBusy(true);try{const result=await api<{offers:Offer[]}>('/api/inventory/sell?itemId='+encodeURIComponent(item.id));const list=merchantName?result.offers.filter(o=>o.merchantName===merchantName):result.offers;setOffers(list);setStock(list[0]?.stockId??'');setQuantity(1);}catch(e){setError((e as Error).message);}finally{setBusy(false);}}
  async function send(p:Pending){if(busy)return;setBusy(true);setError('');const work=async()=>{try{const other=JSON.parse(localStorage.getItem(key)??'null');if(other&&saleInputSchema.safeParse(other.request).success&&other.request.clientRequestId!==p.request.clientRequestId){request.current=other;setPending(other);setError('In einem anderen Fenster ist noch ein Verkauf offen. Prüfe zuerst diesen.');return;}}catch{}persist(p);try{const result=await api<{receipt:{totalMinor:number}}>('/api/inventory/sell','POST',p.request);await done(p,result.receipt);}catch(e){let checked=false,receipt:{totalMinor:number}|null=null;try{receipt=(await api<{receipt:{totalMinor:number}|null}>('/api/inventory/sell?requestId='+p.request.clientRequestId)).receipt;checked=true;}catch{}if(receipt)await done(p,receipt);else if(checked&&e instanceof ApiError&&e.status>=400&&e.status<500&&e.status!==429){persist(null);setError(e.message);setOffers(null);}else setError('Die Antwort ist unklar. Menge, Preis und Anfrage bleiben erhalten.');}};try{if(navigator.locks?.request)await navigator.locks.request(key,work);else await work();}finally{setBusy(false);}}
  const offer=offers?.find(o=>o.stockId===stock);
  if(!pending&&(!item||item.lifecycleStatus!=='ACTIVE'||!item.acquisition||(item.acquisition.kind!=='purchase'&&item.acquisition.kind!=='trade')||!item.acquisition.verified))return null;

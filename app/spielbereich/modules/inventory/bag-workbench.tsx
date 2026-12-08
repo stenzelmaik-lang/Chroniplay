@@ -15,7 +15,7 @@ export function BagWorkbench({ items, busy, complete, onSelect, onPack, onUnpack
   const candidates = bag ? active.filter(i => i.canEdit && i.id !== bag.id && i.parentContainerId !== bag.id && i.visibility === bag.visibility) : [];
   const packed = candidates.find(i => i.id === packingId);
   const packingIssue = packed && bag ? logisticsIssue(items, { ...packed, parentContainerId: bag.id, location: "BACKPACK", bodySlot: undefined, status: "Mitgeführt" }) : null;
-  return <section id="inventory-bags" data-room-panel className={styles.bagWorkbench} aria-label="Taschen und Behälter">
+  return <section id="inventory-bags" className={styles.bagWorkbench} aria-label="Taschen und Behälter">
     <header className={styles.zoneHeader}><div><h2>Deine Taschen</h2><p>Öffnen, einpacken, mitnehmen. Der Inhalt bleibt bei seiner Tasche.</p></div>{onCreate && <button className="button" disabled={busy} onClick={onCreate}><Plus size={16}/>Tasche anlegen</button>}</header>
     {!bag ? <div className={styles.emptyZone}><Backpack size={28}/><span>Noch keine eigene Tasche angelegt. Du kannst vorhandene Gegenstände weiterhin lose mitführen.</span></div> : <>
       <label className={styles.field}><span>Tasche auswählen</span><select aria-label="Aktive Tasche" value={bag.id} onChange={e=>{setOpenId(e.target.value);setPackingId("");}}>{bags.map(b=><option key={b.id} value={b.id}>{b.name}{b.parentContainerId?" · eingepackt":state.items[b.id]?.effectiveLocation==="STORED"?" · im Lager":" · mitgeführt"}</option>)}</select></label>
