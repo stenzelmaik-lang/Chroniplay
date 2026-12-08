@@ -36,7 +36,7 @@ function runView(row: RunRow, body: Record<string, unknown>) {
     id: row.id, questId: quest.id, title: quest.title, kind: quest.kind, place: quest.place, image: quest.image ?? null, status: state.status, revision: row.version,
     node: node ? nodeView(node, state) : null,
     options: options(quest, state, sheet).map(o => ({ index: o.index, label: o.label, enabled: o.enabled, bloodCost: o.cost?.blood ?? 0, dice: o.dice })),
-    log: state.log.slice(-12), jokerUsed: state.jokerUsed, canJoker: !state.jokerUsed && !!node && (node.kind === 'check' || node.kind === 'fight') && state.status === 'active',
+    log: state.log.slice(-40), logTotal: state.log.length, jokerUsed: state.jokerUsed, canJoker: !state.jokerUsed && !!node && (node.kind === 'check' || node.kind === 'fight') && state.status === 'active',
     vitals: { willpower: sheet.willpower, blood: sheet.blood, damage: sheet.damage, knockout: KNOCKOUT_LEVELS }, damageThisRun: taken,
     reward: state.status === 'active' ? null : { euroMinor: state.reward?.euroMinor ?? 0, items },
   };

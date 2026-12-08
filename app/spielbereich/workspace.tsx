@@ -50,6 +50,7 @@ import { DicePanel } from "./modules/dice";
 import { EconomyPanel } from "./modules/economy";
 import { FavorPanel } from "./modules/favors";
 import { MerchantPanel } from "./modules/merchant";
+import { NightJobs } from "./modules/night-jobs";
 import { personal, sections } from "./modules/navigation";
 import { RecordEditor } from "./modules/record-editor";
 import { CommerceManager } from "./modules/commerce-manager";
@@ -284,7 +285,7 @@ export default function Workspace({
 
       <GameRoom section={surface==="player" ? section : ""} scope={dataScope} characterId={activeCharacterId} navigate={navigate}>
       {selectionError&&<p className="error-box" role="alert">Charakterwechsel nicht gespeichert: {selectionError}</p>}
-      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "gefallen" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
+      {!(surface==="player" && isRoom(section)) && !worldExperienceActive && section !== "chronik" && section !== "dashboard" && section !== "regelwerk" && section !== "charaktere" && section !== "inventar" && section !== "haendler" && section !== "wirtschaft" && section !== "auftraege" && section !== "gefallen" && section !== "ortscms" && section !== "sitzung" && section !== "ep" && !((section === "galerie" || section === "rueckblick") && surface === "sl") && section !== "notizen" && section !== "vorbereitung" && <div className="section-title">
         <div>
           <p className="eyebrow">
             {surface === "sl" && a.gm ? "DIE CHRONIK IN DEINER HAND" : "DEIN ORT IN DER NACHT"}
@@ -303,6 +304,7 @@ export default function Workspace({
           "weltkarte",
           "wirtschaft",
           "haendler",
+          "auftraege",
           "gefallen",
           "inventar",
           "nscs",
@@ -477,6 +479,8 @@ export default function Workspace({
         <EconomyPanel entries={entries} onRefresh={reload} activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
       ) : section === "haendler" ? (
         surface === "sl" && a.gm ? <CommerceManager /> : <MerchantPanel entries={entries} onRefresh={reload} activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
+      ) : section === "auftraege" ? (
+        <NightJobs activeCharacterId={activeCharacterId} onActiveCharacterChange={setActiveCharacterId} />
       ) : section === "gefallen" ? (
         <FavorPanel key={dataScope} sl={surface === "sl"} />
       ) : (
