@@ -206,7 +206,7 @@ try{
   const characterResponse=await fetch(env.CVK_TEST_URL+'/api/records',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.CVK_TEST_URL,Cookie:playerCookie},body:JSON.stringify({kind:'charaktere',title:inventoryDemo?'TEST – Nachtläufer A':'SYNTHETISCH – Regiecharakter A',visibility:'group',body:{player:'Demo Spieler A',clan:'Tremere',generation:10,attributes:{Körperkraft:2,Geschick:3,Widerstandsfähigkeit:2,Charisma:2,Manipulation:2,Erscheinungsbild:2,Wahrnehmung:3,Intelligenz:3,Geistesschärfe:2},disciplines:[{name:'Auspex',value:1}],humanity:7,willpower:5,willpowerTemporary:4,blood:8,bloodMax:13}})});
   if(!characterResponse.ok)throw new Error('Synthetic character authoring failed '+characterResponse.status);
   const inventoryCharacterId=(await characterResponse.json()).id;
-  if(inventoryDemo)await seedInventoryDemo(env.CVK_TEST_URL,playerCookie,inventoryCharacterId);
+  if(inventoryDemo)await seedInventoryDemo(env.CVK_TEST_URL,playerCookie,inventoryCharacterId,fixtureCookie);
   if(inventoryTradeDemo)await seedCommerceDemo(env.CVK_TEST_URL,fixtureCookie,inventoryCharacterId);
   const engineDraft=await fetch(env.CVK_TEST_URL+'/api/records',{method:'POST',headers:{'Content-Type':'application/json',Origin:env.CVK_TEST_URL,Cookie:playerCookie},body:JSON.stringify({kind:'charaktere',title:'SYNTHETISCH – Character Engine A',visibility:'sl',body:{...engineFixture,player:'Demo Spieler A'}})});
   if(!engineDraft.ok)throw new Error('Synthetic engine draft failed '+engineDraft.status);

@@ -244,8 +244,8 @@ export async function stageMutation(a:Actor,sessionId:string,runId:string,expect
  // Storyboard 2.0, Phase 4: starting a scene on the table records the actual play (scene runs of this evening).
  if(c.action==='activateScene')await recordSceneRun(a,sessionId,state.sceneId||'',c.sceneId,(await preparedSession(database(),a,sessionId).catch(()=>null))?.view.document.title||'');
 }
-type StageRow=Awaited<ReturnType<typeof stageRoom>>['row'];
-async function saveStage(a:Actor,row:StageRow,runId:string,next:StageState){
+export type StageRow=Awaited<ReturnType<typeof stageRoom>>['row'];
+export async function saveStage(a:Actor,row:StageRow,runId:string,next:StageState){
  const result=await database().prepare("UPDATE records SET body=json_set(body,'$.stage',json(?)),version=version+1,updated_at=? WHERE id=? AND campaign_id=? AND version=? AND json_extract(body,'$.runId')=? AND json_extract(body,'$.open')=1").bind(JSON.stringify(next),new Date().toISOString(),row.id,a.campaignId,row.version,runId).run();
  if(!result.meta.changes)throw new HttpError(409,'Spielstand inzwischen geändert. Deine Änderung wurde nicht überschreibend gespeichert.');
 }
