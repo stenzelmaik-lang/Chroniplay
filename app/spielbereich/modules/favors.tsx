@@ -1,6 +1,8 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState } from 'react';
+import { useGameInput, useHotkeys, useSpatialNav } from './game-ui/use-game-controls';
+import { KeyHints } from './game-ui/key-hints';
 import { HeartHandshake, Scale } from 'lucide-react';
 import ui from './favors.module.css';
 import { favorDirections, favorKinds, type FavorAction, type FavorKind, type FavorDirection } from '@/domain/favors-ledger';
@@ -60,7 +62,7 @@ export function FavorPanel({ sl }: { sl: boolean }) {
   }
 
   function entry(row: Obligation) {
-    return <article key={row.id} className={ui.card} data-status={row.status} data-direction={row.direction}>
+    return <article key={row.id} tabIndex={0} data-nav aria-label={(row.direction === 'owes' ? row.character + ' schuldet ' + row.npc : row.npc + ' schuldet ' + row.character) + ', ' + statusLabel[row.status]} className={ui.card} data-status={row.status} data-direction={row.direction}>
       <header className={ui.cardHead}>
         <div><p className={ui.kind}>{kindLabel[row.kind]}</p><h3>{row.direction === 'owes' ? <>{row.character} <span>schuldet</span> {row.npc}</> : <>{row.npc} <span>schuldet</span> {row.character}</>}</h3></div>
         <span className={ui.status}>{statusLabel[row.status]}</span>
@@ -120,9 +122,17 @@ export function FavorPanel({ sl }: { sl: boolean }) {
   }
 
   const open = data?.obligations.filter(row => !closed(row)) ?? [];
+  const gameRef = useRef<HTMLDivElement>(null), inputMode = useGameInput();
+  useSpatialNav(gameRef, !!data && !editing);
+  useHotkeys({
+    n: () => { const d = gameRef.current?.querySelector<HTMLDetailsElement>('details[data-propose]'); if (d) { d.open = true; d.scrollIntoView({ block: 'start' }); d.querySelector<HTMLElement>('select,input,textarea')?.focus(); } },
+    q: () => gameRef.current?.querySelector<HTMLElement>('[data-column=owes] [data-nav]')?.focus(),
+    e: () => gameRef.current?.querySelector<HTMLElement>('[data-column=owed] [data-nav]')?.focus(),
+    Escape: () => { if (editing) setEditing(null); },
+  }, !!data);
   const owes = open.filter(row => row.direction === 'owes'), owed = open.filter(row => row.direction !== 'owes');
   const openMarkers = owes.reduce((sum, row) => sum + (row.kind === 'debt' ? row.remaining : 0), 0);
-  return <div className={`feature-stack ${ui.page}`}>
+  return <div ref={gameRef} className={`feature-stack ${ui.page}`} data-game-ui>
     <header className={ui.banner} style={{ backgroundImage: 'url(/graphics/haven/gefallen.webp)' }}>
       <div><p className={ui.eyebrow}>{sl ? 'Spielleitung · Verpflichtungen' : 'Mein Charakter · Verpflichtungen'}</p><h1>Gefallen &amp; Schulden</h1><span>Wer wem etwas schuldet. Jede Änderung bleibt im Verlauf nachvollziehbar.</span></div>
       {data && <dl className={ui.stats}><div><dt>{sl ? 'Figuren schulden' : 'Du schuldest'}</dt><dd>{owes.length}</dd></div><div><dt>{sl ? 'NSCs schulden' : 'Dir wird geschuldet'}</dt><dd>{owed.length}</dd></div><div><dt>∆ offen</dt><dd>{openMarkers}</dd></div></dl>}
@@ -155,10 +165,10 @@ export function FavorPanel({ sl }: { sl: boolean }) {
       </section>}
       {!open.length ? <section className={ui.empty}><Scale size={28} aria-hidden="true" /><h2>Keine offenen Verpflichtungen</h2><p>Niemand schuldet hier gerade jemandem etwas. Das kann sich in einer Nacht ändern.</p></section> :
       <div className={ui.columns}>
-        <section aria-labelledby="favors-owes"><h2 id="favors-owes">{sl ? 'Figuren schulden' : 'Du schuldest'} <span>{owes.length}</span></h2>{owes.length ? owes.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
-        <section aria-labelledby="favors-owed"><h2 id="favors-owed">{sl ? 'NSCs schulden' : 'Dir wird geschuldet'} <span>{owed.length}</span></h2>{owed.length ? owed.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
+        <section data-column="owes" aria-labelledby="favors-owes"><h2 id="favors-owes">{sl ? 'Figuren schulden' : 'Du schuldest'} <span>{owes.length}</span></h2>{owes.length ? owes.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
+        <section data-column="owed" aria-labelledby="favors-owed"><h2 id="favors-owed">{sl ? 'NSCs schulden' : 'Dir wird geschuldet'} <span>{owed.length}</span></h2>{owed.length ? owed.map(entry) : <p className={ui.hint}>Nichts offen.</p>}</section>
       </div>}
-      <details className={ui.propose} open={!open.length || !!draft.legacyKey || undefined}>
+      <details data-propose className={ui.propose} open={!open.length || !!draft.legacyKey || undefined}>
         <summary><HeartHandshake size={17} aria-hidden="true" /> Neue Verpflichtung vorschlagen</summary>
         <p className={ui.hint}>{sl ? 'Du kannst Verpflichtungen direkt anlegen und nur für die Spielleitung sichtbar halten.' : 'Dein Vorschlag geht an die Spielleitung. Erst nach ihrer Bestätigung gilt er.'}</p>
         {(!data.characters.length || !data.npcs.length) && <p>Für einen Vorschlag brauchst du eine verfügbare Figur und einen bekannten NSC.</p>}
@@ -203,5 +213,6 @@ export function FavorPanel({ sl }: { sl: boolean }) {
         </li>)}</ul>
       </details>}
     </>}
+    {data && <KeyHints mode={inputMode} hints={[{ keys: ['↑', '↓', '←', '→'], pad: 'DPAD', label: 'Bewegen' }, { keys: ['Enter'], pad: 'A', label: 'Auswählen' }, { keys: ['Q'], pad: 'LB', label: 'Du schuldest' }, { keys: ['E'], pad: 'RB', label: 'Dir geschuldet' }, { keys: ['N'], label: 'Neuer Eintrag' }, { keys: ['Esc'], pad: 'B', label: 'Abbrechen' }]}/>}
   </div>;
 }

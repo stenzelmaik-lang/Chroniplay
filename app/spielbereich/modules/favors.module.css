@@ -49,3 +49,10 @@
 .archiveList { display: grid; gap: 12px; padding: 0 20px 20px; }
 @media (max-width: 900px) { .columns { grid-template-columns: 1fr; } }
 @media (max-width: 560px) { .banner { padding: 20px; } .banner h1 { font-size: 30px; } .stats { width: 100%; } .stats div { flex: 1; min-width: 0; } }
+
+/* Game-UI: Schuldkarten fokussierbar wie Quest-Einträge */
+.page[data-game-ui] { padding-bottom: 72px; }
+.page[data-game-ui] .card { box-shadow: inset 0 1px 0 #ffffff08, 0 10px 26px #0006; transition: border-color .18s, transform .18s, box-shadow .18s; }
+.page[data-game-ui] .card:focus-visible { outline: none; border-color: #e8c47f; box-shadow: 0 0 0 2px #e8c47f55, 0 0 20px #e8c47f40; transform: translateX(3px); }
+.page[data-game-ui] .markers i[data-open] { box-shadow: 0 0 6px currentColor; }
+@media (prefers-reduced-motion: reduce) { .page[data-game-ui] .card, .page[data-game-ui] .card:focus-visible { transition: none; transform: none; } }

@@ -348,3 +348,39 @@
 .templateOffer { display:grid; gap:12px; margin-bottom:18px; padding:16px; border:1px dashed var(--brass); border-radius:6px; background:#d7b5770d; font-size:13px; line-height:1.6; }
 .templateOffer p { margin:0; color:var(--muted); }
 .templateOffer strong { color:var(--paper); font-weight:500; }
+
+/* ── Game-UI-Schicht (Claude, 08.12.): Slots, Kategorie-Farben, Fokus wie im Spielmenü ── */
+.root[data-game-ui]{--slot:#0a131e;--slot-edge:#2b3a4e;--glow:#e8c47f;--cat:#7d8a99}
+.root[data-game-ui] .bodyPanel,.root[data-game-ui] .bagPanel,.root[data-game-ui] .storagePanel{background:linear-gradient(150deg,#111d2c,#08101a 75%);box-shadow:inset 0 0 0 1px #00000080,inset 0 1px 0 #ffffff0a,0 14px 40px #0006}
+.root[data-game-ui] .bodyPanel::after,.root[data-game-ui] .bagPanel::after,.root[data-game-ui] .storagePanel::after{content:"";position:absolute;width:16px;height:16px;right:-1px;bottom:-1px;border-right:1px solid #c6ab74;border-bottom:1px solid #c6ab74;border-radius:0 0 5px 0;pointer-events:none}
+.root[data-game-ui] .itemGrid{grid-template-columns:repeat(auto-fill,minmax(104px,1fr));gap:8px}
+.root[data-game-ui] .itemTile,.root[data-game-ui] .freeSlot{border-radius:6px;border:1px solid var(--slot-edge);background:radial-gradient(circle at 50% 38%,#1b2a3c,var(--slot) 70%);box-shadow:inset 0 2px 8px #000a,inset 0 -1px 0 #ffffff08}
+.root[data-game-ui] .itemTile{border-bottom:3px solid var(--cat)}
+.root[data-game-ui] .itemTile .itemImage{background:transparent;height:86px}
+.root[data-game-ui] .itemTile .itemImage img{filter:drop-shadow(0 6px 8px #000c)}
+.root[data-game-ui] .itemTile .tileCopy{background:linear-gradient(180deg,#0000,#060c14e6)}
+.root[data-game-ui] .itemTile:hover{transform:translateY(-2px);border-color:#c9a972;border-bottom-color:var(--cat)}
+.root[data-game-ui] .itemTile:focus-visible,.root[data-game-ui] .bodySlot:focus-visible{outline:none;border-color:var(--glow);box-shadow:0 0 0 2px #e8c47f66,0 0 18px #e8c47f55,inset 0 2px 8px #000a;transform:translateY(-2px)}
+.root[data-game-ui] .selectedTile{border-color:var(--glow);animation:slotPulse 1.8s ease-in-out infinite}
+.root[data-game-ui] .itemQuantity{background:#060c14d9;border:1px solid #c6ab7466;color:#f1dfb5;font-weight:700}
+.root[data-game-ui] .freeSlot{display:block;aspect-ratio:1/1.12;min-height:96px;opacity:.55}
+.root[data-game-ui] .freeSlotNote{grid-column:1/-1;color:#8fa2b3;font-size:12px;padding:4px 2px}
+.root[data-game-ui] .bodySlot{border-radius:6px;background:radial-gradient(circle at 50% 30%,#162434,#0a131e 75%);box-shadow:inset 0 2px 8px #0009}
+.root[data-game-ui] .occupiedSlot{background:radial-gradient(circle at 50% 30%,#2a2416,#0d1520 75%);border-color:#bc9f6588}
+.root[data-game-ui] .capacityTrack{height:8px;border-radius:999px;background:#0a131e;box-shadow:inset 0 1px 3px #000}
+.root[data-game-ui] .capacityTrack span{border-radius:999px;background:linear-gradient(90deg,#8a6a35,#e8c47f);box-shadow:0 0 10px #e8c47f66}
+.root[data-game-ui] .inventoryJumps a{display:inline-flex;align-items:center;gap:7px}
+.root[data-game-ui] .inventoryJumps kbd{display:inline-grid;place-items:center;min-width:18px;height:18px;border:1px solid #c6ab7480;border-bottom-width:2px;border-radius:4px;background:#1a2636;color:#f1dfb5;font:600 10px/1 ui-monospace,monospace}
+.root[data-game-ui]{padding-bottom:72px}
+.root[data-game-ui] [data-category=Waffe]{--cat:#c4574f}
+.root[data-game-ui] [data-category="Schutz / Rüstung"]{--cat:#6f8fb8}
+.root[data-game-ui] [data-category=Kleidung]{--cat:#9a7bc0}
+.root[data-game-ui] [data-category=Elektronik]{--cat:#4fb3c4}
+.root[data-game-ui] [data-category=Werkzeug]{--cat:#d08a45}
+.root[data-game-ui] [data-category=Medizin]{--cat:#5fae74}
+.root[data-game-ui] [data-category=Schlüssel]{--cat:#e1bf5f}
+.root[data-game-ui] [data-category=Dokument]{--cat:#cbb994}
+.root[data-game-ui] [data-category=Verbrauchsgegenstand]{--cat:#48a69a}
+@keyframes slotPulse{0%,100%{box-shadow:0 0 0 1px #e8c47f55,0 0 10px #e8c47f33,inset 0 2px 8px #000a}50%{box-shadow:0 0 0 2px #e8c47f88,0 0 20px #e8c47f55,inset 0 2px 8px #000a}}
+@media (prefers-reduced-motion:reduce){.root[data-game-ui] .selectedTile{animation:none}.root[data-game-ui] .itemTile:focus-visible,.root[data-game-ui] .bodySlot:focus-visible,.root[data-game-ui] .itemTile:hover{transform:none}}
+@media (max-width:640px){.root[data-game-ui] .itemGrid{grid-template-columns:repeat(auto-fill,minmax(88px,1fr))}.root[data-game-ui] .freeSlot{min-height:80px}}

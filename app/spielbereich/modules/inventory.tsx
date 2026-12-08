@@ -1,5 +1,5 @@
 "use client";
-import { useMemo, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Backpack, Box, ChevronRight, CircleCheck, Plus, RefreshCw, Search, Shield, Shirt, TriangleAlert, X } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle } from "@/components/ui/dialog";
 import { carryProfiles, type BodySlot, type CarryProfile, type InventoryItem, type ItemLocation } from "@/domain/inventory";
@@ -19,6 +19,16 @@ import { ItemInspector } from "./inventory/item-inspector";
 import { useInventory } from "./inventory/use-inventory";
 import { attentionLabels, bodySlotLabels, freshItem, itemDraft, placementText, type ItemDraft } from "./inventory/shared";
 import styles from "./inventory/inventory.module.css";
+import { useGameInput, useHotkeys, useSpatialNav } from "./game-ui/use-game-controls";
+import { KeyHints } from "./game-ui/key-hints";
+
+const ZONES = ["inventory-body", "inventory-pack", "inventory-bags", "inventory-storage"] as const;
+function focusZone(id: string) {
+  const zone = document.getElementById(id);
+  if (!zone) return;
+  zone.scrollIntoView({ block: "start", behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+  zone.querySelector<HTMLElement>("[data-nav]:not([disabled]),button:not([disabled])")?.focus({ preventScroll: true });
+}
 
 export function InventoryPanel({ dataScope, activeCharacterId, onActiveCharacterChange, embedded=false, inspection=false }: { embedded?:boolean;inspection?:boolean; dataScope: string; activeCharacterId: string | null; onActiveCharacterChange: (id: string | null) => void }) {
   const { data: p, error: loadError, loading, refreshing, load, refresh } = useInventory(dataScope, activeCharacterId, onActiveCharacterChange,inspection);
@@ -26,10 +36,28 @@ export function InventoryPanel({ dataScope, activeCharacterId, onActiveCharacter
   const [catalogOpen,setCatalogOpen]=useState(false);
   const [tradeOpen,setTradeOpen]=useState(false),[tradeItemId,setTradeItemId]=useState<string|undefined>();
   const [search, setSearch] = useState(""), [category, setCategory] = useState("Alle"), [showArchived, setShowArchived] = useState(false);
+  const rootRef = useRef<HTMLDivElement>(null), inputMode = useGameInput(), zoneIndex = useRef(0);
   const [saving, setSaving] = useState(false), [uploading, setUploading] = useState(false), [error, setError] = useState(""), [message, setMessage] = useState("");
   const selected = p?.items.find(i => i.id === selectedId), active = p?.items.filter(i => i.lifecycleStatus === "ACTIVE") || [];
   const filtered = useMemo(() => p?.items.filter(i => (showArchived || i.lifecycleStatus === "ACTIVE") && (category === "Alle" || i.category === category) && [i.name, i.description, ...i.tags].join(" ").toLocaleLowerCase("de-DE").includes(search.toLocaleLowerCase("de-DE"))) || [], [p, search, category, showArchived]);
   const failed = (e: unknown) => { setError(describeDataError(e).detail); setMessage(""); };
+  const ready = !!p?.selectedCharacter && !draft && !catalogOpen && !tradeOpen && !slotTarget;
+  const cycleZone = (step: number) => { zoneIndex.current = (zoneIndex.current + step + ZONES.length) % ZONES.length; focusZone(ZONES[zoneIndex.current]); };
+  useSpatialNav(rootRef, ready);
+  useHotkeys({
+    "1": () => { zoneIndex.current = 0; focusZone(ZONES[0]); },
+    "2": () => { zoneIndex.current = 1; focusZone(ZONES[1]); },
+    "3": () => { zoneIndex.current = 2; focusZone(ZONES[2]); },
+    "4": () => { zoneIndex.current = 3; focusZone(ZONES[3]); },
+    q: () => cycleZone(-1),
+    e: () => cycleZone(1),
+    "/": () => document.querySelector<HTMLInputElement>('input[aria-label="Inventar durchsuchen"]')?.focus(),
+    k: () => { if (!saving && p?.permissions.canCreate) setCatalogOpen(true); },
+    h: () => { if (!saving && p?.selectedCharacter?.own) { setTradeItemId(selectedId); setTradeOpen(true); } },
+    n: () => { if (!saving && p?.permissions.canCreate) openEditor(); },
+    x: () => { if (selectedId) { const tile = document.querySelector<HTMLElement>(`[data-item-id="${selectedId}"]`); tile?.focus(); } },
+    Escape: () => { if (selectedId) { const id = selectedId; setSelectedId(undefined); requestAnimationFrame(() => document.querySelector<HTMLElement>(`[data-item-id="${id}"]`)?.focus()); } },
+  }, ready);
   function openEditor(item?: InventoryItem, location: ItemLocation = "BACKPACK", slot?: BodySlot) {
     if (!p?.selectedCharacter || (!item && !p.permissions.canCreate) || (item && !item.canEdit)) return;
     setError(""); setDraft(item ? itemDraft(item) : freshItem(p.selectedCharacter.id, p.permissions.allowedVisibilities[0], location, slot));
@@ -78,9 +106,9 @@ export function InventoryPanel({ dataScope, activeCharacterId, onActiveCharacter
   const logistics = inventoryLogistics(p.items);
   const backpack = filtered.filter(i => i.lifecycleStatus === "ACTIVE" && !i.parentContainerId && i.location === "BACKPACK"), stored = filtered.filter(i => i.lifecycleStatus === "ACTIVE" && !i.parentContainerId && i.location === "STORED"), archived = filtered.filter(i => i.lifecycleStatus === "ARCHIVED");
   const own = p.selectedCharacter.own, canMutate = p.permissions.canEdit, visibleSlots = p.carry.used, capacity = p.carry.capacity;
-  const tiles = (items: InventoryItem[], empty: string) => items.length ? <div className={styles.itemGrid}>{items.map(item => <ItemTile key={item.id} item={item} selected={item.id === selectedId} warning={p.carry.warningItems.includes(item.id)} onSelect={() => { setSelectedId(item.id); setError(""); }}/>)}</div> : <div className={styles.emptyZone}><Box size={23}/><span>{empty}</span></div>;
+  const tiles = (items: InventoryItem[], empty: string, freeSlots = 0) => items.length || freeSlots ? <div className={styles.itemGrid}>{items.map(item => <ItemTile key={item.id} item={item} selected={item.id === selectedId} warning={p.carry.warningItems.includes(item.id)} onSelect={() => { setSelectedId(item.id); setError(""); }}/>)}{Array.from({ length: freeSlots }, (_, i) => <span key={"free-" + i} className={styles.freeSlot} aria-hidden="true"/>)}{!items.length && <span className={styles.freeSlotNote}>{empty}</span>}</div> : <div className={styles.emptyZone}><Box size={23}/><span>{empty}</span></div>;
   const drop = (location: "BACKPACK" | "STORED") => ({ onDragOver: (e: React.DragEvent<HTMLElement>) => { if (e.dataTransfer.types.includes("application/x-chroniplay-item")) e.preventDefault(); }, onDrop: (e: React.DragEvent<HTMLElement>) => { e.preventDefault(); if (!saving) void move(e.dataTransfer.getData("application/x-chroniplay-item"), location); } });
-  return <div className={styles.root} data-stage-inventory={embedded||undefined} aria-busy={saving}>
+  return <div ref={rootRef} className={styles.root} data-game-ui data-stage-inventory={embedded||undefined} aria-busy={saving}>
     <header className={styles.hero}><div><p className={styles.eyebrow}>{own ? "CHARAKTER · AUSRÜSTUNG" : "SPIELLEITUNG · GETEILTE AUSRÜSTUNG"}</p><h1>{p.selectedCharacter.name}</h1><span>Bereit für die nächste Nacht.</span></div><div className={styles.heroActions}>{!embedded && p.characters.length > 1 && selector}<button type="button" className="button" disabled={saving || !p.permissions.canCreate} onClick={() => setCatalogOpen(true)}>Im Katalog stöbern</button>{own&&<button className="button" disabled={saving} onClick={()=>{setTradeItemId(undefined);setTradeOpen(true);}}>Spielerhandel</button>}<a className={styles.characterLink} href={`/spielbereich?bereich=charaktere&character=${encodeURIComponent(p.selectedCharacter.id)}`}>Charakterbogen <ChevronRight size={15}/></a><button className={styles.iconButton} aria-label="Inventar aktualisieren" disabled={saving} onClick={() => void load(true)}><RefreshCw className={refreshing ? styles.spinning : ""} size={18}/></button></div></header>
     {own&&<LegacyRepair key={p.scope+':'+p.selectedCharacter.id} scope={p.scope??dataScope} characterId={p.selectedCharacter.id} carryRevision={p.carry.revision} issues={p.legacyIssues??[]} onDone={async()=>{await refresh();setMessage('Altgegenstand bewusst korrigiert. Das Original bleibt im privaten Beleg erhalten.');}}/>}
     {p.legacyIssues && p.legacyIssues.length > 0 && <div className={styles.error} role="alert"><strong>Alte Inventareinträge müssen geprüft werden.</strong><span>{p.legacyIssues.map(i=>i.name).join(", ")}. Der angezeigte Bestand ist unvollständig; Speichern bleibt zum Bestandsschutz gesperrt.</span><a href="/api/export">Eigene Daten sichern und prüfen</a></div>}
@@ -91,13 +119,13 @@ export function InventoryPanel({ dataScope, activeCharacterId, onActiveCharacter
     {own&&<ItemSale key={selected?.id??'no-selected-item'} item={selected} scope={p.scope??dataScope} carryRevision={p.carry.revision} onDone={async message=>{await refresh();setMessage(message);}}/>}
     <section className={styles.profileBar} aria-label="Trageprofil"><span>Trageprofil</span>{Object.entries(carryProfiles).map(([key, value]) => { const exceeds = own && visibleSlots > value.capacity; return <button type="button" key={key} disabled={saving || !p.permissions.canChangeProfile || exceeds} aria-pressed={p.carry.profile === key} className={p.carry.profile === key ? styles.activeProfile : ""} title={exceeds ? "Zuerst " + (visibleSlots - value.capacity) + " Plätze einlagern." : !p.permissions.canChangeProfile ? "Nur der Eigentümer ändert sein persönliches Trageprofil." : undefined} onClick={() => void switchProfile(key as CarryProfile)}>{value.label}<small>{value.capacity}</small></button>; })}</section>
     <div className={styles.loadReadout} aria-label="Gewicht der Ausrüstung"><span>Mitgeführt{p.carry.complete ? "" : " · freigegebener Ausschnitt"}: <strong>{formatInventoryMass(logistics.carried)}</strong></span><span>Im Lager: {formatInventoryMass(logistics.stored)}</span><small>Die Trageplätze gelten weiterhin. Fehlende Stückgewichte werden ausgewiesen.</small></div>
-    <nav className={styles.inventoryJumps} aria-label="Ausrüstungsbereiche"><a href="#inventory-body">Ausrüstung</a><a href="#inventory-bags">Taschen</a><a href="#inventory-storage">Lager</a></nav>
+    <nav className={styles.inventoryJumps} aria-label="Ausrüstungsbereiche"><a href="#inventory-body" aria-keyshortcuts="1"><kbd>1</kbd>Ausrüstung</a><a href="#inventory-pack" aria-keyshortcuts="2"><kbd>2</kbd>Rucksack</a><a href="#inventory-bags" aria-keyshortcuts="3"><kbd>3</kbd>Taschen</a><a href="#inventory-storage" aria-keyshortcuts="4"><kbd>4</kbd>Lager</a></nav>
     <div className={styles.mainGrid}>
       <section id="inventory-body" className={styles.bodyPanel} aria-label="Charakter und Ausrüstung"><div className={styles.zoneHeader}><div><p className={styles.eyebrow}>01 · DEIN AUFTRITT</p><h2>Am Körper</h2></div><Shirt size={22}/></div><p className={styles.zoneIntro}>Wähle einen Platz zum Anlegen. Belegte Plätze öffnen den Gegenstand.</p><BodyLoadout items={p.items} selectedId={selectedId} busy={saving} onSlot={(slot, item) => item ? setSelectedId(item.id) : setSlotTarget(slot)} onMove={(id, slot) => { if (!saving) void move(id, "BODY", slot); }}/></section>
       <div className={styles.rightColumn}>
-        <section className={styles.bagPanel} aria-label="Rucksack" {...drop("BACKPACK")}><div className={styles.zoneHeader}><div><p className={styles.eyebrow}>02 · MITGEFÜHRT</p><h2>Im Rucksack</h2></div><span className={styles.countBadge}>{active.filter(i => !i.parentContainerId && i.location === "BACKPACK").length}</span></div><div className={styles.tools}><label className={styles.search}><Search size={17}/><input aria-label="Inventar durchsuchen" placeholder="Name, Beschreibung oder Tag …" value={search} onChange={e => setSearch(e.target.value)}/>{search && <button aria-label="Suche zurücksetzen" onClick={() => setSearch("")}><X size={14}/></button>}</label><select aria-label="Gegenstandskategorie filtern" value={category} onChange={e => setCategory(e.target.value)}><option>Alle</option>{["Waffe", "Schutz / Rüstung", "Kleidung", "Elektronik", "Werkzeug", "Medizin", "Schlüssel", "Dokument", "Verbrauchsgegenstand", "Sonstiges"].map(c => <option key={c}>{c}</option>)}</select></div>
+        <section id="inventory-pack" className={styles.bagPanel} aria-label="Rucksack" {...drop("BACKPACK")}><div className={styles.zoneHeader}><div><p className={styles.eyebrow}>02 · MITGEFÜHRT</p><h2>Im Rucksack</h2></div><span className={styles.countBadge}>{active.filter(i => !i.parentContainerId && i.location === "BACKPACK").length}</span></div><div className={styles.tools}><label className={styles.search}><Search size={17}/><input aria-label="Inventar durchsuchen" placeholder="Name, Beschreibung oder Tag …" value={search} onChange={e => setSearch(e.target.value)}/>{search && <button aria-label="Suche zurücksetzen" onClick={() => setSearch("")}><X size={14}/></button>}</label><select aria-label="Gegenstandskategorie filtern" value={category} onChange={e => setCategory(e.target.value)}><option>Alle</option>{["Waffe", "Schutz / Rüstung", "Kleidung", "Elektronik", "Werkzeug", "Medizin", "Schlüssel", "Dokument", "Verbrauchsgegenstand", "Sonstiges"].map(c => <option key={c}>{c}</option>)}</select></div>
           {(search || category !== "Alle") && <div className={styles.searchResults} aria-label="Suchergebnisse"><span>{filtered.length} Treffer im Inventar</span>{filtered.map(i => <button key={i.id} onClick={() => setSelectedId(i.id)}>{i.name}<small>{i.lifecycleStatus === "ARCHIVED" ? "Archiv" : placementText(i)}</small></button>)}</div>}
-          {tiles(backpack, search || category !== "Alle" ? "Keine passenden Gegenstände im Rucksack." : "Noch nichts eingepackt. Nimm einen Gegenstand aus dem Lager mit.")}
+          {tiles(backpack, search || category !== "Alle" ? "Keine passenden Gegenstände im Rucksack." : "Noch nichts eingepackt. Nimm einen Gegenstand aus dem Lager mit.", search || category !== "Alle" ? 0 : Math.min(24, Math.max(0, capacity - visibleSlots)))}
 
         </section>
     <BagWorkbench items={p.items} busy={saving} complete={p.carry.complete} onSelect={setSelectedId} onPack={(id, bagId) => void pack(id, bagId)} onUnpack={id => void move(id, "BACKPACK")} onCreate={p.permissions.canCreate ? newBag : undefined}/>
@@ -106,6 +134,7 @@ export function InventoryPanel({ dataScope, activeCharacterId, onActiveCharacter
     </div>
     <section id="inventory-storage" className={styles.storagePanel} aria-label="Gelagerte Gegenstände" {...drop("STORED")}><div className={styles.zoneHeader}><div><p className={styles.eyebrow}>03 · DEIN BESITZ</p><h2>Im Lager</h2><p>Nicht mitgeführt. Beansprucht keine aktive Tragekapazität.</p></div><button className="button" disabled={saving || !p.permissions.canCreate} onClick={() => openEditor(undefined, "STORED")}><Plus size={15}/>Im Lager hinzufügen</button></div>{tiles(stored, "Kein passender Gegenstand im Lager.")}<div className={styles.archiveToggle}><label><input type="checkbox" checked={showArchived} onChange={e => setShowArchived(e.target.checked)}/>Archivierte Gegenstände anzeigen</label><span>Archivieren bewahrt Eigentum und Daten.</span></div>{showArchived && <div className={styles.archiveList}><h3>Archiv</h3>{tiles(archived, "Kein archivierter Gegenstand.")}</div>}</section>
 
+    {!embedded && <KeyHints mode={inputMode} hints={[{ keys: ["↑", "↓", "←", "→"], pad: "DPAD", label: "Bewegen" }, { keys: ["Enter"], pad: "A", label: "Öffnen" }, { keys: ["Esc"], pad: "B", label: "Schließen" }, { keys: ["1–4"], label: "Bereich" }, { keys: ["Q", "E"], pad: "LB", label: "Bereich wechseln" }, { keys: ["/"], label: "Suchen" }, { keys: ["K"], label: "Katalog" }, ...(own ? [{ keys: ["H"], label: "Handel" }] : []), { keys: ["N"], label: "Neu" }]}/>}
     {tradeOpen&&own&&<TradeHub characterId={p.selectedCharacter.id} itemId={tradeItemId} onRefresh={refresh} onClose={()=>setTradeOpen(false)}/>}
     {catalogOpen && <CatalogBrowser characterId={p.selectedCharacter.id} visibility={p.permissions.allowedVisibilities[0]} onClose={() => setCatalogOpen(false)} onChoose={next => { setCatalogOpen(false); setDraft(next); }}/>}
     {draft && <ItemEditor key={draft.id || "new"} draft={draft} projection={p} saving={saving} uploading={uploading} error={error} onDraft={setDraft} onSave={() => void persist(draft)} onUpload={file => void upload(file)} onClose={() => { setDraft(null); setError(""); }}/>}

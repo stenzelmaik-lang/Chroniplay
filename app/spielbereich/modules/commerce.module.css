@@ -113,3 +113,27 @@
 .older > summary::before { content: "▸"; display: inline-block; margin-right: 10px; color: #d7b577; transition: transform .2s; }
 .older[open] > summary::before { transform: rotate(90deg); }
 .older > :not(summary) { margin: 0 20px 20px; }
+
+/* Game-UI: Händler als Shop-Bildschirm */
+.page[data-game-ui] { padding-bottom: 72px; }
+.page[data-game-ui] .good { --cat: #7d8a99; position: relative; border-bottom: 3px solid var(--cat); box-shadow: inset 0 2px 8px #000a; }
+.page[data-game-ui] .good img { filter: drop-shadow(0 6px 8px #000c); transition: transform .18s; }
+.page[data-game-ui] .good:is(:hover,:focus-visible) img { transform: scale(1.06); }
+.page[data-game-ui] .good:focus-visible, .page[data-game-ui] .merchant:focus-visible { outline: none; border-color: #e8c47f; box-shadow: 0 0 0 2px #e8c47f66, 0 0 18px #e8c47f55, inset 0 2px 8px #000a; }
+.page[data-game-ui] .good[aria-pressed="true"] { border-color: #e8c47f; animation: shopPulse 1.8s ease-in-out infinite; }
+.page[data-game-ui] .merchant { position: relative; overflow: hidden; }
+.page[data-game-ui] .merchant:focus-visible { transform: translateY(-2px); }
+.page[data-game-ui] .portrait { box-shadow: 0 0 0 1px #c6ab7466, 0 8px 18px #000a; }
+.page[data-game-ui] .offer { box-shadow: 0 0 0 1px #c6ab7433, 0 18px 40px #0008; }
+.page[data-game-ui] .chips button[aria-pressed="true"] { box-shadow: 0 0 12px #e8c47f44; }
+.page[data-game-ui] [data-category=Waffe] { --cat: #c4574f; }
+.page[data-game-ui] [data-category="Schutz / Rüstung"] { --cat: #6f8fb8; }
+.page[data-game-ui] [data-category=Kleidung] { --cat: #9a7bc0; }
+.page[data-game-ui] [data-category=Elektronik] { --cat: #4fb3c4; }
+.page[data-game-ui] [data-category=Werkzeug] { --cat: #d08a45; }
+.page[data-game-ui] [data-category=Medizin] { --cat: #5fae74; }
+.page[data-game-ui] [data-category=Schlüssel] { --cat: #e1bf5f; }
+.page[data-game-ui] [data-category=Dokument] { --cat: #cbb994; }
+.page[data-game-ui] [data-category=Verbrauchsgegenstand] { --cat: #48a69a; }
+@keyframes shopPulse { 0%,100% { box-shadow: 0 0 0 1px #e8c47f55, 0 0 10px #e8c47f33, inset 0 2px 8px #000a; } 50% { box-shadow: 0 0 0 2px #e8c47f88, 0 0 20px #e8c47f55, inset 0 2px 8px #000a; } }
+@media (prefers-reduced-motion: reduce) { .page[data-game-ui] .good[aria-pressed="true"] { animation: none; } .page[data-game-ui] .good img, .page[data-game-ui] .merchant { transition: none; transform: none; } }
