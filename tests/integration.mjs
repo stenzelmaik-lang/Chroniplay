@@ -571,7 +571,7 @@ check((await inventory('a',sharedCharId)).d.items.some(i=>i.id===otherInventoryI
 const archivedCharacter=await req('/api/records','a','POST',{kind:'charaktere',title:'INV Archived Character',visibility:'private',body:{...characterBody,archived:true,testData:true}});
 check((await inventory('a',archivedCharacter.d.id)).s===404&&(await req('/api/inventory','a')).d.requiresCharacterSelection===true,'INV-28 Archived Character is never silently selected as active context');
 // Inventory V1-B verification on a separate disposable Character fixture.
-const carryCharacter=await req('/api/records','a','POST',{kind:'charaktere',title:'INV-B QA Character',visibility:'private',body:{...characterBody,player:'QA owner',testData:true}}),carryCharacterId=carryCharacter.d.id;
+const carryCharacter=await req('/api/records','a','POST',{kind:'charaktere',title:'INV-B QA Character',visibility:'sl',body:{...characterBody,player:'QA owner',testData:true}}),carryCharacterId=carryCharacter.d.id;
 const carryInventory=()=>inventory('a',carryCharacterId,true);
 const changeCarryProfile=(profile,expectedRevision)=>req('/api/inventory/profile','a','PATCH',{characterId:carryCharacterId,profile,expectedRevision});
 let carryView=await carryInventory();
@@ -579,6 +579,19 @@ check(carryView.d.carry.profile==='BODY_ONLY'&&carryView.d.carry.capacity===4,'I
 let profileChange=await changeCarryProfile('BODY_ONLY',carryView.d.carry.revision);carryView=profileChange.d;
 const savedProfileRows=(await req('/api/export','a')).d.records.filter(r=>r.kind==='inventory_carry'&&r.title===carryCharacterId);
 check(profileChange.s===200&&savedProfileRows.length===1&&(typeof savedProfileRows[0].body==='string'?JSON.parse(savedProfileRows[0].body):savedProfileRows[0].body).profile==='BODY_ONLY','INV-B01 exactly one active Carry Profile is stored per Character');
+// Gepäck (08.12.): ohne erworbene Tasche bleibt es bei 4 körpernahen Plätzen; Spieler legen Taschen nicht selbst an.
+const bagPayload=invPayload(carryCharacterId,{name:'Expeditionsrucksack 75 l',category:'Sonstiges',catalogItemId:'item.rucksack-expedition',slotCost:3,location:'BACKPACK',unitWeightGrams:2400});
+check((await inventoryCreate('a',bagPayload)).s===403,'INV-B bag: players cannot create a backpack themselves');
+carryView=(await carryInventory()).d;
+check((await changeCarryProfile('BACKPACK_SMALL',carryView.carry.revision)).s===409,'INV-B bag: no larger profile without an acquired bag');
+const givenBag=await inventoryCreate('gm',{...bagPayload,visibility:'sl',location:'STORED',status:'Gelagert'});
+check(givenBag.s===201,'INV-B bag: the GM can hand over a backpack into storage');
+carryView=(await carryInventory()).d;
+check(carryView.carry.unlocked==='BODY_ONLY','INV-B bag: a stored backpack unlocks nothing');
+const storedBag=carryView.items.find(i=>i.id===givenBag.d.id);
+check((await inventoryPatch('a',storedBag,{...bagPayload,visibility:'sl',location:'BACKPACK',status:'Mitgeführt'})).s===200,'INV-B bag: the owner takes the backpack along');
+carryView=(await carryInventory()).d;
+check(carryView.carry.unlocked==='BACKPACK_LARGE'&&carryView.carry.used===0,'INV-B bag: the worn backpack unlocks its profile and occupies no slot itself');
 for(const [profile,capacity] of [['BODY_ONLY',4],['BACKPACK_SMALL',8],['BACKPACK_MEDIUM',12],['BACKPACK_LARGE',20]]){const response=await changeCarryProfile(profile,carryView.carry.revision);carryView=response.d;check(response.s===200&&carryView.carry.capacity===capacity,`INV-B03 ${profile} derives capacity ${capacity}`)}
 carryView=await changeCarryProfile('BODY_ONLY',carryView.carry.revision).then(r=>r.d);
 profileChange=await changeCarryProfile('BACKPACK_SMALL',carryView.carry.revision);carryView=profileChange.d;
@@ -591,7 +604,8 @@ check(blockedSmall.s===409&&blockedSmall.d.error.includes('3 Slots müssen zuers
 carryView=await carryInventory();
 check(carryView.d.items.some(i=>i.id===overfull.d.id&&i.location==='BACKPACK')&&carryView.d.carry.profile==='BACKPACK_LARGE','INV-B06 profile conflict neither deletes nor moves Items');
 let loaded=carryView.d.items.find(i=>i.id===overfull.d.id);
-check((await inventoryPatch('a',loaded,invPayload(carryCharacterId,{name:loaded.name,status:'Gelagert',location:'STORED',slotCost:15}))).s===200,'INV-B setup: large load can be stored');
+check((await inventoryPatch('a',loaded,invPayload(carryCharacterId,{name:loaded.name,status:'Gelagert',location:'STORED',slotCost:15}))).s===409,'INV-B setup: a 15-slot load does not fit into the 4-slot storage');
+check((await inventoryPatch('a',(await carryInventory()).d.items.find(i=>i.id===overfull.d.id),invPayload(carryCharacterId,{name:loaded.name,slotCost:15,location:'BACKPACK'}),'archive')).s===200,'INV-B setup: large load can be cleared');
 for(const [profile,capacity,testId] of [['BODY_ONLY',4,'INV-B07'],['BACKPACK_SMALL',8,'INV-B08'],['BACKPACK_MEDIUM',12,'INV-B09'],['BACKPACK_LARGE',20,'INV-B10']]){
  carryView=(await carryInventory()).d;const switched=await changeCarryProfile(profile,carryView.carry.revision);carryView=switched.d;
  const exact=await inventoryCreate('a',invPayload(carryCharacterId,{name:`${testId} exact capacity`,slotCost:capacity,location:'BACKPACK'}));
@@ -599,7 +613,7 @@ for(const [profile,capacity,testId] of [['BODY_ONLY',4,'INV-B07'],['BACKPACK_SMA
  const reject=await inventoryCreate('a',invPayload(carryCharacterId,{name:`${testId} over capacity`,slotCost:1,location:'BACKPACK'}));
  check(reject.s===409,`${testId} rejects capacity overflow server-side`);
  const storedVersion=(await carryInventory()).d.items.find(i=>i.id===exact.d.id);
- await inventoryPatch('a',storedVersion,invPayload(carryCharacterId,{name:storedVersion.name,status:'Gelagert',location:'STORED',slotCost:capacity}));
+ await inventoryPatch('a',storedVersion,invPayload(carryCharacterId,{name:storedVersion.name,location:'BACKPACK',slotCost:capacity}),'archive');
 }
 carryView=(await carryInventory()).d;
 const storedLarge=await inventoryCreate('a',invPayload(carryCharacterId,{name:'INV-B Stored 20 Slots',status:'Gelagert',location:'STORED',slotCost:20}));
@@ -619,7 +633,9 @@ const bodyToBag=await inventoryPatch('a',currentBody,invPayload(carryCharacterId
 check(bodyToBag.s===200&&(await carryInventory()).d.items.find(i=>i.id===bodyItem.d.id).location==='BACKPACK','INV-B17 BODY to BACKPACK placement works');
 let currentBag=(await carryInventory()).d.items.find(i=>i.id===backpackItem.d.id);
 const bagToStored=await inventoryPatch('a',currentBag,invPayload(carryCharacterId,{name:currentBag.name,location:'STORED',status:'Gelagert',slotCost:2}));
-check(bagToStored.s===200&&(await carryInventory()).d.carry.used===2,'INV-B18 BACKPACK to STORED frees capacity');
+check(bagToStored.s===409&&bagToStored.d.error.includes('Lager ist voll'),'INV-B18 a full storage rejects a move with a clear message');
+currentBag=(await carryInventory()).d.items.find(i=>i.id===backpackItem.d.id);
+check((await inventoryPatch('a',currentBag,invPayload(carryCharacterId,{name:currentBag.name,location:'BACKPACK',slotCost:2}),'archive')).s===200&&(await carryInventory()).d.carry.used===2,'INV-B18 clearing the backpack frees capacity');
 const classes=['T','J','M','N',null],classResults=[];
 for(const concealmentClass of classes)classResults.push(await inventoryCreate('a',invPayload(carryCharacterId,{name:`INV-B Class ${concealmentClass??'empty'}`,category:'Waffe',status:'Gelagert',location:'STORED',weaponProfile:{damage:'',range:'',rate:'',capacity:'',concealability:'',concealmentClass}})));
 check(classResults.every(result=>result.s===201),'INV-B19 V20 concealment accepts T/J/M/N and null');

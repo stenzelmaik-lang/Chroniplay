@@ -236,6 +236,8 @@
 .detailActions { display: grid; gap: 10px; margin-top: 17px; }
 .moveButtons { display: flex; gap: 8px; }
 .moveButtons > button { flex: 1; }
+.tableActions { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; padding: 10px; border: 1px solid color-mix(in srgb, var(--gold, #c9a45c) 45%, transparent); border-radius: 6px; background: color-mix(in srgb, var(--gold, #c9a45c) 7%, transparent); }
+.tableActions > p { grid-column: 1 / -1; margin: 0; }
 .equipControls { display: flex; gap: 9px; align-items: end; }
 .equipControls > label { flex: 1; }
 .equipControls select { font-size: 11px; }
@@ -450,3 +452,28 @@
 .root[data-game-ui] .lockedSlot::after{width:26px;height:26px;background:url(/graphics/game-ui/icon-schluessel.webp) center/contain no-repeat;mask:none;-webkit-mask:none;opacity:.7}
 .root[data-game-ui] .tabPanel[data-tab=storage]{background:linear-gradient(180deg,#0a111c99,#0a111ce6),url(/graphics/game-ui/hintergrund-lager.webp) center/cover}
 .emptyZone{flex-direction:column;padding-top:150px;background:url(/graphics/game-ui/leer-rucksack.webp) center 16px/130px no-repeat}
+.merchantBoardHead { display:flex; flex-wrap:wrap; align-items:baseline; justify-content:space-between; gap:8px 20px; }
+.merchantBoardHead span { color:var(--muted); font-size:13px; }
+.linkButton { background:none; border:0; padding:0; color:var(--brass); font:inherit; text-decoration:underline; cursor:pointer; }
+.merchantBoard { list-style:none; margin:14px 0 0; padding:0; display:grid; grid-template-columns:repeat(auto-fill,minmax(260px,1fr)); gap:12px; }
+.merchantCard { display:grid; gap:10px; align-content:start; padding:14px; border:1px solid var(--line); border-left:3px solid var(--brass); border-radius:6px; background:var(--ink); }
+.merchantCard[data-status="draft"] { border-left-color:#7d8794; }
+.merchantCard[data-status="archived"] { border-left-color:#3d4652; opacity:.7; }
+.merchantCard[data-selected] { box-shadow:0 0 0 1px var(--brass) inset; }
+.merchantCard strong { display:block; font-weight:500; }
+.merchantCard small { color:var(--muted); font-size:12px; }
+.merchantStatus { justify-self:start; display:inline-block; margin-right:6px; padding:2px 8px; border-radius:999px; font-size:11px; letter-spacing:.04em; text-transform:uppercase; background:#d7b5771f; color:var(--brass); }
+.merchantStatus[data-status="draft"] { background:#a5b0bd1a; color:var(--muted); }
+.merchantStatus[data-status="archived"] { background:#ffffff0d; color:#7d8794; }
+.merchantStatus[data-status="twin"] { background:#b3473a33; color:#f0a596; }
+.merchantActions { display:flex; flex-wrap:wrap; gap:6px; }
+.merchantActions :global(.button) { padding:6px 10px; font-size:12px; }
+.twinWarn { margin:12px 0 0; padding:10px 12px; border:1px solid #b3473a66; border-radius:6px; background:#b3473a1a; color:#f0c4b9; font-size:13px; }
+.boardHint { margin:12px 0 0; color:var(--muted); font-size:12px; }
+.merchantCardHead { display:flex; align-items:center; gap:12px; }
+.merchantFace { width:46px; height:46px; flex:0 0 46px; border-radius:50%; object-fit:cover; object-position:50% 20%; border:1px solid var(--line); display:grid; place-items:center; background:#ffffff0d; color:var(--brass); font-size:15px; }
+.storageBar { display:flex; flex-wrap:wrap; align-items:center; gap:10px 16px; margin:0 0 12px; padding:10px 12px; border:1px solid var(--line); border-radius:6px; background:#d7b5770a; font-size:13px; }
+.storageBar > span { display:inline-flex; align-items:center; gap:7px; color:var(--muted); }
+.storageBar > strong { font-weight:500; font-size:16px; margin-right:auto; } .storageBar > strong small { color:var(--muted); font-size:12px; font-weight:400; }
+.storageBar :global(.button) { padding:6px 11px; font-size:12px; }
+.profilePicker button[data-locked] { opacity:.55; } .profilePicker button[data-locked] svg { margin-right:3px; vertical-align:-1px; }

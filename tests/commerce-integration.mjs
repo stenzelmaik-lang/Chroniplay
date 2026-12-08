@@ -113,6 +113,10 @@ export async function commerceIntegration({req,check,inventory,characterBody,loc
  check(catalog.catalogCount>=570&&catalog.items.some(i=>i.id==='item.kurierttasche')&&catalog.items.length<=24,'CATALOG real authenticated search returns catalog items in a bounded page');
  const sellChar=(await req('/api/records','a','POST',{kind:'charaktere',title:'SALE synthetic owner',visibility:'sl',body:{...characterBody,testData:true}})).d.id;
  const sellShop=(await req('/api/commerce/manage','gm','POST',{...profile,name:'SALE synthetic merchant',buybackBasisPoints:5000,clientRequestId:randomUUID()})).d.receipt.merchantId;
+ const kontorGm=await req('/api/commerce/kontor','gm'),kontorPlayer=await req('/api/commerce/kontor','a');
+ check(kontorGm.s===200&&Array.isArray(kontorGm.d.merchants)&&kontorGm.d.merchants.some(m=>m.name==='SALE synthetic merchant')&&typeof kontorGm.d.flow.quest==='number'&&kontorPlayer.s===403,'KONTOR overview is SL-only and lists the campaign merchants');
+ const twinShop=await req('/api/commerce/manage','gm','POST',{...profile,name:' sale SYNTHETIC merchant ',clientRequestId:randomUUID()});
+ check(twinShop.s===409,'MERCHANT a second non-archived merchant with the same name is refused');
  const sellStock=(await req('/api/commerce/manage','gm','POST',{...offer,merchantId:sellShop,quantity:4,unitPriceMinor:100,clientRequestId:randomUUID()})).d.receipt.stockId;
  await req('/api/commerce/manage','gm','POST',{...credit,characterId:sellChar,deltaMinor:1000,clientRequestId:randomUUID()});
  const sellBuy=await req('/api/commerce','a','POST',{action:'purchase',characterId:sellChar,stockId:sellStock,quantity:1,expectedStockRevision:1,clientRequestId:randomUUID()});

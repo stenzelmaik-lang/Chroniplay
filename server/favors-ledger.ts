@@ -195,3 +195,6 @@ export async function decideFavorCrisis(db: D1Database, scope: Scope, data: { id
   if (write.meta.changes || await replayed()) return { id: data.id };
   throw new HttpError(409, 'Dieser Krisenfall ist geschlossen oder wurde inzwischen geändert.');
 }
+
+/** NSCs, die die Person sehen darf (z. B. für den Quest-Joker). */
+export async function favorNpcChoices(db: D1Database, scope: Scope) { return (await catalog(db, scope)).npcs; }

@@ -1,6 +1,11 @@
 export async function inventory2Integration({req,check,inventory,inventoryCreate,inventoryPatch,invPayload,characterBody,localSql,sqlQuote,base,ids}) {
   const created=await req('/api/records','a','POST',{kind:'charaktere',title:'INV2 Isolated shared character',visibility:'sl',body:{...characterBody,testData:true}}),id=created.d.id;
   check(created.s===200,'INV2 synthetic character uses existing Character identity');
+  // Gepäck (08.12.): ein größeres Trageprofil braucht eine erworbene Tasche. Die SL stellt sie ins Lager, der Besitzer nimmt sie mit.
+  const bag=invPayload(id,{name:'Expeditionsrucksack 75 l',category:'Sonstiges',catalogItemId:'item.rucksack-expedition',slotCost:3,unitWeightGrams:2400,visibility:'sl'});
+  const givenBag=await inventoryCreate('gm',{...bag,location:'STORED',status:'Gelagert'});
+  const gearBag=(await inventory('a',id,true)).d.items.find(i=>i.id===givenBag.d?.id);
+  check(givenBag.s===201&&gearBag&&(await inventoryPatch('a',gearBag,{...bag,location:'BACKPACK',status:'Mitgeführt'})).s===200,'INV2 setup: GM-provided backpack is taken along');
   let view=(await inventory('a',id,true)).d;
   const profile=await req('/api/inventory/profile','a','PATCH',{characterId:id,profile:'BACKPACK_LARGE',expectedRevision:view.carry.revision});
   check(profile.s===200&&profile.d.carry.capacity===20,'INV2 larger owner carry profile persists');
@@ -52,8 +57,11 @@ export async function inventory2Integration({req,check,inventory,inventoryCreate
   check(preserved.s===200&&JSON.parse(preservedRecord.body).legacyExtension.preserve==='LEGACY_DATA','INV2 item update preserves unmapped legacy extension fields');
   check((await inventoryCreate('a',invPayload(id,{name:'INV2 invalid helmet',category:'Waffe',location:'BODY',bodySlot:'HEAD',status:'Ausgerüstet'}))).s===400,'INV2 weapon cannot occupy clothing head slot');
   check((await inventoryCreate('a',invPayload(id,{name:'INV2 contradictory status',location:'BODY',bodySlot:'HAND_LEFT',status:'Gelagert'}))).s===400,'INV2 explicit body/storage contradiction is rejected');
-  const moved=await inventoryPatch('a',(await inventory('a',id,true)).d.items.find(i=>i.id===shirt.d.id),invPayload(id,{name:'INV2 stored coat',category:'Kleidung',visibility:'sl',location:'STORED',status:'Gelagert'}));
-  check(moved.s===200&&(await inventory('a',id,true)).d.carry.used===1,'INV2 putting on and storing clothes preserves shared capacity');
+  const coat=()=>inventory('a',id,true).then(r=>r.d.items.find(i=>i.id===shirt.d.id));
+  const moved=await inventoryPatch('a',await coat(),invPayload(id,{name:'INV2 stored coat',category:'Kleidung',visibility:'sl',location:'STORED',status:'Gelagert'}));
+  check(moved.s===409&&moved.d.error.includes('Lager ist voll'),'INV2 storing clothes into a full storage is rejected clearly');
+  const cleared=await inventoryPatch('a',await coat(),invPayload(id,{name:'INV2 cleared coat',category:'Kleidung',visibility:'sl',location:'BODY',bodySlot:'OUTERWEAR',status:'Ausgerüstet'}),'archive');
+  check(cleared.s===200&&(await inventory('a',id,true)).d.carry.used===1,'INV2 taking off clothes preserves shared capacity');
   const imageBytes=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8T8AAAAASUVORK5CYII=','base64');
   async function upload(who,characterId,visibility='sl',name='inventory2-test.png',type='image/png',bytes=imageBytes){const form=new FormData();form.set('characterId',characterId);form.set('visibility',visibility);form.set('file',new Blob([bytes],{type}),name);const r=await fetch(base+'/api/inventory/media',{method:'POST',headers:ids[who],body:form});return{s:r.status,d:await r.json()};}
   const image=await upload('gm',id);

@@ -137,6 +137,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .drawerBody .placedList button{width:100%;justify-content:flex-start;text-align:left}
 
 /* Table objects without a handle bar: pressed and dragged directly; only the GM (or the owner) arranges them. */
+.object[data-item]{border-color:transparent;background:transparent;box-shadow:none;padding:0}
 .object[data-material]{border-color:transparent;background:transparent;box-shadow:none;transform-origin:50% 50%}
 .object.selected{border-color:transparent;outline:1px dashed #d6b36fb3;outline-offset:6px}
 .object:focus-visible{outline:2px solid #d6b36f;outline-offset:6px}

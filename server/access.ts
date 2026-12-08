@@ -4,6 +4,7 @@ import { currentUserFromContext } from "@/server/platform-auth";
 import { database, HttpError } from "@/server/database";
 import { resolveRoles } from "@/server/role-resolver";
 import { canManageCampaignCharacter } from '@/domain/character-access';
+import { recordPresence } from "@/server/commerce-salary";
 export { database, HttpError } from "@/server/database";
 export type { Actor } from "@/domain/types";
 export async function actor(requireActive = true): Promise<Actor> {
@@ -31,6 +32,7 @@ export async function actor(requireActive = true): Promise<Actor> {
       ? "Dein Zugang ist gesperrt."
       : "Die Spielleitung muss deinen Zugang noch freigeben.");
   }
+  if (roles.campaignStatus === "active") await recordPresence(db, KLEVE_CAMPAIGN_ID, member.id);
   return {
     id: member.id,
     campaignId: KLEVE_CAMPAIGN_ID,

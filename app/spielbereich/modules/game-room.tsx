@@ -1,7 +1,7 @@
 "use client";
 
 import {useEffect,useState,type CSSProperties,type ReactNode} from "react";
-import {Backpack,BookOpen,Images,Mail,NotebookPen,Scale,Store,Wallet} from "lucide-react";
+import {Backpack,BookOpen,Images,Mail,Moon,NotebookPen,Scale,Store,Wallet} from "lucide-react";
 import {api} from "./api-client";
 import {clanSymbolFor,havenFor,roomKey} from "./clan-symbol";
 import {readPlayerData,requestPlayerData} from "./player-data-cache";
@@ -15,6 +15,7 @@ const rooms = [
   {id:"inventar",title:"Ausrüstung",label:"Ausrüstung",icon:Backpack},
   {id:"haendler",title:"Händler",label:"Händler",icon:Store},
   {id:"wirtschaft",title:"Konto",label:"Konto",icon:Wallet},
+  {id:"auftraege",title:"Nachtgeschäfte",label:"Aufträge",icon:Moon},
   {id:"gefallen",title:"Gefallen & Schulden",label:"Gefallen",icon:Scale},
 ];
 export const isRoom = (section:string) => rooms.some(room=>room.id===section);
