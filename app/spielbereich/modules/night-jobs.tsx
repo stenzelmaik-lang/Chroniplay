@@ -172,7 +172,7 @@ function Stage({ initial, npcs, onLeave }: { initial: Run; npcs: { id: string; t
         <Phone size={16} aria-hidden="true" /> {run.jokerUsed ? 'Joker verbraucht' : 'Joker'}</button>
     </aside>}
 
-    {node?.kind === 'fight' && foe && <div className={ui.arena}>
+    {node?.kind === 'fight' && foe && !(finished && showOptions) && <div className={ui.arena}>
       <div className={ui.foeCard} data-hurt={foe.health < foe.max || undefined}>
         <div className={ui.foeArt}><Silhouette className={ui.silhouette} /><Art src={`/images/quests/figuren/${foe.figure}.webp`} className={ui.foeImg} /></div>
         <div className={ui.foeInfo}><strong>{foe.name}{foe.count > 1 ? ` ×${foe.count}` : ''}</strong>
@@ -181,9 +181,9 @@ function Stage({ initial, npcs, onLeave }: { initial: Run; npcs: { id: string; t
       </div>
     </div>}
 
-    {node?.kind !== 'fight' && speaker && <div className={ui.sprite} key={speaker}><Silhouette className={ui.silhouette} /><Art src={`/images/quests/figuren/${slug(speaker)}.webp`} className={ui.spriteImg} /></div>}
+    {node?.kind !== 'fight' && speaker && speaker !== 'Du' && <div className={ui.sprite} key={speaker}><Silhouette className={ui.silhouette} /><Art src={`/images/quests/figuren/${slug(speaker)}.webp`} className={ui.spriteImg} /></div>}
 
-    {lastDice?.dice && <div className={ui.tray} aria-label="Würfelergebnis" key={queue.indexOf(lastDice)}>
+    {lastDice?.dice && !(finished && showOptions) && <div className={ui.tray} aria-label="Würfelergebnis" key={queue.indexOf(lastDice)}>
       {lastDice.dice.map((f, i) => <span key={i} className={ui.die} data-face={f === 1 ? 'one' : f >= 8 ? 'high' : undefined} style={{ animationDelay: `${i * 60}ms` }}>{f}</span>)}
       <strong data-tone={lastDice.tone}>{lastDice.successes ?? 0} {lastDice.successes === 1 ? 'Erfolg' : 'Erfolge'}</strong>
     </div>}

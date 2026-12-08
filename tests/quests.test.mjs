@@ -63,3 +63,16 @@ test('Wochenziehung: fest je Figur und Woche, drei verschiedene, gemischte Stufe
   assert.ok(differs > 50 && seen.size >= 25, `${differs} verschieden, ${seen.size} Quests gesehen`);
   void b;
 });
+
+test('Dialogzeilen: Sprecher erkannt, lange Erzählung geteilt, nichts geht verloren', async () => {
+  const { dialogue } = await import('../domain/quest-engine.ts');
+  const lines = dialogue('Ein langer Satz über Kleve im Regen, der einfach nicht aufhören will und immer weitergeht. Noch ein Satz, der ebenfalls viel zu lang ist für eine einzige Zeile im Dialogfeld. Und ein dritter Satz, damit es sicher geteilt wird.\nBolle: „Hinterhof, du und ich.“\nIn der Kiste: Silber.');
+  assert.equal(lines.find(l => l.speaker)?.speaker, 'Bolle');
+  assert.ok(lines.filter(l => !l.speaker).length >= 3);
+  assert.ok(lines.every(l => l.text.length <= 230));
+  assert.equal(lines.at(-1).speaker, null);
+  for (const q of QUESTS) for (const n of Object.values(q.nodes)) {
+    const joined = dialogue(n.text).map(l => (l.speaker ? l.speaker + ': ' : '') + l.text).join(' ').replace(/\s+/g, '');
+    assert.equal(joined, n.text.replace(/\s+/g, ''), q.id);
+  }
+});

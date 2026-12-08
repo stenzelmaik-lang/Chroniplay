@@ -29,7 +29,7 @@ const empty: Data = {
 function pathFor(section: string, inspection = false) {
   if (section === "galerie") return "/api/files";
   if (section === "verwaltung") return "/api/members|/api/catalog";
-  if (["vorbereitung", "notizen", "postfach", "nscs", "dashboard", "cms", "ortscms", "wuerfel", "inventar", "schauplaetze", "weltkarte", "regelwerk", "rueckblick"].includes(section))
+  if (["vorbereitung", "notizen", "postfach", "nscs", "dashboard", "cms", "ortscms", "wuerfel", "inventar", "auftraege", "schauplaetze", "weltkarte", "regelwerk", "rueckblick"].includes(section))
     return `empty:${section}`;
   const kind =
     section === "weltkarte"

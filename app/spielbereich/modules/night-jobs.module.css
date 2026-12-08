@@ -68,15 +68,15 @@
 .joker{border:1px solid var(--gold);background:linear-gradient(180deg,#3a2c17cc,#1c140bcc);color:var(--gold-hi);box-shadow:0 0 14px #c6ab7433}
 .joker:disabled,.flee:disabled{opacity:.45;cursor:default;box-shadow:none}
 
-.sprite{position:absolute;right:6%;bottom:0;z-index:1;width:min(38%,420px);height:82%;display:grid;align-items:end;justify-items:center;animation:spriteIn .45s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
-.silhouette{position:absolute;bottom:0;width:78%;fill:#0a0f16;filter:drop-shadow(0 0 22px #c6ab7426);opacity:.9}
+.sprite{position:absolute;right:6%;top:9%;bottom:0;z-index:1;width:min(38%,420px);display:grid;align-items:end;justify-items:center;animation:spriteIn .45s cubic-bezier(.2,.8,.2,1) both;pointer-events:none}
+.silhouette{position:absolute;bottom:0;height:96%;width:auto;max-width:100%;fill:#0a0f16;filter:drop-shadow(0 0 22px #c6ab7426);opacity:.9}
 .spriteImg{position:relative;max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 30px #000c) drop-shadow(0 0 1px #c6ab7466)}
 @keyframes spriteIn{from{opacity:0;transform:translateX(30px)}to{opacity:1;transform:none}}
 
 .arena{position:absolute;inset:70px 0 auto;z-index:1;display:grid;justify-items:center}
 .foeCard{display:grid;justify-items:center;gap:10px;animation:spriteIn .4s both}
 .foeArt{position:relative;width:240px;height:270px;display:grid;align-items:end;justify-items:center}
-.foeArt .silhouette{width:86%;fill:#140809;filter:drop-shadow(0 0 26px #b32b2b44)}
+.foeArt .silhouette{height:100%;fill:#140809;filter:drop-shadow(0 0 26px #b32b2b44)}
 .foeImg{position:relative;max-height:100%;max-width:100%;object-fit:contain;filter:drop-shadow(0 12px 30px #000c)}
 .foeCard[data-hurt] .foeArt{animation:none}
 .stage[data-fx=win] .foeArt{animation:topple .9s ease-in forwards}
