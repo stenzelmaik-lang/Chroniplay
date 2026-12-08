@@ -1,0 +1,221 @@
+[
+  {
+    "slug": "bibliothek-alchemie",
+    "art": "salon",
+    "titel": "Gelehrtenbibliothek mit Galerie, Kalkar",
+    "beschreibung": "Zweigeschossige Bibliothek mit umlaufender Galerie, Buntglasfenstern und einem langen Arbeitstisch voller Destillierkolben. Kerzen und Tiffanylampen tauchen alles in warmes Licht.",
+    "preisklasse": 4,
+    "original": "Gemini_Generated_Image_3esyme3esyme3esy.png"
+  },
+  {
+    "slug": "wohnung-rechnerplatz",
+    "art": "wohnung",
+    "titel": "Dunkle Altbauwohnung mit Rechnerplatz, Emmerich",
+    "beschreibung": "Spärlich beleuchtete Wohnung mit Kabelgewirr, Mehrfachbildschirmen und vollen Regalen. Durch die Fenster flackert Neonlicht von der Straße.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_3wxmln3wxmln3wxm.png"
+  },
+  {
+    "slug": "blockhaus-kamin",
+    "art": "haus",
+    "titel": "Blockhaus am Reichswald, Kranenburg",
+    "beschreibung": "Rustikales Holzhaus mit offenem Dachstuhl und mächtigem Natursteinkamin. Fellteppich, Schreibtisch und Laterne sorgen für Hüttenstimmung.",
+    "preisklasse": 3,
+    "original": "Gemini_Generated_Image_4ilr6y4ilr6y4ilr.png"
+  },
+  {
+    "slug": "apartment-rotsalon",
+    "art": "apartment",
+    "titel": "Apartment „Roter Salon“, Kleve",
+    "beschreibung": "Rot tapezierter Wohnraum mit Chesterfield-Sofas, Goldspiegel und Perserteppich. Hinter den Vorhängen leuchtet die Stadt in Neonfarben.",
+    "preisklasse": 4,
+    "original": "Gemini_Generated_Image_4txljv4txljv4txl.png"
+  },
+  {
+    "slug": "altbau-gruenzimmer",
+    "art": "wohnung",
+    "titel": "Altbauwohnung mit Kaminzimmer, Goch",
+    "beschreibung": "Grün tapeziertes Arbeitszimmer mit Marmorkamin, schwerem Schreibtisch samt Bildschirmen und dunklem Samtsofa. Hohe Fenster mit roten Vorhängen.",
+    "preisklasse": 4,
+    "original": "Gemini_Generated_Image_5158nn5158nn5158.png"
+  },
+  {
+    "slug": "loft-fabrikhalle",
+    "art": "loft",
+    "titel": "Unsaniertes Fabrikloft am Hafen, Emmerich",
+    "beschreibung": "Weite Industrieetage mit Sprossenfenstern und Neonröhren, in der ein improvisiertes Schlaflager auf dem Boden liegt. Pflanzen, Boxsack und Werkzeug verraten die Bewohner.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_5vpm6v5vpm6v5vpm.png"
+  },
+  {
+    "slug": "penthouse-glasfront",
+    "art": "penthouse",
+    "titel": "Luxus-Penthouse „Niederrhein“, Kleve-Materborn",
+    "beschreibung": "Minimalistischer Wohnraum mit raumhoher Glasfront und weitem Blick über die Dächer. Graues Sofa, Arbeitsplatz und dunkle Einbauwände.",
+    "preisklasse": 5,
+    "original": "Gemini_Generated_Image_8puvxq8puvxq8puv.png"
+  },
+  {
+    "slug": "gewoelbe-ritualbibliothek",
+    "art": "gewoelbe",
+    "titel": "Gewölbebibliothek mit Spitzbogenfenster, Kalkar",
+    "beschreibung": "Hohe gotische Halle voller Bücherregale, Kerzen und eines in den Boden eingelassenen Zeichenkreises. Auf dem Tisch stehen Phiolen und Schädel.",
+    "preisklasse": 3,
+    "original": "Gemini_Generated_Image_a46zzka46zzka46z.png"
+  },
+  {
+    "slug": "salon-zahnradtisch",
+    "art": "salon",
+    "titel": "Großbürgerlicher Salon mit Kamin, Kleve",
+    "beschreibung": "Hoher Salon mit Marmorkamin, Kronleuchter, Bogenfenstern und Vitrinen voller Kuriositäten. Der Esstisch ruht auf einem gewaltigen Zahnrad.",
+    "preisklasse": 5,
+    "original": "Gemini_Generated_Image_au8wv8au8wv8au8w.png"
+  },
+  {
+    "slug": "gewoelbe-tunnellager",
+    "art": "gewoelbe",
+    "titel": "Schlafplatz im alten Versorgungstunnel, Emmerich",
+    "beschreibung": "Feuchter, gewölbter Tunnel mit Rohren und Kabeln, in dem eine Matratze und eine Laterne stehen. Billig, versteckt und ungemütlich.",
+    "preisklasse": 1,
+    "original": "Gemini_Generated_Image_bezi0bezi0bezi0b.png"
+  },
+  {
+    "slug": "zimmer-dreifenster",
+    "art": "zimmer",
+    "titel": "Möbliertes Zimmer mit drei Fenstern, Goch",
+    "beschreibung": "Schlichtes Zimmer mit Sofa, Bett, kleinem Esstisch und alter Röhrenkiste. Eine nackte Glühbirne hängt von der Decke.",
+    "preisklasse": 1,
+    "original": "Gemini_Generated_Image_dyxgeddyxgeddyxg.png"
+  },
+  {
+    "slug": "gewoelbe-neonversteck",
+    "art": "gewoelbe",
+    "titel": "Neon-Unterschlupf im Kellergewölbe, Emmerich",
+    "beschreibung": "Gemütlich vollgestopftes Tunnelgewölbe mit Neonzeichen, Lichterketten, Vogelkäfig und Eisenbett. Auf dem Tisch liegen Karten neben einer Eule.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_e07or8e07or8e07o.png"
+  },
+  {
+    "slug": "penthouse-freskodecke",
+    "art": "penthouse",
+    "titel": "Penthouse mit Freskendecke, Kleve",
+    "beschreibung": "Prunkvoller Wohnraum mit bemalter Kassettendecke, Kristalllüster, blauem Samtsofa und Flügel. Hinter den Vorhängen glitzert die Stadt bei Nacht.",
+    "preisklasse": 5,
+    "original": "Gemini_Generated_Image_fbugzofbugzofbug.png"
+  },
+  {
+    "slug": "zimmer-buecherkaefige",
+    "art": "zimmer",
+    "titel": "Zimmer unterm Dach mit Bücherbergen, Kevelaer",
+    "beschreibung": "Überladenes Zimmer mit Bücherstapeln, alten Karten an den Wänden und vielen Vogelkäfigen. Schirmlampen und ein roter Vorhang geben warmes Licht.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_gtbhlvgtbhlvgtbh.png"
+  },
+  {
+    "slug": "gewerbe-hinterzimmerpraxis",
+    "art": "gewerbe",
+    "titel": "Gewerberaum mit Behandlungsstühlen, Emmerich",
+    "beschreibung": "Grünstichiger Raum mit Liegen, Behandlungsstuhl und Neonschildern, halb Praxis, halb Tätowierstudio. Am Boden liegen Papiere und Werkzeug.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_hge4pdhge4pdhge4.png"
+  },
+  {
+    "slug": "penthouse-nachtblick",
+    "art": "penthouse",
+    "titel": "Penthouse „Nachtblick“, Goch",
+    "beschreibung": "Kühles, modernes Apartment mit Glasfront über Eck, offener Küche und niedrigem Sofa. Nachts liegt die beleuchtete Stadt zu Füßen.",
+    "preisklasse": 4,
+    "original": "Gemini_Generated_Image_i5si1vi5si1vi5si.png"
+  },
+  {
+    "slug": "altbau-verfallen",
+    "art": "wohnung",
+    "titel": "Verfallene Herrschaftswohnung, Kleve-Unterstadt",
+    "beschreibung": "Ehemals prächtiger Raum mit Kamin, Kronleuchter und Bogenfenstern, dessen Putz von Decke und Wänden blättert. Schreibtisch und Eisenbett stehen mitten im Raum.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_j87vlxj87vlxj87v.png"
+  },
+  {
+    "slug": "lager-boxhalle",
+    "art": "lager",
+    "titel": "Lagerhalle mit Trainingsecke, Emmerich",
+    "beschreibung": "Halle mit Boxsack, Hantelbank, Graffitiwand und Ledersofa. Kisten und Werkzeug stapeln sich auf dem Betonboden.",
+    "preisklasse": 2,
+    "original": "Gemini_Generated_Image_jg3c3ijg3c3ijg3c.png"
+  },
+  {
+    "slug": "salon-rotgold",
+    "art": "salon",
+    "titel": "Roter Prunksalon mit Flügel, Kleve",
+    "beschreibung": "Salon mit Deckenfresken, Kristalllüster, roten Samtmöbeln und Gemäldewand. Staffelei, Flügel und Büsten machen ihn zum Künstlerrefugium.",
+    "preisklasse": 5,
+    "original": "Gemini_Generated_Image_k4vwugk4vwugk4vw.png"
+  },
+  {
+    "slug": "zimmer-kahl",
+    "art": "zimmer",
+    "titel": "Einfaches Zimmer, Goch",
+    "beschreibung": "Kahler Raum mit fleckigen Wänden, altem Sessel, Bett und kleinem Tisch. Zweckmäßig und günstig.",
+    "preisklasse": 1,
+    "original": "Gemini_Generated_Image_kvzl4qkvzl4qkvzl.png"
+  },
+  {
+    "slug": "loft-backstein",
+    "art": "loft",
+    "titel": "Backsteinloft mit Bogenfenstern, Rees",
+    "beschreibung": "Weitläufiges Loft mit Backsteinwänden, hohen Bogenfenstern, Chesterfield-Sofa und Flügel. Spinnweben und Laternen verleihen ihm eine verwunschene Note.",
+    "preisklasse": 3,
+    "original": "Gemini_Generated_Image_r0bta2r0bta2r0bt.png"
+  },
+  {
+    "slug": "lager-tresorkeller",
+    "art": "lager",
+    "titel": "Kellerlager mit Tresortür, Emmerich",
+    "beschreibung": "Rauer Kellerraum mit schwerer Stahltür, Rohrleitungen, Werkbank und Feuerkorb. Pfützen auf dem Boden, nichts für Empfindliche.",
+    "preisklasse": 1,
+    "original": "Gemini_Generated_Image_wrzohcwrzohcwrzo.png"
+  },
+  {
+    "slug": "altbau-bogenfenster",
+    "art": "wohnung",
+    "titel": "Altbauwohnung mit Bogenfenstern, Kleve",
+    "beschreibung": "Großzügiger Wohnraum mit grüner Tapete, Marmorkamin, Chaiselongue und Perserteppich. Hohe Bogenfenster geben den Blick auf die nächtliche Stadt frei.",
+    "preisklasse": 4,
+    "original": "Gemini_Generated_Image_wsq8qiwsq8qiwsq8.png"
+  },
+  {
+    "slug": "lager-feldbett",
+    "art": "lager",
+    "titel": "Notquartier in der Hafenhalle, Emmerich",
+    "beschreibung": "Feldbett in einer leeren Industriehalle, daneben Laterne, Bücherkisten, Ölfass und ein Schachspiel. Ein Unterschlupf für ein paar Nächte.",
+    "preisklasse": 1,
+    "original": "r.png"
+  },
+  {
+    "slug": "apartment-rheinblick",
+    "art": "apartment",
+    "titel": "Studio-Apartment „Rheinblick“, Goch",
+    "beschreibung": "Wohnraum mit Backsteinwänden, Wandteppichen mit Wappentieren, Polstersofas und hohem Sprossenfenster. Warme Lampen und Perserteppich.",
+    "preisklasse": 3,
+    "original": "image (1).jpg",
+    "ausschnitt": "oben"
+  },
+  {
+    "slug": "loft-stadtgruen",
+    "art": "loft",
+    "titel": "Familienloft „Stadtgrün“, Kleve-Zentrum",
+    "beschreibung": "Großer Wohnsaal mit Kronleuchtern, Flügel, Samtsofas und vielen Pflanzen. Hohe Fenster mit roten Vorhängen.",
+    "preisklasse": 4,
+    "original": "image (1).jpg",
+    "ausschnitt": "mitte"
+  },
+  {
+    "slug": "apartment-grenzflair",
+    "art": "apartment",
+    "titel": "Designer-Apartment „Grenzflair“, Kranenburg",
+    "beschreibung": "Dunkler Wohnraum mit Kamin, Ledersofas und leuchtenden Sigillen an den Wänden. Schlicht, edel und ein wenig unheimlich.",
+    "preisklasse": 4,
+    "original": "image (1).jpg",
+    "ausschnitt": "unten"
+  }
+]
