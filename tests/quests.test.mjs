@@ -46,3 +46,20 @@ test('Zufallsdurchläufe: jede Quest endet, niemand stirbt, Beute nur bei Erfolg
   const rate = wins / runs;
   assert.ok(rate > 0.15 && rate < 0.75, `Erfolgsquote ${rate.toFixed(2)}`);
 });
+
+test('Wochenziehung: fest je Figur und Woche, drei verschiedene, gemischte Stufen', async () => {
+  const { questWeek, nextWeekStart, weeklyQuests } = await import('../domain/quest-board.ts');
+  assert.equal(questWeek(Date.parse('2026-12-08T13:00:00Z')), '2026-W50');
+  assert.equal(questWeek(Date.parse('2026-12-06T23:30:00Z')), '2026-W50'); // Montag 0:30 in Berlin
+  assert.equal(questWeek(Date.parse('2026-12-06T22:30:00Z')), '2026-W49'); // Sonntag 23:30 in Berlin
+  assert.equal(questWeek(Date.parse('2027-01-01T12:00:00Z')), '2026-W53');
+  assert.equal(nextWeekStart(Date.parse('2026-12-08T13:00:00Z')), '2026-12-14');
+  const a = weeklyQuests('char-a', '2026-W50'), again = weeklyQuests('char-a', '2026-W50'), b = weeklyQuests('char-b', '2026-W50');
+  assert.deepEqual(a.map(q => q.id), again.map(q => q.id));
+  assert.equal(new Set(a.map(q => q.id)).size, 3);
+  assert.ok(a.some(q => q.tier <= 2) && a.some(q => q.tier >= 3));
+  let differs = 0, seen = new Set();
+  for (let i = 0; i < 60; i++) { const w = weeklyQuests('char-' + i, '2026-W50'); w.forEach(q => seen.add(q.id)); if (w.map(q => q.id).join() !== a.map(q => q.id).join()) differs++; }
+  assert.ok(differs > 50 && seen.size >= 25, `${differs} verschieden, ${seen.size} Quests gesehen`);
+  void b;
+});

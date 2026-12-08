@@ -258,3 +258,12 @@ export function validateQuest(q: Quest) {
   }
   return problems;
 }
+
+export type DialogueLine = { speaker: string | null; text: string };
+/** Zerlegt einen Knotentext in Novel-Zeilen: "Name: „…“" spricht eine Figur, alles andere der Erzähler. */
+export function dialogue(text: string): DialogueLine[] {
+  return text.split('\n').map(l => l.trim()).filter(Boolean).map(l => {
+    const m = /^([A-ZÄÖÜ][\p{L} .'-]{0,30}):\s+(.+)$/u.exec(l);
+    return m ? { speaker: m[1], text: m[2] } : { speaker: null, text: l };
+  });
+}
