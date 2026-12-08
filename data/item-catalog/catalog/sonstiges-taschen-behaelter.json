@@ -1,0 +1,2968 @@
+[
+  {
+    "id": "item.rucksack-tagesrucksack",
+    "name": "Tagesrucksack 20 l",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Schlichter schwarzer Rucksack mit Laptopfach. Fällt nirgends auf und trägt das Nötigste für eine Nacht.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Outdoor- und Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.rucksack-tagesrucksack",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 8000,
+      "capacityStatus": "draft",
+      "note": "Etwa 20 Liter; physischer Stauraum als Entwurf, ändert keine bestätigten Slotprofile."
+    },
+    "tags": [
+      "rucksack",
+      "tagesrucksack",
+      "laptop",
+      "schwarz"
+    ]
+  },
+  {
+    "id": "item.rucksack-trekking",
+    "name": "Trekkingrucksack 45 l",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Rucksack mit Hüftgurt, Regenhülle und vielen Fächern. Für Reisen und Ausrüstung, in Innenstädten sperrig.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.rucksack-trekking",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 15000,
+      "capacityStatus": "draft",
+      "note": "Etwa 45 Liter; physischer Stauraum als Entwurf, ändert keine bestätigten Slotprofile."
+    },
+    "tags": [
+      "rucksack",
+      "trekking",
+      "hüftgurt",
+      "reise"
+    ]
+  },
+  {
+    "id": "item.rucksack-expedition",
+    "name": "Expeditionsrucksack 75 l",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Großer Rucksack mit Tragegestell, in dem man ein Leben mitnehmen kann. Sehr auffällig im urbanen Raum.",
+    "unitWeightGrams": 2400,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 26000,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.rucksack-expedition",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 25000,
+      "capacityStatus": "draft",
+      "note": "Etwa 75 Liter; physischer Stauraum als Entwurf, ändert keine bestätigten Slotprofile."
+    },
+    "tags": [
+      "rucksack",
+      "expedition",
+      "groß",
+      "tragegestell"
+    ]
+  },
+  {
+    "id": "item.kurierttasche",
+    "name": "Kuriertasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Wasserdichte Umhängetasche mit Rolltop-Fach, wie sie Fahrradkuriere tragen. Schnell zu öffnen, eng am Körper.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Fahrradbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kurierttasche",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 9000,
+      "capacityStatus": "draft",
+      "note": "Großes Hauptfach, wasserdicht."
+    },
+    "tags": [
+      "kuriertasche",
+      "umhängetasche",
+      "wasserdicht",
+      "fahrrad"
+    ]
+  },
+  {
+    "id": "item.aktentasche-leder",
+    "name": "Lederaktentasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Klassische Aktentasche mit Zahlenschlössern. Gehört zu Anwälten, Bankern und Leuten, die so wirken wollen.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 28000,
+      "status": "draft",
+      "basis": "Lederwarenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.aktentasche-leder",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 5000,
+      "capacityStatus": "draft",
+      "note": "Für Akten, Laptop und flache Gegenstände."
+    },
+    "tags": [
+      "aktentasche",
+      "leder",
+      "zahlenschloss",
+      "business"
+    ]
+  },
+  {
+    "id": "item.aktenkoffer-alu",
+    "name": "Alu-Aktenkoffer",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Harter Aluminiumkoffer mit Schaumstoffraster. Der Filmklischee-Koffer für Geld, Proben oder Instrumente.",
+    "unitWeightGrams": 2600,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Kofferfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.aktenkoffer-alu",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 6000,
+      "capacityStatus": "draft",
+      "note": "Schaumstoffraster begrenzt Formen."
+    },
+    "tags": [
+      "alukoffer",
+      "aktenkoffer",
+      "schaumstoff",
+      "klischee"
+    ]
+  },
+  {
+    "id": "item.handtasche-designer",
+    "name": "Designer-Handtasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Strukturierte Ledertasche eines namhaften, hier ungenannten Hauses. Statussymbol, das in der High Society Türen öffnet.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 180000,
+      "status": "draft",
+      "basis": "Boutiquepreis, Gebrauchtwert hoch"
+    },
+    "availability": "specialist",
+    "assetId": "item.handtasche-designer",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "status",
+        "label": "Status demonstrieren",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Nur in Kreisen, die den Wert erkennen."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 3000,
+      "capacityStatus": "draft",
+      "note": "Kleinere Alltagsgegenstände."
+    },
+    "tags": [
+      "handtasche",
+      "designer",
+      "status",
+      "leder"
+    ]
+  },
+  {
+    "id": "item.clutch-abend",
+    "name": "Abend-Clutch",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Kleine Satin-Clutch für Telefon, Lippenstift und eine Karte. Mehr passt nicht hinein.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Boutique"
+    },
+    "availability": "common",
+    "assetId": "item.clutch-abend",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 600,
+      "capacityStatus": "draft",
+      "note": "Nur Kleinstgegenstände."
+    },
+    "tags": [
+      "clutch",
+      "abend",
+      "klein",
+      "satin"
+    ]
+  },
+  {
+    "id": "item.bauchtasche",
+    "name": "Bauchtasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Gürteltasche, quer über die Brust getragen. Hält Wertsachen am Körper in Clubs und Menschenmengen.",
+    "unitWeightGrams": 200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.bauchtasche",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1500,
+      "capacityStatus": "draft",
+      "note": "Kleinteile körpernah."
+    },
+    "tags": [
+      "bauchtasche",
+      "gürteltasche",
+      "clubs",
+      "wertsachen"
+    ]
+  },
+  {
+    "id": "item.sporttasche",
+    "name": "Sporttasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Große Seesack-artige Tasche mit Schultergurt. Für Trainingssachen – oder für Dinge, die in Filmen in solchen Taschen liegen.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Sportfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.sporttasche",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 20000,
+      "capacityStatus": "draft",
+      "note": "Etwa 60 Liter, weich."
+    },
+    "tags": [
+      "sporttasche",
+      "seesack",
+      "groß",
+      "schultergurt"
+    ]
+  },
+  {
+    "id": "item.seesack-canvas",
+    "name": "Canvas-Seesack",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Zylindrischer Seesack aus schwerem Segeltuch mit Kordelzug. Robust, simpel und für Hafenarbeiter alltäglich.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5500,
+      "status": "draft",
+      "basis": "Army-Shop"
+    },
+    "availability": "common",
+    "assetId": "item.seesack-canvas",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 22000,
+      "capacityStatus": "draft",
+      "note": "Weich, kein Innenfach."
+    },
+    "tags": [
+      "seesack",
+      "canvas",
+      "hafen",
+      "segeltuch"
+    ]
+  },
+  {
+    "id": "item.rollkoffer-handgepaeck",
+    "name": "Handgepäck-Rollkoffer",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Hartschalen-Trolley in Kabinengröße mit leisen Rollen. In Bahnhöfen, Flughäfen und Hotelfluren völlig unsichtbar – niemand fragt, was ein Reisender bei sich hat.",
+    "unitWeightGrams": 2400,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Kofferfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.rollkoffer-handgepaeck",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 10000,
+      "capacityStatus": "draft",
+      "note": "Kabinengröße."
+    },
+    "tags": [
+      "rollkoffer",
+      "trolley",
+      "reise",
+      "hartschale"
+    ]
+  },
+  {
+    "id": "item.schrankkoffer-antik",
+    "name": "Antiker Schrankkoffer",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Ein riesiger Überseekoffer mit Holzrippen, Messingbeschlägen und Schubladen. Groß genug für Kleidung – oder einen Menschen. Ein Transportmittel für Wesen, die tagsüber reisen müssen.",
+    "unitWeightGrams": 22000,
+    "stackLimit": 1,
+    "slotCost": 10,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 65000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel"
+    },
+    "availability": "unique",
+    "assetId": "item.schrankkoffer-antik",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "reisen",
+        "label": "Darin reisen",
+        "kind": "narrative",
+        "note": "Erzählerisch; Luft, Licht und Transport legt die SL fest."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 90000,
+      "capacityStatus": "draft",
+      "note": "Innenraum groß genug für eine liegende Person; nur mit Hilfe bewegbar."
+    },
+    "tags": [
+      "schrankkoffer",
+      "antik",
+      "überseekoffer",
+      "transport"
+    ]
+  },
+  {
+    "id": "item.werkzeugkiste-metall",
+    "name": "Metall-Werkzeugkiste",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Rote Stahlkiste mit Klappeinsätzen für Werkzeug und Kleinteile. Wer sie durch ein Treppenhaus trägt, wirkt wie ein Handwerker und wird selten aufgehalten.",
+    "unitWeightGrams": 3000,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.werkzeugkiste-metall",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "handwerker",
+        "label": "Als Handwerker durchgehen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Ausflüchte",
+        "note": "Wirkt nur, solange niemand nachfragt."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 15000,
+      "capacityStatus": "draft",
+      "note": "Für Werkzeug mittlerer Größe."
+    },
+    "tags": [
+      "werkzeugkiste",
+      "metall",
+      "handwerker",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.munitionskiste-blech",
+    "name": "Blechkiste mit Gummidichtung",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Wasserdichte Stahlkiste mit Klappverschluss aus Armeebeständen. Hält Feuchtigkeit und neugierige Tiere ab; eignet sich zum Vergraben.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Army-Shop"
+    },
+    "availability": "common",
+    "assetId": "item.munitionskiste-blech",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 10000,
+      "capacityStatus": "draft",
+      "note": "Wasserdicht."
+    },
+    "tags": [
+      "blechkiste",
+      "wasserdicht",
+      "stahl",
+      "vergraben"
+    ]
+  },
+  {
+    "id": "item.kassette-geld",
+    "name": "Geldkassette",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Abschließbare Stahlkassette mit Münzeinsatz. Stoppt Gelegenheitsdiebe, nicht Brecheisen.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2900,
+      "status": "draft",
+      "basis": "Bürobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kassette-geld",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 3000,
+      "capacityStatus": "draft",
+      "note": "Münzeinsatz plus Fach für Scheine."
+    },
+    "tags": [
+      "geldkassette",
+      "stahl",
+      "abschließbar",
+      "bargeld"
+    ]
+  },
+  {
+    "id": "item.tresor-moebel",
+    "name": "Möbeltresor",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Kleiner verankerbarer Tresor mit elektronischem Zahlenschloss. Für Pässe, Bargeld und Dokumente im Unterschlupf.",
+    "unitWeightGrams": 25000,
+    "stackLimit": 1,
+    "slotCost": 12,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 35000,
+      "status": "draft",
+      "basis": "Sicherheitsfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.tresor-moebel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 15000,
+      "capacityStatus": "draft",
+      "note": "Innenraum begrenzt; Gewicht macht ihn praktisch ortsfest."
+    },
+    "tags": [
+      "tresor",
+      "möbeltresor",
+      "zahlenschloss",
+      "unterschlupf"
+    ]
+  },
+  {
+    "id": "item.buchsafe",
+    "name": "Buchattrappe mit Geheimfach",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Ein hohles Buch mit Lederrücken, im Regal kaum von echten Büchern zu unterscheiden.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Geschenkartikel"
+    },
+    "availability": "common",
+    "assetId": "item.buchsafe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 800,
+      "capacityStatus": "draft",
+      "note": "Kleines Fach für Schmuck oder Geld."
+    },
+    "tags": [
+      "buchsafe",
+      "geheimfach",
+      "versteck",
+      "attrappe"
+    ]
+  },
+  {
+    "id": "item.dosensafe",
+    "name": "Getränkedose mit Geheimfach",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Eine täuschend echte Getränkedose mit abschraubbarem Boden. Steht im Kühlschrank zwischen den echten.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Geschenkartikel"
+    },
+    "availability": "common",
+    "assetId": "item.dosensafe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 300,
+      "capacityStatus": "draft",
+      "note": "Sehr kleines Versteck."
+    },
+    "tags": [
+      "dosensafe",
+      "versteck",
+      "attrappe",
+      "geheimfach"
+    ]
+  },
+  {
+    "id": "item.geldguertel",
+    "name": "Geldgürtel",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Gürtel mit Reißverschlussfach auf der Innenseite für gefaltete Scheine. Ein Notgroschen, der nicht im Portemonnaie steckt.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Reisebedarf"
+    },
+    "availability": "common",
+    "assetId": "item.geldguertel",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 200,
+      "capacityStatus": "draft",
+      "note": "Nur gefaltete Scheine oder Karten."
+    },
+    "tags": [
+      "geldgürtel",
+      "versteck",
+      "reise",
+      "notgroschen"
+    ]
+  },
+  {
+    "id": "item.brustbeutel",
+    "name": "Brustbeutel",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Flacher Beutel an einer Schnur unter dem Hemd. Pass, Karten und Geld sind dicht am Körper.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Reisebedarf"
+    },
+    "availability": "common",
+    "assetId": "item.brustbeutel",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 400,
+      "capacityStatus": "draft",
+      "note": "Flache Dokumente und Karten."
+    },
+    "tags": [
+      "brustbeutel",
+      "reise",
+      "pass",
+      "versteckt"
+    ]
+  },
+  {
+    "id": "item.geldboerse-leder",
+    "name": "Lederportemonnaie",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Klappbörse mit Kartenfächern und Münzfach. Was darin steckt, verrät eine Menge über den Besitzer.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Lederwaren"
+    },
+    "availability": "common",
+    "assetId": "item.geldboerse-leder",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 300,
+      "capacityStatus": "draft",
+      "note": "Karten, Scheine, Münzen."
+    },
+    "tags": [
+      "portemonnaie",
+      "geldbörse",
+      "leder",
+      "karten"
+    ]
+  },
+  {
+    "id": "item.kartenetui-rfid",
+    "name": "Kartenetui mit RFID-Schutz",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Schlankes Aluminium-Etui, das bis zu sechs Karten vor kontaktlosem Auslesen schützt. Per Daumendruck fächern sich die Karten auf – praktisch und diskret.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "common",
+    "assetId": "item.kartenetui-rfid",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 100,
+      "capacityStatus": "draft",
+      "note": "Bis zu sechs Karten."
+    },
+    "tags": [
+      "kartenetui",
+      "rfid",
+      "schutz",
+      "aluminium"
+    ]
+  },
+  {
+    "id": "item.schluesseletui",
+    "name": "Schlüsseletui",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Lederetui, in dem Schlüssel klappernd verschwinden. Schont Taschenfutter und Nerven.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Lederwaren"
+    },
+    "availability": "common",
+    "assetId": "item.schluesseletui",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schlüsseletui",
+      "leder",
+      "schlüssel",
+      "leise"
+    ]
+  },
+  {
+    "id": "item.brotdose-blech",
+    "name": "Blechbrotdose",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Verbeulte Edelstahl-Brotdose eines Schichtarbeiters. Für Proviant oder Kleinkram.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Haushaltswaren"
+    },
+    "availability": "common",
+    "assetId": "item.brotdose-blech",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1000,
+      "capacityStatus": "draft",
+      "note": "Klein, formstabil."
+    },
+    "tags": [
+      "brotdose",
+      "blech",
+      "proviant",
+      "schicht"
+    ]
+  },
+  {
+    "id": "item.einkaufstasche-stoff",
+    "name": "Stoffeinkaufstasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Unauffällige Baumwolltasche aus dem Supermarkt. In ihr sieht alles nach Wocheneinkauf aus, auch wenn darin ganz andere Dinge durch die Stadt getragen werden.",
+    "unitWeightGrams": 100,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 300,
+      "status": "draft",
+      "basis": "Supermarktkasse"
+    },
+    "availability": "common",
+    "assetId": "item.einkaufstasche-stoff",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 8000,
+      "capacityStatus": "draft",
+      "note": "Weich, keine Fächer."
+    },
+    "tags": [
+      "stofftasche",
+      "einkauf",
+      "baumwolle",
+      "unauffällig"
+    ]
+  },
+  {
+    "id": "item.plastiktuete-discounter",
+    "name": "Plastiktüte vom Discounter",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Eine knisternde Plastiktüte vom Discounter. Billig, wegwerfbar und so alltäglich, dass niemand zweimal hinsieht – sie reißt aber bei scharfen Kanten.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 30,
+      "status": "draft",
+      "basis": "Kassenware"
+    },
+    "availability": "common",
+    "assetId": "item.plastiktuete-discounter",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 6000,
+      "capacityStatus": "draft",
+      "note": "Reißt bei scharfen Kanten."
+    },
+    "tags": [
+      "plastiktüte",
+      "tüte",
+      "wegwerf",
+      "unauffällig"
+    ]
+  },
+  {
+    "id": "item.gitarrenkoffer",
+    "name": "Gitarrenkoffer",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Gepolsterter Hartschalenkoffer für eine E-Gitarre. Musiker tragen ihn überall; was wirklich drin ist, sieht man nicht.",
+    "unitWeightGrams": 3500,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Musikfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.gitarrenkoffer",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 8000,
+      "capacityStatus": "draft",
+      "note": "Langgestreckte Form."
+    },
+    "tags": [
+      "gitarrenkoffer",
+      "musik",
+      "hartschale",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.fotokoffer-gepolstert",
+    "name": "Fotorucksack",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Rucksack mit verstellbaren Polstertrennern für Kamera und Objektive. Seitlicher Schnellzugriff.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 14000,
+      "status": "draft",
+      "basis": "Fotofachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.fotokoffer-gepolstert",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 8000,
+      "capacityStatus": "draft",
+      "note": "Gepolsterte Fächer."
+    },
+    "tags": [
+      "fotorucksack",
+      "polster",
+      "kamera",
+      "objektiv"
+    ]
+  },
+  {
+    "id": "item.notfallrucksack-leer",
+    "name": "Notfallrucksack",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Roter Rucksack mit farbcodierten Innentaschen für Sanitätsmaterial. Leer geliefert.",
+    "unitWeightGrams": 2200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 19000,
+      "status": "draft",
+      "basis": "Rettungsdienstbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.notfallrucksack-leer",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 12000,
+      "capacityStatus": "draft",
+      "note": "Für Sanitätsmaterial."
+    },
+    "tags": [
+      "notfallrucksack",
+      "sanitäter",
+      "rot",
+      "fächer"
+    ]
+  },
+  {
+    "id": "item.kanister-wasser",
+    "name": "Faltbarer Wasserkanister",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Zehn-Liter-Kanister, der leer flach gefaltet wird. Wasser für Notfälle oder Reinigung.",
+    "unitWeightGrams": 250,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.kanister-wasser",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 10000,
+      "capacityStatus": "draft",
+      "note": "Nur Flüssigkeiten."
+    },
+    "tags": [
+      "kanister",
+      "wasser",
+      "faltbar",
+      "notfall"
+    ]
+  },
+  {
+    "id": "item.benzinkanister",
+    "name": "Benzinkanister",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Zwanzig-Liter-Stahlkanister mit Ausgießer. Hält ein Fahrzeug am Laufen – oder dient einem schlimmeren Zweck.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.benzinkanister",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 20000,
+      "capacityStatus": "draft",
+      "note": "Nur Kraftstoff, zugelassen."
+    },
+    "tags": [
+      "benzinkanister",
+      "stahl",
+      "kraftstoff",
+      "ausgießer"
+    ]
+  },
+  {
+    "id": "item.thermobox-picknick",
+    "name": "Kühltasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Isolierte Weichkühltasche mit Kühlakkus. Für Picknicks, Getränke und Dinge, die kalt bleiben sollen.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3000,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.thermobox-picknick",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 8000,
+      "capacityStatus": "draft",
+      "note": "Hält einige Stunden kühl."
+    },
+    "tags": [
+      "kühltasche",
+      "isoliert",
+      "kühlakku",
+      "picknick"
+    ]
+  },
+  {
+    "id": "item.leichensack",
+    "name": "Leichentransporthülle",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Schwarze, flüssigkeitsdichte Hülle mit umlaufendem Reißverschluss, wie sie Bestatter nutzen. Allein der Besitz wirft Fragen auf.",
+    "unitWeightGrams": 2000,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Bestatterbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.leichensack",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 120000,
+      "capacityStatus": "draft",
+      "note": "Für eine liegende Person; nur mit mehreren Trägern bewegbar."
+    },
+    "tags": [
+      "transporthülle",
+      "bestatter",
+      "reißverschluss",
+      "dicht"
+    ]
+  },
+  {
+    "id": "item.pelicase",
+    "name": "Wasserdichter Schutzkoffer",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Schlagfester Kunststoffkoffer mit Druckausgleichsventil und Würfelschaum. Schützt Elektronik vor Wasser, Staub und Stürzen.",
+    "unitWeightGrams": 2900,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Profi-Transportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.pelicase",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 7000,
+      "capacityStatus": "draft",
+      "note": "Würfelschaum frei formbar."
+    },
+    "tags": [
+      "schutzkoffer",
+      "wasserdicht",
+      "schlagfest",
+      "elektronik"
+    ]
+  },
+  {
+    "id": "item.schmuckschatulle",
+    "name": "Schmuckschatulle",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Lackierte Holzschatulle mit Samtfächern und Spiegel. Hält Ringe, Ketten und kleine Andenken geordnet.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Geschenkartikel"
+    },
+    "availability": "common",
+    "assetId": "item.schmuckschatulle",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1000,
+      "capacityStatus": "draft",
+      "note": "Kleinteile."
+    },
+    "tags": [
+      "schmuckschatulle",
+      "samt",
+      "holz",
+      "ringe"
+    ]
+  },
+  {
+    "id": "item.urne-bronze",
+    "name": "Leere Bronzeurne",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Schwere Bronzeurne aus einem Bestattungsinstitut. Ein Behälter für Asche, den man nicht ohne Weiteres öffnet – ein bewährtes Versteck.",
+    "unitWeightGrams": 2500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 28000,
+      "status": "draft",
+      "basis": "Bestatterbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.urne-bronze",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 4000,
+      "capacityStatus": "draft",
+      "note": "Fasst etwa vier Liter."
+    },
+    "tags": [
+      "urne",
+      "bronze",
+      "asche",
+      "versteck"
+    ]
+  },
+  {
+    "id": "item.rolltop-rucksack",
+    "name": "Rolltop-Rucksack 25 l",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Wasserdichter Rucksack aus beschichteter Plane mit Rollverschluss statt Reißverschluss. Hält Dokumente und Elektronik auch im Dauerregen trocken; das Öffnen dauert ein paar Sekunden länger.",
+    "unitWeightGrams": 950,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 11000,
+      "status": "draft",
+      "basis": "Fahrrad- und Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.rolltop-rucksack",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 9000,
+      "capacityStatus": "draft",
+      "note": "Etwa 25 Liter, wasserdicht."
+    },
+    "tags": [
+      "rolltop",
+      "rucksack",
+      "wasserdicht",
+      "plane"
+    ]
+  },
+  {
+    "id": "item.sling-rucksack",
+    "name": "Einschultriger Sling-Rucksack",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Schmaler Rucksack mit nur einem Diagonalgurt, der sich ohne Absetzen nach vorn drehen lässt. Schneller Zugriff in Menschenmengen, aber wenig Platz.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5500,
+      "status": "draft",
+      "basis": "Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.sling-rucksack",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 4000,
+      "capacityStatus": "draft",
+      "note": "Etwa 8 Liter."
+    },
+    "tags": [
+      "sling",
+      "rucksack",
+      "einschultrig",
+      "schnellzugriff"
+    ]
+  },
+  {
+    "id": "item.weekender-reisetasche",
+    "name": "Weekender-Reisetasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Weiche Reisetasche aus gewachstem Canvas mit Lederhenkeln für zwei, drei Nächte. Sieht nach Kurztrip aus und passt ins Gepäckfach jedes Zuges.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 19000,
+      "status": "draft",
+      "basis": "Lederwaren- und Modehandel"
+    },
+    "availability": "common",
+    "assetId": "item.weekender-reisetasche",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 14000,
+      "capacityStatus": "draft",
+      "note": "Etwa 40 Liter, weich."
+    },
+    "tags": [
+      "weekender",
+      "reisetasche",
+      "canvas",
+      "kurztrip"
+    ]
+  },
+  {
+    "id": "item.laptoptasche-nylon",
+    "name": "Laptop-Umhängetasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Gepolsterte Nylontasche für einen 15-Zoll-Laptop mit Vorderfach für Kabel. Das Accessoire unzähliger Pendler und deshalb völlig unsichtbar.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.laptoptasche-nylon",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 4000,
+      "capacityStatus": "draft",
+      "note": "Laptop plus Zubehör."
+    },
+    "tags": [
+      "laptoptasche",
+      "umhängetasche",
+      "pendler",
+      "gepolstert"
+    ]
+  },
+  {
+    "id": "item.molle-guerteltasche",
+    "name": "Taktische Gürteltasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Robuste Mehrzwecktasche zum Einfädeln in Gürtel oder Gurtbänder. Hält Lampe, Multitool oder Verbandszeug griffbereit an der Hüfte.",
+    "unitWeightGrams": 220,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Army-Shop"
+    },
+    "availability": "specialist",
+    "assetId": "item.molle-guerteltasche",
+    "equipmentSlots": [
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1200,
+      "capacityStatus": "draft",
+      "note": "Kleinteile an der Hüfte."
+    },
+    "tags": [
+      "gürteltasche",
+      "molle",
+      "taktisch",
+      "hüfte"
+    ]
+  },
+  {
+    "id": "item.planrolle-koecher",
+    "name": "Teleskop-Planköcher",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Ausziehbare Kunststoffröhre mit Schultergurt für Pläne und Zeichnungen bis A0. Architekturstudenten tragen sie, Ermittler auch.",
+    "unitWeightGrams": 500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Künstlerbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.planrolle-koecher",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1500,
+      "capacityStatus": "draft",
+      "note": "Gerollte Pläne und Zeichnungen."
+    },
+    "tags": [
+      "planköcher",
+      "rolle",
+      "pläne",
+      "architektur"
+    ]
+  },
+  {
+    "id": "item.werkzeugtasche-elektriker",
+    "name": "Offene Elektriker-Werkzeugtasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Offene Tasche mit festem Boden und vielen Außenschlaufen für Werkzeug. Alles ist sofort sichtbar und griffbereit – auch für jeden, der hineinschaut.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5500,
+      "status": "draft",
+      "basis": "Elektrofachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.werkzeugtasche-elektriker",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 12000,
+      "capacityStatus": "draft",
+      "note": "Für Handwerkzeug, oben offen."
+    },
+    "tags": [
+      "werkzeugtasche",
+      "elektriker",
+      "offen",
+      "handwerk"
+    ]
+  },
+  {
+    "id": "item.lieferrucksack-thermo",
+    "name": "Thermo-Lieferrucksack",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Kastenförmiger Isolierrucksack, wie ihn Essenskuriere tragen, hier ohne Firmenlogo. Wer damit nachts durch die Stadt fährt, wird kaum angehalten; der Innenraum hält Temperatur.",
+    "unitWeightGrams": 1900,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4000,
+      "status": "draft",
+      "basis": "Kurierbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.lieferrucksack-thermo",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 12000,
+      "capacityStatus": "draft",
+      "note": "Isoliert, etwa 45 Liter."
+    },
+    "tags": [
+      "lieferrucksack",
+      "thermo",
+      "kurier",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.waeschesack-gross",
+    "name": "Großer Wäschesack",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Robuster Sack aus Baumwollcanvas mit Kordelzug, wie ihn Wäschereien und Hotels benutzen. Fasst erstaunlich viel und erweckt nicht den geringsten Verdacht.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Haushaltswaren"
+    },
+    "availability": "common",
+    "assetId": "item.waeschesack-gross",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 15000,
+      "capacityStatus": "draft",
+      "note": "Weich, ohne Fächer."
+    },
+    "tags": [
+      "wäschesack",
+      "canvas",
+      "hotel",
+      "wäscherei"
+    ]
+  },
+  {
+    "id": "item.einkaufstrolley",
+    "name": "Einkaufstrolley",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Karierter Ziehwagen mit zwei Rädern, typisch für ältere Menschen auf dem Weg zum Markt. Niemand fragt, was darin zum Wochenmarkt rollt.",
+    "unitWeightGrams": 2200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Haushaltswaren"
+    },
+    "availability": "common",
+    "assetId": "item.einkaufstrolley",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 20000,
+      "capacityStatus": "draft",
+      "note": "Etwa 40 Liter, mit Rädern."
+    },
+    "tags": [
+      "einkaufstrolley",
+      "ziehwagen",
+      "markt",
+      "tarnung"
+    ]
+  },
+  {
+    "id": "item.golf-reisetasche",
+    "name": "Golf-Reisetasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Gepolsterte Rolltasche für ein komplettes Golfbag. Lang genug für Dinge, die sonst niemand unauffällig durch einen Flughafen bringen könnte.",
+    "unitWeightGrams": 3800,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Sportfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.golf-reisetasche",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 18000,
+      "capacityStatus": "draft",
+      "note": "Langgestreckt, gepolstert."
+    },
+    "tags": [
+      "golftasche",
+      "reise",
+      "lang",
+      "transport"
+    ]
+  },
+  {
+    "id": "item.geigenkasten",
+    "name": "Geigenkasten",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Formkoffer mit Samtfutter und Bogenhalter. Ein Klischee der Kriminalgeschichte – meist liegt tatsächlich nur eine Geige darin.",
+    "unitWeightGrams": 1700,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Musikfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.geigenkasten",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 2500,
+      "capacityStatus": "draft",
+      "note": "Formgebunden; nur schmale Gegenstände."
+    },
+    "tags": [
+      "geigenkasten",
+      "musik",
+      "formkoffer",
+      "klischee"
+    ]
+  },
+  {
+    "id": "item.hutschachtel",
+    "name": "Runde Hutschachtel",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Feste runde Schachtel mit Kordelgriff, gebaut für einen Filzhut. Altmodisch elegant und ein hübsches Versteck in jedem Kleiderschrank.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Hutmacher"
+    },
+    "availability": "common",
+    "assetId": "item.hutschachtel",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1500,
+      "capacityStatus": "draft",
+      "note": "Leicht, formstabil."
+    },
+    "tags": [
+      "hutschachtel",
+      "rund",
+      "hut",
+      "versteck"
+    ]
+  },
+  {
+    "id": "item.zigarrenkiste-holz",
+    "name": "Zigarrenkiste aus Zedernholz",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Leere Holzkiste mit Messingverschluss, die noch nach Zeder und Tabak riecht. Für Briefe, Schlüssel, Patronen oder kleine Erinnerungsstücke.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2000,
+      "status": "draft",
+      "basis": "Tabakfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.zigarrenkiste-holz",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1000,
+      "capacityStatus": "draft",
+      "note": "Kleinteile."
+    },
+    "tags": [
+      "zigarrenkiste",
+      "zeder",
+      "holz",
+      "erinnerung"
+    ]
+  },
+  {
+    "id": "item.kulturbeutel",
+    "name": "Lederner Kulturbeutel",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Kulturbeutel mit Reißverschluss und wasserfestem Futter. Zahnbürste, Rasierer, Medikamente – und manchmal Dinge, die man nicht im Bad liegen lassen will.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Lederwaren"
+    },
+    "availability": "common",
+    "assetId": "item.kulturbeutel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 1500,
+      "capacityStatus": "draft",
+      "note": "Wasserfest gefüttert."
+    },
+    "tags": [
+      "kulturbeutel",
+      "leder",
+      "reise",
+      "hygiene"
+    ]
+  },
+  {
+    "id": "item.tiertransportbox",
+    "name": "Tiertransportbox",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Kunststoffbox mit Gittertür und Tragegriff für Katzen und kleine Hunde. Für ein Tier im Unterschlupf – oder für etwas, das niemand durch die Gittertür sehen soll.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Zoohandel"
+    },
+    "availability": "common",
+    "assetId": "item.tiertransportbox",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 10000,
+      "capacityStatus": "draft",
+      "note": "Lüftungsschlitze; Gittertür einsehbar."
+    },
+    "tags": [
+      "transportbox",
+      "katze",
+      "hund",
+      "gitter"
+    ]
+  },
+  {
+    "id": "item.pilotenkoffer",
+    "name": "Pilotenkoffer",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Kastenförmiger Lederkoffer mit Klappdeckel und Zahlenschlössern, wie ihn Piloten und Außendienstler tragen. Hält Ordner aufrecht und wirkt nach Dienstreise.",
+    "unitWeightGrams": 2800,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Lederwarenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.pilotenkoffer",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 9000,
+      "capacityStatus": "draft",
+      "note": "Aufrechte Ordner und Akten."
+    },
+    "tags": [
+      "pilotenkoffer",
+      "leder",
+      "ordner",
+      "dienstreise"
+    ]
+  },
+  {
+    "id": "item.packsack-wasserdicht",
+    "name": "Wasserdichter Packsack 10 l",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Rolltop-Beutel aus dünner Plane, der Inhalt vor Wasser schützt. Ideal für Fahrten über Hafenbecken, Kanäle oder im Regen auf dem Motorrad.",
+    "unitWeightGrams": 150,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.packsack-wasserdicht",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 5000,
+      "capacityStatus": "draft",
+      "note": "Wasserdicht, weich."
+    },
+    "tags": [
+      "packsack",
+      "wasserdicht",
+      "rolltop",
+      "kanal"
+    ]
+  },
+  {
+    "id": "item.lederumhaengetasche",
+    "name": "Leder-Messengertasche",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Umhängetasche aus vollnarbigem Leder mit Überschlag und Riemenverschlüssen. Altert schön und verleiht dem Träger etwas Gelehrtes oder Journalistisches.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Lederwarenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.lederumhaengetasche",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "verstecken",
+        "label": "Inhalt verbergen",
+        "kind": "check-draft",
+        "attribute": "Geistesschärfe",
+        "ability": "Heimlichkeit",
+        "note": "Hilft gegen flüchtige Blicke, nicht gegen gründliche Durchsuchung."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 6000,
+      "capacityStatus": "draft",
+      "note": "Akten, Tablet, Notizbücher."
+    },
+    "tags": [
+      "messenger",
+      "leder",
+      "umhängetasche",
+      "journalist"
+    ]
+  },
+  {
+    "id": "item.sicherheitskoffer-kette",
+    "name": "Sicherheitsaktenkoffer mit Handgelenkskette",
+    "category": "Sonstiges",
+    "subcategory": "Taschen & Behälter",
+    "description": "Verstärkter Aluminiumkoffer mit Kette und Handgelenksmanschette, wie er für Wertsachen- und Dokumentenkuriere gebaut wird. Diskret ist er nicht – aber schwer zu entreißen.",
+    "unitWeightGrams": 3400,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Sicherheitsfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.sicherheitskoffer-kette",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Behälter ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "packen",
+        "label": "Packen und umpacken",
+        "kind": "narrative",
+        "note": "Kapazität ist ein physischer Vorschlag (draft), keine neue Traglastregel."
+      },
+      {
+        "id": "anketten",
+        "label": "Ans Handgelenk ketten",
+        "kind": "narrative",
+        "note": "Erschwert Entreißen; Lösen nur mit Schlüssel."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 5000,
+      "capacityStatus": "draft",
+      "note": "Verstärkt; Schaumstoffeinsatz."
+    },
+    "tags": [
+      "sicherheitskoffer",
+      "kette",
+      "kurier",
+      "wertsachen"
+    ]
+  }
+]

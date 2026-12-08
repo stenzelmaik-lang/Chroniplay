@@ -31,7 +31,8 @@ export async function GET(req: Request) {
     const p = await inventoryProjection(db, a, row.characterId, true), item = p.items.find(i => i.id === id);
     if (!item?.imageFileId) throw new HttpError(404, "Gegenstandsbild nicht gefunden.");
     const file = await db.prepare("SELECT key,mime,name,visibility,owner_id FROM files WHERE id=? AND campaign_id=?").bind(item.imageFileId, a.campaignId).first<{ key: string; mime: string; name: string; visibility: string; owner_id: string }>();
-    if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.mime) || (file.visibility === "private" && file.owner_id !== a.id) || (item.visibility !== "private" && file.visibility !== item.visibility)) throw new HttpError(404, "Gegenstandsbild nicht freigegeben.");
+    const grant=file&&file.owner_id!==a.id?await db.prepare("SELECT 1 ok FROM inventory_media_grants g JOIN records r ON r.id=g.item_id AND r.campaign_id=g.campaign_id AND r.owner_id=g.owner_id WHERE g.campaign_id=? AND g.item_id=? AND g.file_id=? AND g.owner_id=? AND r.kind='inventar' AND json_extract(r.body,'$.imageFileId')=g.file_id").bind(a.campaignId,item.id,item.imageFileId,a.id).first():null;
+    if (!file || !["image/jpeg", "image/png", "image/webp"].includes(file.mime) || (file.visibility === "private" && file.owner_id !== a.id&&!grant) || (item.visibility !== "private" && file.visibility !== item.visibility)) throw new HttpError(404, "Gegenstandsbild nicht freigegeben.");
     if (!env.BUCKET) throw new HttpError(503, "Bildspeicher momentan nicht erreichbar.");
     const object = await env.BUCKET.get(file.key);
     if (!object) throw new HttpError(404, "Das gespeicherte Bild ist momentan nicht vorhanden.");

@@ -1,0 +1,2657 @@
+[
+  {
+    "id": "item.energieriegel",
+    "name": "Energieriegel",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Nuss-Hafer-Riegel mit viel Zucker. Schnelle Kalorien für Sterbliche bei langen Observationen.",
+    "unitWeightGrams": 50,
+    "stackLimit": 20,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 180,
+      "status": "draft",
+      "basis": "Supermarkt"
+    },
+    "availability": "common",
+    "assetId": "item.energieriegel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "riegel",
+      "energie",
+      "snack",
+      "observation"
+    ]
+  },
+  {
+    "id": "item.dosensuppe",
+    "name": "Dosensuppe",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Linseneintopf in der Dose, kalt essbar zur Not. Hält jahrelang und ist im Unterschlupf eines Ghuls ein stilles Zeichen von Fürsorge.",
+    "unitWeightGrams": 420,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 220,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.dosensuppe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "dose",
+      "suppe",
+      "vorrat",
+      "eintopf"
+    ]
+  },
+  {
+    "id": "item.notration-pack",
+    "name": "Notverpflegungspaket",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Vakuumverpackte Kekse mit 2500 kcal und zwanzig Jahren Haltbarkeit. Schmeckt nach Pappe, macht satt.",
+    "unitWeightGrams": 500,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Katastrophenschutzbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.notration-pack",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "notration",
+      "vorrat",
+      "keks",
+      "haltbar"
+    ]
+  },
+  {
+    "id": "item.doener-eingepackt",
+    "name": "Eingewickelter Döner",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Ein heißer Döner in Alufolie vom Imbiss an der Ecke. Ein Mitbringsel, das viele Gespräche mit Taxifahrern, Wachleuten und Spätschichten öffnet.",
+    "unitWeightGrams": 450,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 750,
+      "status": "draft",
+      "basis": "Imbisspreis"
+    },
+    "availability": "common",
+    "assetId": "item.doener-eingepackt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "döner",
+      "imbiss",
+      "nachts",
+      "mitbringsel"
+    ]
+  },
+  {
+    "id": "item.pralinen-schachtel",
+    "name": "Pralinenschachtel",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Handgemachte Trüffelpralinen einer Confiserie in Schleifenverpackung. Ein Gastgeschenk für Sterbliche mit Geschmack.",
+    "unitWeightGrams": 250,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2400,
+      "status": "draft",
+      "basis": "Confiserie"
+    },
+    "availability": "specialist",
+    "assetId": "item.pralinen-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pralinen",
+      "trüffel",
+      "geschenk",
+      "confiserie"
+    ]
+  },
+  {
+    "id": "item.kaugummi",
+    "name": "Kaugummi",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Pfefferminzkaugummi gegen Mundgeruch, Nervosität und Ohrendruck. Eine kleine Geste, um nicht nach Zigaretten oder Kupfer zu riechen.",
+    "unitWeightGrams": 30,
+    "stackLimit": 20,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 150,
+      "status": "draft",
+      "basis": "Kassenware"
+    },
+    "availability": "common",
+    "assetId": "item.kaugummi",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kaugummi",
+      "minze",
+      "atem",
+      "nervosität"
+    ]
+  },
+  {
+    "id": "item.hundefutter-dose",
+    "name": "Hundefutter in Dosen",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Tierbedarf",
+    "description": "Nassfutter für Hunde. Für einen Wachhund, einen Streuner oder ein Tier, das ein Ghul füttern muss.",
+    "unitWeightGrams": 800,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 250,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.hundefutter-dose",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "tier",
+        "label": "Tier anlocken oder beruhigen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Tierkunde",
+        "note": "Wirkung abhängig vom Tier; Kainiten-Aura nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hundefutter",
+      "dose",
+      "wachhund",
+      "tier"
+    ]
+  },
+  {
+    "id": "item.leckerli-beutel",
+    "name": "Hundeleckerli",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Tierbedarf",
+    "description": "Getrocknete Fleischstreifen in der Tüte. Manche Wachhunde lassen sich damit freundlich stimmen – manche nicht, wenn sie spüren, was man ist.",
+    "unitWeightGrams": 200,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 350,
+      "status": "draft",
+      "basis": "Zoohandel"
+    },
+    "availability": "common",
+    "assetId": "item.leckerli-beutel",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "tier",
+        "label": "Tier anlocken oder beruhigen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Tierkunde",
+        "note": "Wirkung abhängig vom Tier; Kainiten-Aura nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "leckerli",
+      "hund",
+      "ablenkung",
+      "tier"
+    ]
+  },
+  {
+    "id": "item.katzenstreu",
+    "name": "Katzenstreu",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Tierbedarf",
+    "description": "Zehn Kilo Bentonit-Streu. Für die Katze im Unterschlupf – oder um Öl und Flüssigkeiten auf Garagenböden aufzusaugen.",
+    "unitWeightGrams": 10000,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.katzenstreu",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "katzenstreu",
+      "binden",
+      "öl",
+      "katze"
+    ]
+  },
+  {
+    "id": "item.vogelfutter",
+    "name": "Vogelfutter",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Tierbedarf",
+    "description": "Sonnenblumenkerne und Körnermix. Lockt Tauben und Krähen auf ein Fensterbrett – manche Wesen haben dafür eigene Verwendung.",
+    "unitWeightGrams": 1000,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 400,
+      "status": "draft",
+      "basis": "Gartencenter"
+    },
+    "availability": "common",
+    "assetId": "item.vogelfutter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "tier",
+        "label": "Tier anlocken oder beruhigen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Tierkunde",
+        "note": "Wirkung abhängig vom Tier; Kainiten-Aura nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "vogelfutter",
+      "tauben",
+      "krähen",
+      "körner"
+    ]
+  },
+  {
+    "id": "item.wasserflasche",
+    "name": "Mineralwasser 1,5 l",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Eine PET-Flasche stilles Wasser. Grundbedarf jedes Sterblichen und nützlich zum Abspülen von Händen und Wunden.",
+    "unitWeightGrams": 1550,
+    "stackLimit": 6,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 90,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.wasserflasche",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wasser",
+      "flasche",
+      "trinken",
+      "grundbedarf"
+    ]
+  },
+  {
+    "id": "item.energydrink",
+    "name": "Energydrink",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Dose mit Koffein und Taurin. Hält Ghule und Nachtschichtler wach; das Herz rast danach.",
+    "unitWeightGrams": 270,
+    "stackLimit": 12,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 190,
+      "status": "draft",
+      "basis": "Tankstelle"
+    },
+    "availability": "common",
+    "assetId": "item.energydrink",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "energydrink",
+      "koffein",
+      "dose",
+      "wach"
+    ]
+  },
+  {
+    "id": "item.thermoskanne-kaffee",
+    "name": "Thermoskanne Kaffee",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Ein Liter schwarzer Kaffee, heiß für sechs Stunden. Der Treibstoff jeder Observationsnacht.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 300,
+      "status": "draft",
+      "basis": "Selbstgebrüht"
+    },
+    "availability": "common",
+    "assetId": "item.thermoskanne-kaffee",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kaffee",
+      "thermoskanne",
+      "observation",
+      "heiß"
+    ]
+  },
+  {
+    "id": "item.rotwein-guter",
+    "name": "Flasche gereifter Rotwein",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Ein zwölf Jahre alter Bordeaux. Gastgeschenk, Verhandlungsöffner – und für bestimmte Gäste ein eleganter Ersatz am Tisch, an den sie nicht rühren.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 6,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Weinhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.rotwein-guter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rotwein",
+      "bordeaux",
+      "geschenk",
+      "verhandlung"
+    ]
+  },
+  {
+    "id": "item.whisky-single-malt",
+    "name": "Single Malt Whisky",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Torfiger Islay-Whisky, achtzehn Jahre alt. Teile ihn mit einem Polizisten oder Professor und das Gespräch wird länger.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7500,
+      "status": "draft",
+      "basis": "Spirituosenfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.whisky-single-malt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "whisky",
+      "single malt",
+      "torf",
+      "geschenk"
+    ]
+  },
+  {
+    "id": "item.wodka-billig",
+    "name": "Billigwodka",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Ein halber Liter klarer Wodka aus dem Kiosk. Desinfiziert zur Not, betäubt Sorgen, lockert Zungen.",
+    "unitWeightGrams": 900,
+    "stackLimit": 6,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Kiosk"
+    },
+    "availability": "common",
+    "assetId": "item.wodka-billig",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wodka",
+      "billig",
+      "schnaps",
+      "kiosk"
+    ]
+  },
+  {
+    "id": "item.flachmann-gefuellt",
+    "name": "Gefüllter Flachmann",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Getränke",
+    "description": "Edelstahl-Taschenflasche mit 200 ml Brandy. Ein Schluck gegen Kälte und Nerven, eine Gelegenheit, jemandem etwas anzubieten.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Flasche plus Füllung"
+    },
+    "availability": "common",
+    "assetId": "item.flachmann-gefuellt",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "flachmann",
+      "brandy",
+      "taschenflasche",
+      "kälte"
+    ]
+  },
+  {
+    "id": "item.zigaretten",
+    "name": "Schachtel Zigaretten",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Genussmittel",
+    "description": "Zwanzig Filterzigaretten. Rauchen verbindet Menschen in Hauseingängen und vor Clubs – ein sozialer Schlüssel.",
+    "unitWeightGrams": 25,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Kioskpreis"
+    },
+    "availability": "common",
+    "assetId": "item.zigaretten",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zigaretten",
+      "rauchen",
+      "tabak",
+      "sozial"
+    ]
+  },
+  {
+    "id": "item.zigarren-kubanisch",
+    "name": "Handgerollte Zigarren",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Genussmittel",
+    "description": "Drei Zigarren in Aluröhren aus einem Tabakhaus. Ein Ritual für Verhandlungen in Hinterzimmern.",
+    "unitWeightGrams": 60,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Tabakfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.zigarren-kubanisch",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zigarren",
+      "tabak",
+      "verhandlung",
+      "ritual"
+    ]
+  },
+  {
+    "id": "item.drehtabak",
+    "name": "Drehtabak mit Papers",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Genussmittel",
+    "description": "Beutel Feinschnitt, Blättchen und Filter. Billiger als Fertigzigaretten und eine Beschäftigung für die Hände.",
+    "unitWeightGrams": 60,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 750,
+      "status": "draft",
+      "basis": "Kiosk"
+    },
+    "availability": "common",
+    "assetId": "item.drehtabak",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "drehtabak",
+      "papers",
+      "feinschnitt",
+      "rauchen"
+    ]
+  },
+  {
+    "id": "item.e-zigarette",
+    "name": "E-Zigarette",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Genussmittel",
+    "description": "Akkubetriebener Verdampfer mit Liquid-Pods. Riecht nach Erdbeere, nicht nach Rauch.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Vape-Shop"
+    },
+    "availability": "common",
+    "assetId": "item.e-zigarette",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "e-zigarette",
+      "vape",
+      "liquid",
+      "dampf"
+    ]
+  },
+  {
+    "id": "item.schnupftabak",
+    "name": "Schnupftabak in Dose",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Genussmittel",
+    "description": "Eine kleine Blechdose Menthol-Schnupftabak. Altmodisch und rauchfrei – ideal für Orte, an denen Rauchen auffällt.",
+    "unitWeightGrams": 25,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Tabakfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.schnupftabak",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schnupftabak",
+      "dose",
+      "menthol",
+      "altmodisch"
+    ]
+  },
+  {
+    "id": "item.cannabis-beutel",
+    "name": "Tütchen Cannabis",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Genussmittel",
+    "description": "Ein paar Gramm Gras in einem Druckverschlussbeutel. Je nach Viertel geduldet oder Anlass für Ärger, auf der Straße eine Währung für kleine Gefälligkeiten.",
+    "unitWeightGrams": 5,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1000,
+      "status": "draft",
+      "basis": "Straßenpreis pro Gramm"
+    },
+    "availability": "common",
+    "assetId": "item.cannabis-beutel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "tauschen",
+        "label": "Als Tauschmittel anbieten",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Rechtliche Folgen beachten."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "cannabis",
+      "gras",
+      "beutel",
+      "szene"
+    ]
+  },
+  {
+    "id": "item.sturmfeuerzeug",
+    "name": "Sturmfeuerzeug",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Nachfüllbares Benzinfeuerzeug mit Klappdeckel, das auch bei Wind brennt. Klickt unverwechselbar.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Tabakfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.sturmfeuerzeug",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feuerzeug",
+      "benzin",
+      "sturmfeuerzeug",
+      "klappdeckel"
+    ]
+  },
+  {
+    "id": "item.einwegfeuerzeug",
+    "name": "Einwegfeuerzeug",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Bunter Gasanzünder vom Kiosk. Billig, überall erhältlich, mit genug Gas für ein paar Wochen.",
+    "unitWeightGrams": 20,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 120,
+      "status": "draft",
+      "basis": "Kiosk"
+    },
+    "availability": "common",
+    "assetId": "item.einwegfeuerzeug",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feuerzeug",
+      "einweg",
+      "gas",
+      "kiosk"
+    ]
+  },
+  {
+    "id": "item.streichhoelzer-sturm",
+    "name": "Sturmstreichhölzer",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Wasserfeste Streichhölzer, die auch nach Eintauchen weiterbrennen. Für Wetter, gegen das Feuerzeuge versagen.",
+    "unitWeightGrams": 40,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.streichhoelzer-sturm",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "streichhölzer",
+      "sturm",
+      "wasserfest",
+      "feuer"
+    ]
+  },
+  {
+    "id": "item.kerzen-stumpen",
+    "name": "Stumpenkerzen, Viererpack",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Vier dicke weiße Kerzen mit dreißig Stunden Brenndauer. Notlicht bei Stromausfall, Atmosphäre in Kellergewölben.",
+    "unitWeightGrams": 900,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.kerzen-stumpen",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kerzen",
+      "stumpen",
+      "notlicht",
+      "atmosphäre"
+    ]
+  },
+  {
+    "id": "item.grablichter",
+    "name": "Grablichter",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Rote Kunststoffbecher mit Talglicht, wie sie zu Tausenden auf Friedhöfen flackern. Brennen zwei Tage windgeschützt.",
+    "unitWeightGrams": 200,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 250,
+      "status": "draft",
+      "basis": "Friedhofsgärtnerei"
+    },
+    "availability": "common",
+    "assetId": "item.grablichter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "grablicht",
+      "friedhof",
+      "kerze",
+      "rot"
+    ]
+  },
+  {
+    "id": "item.grillanzuender",
+    "name": "Grillanzünder-Würfel",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Paraffinwürfel, die Holzkohle und feuchtes Holz zuverlässig entfachen. Brennen heiß und mehrere Minuten lang – mit allen Risiken, die offenes Feuer mit sich bringt.",
+    "unitWeightGrams": 300,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 350,
+      "status": "draft",
+      "basis": "Supermarkt"
+    },
+    "availability": "common",
+    "assetId": "item.grillanzuender",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "grillanzünder",
+      "paraffin",
+      "kohle",
+      "feuer"
+    ]
+  },
+  {
+    "id": "item.feuerzeuggas",
+    "name": "Feuerzeuggas-Kartusche",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Butan-Nachfüllkartusche für Sturmfeuerzeuge, Gaslötkolben und kleine Brenner. Ohne sie bleibt ein nachfüllbares Feuerzeug irgendwann stumm.",
+    "unitWeightGrams": 250,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Tabakfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.feuerzeuggas",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "butan",
+      "kartusche",
+      "nachfüllen",
+      "gas"
+    ]
+  },
+  {
+    "id": "item.lampenoel",
+    "name": "Lampenöl",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Ein Liter Paraffinöl für Petroleumlampen und Fackeln. Rauchfrei, aber entflammbar.",
+    "unitWeightGrams": 1050,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.lampenoel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lampenöl",
+      "paraffin",
+      "petroleum",
+      "entflammbar"
+    ]
+  },
+  {
+    "id": "item.chlorreiniger",
+    "name": "Chlorhaltiger Reiniger",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Ein Liter Bleichmittel für Bad und Fliesen. Entfernt Flecken und verändert biologische Spuren – gegen moderne Forensik aber keine Garantie.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 300,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.chlorreiniger",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "chlor",
+      "bleiche",
+      "reiniger",
+      "flecken"
+    ]
+  },
+  {
+    "id": "item.enzymreiniger",
+    "name": "Enzymatischer Fleckenentferner",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Biologischer Reiniger gegen organische Flecken wie Urin, Erbrochenes und Blut auf Textilien. Riecht neutral.",
+    "unitWeightGrams": 550,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Tierbedarf/Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.enzymreiniger",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "enzym",
+      "fleckenentferner",
+      "textil",
+      "organisch"
+    ]
+  },
+  {
+    "id": "item.brennspiritus",
+    "name": "Brennspiritus",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Vergällter Alkohol für Fondue, Reinigung und Campingkocher. Brennt fast unsichtbar.",
+    "unitWeightGrams": 900,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 400,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.brennspiritus",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spiritus",
+      "alkohol",
+      "brennbar",
+      "reinigung"
+    ]
+  },
+  {
+    "id": "item.abflussreiniger",
+    "name": "Rohrfrei-Granulat",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Ätzendes Granulat, das verstopfte Abflüsse löst. Gefährlich für Haut und Augen; mit Handschuhen verwenden.",
+    "unitWeightGrams": 1000,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.abflussreiniger",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "abfluss",
+      "granulat",
+      "ätzend",
+      "rohr"
+    ]
+  },
+  {
+    "id": "item.muellsaecke-schwer",
+    "name": "Schwerlast-Müllsäcke",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Zehn reißfeste 120-Liter-Säcke. Für Bauschutt, Laub und alles, was niemand sehen soll.",
+    "unitWeightGrams": 900,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.muellsaecke-schwer",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "müllsäcke",
+      "schwerlast",
+      "reißfest",
+      "entsorgung"
+    ]
+  },
+  {
+    "id": "item.putztuecher-mikrofaser",
+    "name": "Mikrofasertücher",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Fünf fusselfreie Mikrofasertücher, die Fingerabdrücke von Glas, Lack und Displays wischen. Unverzichtbar für Ordnungsliebende und alle, die nichts zurücklassen wollen.",
+    "unitWeightGrams": 200,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 500,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.putztuecher-mikrofaser",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "mikrofaser",
+      "tücher",
+      "fingerabdrücke",
+      "putzen"
+    ]
+  },
+  {
+    "id": "item.wd40",
+    "name": "Kriechöl-Spray",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Universal-Sprühöl gegen Rost, Quietschen und festgefressene Schrauben. Ein leises Scharnier ist manchmal alles.",
+    "unitWeightGrams": 300,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 650,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.wd40",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kriechöl",
+      "rost",
+      "schmierung",
+      "quietschen"
+    ]
+  },
+  {
+    "id": "item.salz-sack",
+    "name": "Streusalz, Fünf-Kilo-Sack",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Grobes Auftausalz für vereiste Wege. Manche Okkultisten schütten damit Linien – ohne bestätigte Wirkung.",
+    "unitWeightGrams": 5000,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 400,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.salz-sack",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "streusalz",
+      "salz",
+      "winter",
+      "linie"
+    ]
+  },
+  {
+    "id": "item.haarfaerbemittel",
+    "name": "Haarfärbemittel",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Körperpflege & Kosmetik",
+    "description": "Permanente Coloration in Schwarzbraun. In zwanzig Minuten anders aussehen – auf dem Fahndungsfoto bleibt die Frisur.",
+    "unitWeightGrams": 150,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 800,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.haarfaerbemittel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "aussehen",
+        "label": "Aussehen verändern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerische Veränderung; keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "haarfarbe",
+      "färben",
+      "verkleidung",
+      "schwarz"
+    ]
+  },
+  {
+    "id": "item.parfum-flakon",
+    "name": "Parfümflakon",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Körperpflege & Kosmetik",
+    "description": "Schwerer Flakon mit holzigem Oud-Duft. Überdeckt fremde Gerüche – auch jene, die man nicht an sich haben möchte.",
+    "unitWeightGrams": 250,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Parfümerie"
+    },
+    "availability": "specialist",
+    "assetId": "item.parfum-flakon",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "aussehen",
+        "label": "Aussehen verändern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerische Veränderung; keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "parfum",
+      "oud",
+      "duft",
+      "überdecken"
+    ]
+  },
+  {
+    "id": "item.deodorant",
+    "name": "Deo-Spray",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Körperpflege & Kosmetik",
+    "description": "Alltägliches Antitranspirant. Banal, aber zehn Stunden in einem Auto teilen sich besser damit.",
+    "unitWeightGrams": 200,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 300,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.deodorant",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "aussehen",
+        "label": "Aussehen verändern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerische Veränderung; keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "deo",
+      "spray",
+      "hygiene",
+      "alltag"
+    ]
+  },
+  {
+    "id": "item.lippenstift-rot",
+    "name": "Roter Lippenstift",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Körperpflege & Kosmetik",
+    "description": "Tiefroter, langhaltender Lippenstift in Metallhülse. Ein Statement, das blasse Haut bewusst kontrastiert und auf Empfängen alle Blicke auf ein Lächeln lenkt.",
+    "unitWeightGrams": 20,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Parfümerie"
+    },
+    "availability": "common",
+    "assetId": "item.lippenstift-rot",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "aussehen",
+        "label": "Aussehen verändern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerische Veränderung; keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lippenstift",
+      "rot",
+      "make-up",
+      "statement"
+    ]
+  },
+  {
+    "id": "item.selbstbraeuner",
+    "name": "Selbstbräunungslotion",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Körperpflege & Kosmetik",
+    "description": "Lotion, die blasser Haut in Stunden einen sonnigen Ton verleiht. Gleichmäßig auftragen will gelernt sein.",
+    "unitWeightGrams": 200,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.selbstbraeuner",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "aussehen",
+        "label": "Aussehen verändern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerische Veränderung; keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "selbstbräuner",
+      "haut",
+      "bräune",
+      "blässe"
+    ]
+  },
+  {
+    "id": "item.rasierer-einweg",
+    "name": "Einwegrasierer",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Körperpflege & Kosmetik",
+    "description": "Billiger Drei-Klingen-Einwegrasierer. Bart ab, Gesicht neu: der schnellste Weg, nach einer Fahndungsbeschreibung anders auszusehen, sofern die Beschreibung den Bart erwähnt.",
+    "unitWeightGrams": 15,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 120,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.rasierer-einweg",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "aussehen",
+        "label": "Aussehen verändern",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerische Veränderung; keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rasierer",
+      "einweg",
+      "bart",
+      "rasur"
+    ]
+  },
+  {
+    "id": "item.klebeetiketten-blanko",
+    "name": "Blanko-Klebeetiketten",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "Hundert weiße Etiketten auf Bögen. Beschriftet Ordner und Kisten – oder überklebt Aufschriften.",
+    "unitWeightGrams": 300,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Bürobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.klebeetiketten-blanko",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "etiketten",
+      "blanko",
+      "beschriftung",
+      "büro"
+    ]
+  },
+  {
+    "id": "item.briefumschlaege-gefuettert",
+    "name": "Gepolsterte Versandtaschen",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "Zehn Luftpolster-Umschläge in A5. Versand von Datenträgern, Schlüsseln und kleinen Objekten ohne Absender.",
+    "unitWeightGrams": 400,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 700,
+      "status": "draft",
+      "basis": "Bürobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.briefumschlaege-gefuettert",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "versandtasche",
+      "luftpolster",
+      "umschlag",
+      "post"
+    ]
+  },
+  {
+    "id": "item.einwegkamera",
+    "name": "Einwegkamera",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "Kamera mit 27 Aufnahmen, die nach Gebrauch entwickelt wird. Keine Cloud, keine Metadaten.",
+    "unitWeightGrams": 120,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.einwegkamera",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "einwegkamera",
+      "film",
+      "analog",
+      "anonym"
+    ]
+  },
+  {
+    "id": "item.prepaid-sim",
+    "name": "Prepaid-SIM-Karte",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "SIM-Karte mit zehn Euro Guthaben. Muss mit Ausweis registriert werden – mit welchem, ist eine andere Frage.",
+    "unitWeightGrams": 5,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1000,
+      "status": "draft",
+      "basis": "Kioskpreis"
+    },
+    "availability": "common",
+    "assetId": "item.prepaid-sim",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sim",
+      "prepaid",
+      "handy",
+      "registrierung"
+    ]
+  },
+  {
+    "id": "item.kreide-strassen",
+    "name": "Straßenkreide",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "Dicke Kreidestücke für Markierungen auf Asphalt und Wänden. Hinterlässt Zeichen, die Regen wegspült.",
+    "unitWeightGrams": 300,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 400,
+      "status": "draft",
+      "basis": "Spielwaren"
+    },
+    "availability": "common",
+    "assetId": "item.kreide-strassen",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kreide",
+      "markierung",
+      "zeichen",
+      "asphalt"
+    ]
+  },
+  {
+    "id": "item.geschenkgutschein",
+    "name": "Prepaid-Geschenkkarte",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "Guthabenkarte über fünfzig Euro für Onlinekäufe. Bezahlt Dinge, ohne dass ein Konto im Spiel ist.",
+    "unitWeightGrams": 5,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5000,
+      "status": "draft",
+      "basis": "Nennwert"
+    },
+    "availability": "common",
+    "assetId": "item.geschenkgutschein",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gutschein",
+      "prepaid",
+      "anonym",
+      "zahlen"
+    ]
+  },
+  {
+    "id": "item.silberpolitur",
+    "name": "Silberpolitur",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Reinigung & Chemie",
+    "description": "Paste, die angelaufenes Silber wieder glänzen lässt. Gehört zu jedem Haushalt mit Erbstücken.",
+    "unitWeightGrams": 200,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Drogerie"
+    },
+    "availability": "common",
+    "assetId": "item.silberpolitur",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "reinigen",
+        "label": "Spuren beseitigen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Reduziert sichtbare Spuren; forensische Reste möglich nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "silberpolitur",
+      "silber",
+      "putzen",
+      "erbstück"
+    ]
+  },
+  {
+    "id": "item.weihrauch-koerner",
+    "name": "Weihrauchharz",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Körniges Olibanum-Harz für Räucherkohle. Duftet nach Kirche und Tempel; magische Wirkung ist nicht bestätigt.",
+    "unitWeightGrams": 100,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Kirchenbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.weihrauch-koerner",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "weihrauch",
+      "harz",
+      "räuchern",
+      "kirche"
+    ]
+  },
+  {
+    "id": "item.raeucherkohle",
+    "name": "Räucherkohle-Tabletten",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Zehn selbstzündende Kohletabletten für Weihrauch und Kräuter. Werden glühend heiß.",
+    "unitWeightGrams": 150,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Esoterikbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.raeucherkohle",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "räucherkohle",
+      "tabletten",
+      "räuchern",
+      "glut"
+    ]
+  },
+  {
+    "id": "item.teelichter",
+    "name": "Teelichter, Fünfzigerpack",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Feuer & Licht",
+    "description": "Kleine Aluschalen-Teelichter. Ein Vorrat für Stimmung, Rituale und Stromausfälle.",
+    "unitWeightGrams": 600,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Discounter"
+    },
+    "availability": "common",
+    "assetId": "item.teelichter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      },
+      {
+        "id": "anzuenden",
+        "label": "Anzünden",
+        "kind": "narrative",
+        "note": "Erzeugt Flamme oder Licht; Brandgefahr nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "teelichter",
+      "kerzen",
+      "vorrat",
+      "stimmung"
+    ]
+  },
+  {
+    "id": "item.kaffeepulver",
+    "name": "Kaffeepulver",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Ein Pfund gemahlener Kaffee. Wer einem Hausmeister Kaffee mitbringt, erfährt mehr.",
+    "unitWeightGrams": 500,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 700,
+      "status": "draft",
+      "basis": "Supermarkt"
+    },
+    "availability": "common",
+    "assetId": "item.kaffeepulver",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kaffee",
+      "pulver",
+      "vorrat",
+      "gastgeschenk"
+    ]
+  },
+  {
+    "id": "item.tee-sortiment",
+    "name": "Tee-Sortiment",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Lebensmittel",
+    "description": "Holzbox mit sechs Teesorten in Beuteln. Eine Tasse Tee beruhigt Zeugen, Nachbarn und Gastgeber – und gibt Gesprächen einen Rahmen.",
+    "unitWeightGrams": 200,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Feinkost"
+    },
+    "availability": "common",
+    "assetId": "item.tee-sortiment",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verzehren",
+        "label": "Verzehren",
+        "kind": "narrative",
+        "note": "Für Sterbliche Nahrung ohne Regelwert; für Kainiten nach SL-Regel ungenießbar."
+      },
+      {
+        "id": "anbieten",
+        "label": "Anbieten oder teilen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Empathie",
+        "note": "Kann ein Gespräch öffnen; kein automatischer Effekt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tee",
+      "sortiment",
+      "gastgeber",
+      "gespräch"
+    ]
+  },
+  {
+    "id": "item.handwaermer-einweg",
+    "name": "Einweg-Handwärmer",
+    "category": "Verbrauchsgegenstand",
+    "subcategory": "Bürokram & Kleinbedarf",
+    "description": "Kleine Beutel, die nach dem Öffnen stundenlang warm werden. Halten die Finger von Sterblichen bei Winterobservationen beweglich.",
+    "unitWeightGrams": 50,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 150,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.handwaermer-einweg",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Verbrauchsgut ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "verbrauchen",
+        "label": "Verbrauchen",
+        "kind": "narrative",
+        "note": "Wird bei Nutzung aufgebraucht; Menge erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "handwärmer",
+      "wärme",
+      "winter",
+      "observation"
+    ]
+  }
+]

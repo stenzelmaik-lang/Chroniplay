@@ -1,7 +1,7 @@
 "use client";
 /* eslint-disable @next/next/no-html-link-for-pages -- Crossing player and SL surfaces deliberately clears client context. */
 import { useEffect, useState } from 'react';
-import {ClipboardList, Clapperboard, Users, MapPin, Play, Images, FolderOpen, Download, UserRoundPlus, BookOpen, House, HeartHandshake, ArrowLeft, Palette, RotateCcw } from 'lucide-react';
+import {ClipboardList, Clapperboard, Users, MapPin, Play, Images, FolderOpen, Download, UserRoundPlus, BookOpen, House, HeartHandshake, ArrowLeft, Palette, RotateCcw, ShoppingBag } from 'lucide-react';
 import type { Actor } from '@/domain/types';
 import { Toaster } from '@/components/ui/sonner';
 import {MessageCenter} from './message-center';
@@ -17,6 +17,7 @@ const preparationTools = [
   { name: 'Galerie', description: 'Bilder und Dateien finden, sortieren und verwalten', explain: 'Alle Bilder und Dateien der Kampagne an einem Ort: hochladen, sortieren, wiederfinden.', section: 'galerie', icon: Images },
   { name: 'Material', description: 'Dokumente und Unterlagen zum Ausspielen vorbereiten', explain: 'Briefe, Akten, Fotos und Ton als Material vorbereiten, das du am Tisch ausspielst.', section: 'vorbereitung', icon: FolderOpen },
   { name: 'NPCs', description: 'Nichtspielercharaktere anlegen, bearbeiten und freigeben', explain: 'Die Figuren deiner Welt: Akten anlegen, Bilder und Wissen pflegen, für Spieler freigeben.', section: 'nscs', icon: UserRoundPlus },
+  { name: 'Händler & Konten', description: 'Kontakte, Angebote und begründete Buchungen pflegen', explain: 'Die Händler deiner Welt: Angebote, Preise und Bestände pflegen, Kontobuchungen mit Begründung vornehmen und offene Aufträge prüfen.', section: 'haendler', icon: ShoppingBag },
   { name: 'Gefallen & Schulden', description: 'Verpflichtungen prüfen und Krisen bearbeiten', explain: 'Wer wem was schuldet: Verpflichtungen prüfen, eintragen und Krisen klären.', section: 'gefallen', icon: HeartHandshake },
   { name: 'Orte', description: 'Schauplätze, Bereiche und Räume verwalten', explain: 'Orte, Bereiche und Räume der Welt pflegen – mit Karte und Freigaben für die Spieler.', section: 'ortscms', icon: MapPin },
   { name: 'Rückblicke & Chronik', description: 'Spielabende zusammenfassen, Chronik und Website pflegen', explain: 'Nach dem Abend: Zusammenfassungen schreiben, Ereignisse der Domäne festhalten und die Einleitung der öffentlichen Website pflegen.', section: 'rueckblick', icon: BookOpen },

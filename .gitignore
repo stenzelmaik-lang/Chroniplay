@@ -58,3 +58,5 @@ next-env.d.ts
 
 # Szene-2.0-Entwurf: echter Referenzfall mit SL-Geheimnissen nur lokal (ins Repo kommt nur das neutrale Beispiel)
 /prototypes/szene-2/*.local.js
+
+/data/item-catalog/src/__pycache__/

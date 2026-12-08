@@ -1,0 +1,51 @@
+{
+  "schemaVersion": 1,
+  "distinctItemMotifs": 1,
+  "assets": [
+    {
+      "id": "art-ref-stadtrucksack",
+      "name": "Gewachster Stadtrucksack",
+      "category": "container",
+      "status": "art-direction-reference",
+      "catalogItemId": null,
+      "visualDescription": "Schwarzer gewachster Canvas, oxbloodfarbene Lederverstärkungen, Messingreißverschlüsse; freigestellte Dreiviertelansicht.",
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "image_gen.imagegen",
+        "date": "2026-11-18",
+        "promptFile": "stadtrucksack-prompt.txt",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the built-in image tool on user request for ChroniPlay."
+      },
+      "variants": [
+        {
+          "file": "stadtrucksack-original.png",
+          "width": 1199,
+          "height": 1312,
+          "format": "png",
+          "hasAlpha": true,
+          "bytes": 2446575,
+          "sha256": "e65cac0753f58d0054e30a428a1fe9982ebbc15f635bcb8fbb92a6608d799c56"
+        },
+        {
+          "file": "stadtrucksack.webp",
+          "width": 877,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 220308,
+          "sha256": "cb3b02bc68a0e90e5b67d6ba733e461ca699c5798b968cd1268fd3cc008626c9"
+        },
+        {
+          "file": "stadtrucksack-thumb.webp",
+          "width": 234,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 17186,
+          "sha256": "6510079c6714acb47ed6ae166ff79328e82e7c314f0a93e6b5f7a71a8108c9b8"
+        }
+      ]
+    }
+  ]
+}

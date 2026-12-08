@@ -1,0 +1,2022 @@
+[
+  {
+    "id": "item.klappmesser-einhand",
+    "name": "Einhand-Klappmesser",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Robustes Taschenmesser mit Daumenpin und 8-cm-Klinge. Im Alltag zum Kartons öffnen und Schnüre kappen, im Notfall eine kurze, kaum Reichweite bietende Waffe. In belebten Innenstadtbereichen bringt es bei Kontrollen Ärger.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Mittelklasse-Outdoormesser, Fachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.klappmesser-einhand",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf nach V20-Muster Messer: Kraft+1 tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "messer",
+      "klappmesser",
+      "taschenmesser",
+      "edc"
+    ]
+  },
+  {
+    "id": "item.springmesser-alt",
+    "name": "Altes Springmesser",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Italienisches Stilett aus den Sechzigern mit Hirschhorn-Schalen. Der Mechanismus klemmt gelegentlich. In der Spielwelt verpönt und daher vor allem ein Statussymbol in bestimmten Kreisen – wer es zeigt, sagt etwas über sich.",
+    "unitWeightGrams": 140,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Sammlerpreis, Herkunft fragwürdig"
+    },
+    "availability": "restricted",
+    "assetId": "item.springmesser-alt",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 tödlich; Klemmen des Mechanismus nur erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stilett",
+      "springmesser",
+      "sammlerstück",
+      "heikel"
+    ]
+  },
+  {
+    "id": "item.kampfmesser-feststehend",
+    "name": "Feststehendes Kampfmesser",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Militärisch anmutendes Messer mit 17-cm-Klinge und Kydex-Scheide. Am Gürtel kaum zu verbergen, unter einem Mantel schon eher. Für Survival-Aufgaben brauchbar, im Stadtbild hochgradig verdächtig.",
+    "unitWeightGrams": 320,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 13000,
+      "status": "draft",
+      "basis": "Markenmesser im Outdoor-Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.kampfmesser-feststehend",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "BACK_EXTERNAL",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: längere Klinge, Kraft+2 tödlich – SL-Entscheidung offen."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kampfmesser",
+      "scheide",
+      "feststehend",
+      "militär"
+    ]
+  },
+  {
+    "id": "item.kuechenmesser-chef",
+    "name": "Kochmesser",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "20-cm-Kochmesser aus einer Gastroküche. Scharf, aber ohne Parierelement und schlecht zu verstauen – ohne Schutzhülle schneidet es Taschen auf. Wer damit auf der Straße erwischt wird, hat keine gute Ausrede.",
+    "unitWeightGrams": 220,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Gastro-Großhandel"
+    },
+    "availability": "common",
+    "assetId": "item.kuechenmesser-chef",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 tödlich, kein Parierschutz."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kochmesser",
+      "küche",
+      "improvisiert",
+      "klinge"
+    ]
+  },
+  {
+    "id": "item.machete-buschmesser",
+    "name": "Machete",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Lange, leicht gebogene Buschmachete mit Nylonscheide. Gedacht für Gartenarbeit und Unterholz, in der Stadt unübersehbar. Nur offen oder in einer großen Tasche tragbar.",
+    "unitWeightGrams": 560,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Baumarkt-Gartenabteilung"
+    },
+    "availability": "common",
+    "assetId": "item.machete-buschmesser",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 tödlich, Konzealment N."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "machete",
+      "buschmesser",
+      "garten",
+      "groß"
+    ]
+  },
+  {
+    "id": "item.rasiermesser-barbier",
+    "name": "Barbier-Rasiermesser",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Klassisches Klappmesser für die Nassrasur mit Ebenholzgriff. Ein Werkzeug für ruhige Hände und Stil-Bewusste; als Waffe erschreckend, aber mit sehr kurzer Klinge und wenig Halt.",
+    "unitWeightGrams": 85,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7900,
+      "status": "draft",
+      "basis": "Barbierbedarf, Solinger Qualität"
+    },
+    "availability": "specialist",
+    "assetId": "item.rasiermesser-barbier",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 tödlich; bei Rüstung nach SL schwach."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rasiermesser",
+      "barbier",
+      "klappmesser",
+      "rasur"
+    ]
+  },
+  {
+    "id": "item.teppichmesser-cutter",
+    "name": "Cuttermesser",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Billiges Abbrechklingen-Messer aus dem Baumarkt. Unverzichtbar für Folien, Teppich und Klebeband, unauffällig in jeder Werkzeugkiste. Als Waffe kaum mehr als ein Kratzer – aber einer, den niemand erwartet.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450,
+      "status": "draft",
+      "basis": "Massenware Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.teppichmesser-cutter",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 0
+      },
+      "note": "Entwurf: nur Kraft tödlich, sehr kurze Klinge."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "cutter",
+      "teppichmesser",
+      "abbrechklinge",
+      "baumarkt"
+    ]
+  },
+  {
+    "id": "item.bajonett-antik",
+    "name": "Altes Bajonett",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Weltkriegs-Bajonett mit Blechscheide und Rostflecken, vermutlich vom Flohmarkt. Als Klinge noch brauchbar, als Gesprächsthema bei Militariasammlern wertvoller. Die Herkunft kann Fragen aufwerfen.",
+    "unitWeightGrams": 480,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Militaria-Flohmarkt, Zustand mittel"
+    },
+    "availability": "specialist",
+    "assetId": "item.bajonett-antik",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bajonett",
+      "militaria",
+      "antik",
+      "sammler"
+    ]
+  },
+  {
+    "id": "item.katana-deko",
+    "name": "Dekorations-Katana",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Wandschmuck-Schwert aus einem Asiashop, ungehärteter Stahl, wackelige Zwinge. Sieht beeindruckend aus, hält harten Schlägen aber nicht lange stand. Die Klinge kann beim Einsatz brechen – das entscheidet die SL.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Deko-Import, Billigqualität"
+    },
+    "availability": "common",
+    "assetId": "item.katana-deko",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 tödlich; Bruchgefahr erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "katana",
+      "schwert",
+      "deko",
+      "wandschmuck"
+    ]
+  },
+  {
+    "id": "item.saebel-kavallerie",
+    "name": "Kavalleriesäbel",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Echter Säbel des 19. Jahrhunderts aus einem Nachlass, geschärft von einem früheren Besitzer. Für Sammler ein Schatz, für Kainiten der alten Schule ein vertrautes Gewicht in der Hand. Nicht verbergbar.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 95000,
+      "status": "draft",
+      "basis": "Einzelstück aus Nachlass, Schätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.saebel-kavallerie",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 3
+      },
+      "note": "Entwurf nach V20-Muster Schwert: Kraft+3 tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "säbel",
+      "antik",
+      "schwert",
+      "nachlass",
+      "unikat"
+    ]
+  },
+  {
+    "id": "item.teleskopschlagstock",
+    "name": "Teleskopschlagstock",
+    "category": "Waffe",
+    "subcategory": "Schlagwaffen",
+    "description": "Ausziehbarer Stahlstock, zusammengeschoben kaum 20 cm lang. Lässt sich mit einer Handbewegung ausfahren. Bei einer Kontrolle in der Öffentlichkeit gibt es damit Ärger.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Sicherheitsbedarf, Onlinehandel"
+    },
+    "availability": "restricted",
+    "assetId": "item.teleskopschlagstock",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 nicht-tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "drohen",
+        "label": "Drohend zeigen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Einschüchtern",
+        "note": "Erzählerische Drohung; kein automatischer Effekt auf Gegenüber."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schlagstock",
+      "teleskop",
+      "security",
+      "ausziehbar"
+    ]
+  },
+  {
+    "id": "item.baseballschlaeger-alu",
+    "name": "Aluminium-Baseballschläger",
+    "category": "Waffe",
+    "subcategory": "Schlagwaffen",
+    "description": "Leichter Alu-Schläger, im Sportgeschäft erhältlich und in Deutschland selten für Baseball gekauft. Offen getragen ruft er sofort Polizei oder Gegner auf den Plan.",
+    "unitWeightGrams": 850,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4000,
+      "status": "draft",
+      "basis": "Sportfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.baseballschlaeger-alu",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 nicht-tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "drohen",
+        "label": "Drohend zeigen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Einschüchtern",
+        "note": "Erzählerische Drohung; kein automatischer Effekt auf Gegenüber."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "baseballschläger",
+      "alu",
+      "sport",
+      "schläger"
+    ]
+  },
+  {
+    "id": "item.baseballschlaeger-holz",
+    "name": "Holz-Baseballschläger mit Kerben",
+    "category": "Waffe",
+    "subcategory": "Schlagwaffen",
+    "description": "Ein abgegriffener Esche-Schläger mit eingeritzten Kerben im Griff. Schwerer als die Alu-Variante, mit Geschichte. Wer die Kerben gezählt hat, fragt lieber nicht nach.",
+    "unitWeightGrams": 950,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3000,
+      "status": "draft",
+      "basis": "Gebraucht, Hinterhofware"
+    },
+    "availability": "common",
+    "assetId": "item.baseballschlaeger-holz",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 nicht-tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "drohen",
+        "label": "Drohend zeigen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Einschüchtern",
+        "note": "Erzählerische Drohung; kein automatischer Effekt auf Gegenüber."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "baseballschläger",
+      "holz",
+      "gebraucht",
+      "schläger"
+    ]
+  },
+  {
+    "id": "item.totschlaeger-leder",
+    "name": "Leder-Totschläger",
+    "category": "Waffe",
+    "subcategory": "Schlagwaffen",
+    "description": "Mit Blei beschwerter Lederschlauch alter Machart. Klein, leise und bei Kontrollen eindeutig als Schlagwaffe erkennbar. Ein Werkzeug von Türstehern und Schlägern der alten Schule.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7500,
+      "status": "draft",
+      "basis": "Hehlerware, Hehlerpreis"
+    },
+    "availability": "restricted",
+    "assetId": "item.totschlaeger-leder",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 nicht-tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "drohen",
+        "label": "Drohend zeigen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Einschüchtern",
+        "note": "Erzählerische Drohung; kein automatischer Effekt auf Gegenüber."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "totschläger",
+      "blackjack",
+      "verboten",
+      "leder"
+    ]
+  },
+  {
+    "id": "item.spazierstock-knauf",
+    "name": "Spazierstock mit Silberknauf",
+    "category": "Waffe",
+    "subcategory": "Schlagwaffen",
+    "description": "Eleganter Ebenholzstock mit massivem Silberknauf. Gesellschaftlich völlig akzeptiert, hilft beim Gehen und gibt in einem Handgemenge einen überraschend soliden Schlag ab.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 32000,
+      "status": "draft",
+      "basis": "Gentleman-Ausstatter"
+    },
+    "availability": "specialist",
+    "assetId": "item.spazierstock-knauf",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 nicht-tödlich; unauffällig."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "drohen",
+        "label": "Drohend zeigen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Einschüchtern",
+        "note": "Erzählerische Drohung; kein automatischer Effekt auf Gegenüber."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spazierstock",
+      "silber",
+      "gentleman",
+      "stock"
+    ]
+  },
+  {
+    "id": "item.stockdegen",
+    "name": "Stockdegen",
+    "category": "Waffe",
+    "subcategory": "Schlagwaffen",
+    "description": "Spazierstock mit verborgener Degenklinge. Wirkt wie ein Accessoire, enthält aber eine schmale Stoßklinge. Bei Entdeckung eindeutig eine Waffe; ein Klassiker unter alten Vampiren.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 48000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel, verdeckt verkauft"
+    },
+    "availability": "restricted",
+    "assetId": "item.stockdegen",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 tödlich als Klinge."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "drohen",
+        "label": "Drohend zeigen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Einschüchtern",
+        "note": "Erzählerische Drohung; kein automatischer Effekt auf Gegenüber."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stockdegen",
+      "degen",
+      "versteckt",
+      "antik"
+    ]
+  },
+  {
+    "id": "item.schlagring-messing",
+    "name": "Messing-Schlagring",
+    "category": "Waffe",
+    "subcategory": "Faustwaffen",
+    "description": "Klassischer Vier-Finger-Schlagring. Verstärkt Faustschläge und ist bei Kontrollen eindeutig. Unauffällig in der Hosentasche, eindeutig auf dem Röntgenband.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Hehlerware, Kleinstpreis"
+    },
+    "availability": "restricted",
+    "assetId": "item.schlagring-messing",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Handgemenge"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 nicht-tödlich, nutzt Handgemenge."
+    },
+    "actions": [
+      {
+        "id": "schlag",
+        "label": "Faustschlag (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handgemenge",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schlagring",
+      "messing",
+      "verboten",
+      "faust"
+    ]
+  },
+  {
+    "id": "item.handschuhe-quarzsand",
+    "name": "Quarzsandhandschuhe",
+    "category": "Waffe",
+    "subcategory": "Faustwaffen",
+    "description": "Lederhandschuhe mit Sandeinlage über den Knöcheln. Sehen aus wie Motorradhandschuhe, sind bei Türstehern beliebt und bei genauer Prüfung als Schlagverstärker erkennbar.",
+    "unitWeightGrams": 320,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5500,
+      "status": "draft",
+      "basis": "Sicherheitsszene, unter der Hand"
+    },
+    "availability": "restricted",
+    "assetId": "item.handschuhe-quarzsand",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Handgemenge"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 nicht-tödlich; Handschuh-Slot."
+    },
+    "actions": [
+      {
+        "id": "schlag",
+        "label": "Faustschlag (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handgemenge",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "quarzsand",
+      "handschuhe",
+      "türsteher",
+      "heikel"
+    ]
+  },
+  {
+    "id": "item.pfefferspray",
+    "name": "Pfefferspray",
+    "category": "Waffe",
+    "subcategory": "Abwehrmittel",
+    "description": "Kleine Dose mit Tierabwehrspray, frei verkäuflich. Reichweite wenige Meter, bei Wind unzuverlässig. Gegen Wesen ohne Atem und Tränenfluss möglicherweise wirkungslos – das bleibt SL-Sache.",
+    "unitWeightGrams": 70,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Drogerie- und Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.pfefferspray",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Abwehrmittel ohne Schadenswert; Wirkung entscheidet die Spielleitung erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "einsetzen",
+        "label": "Zur Abwehr einsetzen",
+        "kind": "narrative",
+        "note": "Wirkung, Reichweite und Folgen legt die SL erzählerisch fest; keine Schadensregel."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pfefferspray",
+      "abwehr",
+      "spray",
+      "selbstschutz"
+    ]
+  },
+  {
+    "id": "item.elektroschocker-taschen",
+    "name": "Taschen-Elektroschocker",
+    "category": "Waffe",
+    "subcategory": "Abwehrmittel",
+    "description": "Kontaktgerät mit Prüfzeichen, das bei Berührung einen schmerzhaften Stromstoß abgibt. Laut, mit sichtbarem Funkenbogen. Wirkung auf Untote ist unklar und nicht geregelt.",
+    "unitWeightGrams": 230,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Selbstschutzhandel, Mittelklasse"
+    },
+    "availability": "specialist",
+    "assetId": "item.elektroschocker-taschen",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Abwehrmittel ohne Schadenswert; Wirkung entscheidet die Spielleitung erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "einsetzen",
+        "label": "Zur Abwehr einsetzen",
+        "kind": "narrative",
+        "note": "Wirkung, Reichweite und Folgen legt die SL erzählerisch fest; keine Schadensregel."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "elektroschocker",
+      "taser",
+      "strom",
+      "abwehr"
+    ]
+  },
+  {
+    "id": "item.schrillalarm",
+    "name": "Taschenalarm",
+    "category": "Waffe",
+    "subcategory": "Abwehrmittel",
+    "description": "Schlüsselanhänger, der beim Ziehen eines Stifts einen ohrenbetäubenden Ton erzeugt. Erzeugt Aufmerksamkeit und Zeugen – manchmal genau das Richtige, manchmal das Schlimmste.",
+    "unitWeightGrams": 45,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Discounter-Aktionsware"
+    },
+    "availability": "common",
+    "assetId": "item.schrillalarm",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Abwehrmittel ohne Schadenswert; Wirkung entscheidet die Spielleitung erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "einsetzen",
+        "label": "Zur Abwehr einsetzen",
+        "kind": "narrative",
+        "note": "Wirkung, Reichweite und Folgen legt die SL erzählerisch fest; keine Schadensregel."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "alarm",
+      "schrill",
+      "schlüsselanhänger",
+      "selbstschutz"
+    ]
+  },
+  {
+    "id": "item.abwehrspray-gel",
+    "name": "Abwehrgel-Spray mit UV-Marker",
+    "category": "Waffe",
+    "subcategory": "Abwehrmittel",
+    "description": "Gelstrahl statt Nebel, weniger windanfällig und mit UV-Farbstoff, der Getroffene tagelang markiert. Nützlich, um jemanden später wiederzuerkennen.",
+    "unitWeightGrams": 95,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2200,
+      "status": "draft",
+      "basis": "Behördennahe Ausstattung, Fachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.abwehrspray-gel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Abwehrmittel ohne Schadenswert; Wirkung entscheidet die Spielleitung erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "einsetzen",
+        "label": "Zur Abwehr einsetzen",
+        "kind": "narrative",
+        "note": "Wirkung legt die SL erzählerisch fest."
+      },
+      {
+        "id": "markierung",
+        "label": "UV-Markierung später finden",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Benötigt UV-Lampe."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "abwehrgel",
+      "uv",
+      "marker",
+      "spray"
+    ]
+  },
+  {
+    "id": "item.brecheisen-kurz",
+    "name": "Kurzes Brecheisen",
+    "category": "Waffe",
+    "subcategory": "Improvisierte Waffen",
+    "description": "45 cm geschmiedeter Stahl mit Kuhfuß. Als Werkzeug für Kisten und verklemmte Türen gedacht, als Waffe schwer und brutal. Wer damit nachts unterwegs ist, braucht eine Erklärung.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Baumarkt, Standardware"
+    },
+    "availability": "common",
+    "assetId": "item.brecheisen-kurz",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 nicht-tödlich als Knüppel."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "alltag",
+        "label": "Alltagsgebrauch",
+        "kind": "narrative",
+        "note": "Der Gegenstand fällt im ursprünglichen Kontext kaum auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "brecheisen",
+      "kuhfuß",
+      "stahl",
+      "werkzeug"
+    ]
+  },
+  {
+    "id": "item.radmutternschluessel",
+    "name": "Radkreuz",
+    "category": "Waffe",
+    "subcategory": "Improvisierte Waffen",
+    "description": "Kreuzschlüssel aus dem Kofferraum. Gehört in jedes Auto und ist deshalb fast nie verdächtig. Unhandlich, aber wuchtig.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.radmutternschluessel",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 nicht-tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "alltag",
+        "label": "Alltagsgebrauch",
+        "kind": "narrative",
+        "note": "Der Gegenstand fällt im ursprünglichen Kontext kaum auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "radkreuz",
+      "auto",
+      "kofferraum",
+      "schlüssel"
+    ]
+  },
+  {
+    "id": "item.billardqueue",
+    "name": "Billardqueue",
+    "category": "Waffe",
+    "subcategory": "Improvisierte Waffen",
+    "description": "Zweiteiliger Queue mit Ahornschaft. In einer Kneipe allgegenwärtig, außerhalb unhandlich. Bricht bei hartem Einsatz leicht.",
+    "unitWeightGrams": 540,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Kneipenausstattung, gebraucht"
+    },
+    "availability": "common",
+    "assetId": "item.billardqueue",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 nicht-tödlich; Bruch nach SL."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "alltag",
+        "label": "Alltagsgebrauch",
+        "kind": "narrative",
+        "note": "Der Gegenstand fällt im ursprünglichen Kontext kaum auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "billard",
+      "queue",
+      "kneipe",
+      "stock"
+    ]
+  },
+  {
+    "id": "item.flaschenhals",
+    "name": "Abgeschlagene Flasche",
+    "category": "Waffe",
+    "subcategory": "Improvisierte Waffen",
+    "description": "Eine Weinflasche, deren Boden an der Tresenkante zersprungen ist. Kostet nichts, ist überall verfügbar und hinterlässt hässliche Schnitte – auch am Benutzer.",
+    "unitWeightGrams": 280,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Fundstück, kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.flaschenhals",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 0
+      },
+      "note": "Entwurf: Kraft tödlich, zerbricht nach Einsatz."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "alltag",
+        "label": "Alltagsgebrauch",
+        "kind": "narrative",
+        "note": "Der Gegenstand fällt im ursprünglichen Kontext kaum auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "flasche",
+      "glas",
+      "kneipe",
+      "improvisiert"
+    ]
+  },
+  {
+    "id": "item.kettenschloss-fahrrad",
+    "name": "Fahrrad-Kettenschloss",
+    "category": "Waffe",
+    "subcategory": "Improvisierte Waffen",
+    "description": "Schweres Schloss mit Stoffummantelung um 90 cm gehärtete Kette. Sichert Fahrräder und wird von Kurieren gern über die Schulter gehängt. Geschwungen ist es gefährlich.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Fahrradfachhandel, Sicherheitsstufe hoch"
+    },
+    "availability": "common",
+    "assetId": "item.kettenschloss-fahrrad",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Entwurf: Kraft+2 nicht-tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "alltag",
+        "label": "Alltagsgebrauch",
+        "kind": "narrative",
+        "note": "Der Gegenstand fällt im ursprünglichen Kontext kaum auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kettenschloss",
+      "fahrrad",
+      "kette",
+      "kurier"
+    ]
+  },
+  {
+    "id": "item.eispickel-bar",
+    "name": "Bar-Eispickel",
+    "category": "Waffe",
+    "subcategory": "Improvisierte Waffen",
+    "description": "Spitzer Dorn mit Holzgriff zum Zerkleinern von Blockeis. In jeder gehobenen Bar zu finden und in der Mantelinnentasche gut zu verstecken.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1400,
+      "status": "draft",
+      "basis": "Barzubehör"
+    },
+    "availability": "common",
+    "assetId": "item.eispickel-bar",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 0
+      },
+      "note": "Entwurf: Kraft tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "alltag",
+        "label": "Alltagsgebrauch",
+        "kind": "narrative",
+        "note": "Der Gegenstand fällt im ursprünglichen Kontext kaum auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "eispickel",
+      "bar",
+      "dorn",
+      "cocktail"
+    ]
+  },
+  {
+    "id": "item.holzpflock-esche",
+    "name": "Eschenpflock, gedrechselt",
+    "category": "Waffe",
+    "subcategory": "Pflöcke & Sonderanfertigungen",
+    "description": "Sauber gedrechselter, angespitzter Pflock aus Esche mit Griffrillen. Ein Gegenstand, der in einer bestimmten Welt nur einen Zweck hat. Eine automatische Pfählungswirkung ist nicht festgelegt – die Regel bleibt offen.",
+    "unitWeightGrams": 180,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Handarbeit Drechsler, Einzelanfertigung"
+    },
+    "availability": "specialist",
+    "assetId": "item.holzpflock-esche",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 0
+      },
+      "note": "Entwurf: Kraft tödlich; Pfählung braucht eigene SL-Regel."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "pruefen",
+        "label": "Machart begutachten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Verarbeitung und Herkunft, keine Spezialwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pflock",
+      "esche",
+      "holz",
+      "pfählung",
+      "jäger"
+    ]
+  },
+  {
+    "id": "item.zeltheringe-holz",
+    "name": "Bündel Holzheringe",
+    "category": "Waffe",
+    "subcategory": "Pflöcke & Sonderanfertigungen",
+    "description": "Sechs grobe Holzheringe aus dem Campingbedarf, mit Schnur gebündelt. Für Zelte gedacht und für Jäger mit wenig Budget ein unauffälliger Vorrat.",
+    "unitWeightGrams": 400,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Campingbedarf, Massenware"
+    },
+    "availability": "common",
+    "assetId": "item.zeltheringe-holz",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Abwehrmittel ohne Schadenswert; Wirkung entscheidet die Spielleitung erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "pruefen",
+        "label": "Machart begutachten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Verarbeitung und Herkunft, keine Spezialwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "holzheringe",
+      "camping",
+      "holz",
+      "bündel"
+    ]
+  },
+  {
+    "id": "item.silberdolch-zeremoniell",
+    "name": "Silberbeschlagener Zeremoniendolch",
+    "category": "Waffe",
+    "subcategory": "Pflöcke & Sonderanfertigungen",
+    "description": "Doppelschneidiger Dolch mit silberbeschlagenem Griff und eingravierten Ranken. Aus einer aufgelösten Logensammlung. Keine nachgewiesene übernatürliche Wirkung; das Silber ist nur Beschlag.",
+    "unitWeightGrams": 260,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 65000,
+      "status": "draft",
+      "basis": "Logensammlung, Expertenschätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.silberdolch-zeremoniell",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 1
+      },
+      "note": "Entwurf: Kraft+1 tödlich; keine Silber-Sonderregel."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "pruefen",
+        "label": "Machart begutachten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Verarbeitung und Herkunft, keine Spezialwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "dolch",
+      "silber",
+      "zeremonie",
+      "loge",
+      "okkult"
+    ]
+  },
+  {
+    "id": "item.handarmbrust-pistolengriff",
+    "name": "Pistolenarmbrust",
+    "category": "Waffe",
+    "subcategory": "Pflöcke & Sonderanfertigungen",
+    "description": "Kompakte Armbrust mit Pistolengriff und Kunststoffbolzen, als Sportgerät verkauft. Langsames Spannen, geringe Durchschlagskraft. Mit Holzbolzen beliebt bei Leuten, die an keine Schusswaffe kommen.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 7000,
+      "status": "draft",
+      "basis": "Sportschützenbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.handarmbrust-pistolengriff",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 2
+      },
+      "note": "Entwurf: 2 Würfel tödlich, Nachladen 1 Runde; Fertigkeit offen (Schusswaffen vs. eigene)."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "pruefen",
+        "label": "Machart begutachten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Verarbeitung und Herkunft, keine Spezialwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "armbrust",
+      "bolzen",
+      "pistolenarmbrust",
+      "sport"
+    ]
+  },
+  {
+    "id": "item.feuerwehraxt",
+    "name": "Feuerwehraxt",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Rote Axt mit Spitzhacke auf der Rückseite, wie sie hinter Notfallglas in alten Gebäuden hängt. Bricht Türen auf – und ist als Waffe furchterregend schwer und langsam.",
+    "unitWeightGrams": 2600,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Feuerwehrbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.feuerwehraxt",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 3
+      },
+      "note": "Entwurf nach V20-Muster Axt: Kraft+3 tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "axt",
+      "feuerwehr",
+      "schwer",
+      "notfall"
+    ]
+  },
+  {
+    "id": "item.kubotan",
+    "name": "Kubotan-Schlüsselanhänger",
+    "category": "Waffe",
+    "subcategory": "Faustwaffen",
+    "description": "Fingerdicker Aluminiumstab am Schlüsselbund. Für Druckpunkt- und Hebeltechniken gedacht, im Alltag kaum als Waffe erkennbar.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Kampfsportbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kubotan",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Handgemenge"
+      },
+      "damage": {
+        "kind": "bashing",
+        "base": "strength",
+        "dice": 0
+      },
+      "note": "Entwurf: Kraft nicht-tödlich; Vorteil nur erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "schlag",
+        "label": "Faustschlag (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handgemenge",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kubotan",
+      "schlüsselanhänger",
+      "selbstschutz",
+      "alu"
+    ]
+  }
+]

@@ -1,0 +1,4 @@
+import {env} from 'cloudflare:workers';
+import {actor,database,failure,HttpError} from '@/server/access';
+import {tradePhoto} from '@/server/character-trade';
+export async function GET(req:Request){try{const a=await actor(),q=new URL(req.url).searchParams,tradeId=q.get('tradeId'),itemId=q.get('itemId');if(!tradeId||tradeId.length>160||!itemId||itemId.length>160)throw new HttpError(404,'Angebotsbild nicht gefunden.');const file=await tradePhoto(database(),a,tradeId,itemId);if(!env.BUCKET)throw new HttpError(503,'Bildspeicher momentan nicht erreichbar.');const object=await env.BUCKET.get(file.key);if(!object)throw new HttpError(404,'Das gespeicherte Bild ist momentan nicht vorhanden.');return new Response(object.body,{headers:{'Content-Type':file.mime,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});}catch(e){return failure(e,req);}}

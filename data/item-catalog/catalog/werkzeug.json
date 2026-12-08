@@ -1,0 +1,2910 @@
+[
+  {
+    "id": "item.schraubendreher-satz",
+    "name": "Schraubendreher-Satz",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Sieben Schraubendreher in einer Rolltasche, Schlitz und Kreuz in gängigen Größen. Die Grundausstattung für Möbel, Steckdosen und Gehäuse.",
+    "unitWeightGrams": 750,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2900,
+      "status": "draft",
+      "basis": "Baumarkt-Mittelklasse"
+    },
+    "availability": "common",
+    "assetId": "item.schraubendreher-satz",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schraubendreher",
+      "set",
+      "rolltasche",
+      "werkstatt"
+    ]
+  },
+  {
+    "id": "item.bitset-kompakt",
+    "name": "Kompakter Bit-Satz mit Ratsche",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Handliche Box mit 32 Bits, Torx-, Sicherheits- und Inbusprofilen sowie einer Minikratsche. Öffnet die meisten Gehäuse, deren Hersteller sie nicht geöffnet sehen wollen.",
+    "unitWeightGrams": 380,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Fachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.bitset-kompakt",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bits",
+      "ratsche",
+      "torx",
+      "gehäuse"
+    ]
+  },
+  {
+    "id": "item.hammer-schlosser",
+    "name": "Schlosserhammer",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Klassischer Hammer mit Eschenstiel, 500 g Kopf. Für Nägel, Meißel und verklemmte Bauteile – und unvermeidlich auch als Drohgebärde missverstanden.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.hammer-schlosser",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hammer",
+      "schlosser",
+      "nägel",
+      "werkstatt"
+    ]
+  },
+  {
+    "id": "item.vorschlaghammer",
+    "name": "Vorschlaghammer",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Fünf Kilo Stahl an einem kurzen Glasfaserstiel. Für Abrissarbeiten und Mauerdurchbrüche. Laut, langsam und unübersehbar.",
+    "unitWeightGrams": 5500,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.vorschlaghammer",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "vorschlaghammer",
+      "abriss",
+      "schwer",
+      "mauer"
+    ]
+  },
+  {
+    "id": "item.kombizange",
+    "name": "Kombizange",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Isolierte Kombizange für Elektro- und Allzweckarbeiten. Greift, biegt, kneift Draht ab. Eines der nützlichsten Werkzeuge überhaupt.",
+    "unitWeightGrams": 260,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1600,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.kombizange",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zange",
+      "kombizange",
+      "draht",
+      "elektro"
+    ]
+  },
+  {
+    "id": "item.multitool",
+    "name": "Multitool",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Klappzange mit Messer, Säge, Feile, Schraubendrehern und Flaschenöffner. Kein Werkzeug macht alles gut, dieses macht vieles brauchbar.",
+    "unitWeightGrams": 240,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Outdoor-Fachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.multitool",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "multitool",
+      "zange",
+      "klappwerkzeug",
+      "edc"
+    ]
+  },
+  {
+    "id": "item.rollgabelschluessel",
+    "name": "Rollgabelschlüssel",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Verstellbarer Schlüssel für Muttern aller Größen. Rutscht gerne ab, aber passt immer irgendwie.",
+    "unitWeightGrams": 340,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.rollgabelschluessel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "BELT_HOLSTER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rollgabelschlüssel",
+      "engländer",
+      "mutter",
+      "verstellbar"
+    ]
+  },
+  {
+    "id": "item.bolzenschneider",
+    "name": "Bolzenschneider",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Langer Hebelschneider für Ketten, Gitter und Vorhängeschlösser. Auf Baustellen legitim, nachts auf einem Parkplatz verdächtig.",
+    "unitWeightGrams": 3200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.bolzenschneider",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      },
+      {
+        "id": "schneiden",
+        "label": "Kette oder Gitter durchtrennen",
+        "kind": "narrative",
+        "note": "Erzählerisch, laut und mit Spuren; Folgen legt SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bolzenschneider",
+      "kette",
+      "gitter",
+      "hebel"
+    ]
+  },
+  {
+    "id": "item.handsaege-japan",
+    "name": "Japanische Zugsäge",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Dünne Zugsäge mit feinem Blatt, schneidet sauber durch Holz und Kunststoff. Leise im Vergleich zu jeder Maschine.",
+    "unitWeightGrams": 210,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3200,
+      "status": "draft",
+      "basis": "Holzwerkzeugfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.handsaege-japan",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "säge",
+      "zugsäge",
+      "holz",
+      "leise"
+    ]
+  },
+  {
+    "id": "item.spachtel-maler",
+    "name": "Malerspachtel-Satz",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Drei Spachtel unterschiedlicher Breite zum Verputzen, Abkratzen und Hebeln. Unverzichtbar, wenn Spuren an Wänden verschwinden sollen.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1100,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.spachtel-maler",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spachtel",
+      "maler",
+      "putz",
+      "renovierung"
+    ]
+  },
+  {
+    "id": "item.kabelbinder-sortiment",
+    "name": "Kabelbinder-Sortiment",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Dose mit 500 Kabelbindern in vier Längen. Bündelt Kabel, fixiert Planen und repariert fast alles provisorisch.",
+    "unitWeightGrams": 400,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.kabelbinder-sortiment",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kabelbinder",
+      "sortiment",
+      "provisorisch",
+      "befestigung"
+    ]
+  },
+  {
+    "id": "item.gaffa-tape",
+    "name": "Gewebeband",
+    "category": "Werkzeug",
+    "subcategory": "Handwerkzeug",
+    "description": "Silbergraue Rolle Gewebeband, 50 Meter. Repariert, fixiert, isoliert. Auf einer Tatortliste taucht es aus guten Gründen oft auf.",
+    "unitWeightGrams": 450,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 850,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.gaffa-tape",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gewebeband",
+      "klebeband",
+      "silber",
+      "reparatur"
+    ]
+  },
+  {
+    "id": "item.akkuschrauber",
+    "name": "Akkuschrauber",
+    "category": "Werkzeug",
+    "subcategory": "Elektrowerkzeug",
+    "description": "18-Volt-Schrauber mit zwei Akkus und Bitsatz. Montage in Minuten statt Stunden, aber jedes Anziehen ist hörbar.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Baumarkt-Markengerät"
+    },
+    "availability": "common",
+    "assetId": "item.akkuschrauber",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      },
+      {
+        "id": "laerm",
+        "label": "Lärm einkalkulieren",
+        "kind": "narrative",
+        "note": "Betrieb ist deutlich hörbar und zieht Aufmerksamkeit an."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "akkuschrauber",
+      "bohrer",
+      "montage",
+      "akku"
+    ]
+  },
+  {
+    "id": "item.winkelschleifer-akku",
+    "name": "Akku-Winkelschleifer",
+    "category": "Werkzeug",
+    "subcategory": "Elektrowerkzeug",
+    "description": "Trennschleifer für Metall und Stein. Schneidet durch Stahl, wirft Funken und kreischt. In Wohnhäusern um zwei Uhr nachts nicht diskret.",
+    "unitWeightGrams": 2100,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Baumarkt-Profigerät"
+    },
+    "availability": "common",
+    "assetId": "item.winkelschleifer-akku",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      },
+      {
+        "id": "laerm",
+        "label": "Lärm einkalkulieren",
+        "kind": "narrative",
+        "note": "Betrieb ist deutlich hörbar und zieht Aufmerksamkeit an."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "winkelschleifer",
+      "flex",
+      "trennen",
+      "funken"
+    ]
+  },
+  {
+    "id": "item.loetkolben-gas",
+    "name": "Gas-Lötkolben",
+    "category": "Werkzeug",
+    "subcategory": "Elektrowerkzeug",
+    "description": "Butanbetriebener Lötkolben ohne Kabel, mit Heißluft- und Flammenaufsatz. Für Elektronikreparaturen unterwegs.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Elektronikfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.loetkolben-gas",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "loeten",
+        "label": "Elektronik reparieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Technologie",
+        "note": "Einfache Reparaturen, keine Umbauten an Sicherheitstechnik."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lötkolben",
+      "gas",
+      "elektronik",
+      "reparatur"
+    ]
+  },
+  {
+    "id": "item.heissluftfoen",
+    "name": "Heißluftföhn",
+    "category": "Werkzeug",
+    "subcategory": "Elektrowerkzeug",
+    "description": "Bis 600 Grad heiße Luft zum Lösen von Lack, Klebern und Schrumpfschläuchen. Für manche Kreaturen ein unangenehmes Werkzeug in der Nähe.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.heissluftfoen",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      },
+      {
+        "id": "laerm",
+        "label": "Lärm einkalkulieren",
+        "kind": "narrative",
+        "note": "Betrieb ist deutlich hörbar und zieht Aufmerksamkeit an."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "heißluft",
+      "föhn",
+      "lack",
+      "schrumpfschlauch"
+    ]
+  },
+  {
+    "id": "item.taschenlampe-taktisch",
+    "name": "Taktische Taschenlampe",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Leistungsstarke LED-Lampe mit 1000 Lumen und Stroboskopmodus. Blendet kurzzeitig, leuchtet Hinterhöfe aus und passt in die Jackentasche.",
+    "unitWeightGrams": 160,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.taschenlampe-taktisch",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "taschenlampe",
+      "led",
+      "taktisch",
+      "stroboskop"
+    ]
+  },
+  {
+    "id": "item.stirnlampe",
+    "name": "Stirnlampe",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Leichte LED-Stirnlampe mit Rotlichtmodus, damit die Augen dunkeladaptiert bleiben. Hält beide Hände frei.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3200,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.stirnlampe",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "stirnlampe",
+      "rotlicht",
+      "hände frei",
+      "led"
+    ]
+  },
+  {
+    "id": "item.uv-lampe",
+    "name": "UV-Taschenlampe",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Schwarzlicht-LED, die Fluoreszenzen sichtbar macht: Markierungen, Geldscheinmerkmale, gewisse Körperflüssigkeiten. Kein Sonnenlicht-Ersatz und ohne Wirkung auf Vampire.",
+    "unitWeightGrams": 110,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2400,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "common",
+    "assetId": "item.uv-lampe",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "fluoreszenz",
+        "label": "Fluoreszierende Spuren finden",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Nur bei passenden Spurenarten."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "uv",
+      "schwarzlicht",
+      "fluoreszenz",
+      "spurensuche"
+    ]
+  },
+  {
+    "id": "item.arbeitsleuchte-akku",
+    "name": "Akku-Arbeitsleuchte",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Flächenleuchte mit Standfuß und Haken, beleuchtet einen ganzen Kellerraum. Läuft vier Stunden mit einer Ladung.",
+    "unitWeightGrams": 800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.arbeitsleuchte-akku",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "arbeitsleuchte",
+      "flutlicht",
+      "akku",
+      "keller"
+    ]
+  },
+  {
+    "id": "item.knicklichter",
+    "name": "Knicklichter, Zehnerpack",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Chemische Leuchtstäbe, die nach Knicken zwölf Stunden grün glimmen. Funktionieren ohne Batterie und markieren Wege in dunklen Tunneln.",
+    "unitWeightGrams": 150,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.knicklichter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "knicklicht",
+      "leuchtstab",
+      "markierung",
+      "notlicht"
+    ]
+  },
+  {
+    "id": "item.feldstecher",
+    "name": "Fernglas 10x42",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Wasserdichtes Fernglas mit guter Lichtstärke für Dämmerung. Beobachtet Hauseingänge aus sicherer Entfernung.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Optikfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.feldstecher",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fernglas",
+      "beobachtung",
+      "dämmerung",
+      "optik"
+    ]
+  },
+  {
+    "id": "item.nachtsichtmonokular",
+    "name": "Digitales Nachtsichtmonokular",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Infrarotunterstütztes Monokular, das auch nachts Bilder liefert und aufzeichnen kann. Das IR-Licht ist für manche Kameras und Augen sichtbar.",
+    "unitWeightGrams": 420,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 38000,
+      "status": "draft",
+      "basis": "Jagdbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.nachtsichtmonokular",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "nachtsicht",
+      "monokular",
+      "infrarot",
+      "aufzeichnung"
+    ]
+  },
+  {
+    "id": "item.lupe-juwelier",
+    "name": "Juwelierlupe",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Zehnfache Einschlaglupe mit Lederetui. Prüft Steine, Stempel und Druckbilder und gehört zum Handwerkszeug jedes Hehlers.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2800,
+      "status": "draft",
+      "basis": "Juwelierbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.lupe-juwelier",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "pruefen",
+        "label": "Echtheit prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Benötigt Grundkenntnis der geprüften Ware."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "lupe",
+      "juwelier",
+      "steine",
+      "prüfen"
+    ]
+  },
+  {
+    "id": "item.spurensicherungskoffer",
+    "name": "Spurensicherungskoffer",
+    "category": "Werkzeug",
+    "subcategory": "Ermittlung & Forensik",
+    "description": "Alukoffer mit Rußpulvern, Pinseln, Folien, Abstrichtupfern und Beweisbeuteln. Sichert Fingerabdrücke und Proben – die Auswertung braucht ein Labor oder Kontakte.",
+    "unitWeightGrams": 3500,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 29000,
+      "status": "draft",
+      "basis": "Forensik-Ausbildungsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.spurensicherungskoffer",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "spuren",
+        "label": "Spuren sichern",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine automatischen Treffer."
+      },
+      {
+        "id": "auswerten",
+        "label": "Befund auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Ergebnis hängt von Laborzugang und SL ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spurensicherung",
+      "koffer",
+      "fingerabdrücke",
+      "forensik"
+    ]
+  },
+  {
+    "id": "item.beweisbeutel",
+    "name": "Beweismittelbeutel, Fünfzigerpack",
+    "category": "Werkzeug",
+    "subcategory": "Ermittlung & Forensik",
+    "description": "Selbstklebende Beutel mit Beschriftungsfeld und Sicherheitsverschluss. Hält Fundstücke sauber und dokumentiert die Kette der Verwahrung.",
+    "unitWeightGrams": 300,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Forensikbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.beweisbeutel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "spuren",
+        "label": "Spuren sichern",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine automatischen Treffer."
+      },
+      {
+        "id": "auswerten",
+        "label": "Befund auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Ergebnis hängt von Laborzugang und SL ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "beweisbeutel",
+      "asservat",
+      "beutel",
+      "ermittlung"
+    ]
+  },
+  {
+    "id": "item.luminol-spray",
+    "name": "Blutnachweis-Sprühset",
+    "category": "Werkzeug",
+    "subcategory": "Ermittlung & Forensik",
+    "description": "Reagenz, das im Dunkeln bei Blutspuren bläulich leuchtet, auch nach dem Wegwischen. Zerstört dabei möglicherweise DNA. Für eine bestimmte Gesellschaft ein gefährliches Werkzeug in fremden Händen.",
+    "unitWeightGrams": 250,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Forensik-Ausbildungsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.luminol-spray",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "spuren",
+        "label": "Spuren sichern",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine automatischen Treffer."
+      },
+      {
+        "id": "auswerten",
+        "label": "Befund auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Ergebnis hängt von Laborzugang und SL ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "blutnachweis",
+      "reagenz",
+      "tatort",
+      "leuchten"
+    ]
+  },
+  {
+    "id": "item.massband-laser",
+    "name": "Laser-Entfernungsmesser",
+    "category": "Werkzeug",
+    "subcategory": "Ermittlung & Forensik",
+    "description": "Misst Abstände bis 50 Meter auf den Zentimeter. Für Tatortskizzen, Grundrisse und Fluchtweg-Planungen.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.massband-laser",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "spuren",
+        "label": "Spuren sichern",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine automatischen Treffer."
+      },
+      {
+        "id": "auswerten",
+        "label": "Befund auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Ergebnis hängt von Laborzugang und SL ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "laser",
+      "entfernung",
+      "messen",
+      "grundriss"
+    ]
+  },
+  {
+    "id": "item.fotomassstab-set",
+    "name": "Forensischer Fotomaßstab",
+    "category": "Werkzeug",
+    "subcategory": "Ermittlung & Forensik",
+    "description": "Winkelmaßstab mit Farbreferenz für Beweisfotos. Macht Fotos vor Gericht verwertbarer – und Ermittler glaubwürdiger.",
+    "unitWeightGrams": 80,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1900,
+      "status": "draft",
+      "basis": "Forensikbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.fotomassstab-set",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "spuren",
+        "label": "Spuren sichern",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine automatischen Treffer."
+      },
+      {
+        "id": "auswerten",
+        "label": "Befund auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Ergebnis hängt von Laborzugang und SL ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "maßstab",
+      "beweisfoto",
+      "winkel",
+      "farbreferenz"
+    ]
+  },
+  {
+    "id": "item.einweghandschuhe-nitril",
+    "name": "Nitrilhandschuhe, Hunderterbox",
+    "category": "Werkzeug",
+    "subcategory": "Ermittlung & Forensik",
+    "description": "Schwarze Einweghandschuhe aus Nitril. Verhindern eigene Abdrücke und schützen vor Flüssigkeiten. Jeder benutzte Handschuh ist allerdings selbst eine Spur.",
+    "unitWeightGrams": 600,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Praxisbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.einweghandschuhe-nitril",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "spuren",
+        "label": "Spuren sichern",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine automatischen Treffer."
+      },
+      {
+        "id": "auswerten",
+        "label": "Befund auswerten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Ergebnis hängt von Laborzugang und SL ab."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "nitril",
+      "handschuhe",
+      "einweg",
+      "fingerabdrücke"
+    ]
+  },
+  {
+    "id": "item.dietrichset",
+    "name": "Schließwerkzeug-Etui",
+    "category": "Werkzeug",
+    "subcategory": "Zugang & Sicherheit",
+    "description": "Ledermäppchen mit Spannern und Pickeln, wie Schlüsseldienste es nutzen. Ohne jahrelange Übung kaum brauchbar; bei einer Kontrolle schwer zu erklären.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Schlüsseldienstbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.dietrichset",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Verschluss überwinden",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Diebstahl",
+        "note": "Rein erzählerische Probe ohne Technikbeschreibung; rechtliche Folgen beachten."
+      },
+      {
+        "id": "rechtfertigen",
+        "label": "Besitz erklären",
+        "kind": "narrative",
+        "note": "Bei Kontrollen erklärungsbedürftig; SL entscheidet über Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schließwerkzeug",
+      "etui",
+      "schlüsseldienst",
+      "zugang"
+    ]
+  },
+  {
+    "id": "item.tueroeffnungsset-auto",
+    "name": "Fahrzeugöffnungs-Keilset",
+    "category": "Werkzeug",
+    "subcategory": "Zugang & Sicherheit",
+    "description": "Luftkissen und Kunststoffkeile, mit denen Pannendienste ausgesperrte Fahrer retten. Im Pannendienst alltäglich, praktisch verdächtig im falschen Kontext.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Pannendienstbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.tueroeffnungsset-auto",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "oeffnen",
+        "label": "Verschluss überwinden",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Diebstahl",
+        "note": "Rein erzählerische Probe ohne Technikbeschreibung; rechtliche Folgen beachten."
+      },
+      {
+        "id": "rechtfertigen",
+        "label": "Besitz erklären",
+        "kind": "narrative",
+        "note": "Bei Kontrollen erklärungsbedürftig; SL entscheidet über Folgen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "keilset",
+      "luftkissen",
+      "auto",
+      "pannendienst"
+    ]
+  },
+  {
+    "id": "item.tresorstethoskop",
+    "name": "Elektronisches Stethoskop",
+    "category": "Werkzeug",
+    "subcategory": "Zugang & Sicherheit",
+    "description": "Kontaktmikrofon mit Verstärker, eigentlich für Heizungs- und Motorendiagnose. Hört Mechanik, Wasser in Rohren und Gespräche hinter dünnen Wänden.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Kfz- und Installationsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.tresorstethoskop",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "lauschen",
+        "label": "Durch Wand oder Gerät lauschen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Qualität stark abhängig von Material und Umgebung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kontaktmikrofon",
+      "stethoskop",
+      "lauschen",
+      "diagnose"
+    ]
+  },
+  {
+    "id": "item.tuerkeil-alarm",
+    "name": "Türstopper mit Alarm",
+    "category": "Werkzeug",
+    "subcategory": "Zugang & Sicherheit",
+    "description": "Gummikeil, der beim Öffnen einer Tür laut piept. Sichert Hotelzimmer und Unterschlüpfe gegen ungebetenen Besuch während des Tagschlafs.",
+    "unitWeightGrams": 160,
+    "stackLimit": 2,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Reisebedarf"
+    },
+    "availability": "common",
+    "assetId": "item.tuerkeil-alarm",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "sichern",
+        "label": "Tür sichern",
+        "kind": "narrative",
+        "note": "Warnt bei Öffnung; ein Eindringling kann trotzdem herein."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "türstopper",
+      "alarm",
+      "hotel",
+      "unterschlupf"
+    ]
+  },
+  {
+    "id": "item.vorhaengeschloss-schwer",
+    "name": "Schweres Vorhängeschloss",
+    "category": "Werkzeug",
+    "subcategory": "Zugang & Sicherheit",
+    "description": "Diskusschloss aus gehärtetem Stahl mit zwei Schlüsseln. Sichert Kellerverschläge, Container und Garagen.",
+    "unitWeightGrams": 520,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.vorhaengeschloss-schwer",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "sichern",
+        "label": "Etwas abschließen",
+        "kind": "narrative",
+        "note": "Verlangsamt Unbefugte; die SL entscheidet über Widerstand."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "vorhängeschloss",
+      "diskusschloss",
+      "sicherung",
+      "keller"
+    ]
+  },
+  {
+    "id": "item.zahlenschloss-kabel",
+    "name": "Kabelschloss mit Zahlencode",
+    "category": "Werkzeug",
+    "subcategory": "Zugang & Sicherheit",
+    "description": "Flexibles Stahlkabel mit Vierstellencode. Sichert Taschen und Fahrräder gegen Gelegenheitsdiebe, nicht gegen Bolzenschneider.",
+    "unitWeightGrams": 210,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1400,
+      "status": "draft",
+      "basis": "Fahrradbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.zahlenschloss-kabel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "sichern",
+        "label": "Etwas abschließen",
+        "kind": "narrative",
+        "note": "Hält Gelegenheitsdiebe auf."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kabelschloss",
+      "zahlencode",
+      "tasche",
+      "fahrrad"
+    ]
+  },
+  {
+    "id": "item.feuerstahl",
+    "name": "Feuerstahl",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Ferrocerstab mit Schaber, der auch nass Funken schlägt. Zuverlässiger als jedes Feuerzeug, für Unerfahrene aber mühsam.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.feuerstahl",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "draussen",
+        "label": "Im Freien zurechtkommen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Überleben",
+        "note": "Erleichtert Situationen draußen nach SL-Ermessen."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feuerstahl",
+      "funken",
+      "feuer",
+      "survival"
+    ]
+  },
+  {
+    "id": "item.klappspaten",
+    "name": "Klappspaten",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Faltbarer Stahlspaten mit Sägekante. Für Feldarbeit, Schneeräumen und Löcher, die man lieber nicht erklären möchte.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.klappspaten",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "draussen",
+        "label": "Im Freien zurechtkommen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Überleben",
+        "note": "Erleichtert Situationen draußen nach SL-Ermessen."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "klappspaten",
+      "graben",
+      "feld",
+      "spaten"
+    ]
+  },
+  {
+    "id": "item.paracord-30m",
+    "name": "Paracord, 30 Meter",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Reißfeste Nylonschnur mit sieben Innenfasern. Für Planen, Notreparaturen und provisorisches Sichern von Lasten.",
+    "unitWeightGrams": 220,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1200,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.paracord-30m",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "draussen",
+        "label": "Im Freien zurechtkommen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Überleben",
+        "note": "Erleichtert Situationen draußen nach SL-Ermessen."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "paracord",
+      "schnur",
+      "seil",
+      "survival"
+    ]
+  },
+  {
+    "id": "item.kletterseil-statik",
+    "name": "Statikseil 40 Meter",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Kaum dehnbares Seil für Abseilen und Lastsicherung. Ohne Ausbildung und Ausrüstung lebensgefährlich – für Vampire weniger, für alle anderen umso mehr.",
+    "unitWeightGrams": 3200,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Bergsportfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.kletterseil-statik",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "klettern",
+        "label": "Klettern oder abseilen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Ohne Ausrüstung und Training stark erschwert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "seil",
+      "statik",
+      "abseilen",
+      "klettern"
+    ]
+  },
+  {
+    "id": "item.rettungsdecke",
+    "name": "Rettungsdecke",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Gold-silberne Folie gegen Auskühlung und Regen. Passt gefaltet in jede Tasche und reflektiert Wärme – für Menschen ein Lebensretter.",
+    "unitWeightGrams": 60,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 300,
+      "status": "draft",
+      "basis": "Apotheke/Kfz-Bedarf"
+    },
+    "availability": "common",
+    "assetId": "item.rettungsdecke",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "draussen",
+        "label": "Im Freien zurechtkommen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Überleben",
+        "note": "Erleichtert Situationen draußen nach SL-Ermessen."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rettungsdecke",
+      "folie",
+      "auskühlung",
+      "notfall"
+    ]
+  },
+  {
+    "id": "item.wasserfilter-tragbar",
+    "name": "Tragbarer Wasserfilter",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Trinkhalm-Filter, der Bakterien aus Bach- und Regenwasser entfernt. Nützlich für Sterbliche auf der Flucht, für Kainiten irrelevant.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.wasserfilter-tragbar",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "draussen",
+        "label": "Im Freien zurechtkommen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Überleben",
+        "note": "Erleichtert Situationen draußen nach SL-Ermessen."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wasserfilter",
+      "trinken",
+      "survival",
+      "flucht"
+    ]
+  },
+  {
+    "id": "item.kompass-peil",
+    "name": "Peilkompass",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Spiegelkompass mit Visiereinrichtung für präzise Peilung. Funktioniert ohne Netz und Akku – in tiefen Kellern und Wäldern ein Vorteil.",
+    "unitWeightGrams": 85,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.kompass-peil",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "orientieren",
+        "label": "Orientieren ohne Netz",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Benötigt eine Karte oder Landmarken."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kompass",
+      "peilung",
+      "orientierung",
+      "navigation"
+    ]
+  },
+  {
+    "id": "item.tarp-plane",
+    "name": "Tarnplane 3x3 m",
+    "category": "Werkzeug",
+    "subcategory": "Outdoor & Überleben",
+    "description": "Olivfarbene Plane mit Ösen. Regenschutz, Sichtschutz, Verpackung für unhandliche Fracht.",
+    "unitWeightGrams": 800,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.tarp-plane",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "draussen",
+        "label": "Im Freien zurechtkommen",
+        "kind": "check-draft",
+        "attribute": "Widerstandsfähigkeit",
+        "ability": "Überleben",
+        "note": "Erleichtert Situationen draußen nach SL-Ermessen."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "plane",
+      "tarp",
+      "regenschutz",
+      "ösen"
+    ]
+  },
+  {
+    "id": "item.starthilfekabel",
+    "name": "Starthilfekabel",
+    "category": "Werkzeug",
+    "subcategory": "Fahrzeug & Mobilität",
+    "description": "Kupferkabel mit Polzangen für Batterieüberbrückung. Ohne ein zweites Auto nutzlos, mit einem hilfsbereiten Fremden Gold wert.",
+    "unitWeightGrams": 1400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.starthilfekabel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "fahrzeug",
+        "label": "Fahrzeug instand setzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Pannenhilfe, keine umfassende Reparatur."
+      },
+      {
+        "id": "fahren",
+        "label": "Fahrmanöver unterstützen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Nur, wenn das Werkzeug unmittelbar relevant ist."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "starthilfe",
+      "batterie",
+      "kabel",
+      "auto"
+    ]
+  },
+  {
+    "id": "item.powerbank-starthilfe",
+    "name": "Starthilfe-Powerbank",
+    "category": "Werkzeug",
+    "subcategory": "Fahrzeug & Mobilität",
+    "description": "Lithium-Akkupack, der einen Pkw ohne Fremdhilfe startet und nebenbei Telefone lädt. Hält nur, wenn man ihn regelmäßig auflädt.",
+    "unitWeightGrams": 650,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.powerbank-starthilfe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "fahrzeug",
+        "label": "Fahrzeug instand setzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Pannenhilfe, keine umfassende Reparatur."
+      },
+      {
+        "id": "fahren",
+        "label": "Fahrmanöver unterstützen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Nur, wenn das Werkzeug unmittelbar relevant ist."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "starthilfe",
+      "powerbank",
+      "auto",
+      "akku"
+    ]
+  },
+  {
+    "id": "item.reifenpannenset",
+    "name": "Reifenpannenset",
+    "category": "Werkzeug",
+    "subcategory": "Fahrzeug & Mobilität",
+    "description": "Dichtmittel und 12-Volt-Kompressor statt Ersatzrad. Bringt ein Auto mit Loch im Reifen noch ein paar Kilometer weiter.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3200,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.reifenpannenset",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "fahrzeug",
+        "label": "Fahrzeug instand setzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Pannenhilfe, keine umfassende Reparatur."
+      },
+      {
+        "id": "fahren",
+        "label": "Fahrmanöver unterstützen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Nur, wenn das Werkzeug unmittelbar relevant ist."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "reifen",
+      "panne",
+      "kompressor",
+      "dichtmittel"
+    ]
+  },
+  {
+    "id": "item.abschleppseil",
+    "name": "Abschleppseil",
+    "category": "Werkzeug",
+    "subcategory": "Fahrzeug & Mobilität",
+    "description": "Vier Meter Gurtband mit Haken, bis zwei Tonnen belastbar. Zieht Autos aus Gräben und hält Ladung fest.",
+    "unitWeightGrams": 1100,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2200,
+      "status": "draft",
+      "basis": "Kfz-Zubehör"
+    },
+    "availability": "common",
+    "assetId": "item.abschleppseil",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "fahrzeug",
+        "label": "Fahrzeug instand setzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Pannenhilfe, keine umfassende Reparatur."
+      },
+      {
+        "id": "fahren",
+        "label": "Fahrmanöver unterstützen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Nur, wenn das Werkzeug unmittelbar relevant ist."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "abschleppseil",
+      "gurt",
+      "haken",
+      "auto"
+    ]
+  },
+  {
+    "id": "item.obd-diagnosegeraet",
+    "name": "OBD-Diagnoseadapter",
+    "category": "Werkzeug",
+    "subcategory": "Fahrzeug & Mobilität",
+    "description": "Bluetooth-Stecker für die Diagnosebuchse moderner Autos. Liest Fehlercodes, Fahrdaten und manchmal mehr, als ein Besitzer teilen möchte.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4000,
+      "status": "draft",
+      "basis": "Kfz-Elektronik"
+    },
+    "availability": "common",
+    "assetId": "item.obd-diagnosegeraet",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "fahrzeug",
+        "label": "Fahrzeug instand setzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Technologie",
+        "note": "Pannenhilfe, keine umfassende Reparatur."
+      },
+      {
+        "id": "auslesen",
+        "label": "Fahrdaten auslesen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Nur bei kompatiblen Fahrzeugen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "obd",
+      "diagnose",
+      "auto",
+      "fahrdaten"
+    ]
+  },
+  {
+    "id": "item.eiskratzer-handschuh",
+    "name": "Eiskratzer mit Handschuh",
+    "category": "Werkzeug",
+    "subcategory": "Fahrzeug & Mobilität",
+    "description": "Kunststoffschaber mit gefüttertem Fäustling. Banal, aber in Winternächten der Unterschied zwischen schnellem Aufbruch und zehn Minuten Kratzen.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 600,
+      "status": "draft",
+      "basis": "Tankstellenware"
+    },
+    "availability": "common",
+    "assetId": "item.eiskratzer-handschuh",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "freikratzen",
+        "label": "Scheiben freimachen",
+        "kind": "narrative",
+        "note": "Spart Zeit beim Aufbruch im Winter."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "eiskratzer",
+      "winter",
+      "auto",
+      "scheibe"
+    ]
+  },
+  {
+    "id": "item.multimeter",
+    "name": "Digitalmultimeter",
+    "category": "Werkzeug",
+    "subcategory": "Messen & Prüfen",
+    "description": "Misst Spannung, Strom und Widerstand. Prüft, ob eine Leitung tot ist, bevor man sie anfasst.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3900,
+      "status": "draft",
+      "basis": "Elektronikfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.multimeter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "messen",
+        "label": "Messen und vergleichen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Liefert Messwerte, deren Deutung Fachwissen braucht."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "multimeter",
+      "spannung",
+      "strom",
+      "elektro"
+    ]
+  },
+  {
+    "id": "item.geigerzaehler",
+    "name": "Dosimeter",
+    "category": "Werkzeug",
+    "subcategory": "Messen & Prüfen",
+    "description": "Kompaktes Strahlungsmessgerät, das tickt und Dosiswerte anzeigt. Nützlich in alten Industriearealen und bei verdächtigen Antiquitäten mit Leuchtfarbe.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Messtechnikversand"
+    },
+    "availability": "specialist",
+    "assetId": "item.geigerzaehler",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "messen",
+        "label": "Messen und vergleichen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Liefert Messwerte, deren Deutung Fachwissen braucht."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "dosimeter",
+      "strahlung",
+      "geiger",
+      "messung"
+    ]
+  },
+  {
+    "id": "item.feuchtemessgeraet",
+    "name": "Feuchtigkeitsmessgerät",
+    "category": "Werkzeug",
+    "subcategory": "Messen & Prüfen",
+    "description": "Zwei Stahlspitzen messen Feuchte in Holz und Mauerwerk. Findet frisch verputzte oder nachträglich geschlossene Stellen in Wänden.",
+    "unitWeightGrams": 130,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.feuchtemessgeraet",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "messen",
+        "label": "Messen und vergleichen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Liefert Messwerte, deren Deutung Fachwissen braucht."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feuchtigkeit",
+      "messgerät",
+      "mauerwerk",
+      "putz"
+    ]
+  },
+  {
+    "id": "item.waermebildkamera-smartphone",
+    "name": "Wärmebild-Aufsatz für Telefon",
+    "category": "Werkzeug",
+    "subcategory": "Messen & Prüfen",
+    "description": "Steckaufsatz, der Telefone zur Wärmebildkamera macht. Zeigt warme Körper und Leitungen – kalte Körper bleiben dunkel, was Fragen aufwerfen kann.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 25000,
+      "status": "draft",
+      "basis": "Elektronikversand"
+    },
+    "availability": "specialist",
+    "assetId": "item.waermebildkamera-smartphone",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "waerme",
+        "label": "Wärmequellen aufspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Technologie",
+        "note": "Durch Glas und dicke Wände nur eingeschränkt."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wärmebild",
+      "thermal",
+      "aufsatz",
+      "telefon"
+    ]
+  },
+  {
+    "id": "item.leitungssucher",
+    "name": "Leitungs- und Metallsucher",
+    "category": "Werkzeug",
+    "subcategory": "Messen & Prüfen",
+    "description": "Ortet Stromleitungen, Rohre und Metallträger in Wänden. Findet auch Verstecke hinter Gipskarton.",
+    "unitWeightGrams": 200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.leitungssucher",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "messen",
+        "label": "Messen und vergleichen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Naturwissenschaften",
+        "note": "Liefert Messwerte, deren Deutung Fachwissen braucht."
+      },
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "leitungssucher",
+      "ortung",
+      "wand",
+      "versteck"
+    ]
+  },
+  {
+    "id": "item.notizbuch-wasserfest",
+    "name": "Wasserfestes Notizbuch",
+    "category": "Werkzeug",
+    "subcategory": "Schreib- & Bürobedarf",
+    "description": "Notizbuch mit synthetischem Papier, beschreibbar im Regen. Für Ermittler, die nachts unter Brücken Notizen machen.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1400,
+      "status": "draft",
+      "basis": "Outdoor- und Behördenbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.notizbuch-wasserfest",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "notieren",
+        "label": "Festhalten",
+        "kind": "narrative",
+        "note": "Hält Informationen dauerhaft fest; Verlust oder Fund sind Spielanlässe."
+      },
+      {
+        "id": "faelschen",
+        "label": "Schriftstück anfertigen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerisch; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "notizbuch",
+      "wasserfest",
+      "regen",
+      "notizen"
+    ]
+  },
+  {
+    "id": "item.fuellfederhalter",
+    "name": "Füllfederhalter mit Goldfeder",
+    "category": "Werkzeug",
+    "subcategory": "Schreib- & Bürobedarf",
+    "description": "Schwarzer Edelharz-Füller mit 14-Karat-Feder. Unterschreibt Verträge mit Stil und verrät viel über seinen Besitzer.",
+    "unitWeightGrams": 35,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 34000,
+      "status": "draft",
+      "basis": "Schreibwarenfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.fuellfederhalter",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "notieren",
+        "label": "Festhalten",
+        "kind": "narrative",
+        "note": "Hält Informationen dauerhaft fest; Verlust oder Fund sind Spielanlässe."
+      },
+      {
+        "id": "faelschen",
+        "label": "Schriftstück anfertigen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerisch; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "füller",
+      "goldfeder",
+      "unterschrift",
+      "stil"
+    ]
+  },
+  {
+    "id": "item.etikettendrucker",
+    "name": "Etikettendrucker",
+    "category": "Werkzeug",
+    "subcategory": "Schreib- & Bürobedarf",
+    "description": "Handgerät für Klebeetiketten. Ordnet Asservate, Aktenordner und Kabel – oder lässt Kisten offizieller aussehen.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Bürobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.etikettendrucker",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "notieren",
+        "label": "Festhalten",
+        "kind": "narrative",
+        "note": "Hält Informationen dauerhaft fest; Verlust oder Fund sind Spielanlässe."
+      },
+      {
+        "id": "faelschen",
+        "label": "Schriftstück anfertigen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Ausdruck",
+        "note": "Erzählerisch; keine Fälschungsanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "etiketten",
+      "drucker",
+      "beschriftung",
+      "ordnung"
+    ]
+  },
+  {
+    "id": "item.siegelwachs-set",
+    "name": "Siegellack-Set",
+    "category": "Werkzeug",
+    "subcategory": "Schreib- & Bürobedarf",
+    "description": "Siegelstempel mit neutralem Rankenmotiv, rote Wachsstangen und Löffel. Versiegelt Briefe sichtbar – ein geöffnetes Siegel lässt sich nicht verbergen.",
+    "unitWeightGrams": 280,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2900,
+      "status": "draft",
+      "basis": "Papeterie"
+    },
+    "availability": "common",
+    "assetId": "item.siegelwachs-set",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "versiegeln",
+        "label": "Brief versiegeln",
+        "kind": "narrative",
+        "note": "Gebrochenes Siegel zeigt Manipulation an."
+      },
+      {
+        "id": "siegel-pruefen",
+        "label": "Siegel auf Manipulation prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Nachforschungen",
+        "note": "Erkennt grobe Öffnungsversuche."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "siegel",
+      "wachs",
+      "brief",
+      "versiegeln"
+    ]
+  },
+  {
+    "id": "item.aktenvernichter-mini",
+    "name": "Mini-Aktenvernichter",
+    "category": "Werkzeug",
+    "subcategory": "Schreib- & Bürobedarf",
+    "description": "Partikelschnitt-Schredder für den Schreibtisch. Macht Papier unbrauchbar – jedenfalls für Laien und ungeduldige Ermittler.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4900,
+      "status": "draft",
+      "basis": "Bürobedarf"
+    },
+    "availability": "common",
+    "assetId": "item.aktenvernichter-mini",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "vernichten",
+        "label": "Unterlagen vernichten",
+        "kind": "narrative",
+        "note": "Rekonstruktion nur mit großem Aufwand und SL-Entscheidung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "aktenvernichter",
+      "schredder",
+      "papier",
+      "vernichten"
+    ]
+  },
+  {
+    "id": "item.kabeltrommel",
+    "name": "Kabeltrommel 25 m",
+    "category": "Werkzeug",
+    "subcategory": "Elektrowerkzeug",
+    "description": "Verlängerungskabel auf Trommel mit Thermoschutz. Bringt Strom in Kellerräume, Hinterhöfe und leerstehende Ladenlokale.",
+    "unitWeightGrams": 4500,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3900,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.kabeltrommel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      },
+      {
+        "id": "laerm",
+        "label": "Lärm einkalkulieren",
+        "kind": "narrative",
+        "note": "Betrieb ist deutlich hörbar und zieht Aufmerksamkeit an."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kabeltrommel",
+      "verlängerung",
+      "strom",
+      "baustelle"
+    ]
+  },
+  {
+    "id": "item.teleskopspiegel",
+    "name": "Teleskop-Inspektionsspiegel",
+    "category": "Werkzeug",
+    "subcategory": "Licht & Sicht",
+    "description": "Ausziehbarer Spiegel mit LED, um unter Fahrzeuge, hinter Möbel oder um Ecken zu schauen. Mechaniker benutzen ihn, Sicherheitsleute auch.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1800,
+      "status": "draft",
+      "basis": "Kfz-Werkzeug"
+    },
+    "availability": "common",
+    "assetId": "item.teleskopspiegel",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "leuchten",
+        "label": "Ausleuchten",
+        "kind": "narrative",
+        "note": "Spendet Licht im beschriebenen Rahmen; Akkulaufzeit erzählerisch."
+      },
+      {
+        "id": "absuchen",
+        "label": "Umgebung absuchen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Aufmerksamkeit",
+        "note": "Hilft nur dort, wo Licht oder Vergrößerung etwas ändert."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spiegel",
+      "teleskop",
+      "inspektion",
+      "unterboden"
+    ]
+  },
+  {
+    "id": "item.gasbrenner-set",
+    "name": "Handgasbrenner mit Kartusche",
+    "category": "Werkzeug",
+    "subcategory": "Elektrowerkzeug",
+    "description": "Handbrenner mit Gaskartusche für Hartlöten, Auftauen und das Lösen festgerosteter Bolzen. Heiße Flamme, ernsthafte Brandgefahr.",
+    "unitWeightGrams": 1300,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "specialist",
+    "assetId": "item.gasbrenner-set",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Werkzeug, keine Waffe; improvisierte Nutzung entscheidet die SL im Einzelfall."
+    },
+    "actions": [
+      {
+        "id": "reparieren",
+        "label": "Reparieren oder bauen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Handwerk",
+        "note": "Nur für alltägliche Arbeiten; Schwierigkeit und Dauer legt die SL fest."
+      },
+      {
+        "id": "flamme",
+        "label": "Mit Flamme arbeiten",
+        "kind": "narrative",
+        "note": "Brandgefahr und Folgen legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "brenner",
+      "gas",
+      "löten",
+      "flamme"
+    ]
+  }
+]

@@ -1,0 +1,52 @@
+import {randomUUID,createHash} from 'node:crypto';
+
+export async function financeMappingIntegration({req,check,characterBody,localSql,sqlQuote}){
+ const path='/api/commerce/finance-mapping';
+ check((await req(path)).s===401&&(await req(path,undefined,'POST',{})).s===401,'FINANCE anonymous reads and writes denied');
+ const source=await req('/api/records','a','POST',{kind:'wirtschaft',title:'FINANCE old profile',visibility:'private',body:{balance:125.555,notes:'PRIVATE_FINANCE_SENTINEL',unknown:{preserve:true}}});
+ const makeCharacter=async()=>await req('/api/records','a','POST',{kind:'charaktere',title:'FINANCE deliberate target',visibility:'private',body:characterBody});
+ const character=await makeCharacter(),characterId=character.d.id,sourceId=source.d.id;
+ check(source.s===200&&character.s===200,'FINANCE synthetic private source and target authored normally');
+ const view=(await req(path,'a')).d;
+ const proposal={action:'propose',sourceId,sourceRevision:view.profiles.find(p=>p.id===sourceId).version,characterId,characterRevision:view.characters.find(c=>c.id===characterId).version,amountMinor:22000,reason:'Explicitly reconciled synthetic opening amount',clientRequestId:randomUUID()};
+ check((await req(path,'b','POST',proposal)).s===404&&(await req(path,'a','POST',{...proposal,ownerId:'sprint1-b'})).s===400,'FINANCE foreign source and injected ownership denied');
+ check((await req(path,'a','POST',{...proposal,sourceRevision:999})).s===409,'FINANCE stale source denied');
+ const proposed=await req(path,'a','POST',proposal),id=proposed.d.proposalId;
+ check(proposed.s===200&&(await req(path,'a','POST',proposal)).d.replayed,'FINANCE original proposal is replayable');
+ check((await req('/api/commerce?characterId='+characterId,'a')).d.wallet===null,'FINANCE proposal alone never books money');
+ check((await req(path,'a','POST',{...proposal,clientRequestId:randomUUID()})).s===409,'FINANCE overlapping pending source and target denied');
+ check(!(await req(path,'b')).d.proposals.some(p=>p.id===id)&&(await req(path+'?requestId='+proposal.clientRequestId,'b')).d.proposal===null,'FINANCE unrelated player cannot read proposal or recover request');
+ const sourceBytes=localSql(`SELECT body FROM records WHERE id=${sqlQuote(sourceId)}`,true)[0].body;
+ const gmView=await req(path,'gm');
+ check(gmView.d.proposals.some(p=>p.id===id&&p.amountMinor===22000)&&!JSON.stringify(gmView.d).includes('PRIVATE_FINANCE_SENTINEL'),'FINANCE SL sees deliberate consent without private source notes');
+ const approve={action:'approve',proposalId:id,expectedRevision:1,clientRequestId:randomUUID()};
+ check((await req(path,'a','POST',approve)).s===403&&(await req(path,'blockedGm','POST',approve)).s===403,'FINANCE approval requires active SL');
+ check((await req('/api/records','a','POST',{id,version:1,kind:'notizen',title:'Forged',visibility:'group',body:{}})).s===400&&(await req('/api/records','a','DELETE',{id,version:1})).s===400,'FINANCE generic editor cannot rewrite or delete consent');
+ check((await req(path,'gm','POST',{...approve,amountMinor:1})).s===400&&(await req(path,'gm','POST',{...approve,expectedRevision:99})).s===409,'FINANCE injected amount and stale consent denied');
+ localSql("CREATE TRIGGER finance_http_ignore BEFORE INSERT ON commerce_accounts BEGIN SELECT RAISE(IGNORE); END;");
+ let failed;try{failed=await req(path,'gm','POST',approve);}finally{localSql('DROP TRIGGER finance_http_ignore;');}
+ check(failed.s===503&&(await req('/api/commerce?characterId='+characterId,'a')).d.wallet===null&&(await req(path+'?requestId='+approve.clientRequestId,'gm')).d.receipt===null,'FINANCE ignored account write rolls back receipt and account');
+ const competing={...approve,clientRequestId:randomUUID()};
+ const race=await Promise.all([req(path,'gm','POST',approve),req(path,'gm','POST',competing)]);
+ check(race.filter(r=>r.s===200).length===1&&race.filter(r=>r.s===409).length===1,'FINANCE simultaneous approvals book exactly once');
+ const won=race[0].s===200?approve:competing;
+ check((await req(path,'gm','POST',won)).d.replayed,'FINANCE same approval recovers original receipt');
+ const wallet=(await req('/api/commerce?characterId='+characterId,'a')).d;
+ check(wallet.wallet.balanceMinor===22000&&wallet.receipts.filter(r=>r.body.legacyMapping?.sourceRecordId===sourceId).length===1,'FINANCE exact consciously chosen amount appears once in owner account');
+ check((await req(path,'a')).d.proposals.find(p=>p.id===id).status==='approved'&&(await req(path,'a','POST',{action:'withdraw',proposalId:id,expectedRevision:1,clientRequestId:randomUUID()})).s===409,'FINANCE approved source cannot be withdrawn');
+ const originals=(await req('/api/records?kind=wirtschaft','a')).d.records;
+ check(originals.some(r=>r.id===sourceId&&r.body.balance===125.555&&r.body.notes==='PRIVATE_FINANCE_SENTINEL'),'FINANCE original ambiguous amount and private notes preserved');
+ const another=await makeCharacter(),anotherView=(await req(path,'a')).d;
+ check((await req(path,'a','POST',{...proposal,characterId:another.d.id,characterRevision:anotherView.characters.find(c=>c.id===another.d.id).version,clientRequestId:randomUUID()})).s===409,'FINANCE same source cannot fund a second character');
+ const secondSource=await req('/api/records','a','POST',{kind:'wirtschaft',title:'FINANCE source to withdraw',visibility:'private',body:{balance:'unclear'}});
+ const nextView=(await req(path,'a')).d,next={...proposal,sourceId:secondSource.d.id,sourceRevision:nextView.profiles.find(p=>p.id===secondSource.d.id).version,characterId:another.d.id,characterRevision:nextView.characters.find(c=>c.id===another.d.id).version,clientRequestId:randomUUID()};
+ const proposalRace=await Promise.all([req(path,'a','POST',next),req(path,'a','POST',{...next,amountMinor:next.amountMinor+1})]);
+ check(proposalRace.filter(r=>r.s===200).length===1&&proposalRace.filter(r=>r.s===409).length===1,'FINANCE concurrent different payloads cannot reuse one proposal identity');
+ const pending=proposalRace.find(r=>r.s===200),close={action:'withdraw',proposalId:pending.d.proposalId,expectedRevision:1,clientRequestId:randomUUID()};
+ check((await req(path,'a','POST',close)).s===200&&(await req(path,'a','POST',close)).d.replayed&&(await req(path,'gm','POST',{...approve,proposalId:pending.d.proposalId,clientRequestId:randomUUID()})).s===409,'FINANCE withdrawn consent replays closure and cannot be booked');
+ const third=await req(path,'a','POST',{...next,clientRequestId:randomUUID()});
+ localSql(`UPDATE records SET body=json_set(body,'$.balance','changed'),version=version+1 WHERE id=${sqlQuote(secondSource.d.id)};`);
+ check((await req(path,'gm','POST',{...approve,proposalId:third.d.proposalId,clientRequestId:randomUUID()})).s===409,'FINANCE source changed after consent prevents booking');
+ const receipt=wallet.receipts.find(r=>r.body.legacyMapping?.sourceRecordId===sourceId)?.body;
+ check(receipt?.legacyMapping?.sourceHash===createHash('sha256').update(sourceBytes).digest('hex')&&localSql(`SELECT body FROM records WHERE id=${sqlQuote(sourceId)}`,true)[0].body===sourceBytes&&!JSON.stringify(receipt).includes('PRIVATE_FINANCE_SENTINEL'),'FINANCE import receipt retains source hash without private source body');
+}

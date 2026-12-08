@@ -141,6 +141,7 @@ export async function POST(req: Request) {
     if (!parsed.success)
       throw new HttpError(400, parsed.error.issues[0].message);
     const d = parsed.data;
+    if(d.id?.startsWith("finance-map.")||d.body.context==="finance-mapping")throw new HttpError(400,"Finanzzuordnungen bitte über die bestätigte Kontoübernahme bearbeiten.");
     const db = database();
     if (campaignKinds.includes(d.kind) && !a.gm)
       throw new HttpError(
@@ -165,6 +166,8 @@ export async function POST(req: Request) {
     // use the character-scoped transaction, including capacity and revision CAS.
     if (old?.kind === "inventar" && await db.prepare("SELECT 1 AS present FROM entities WHERE id=? AND campaign_id=? AND type='ITEM'").bind(old.id, a.campaignId).first())
       throw new HttpError(403, "Gegenstände bitte über das Charakterinventar bearbeiten. Dort werden Belegung und Version geprüft.");
+    if(d.kind==='inventar' && (d.body.acquisition!==undefined || (!old && (d.body.characterId!==undefined || d.body.catalogItemId!==undefined))))
+      throw new HttpError(403,"Gegenstände und ihre Herkunft bitte über das Charakterinventar verwalten.");
     if(d.body.context==="table-material" || old&&legacyBody(old.body).context==="table-material")throw new HttpError(403,"Vorbereitetes Material bitte über die Materialvorbereitung bearbeiten.");
     if (d.body.context === "sl-message" || (old && legacyBody(old.body).context === "sl-message"))
       throw new HttpError(403, "Private Nachrichten werden ausschließlich über den Nachrichtenweg verwaltet.");
@@ -292,6 +295,7 @@ export async function DELETE(req: Request) {
     sameOrigin(req);
     const a = await actor();
     const d = await input(req);
+    if(String(d.id).startsWith("finance-map."))throw new HttpError(400,"Finanzzuordnungen bleiben als Nachweis erhalten. Bitte den Antrag zurückziehen oder ablehnen.");
     const db = database();
     const r = await db
       .prepare("SELECT * FROM records WHERE id=? AND campaign_id=?")

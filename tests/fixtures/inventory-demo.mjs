@@ -1,4 +1,5 @@
 import assert from 'node:assert/strict';
+import {readFileSync} from 'node:fs';
 const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+j8T8AAAAASUVORK5CYII=','base64');
 export async function seedInventoryDemo(base,cookie,characterId){
  assert.equal(new URL(base).hostname,'127.0.0.1');
@@ -18,7 +19,15 @@ export async function seedInventoryDemo(base,cookie,characterId){
   {name:'Reservejacke',category:'Kleidung',location:'STORED',visibility:'sl'},
   {name:'Übungsprofil',category:'Waffe',location:'STORED',visibility:'sl',weaponProfile:{damage:'',range:'',rate:'',capacity:'',concealability:'T',concealmentClass:'T',note:'Synthetischer Gegenstand ohne festgelegte Kampfwerte.'}},
  ];
- for(const e of entries){const view=await call('/api/inventory?characterId='+characterId);const location=e.location||'BACKPACK';await call('/api/inventory','POST',{characterId,action:'create',name:e.name,category:e.category,description:e.description||'TEST_DATA – ausschließlich lokale Funktionsprüfung.',quantity:1,status:location==='BODY'?'Ausgerüstet':location==='STORED'?'Gelagert':'Mitgeführt',tags:['TEST_DATA'],testData:true,slotCost:1,visibility:'private',...e,location,expectedCarryRevision:view.carry.revision});}
+ for(const e of entries){const view=await call('/api/inventory?characterId='+characterId);const location=e.location||'BACKPACK';await call('/api/inventory','POST',{characterId,action:'create',name:e.name,category:e.category,description:e.description||'TEST_DATA – ausschließlich lokale Funktionsprüfung.',quantity:1,status:location==='BODY'?'Ausgerüstet':location==='STORED'?'Gelagert':'Mitgeführt',tags:['TEST_DATA'],testData:true,slotCost:1,unitWeightGrams:100,visibility:'private',...e,location,expectedCarryRevision:view.carry.revision});}
+ // Synthetic bags use normal authenticated uploads and inventory writes.
+ const photo=new FormData();photo.set('file',new Blob([readFileSync(new URL('../../public/inventory-art/stadtrucksack.webp',import.meta.url))],{type:'image/webp'}),'Stadtrucksack.webp');photo.set('visibility','private');photo.set('characterId',characterId);
+ const media=await call('/api/inventory/media','POST',photo);
+ async function create(e){const view=await call('/api/inventory?characterId='+characterId);return call('/api/inventory','POST',{characterId,action:'create',category:'Sonstiges',description:'Synthetische Ausrüstung für die lokale Taschenabnahme.',quantity:1,status:'Mitgeführt',location:'BACKPACK',tags:['TEST_DATA'],testData:true,slotCost:1,visibility:'private',...e,expectedCarryRevision:view.carry.revision});}
+ const bag=await create({name:'Gewachster Stadtrucksack',description:'Schwarzes Canvas, dunkelrotes Leder und Messingverschlüsse. Synthetischer Testbestand; das Bild ist eine einzelne Gestaltungsreferenz.',unitWeightGrams:900,container:{maxContentWeightGrams:8000},imageFileId:media.id});
+ const pouch=await create({name:'Kleine Dokumententasche',unitWeightGrams:120,container:{maxContentWeightGrams:1000},parentContainerId:bag.id});
+ const view=await call('/api/inventory?characterId='+characterId),book=view.items.find(i=>i.name==='Notizbuch');
+ await call('/api/inventory','PATCH',{...book,action:'update',id:book.id,expectedRevision:book.revision,expectedCarryRevision:view.carry.revision,unitWeightGrams:180,parentContainerId:pouch.id,...Object.fromEntries(['revision','createdAt','updatedAt','canEdit','lifecycleStatus','acquisition','catalogAssetPath','canConsume','consumed','reserved','sold'].map(k=>[k,undefined]))});
  // A small valid PNG remains available for a real file-picker upload; no media
  // are made public or injected directly into the item persistence layer.
  return {png,characterId};

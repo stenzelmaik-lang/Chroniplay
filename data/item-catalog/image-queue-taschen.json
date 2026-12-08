@@ -1,0 +1,458 @@
+[
+  {
+    "assetId": "item.rucksack-tagesrucksack",
+    "itemId": "item.rucksack-tagesrucksack",
+    "name": "Tagesrucksack 20 l",
+    "subject": "Schwarzer schlichter Tagesrucksack mit Frontfach, aufrecht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.rucksack-trekking",
+    "itemId": "item.rucksack-trekking",
+    "name": "Trekkingrucksack 45 l",
+    "subject": "Dunkelgrauer Trekkingrucksack mit Hüftgurt und Kompressionsriemen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.rucksack-expedition",
+    "itemId": "item.rucksack-expedition",
+    "name": "Expeditionsrucksack 75 l",
+    "subject": "Großer olivfarbener Rucksack mit Tragegestell und Schlafsackfach",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.kurierttasche",
+    "itemId": "item.kurierttasche",
+    "name": "Kuriertasche",
+    "subject": "Schwarze Kuriertasche aus Plane mit Schnellverschluss",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.aktentasche-leder",
+    "itemId": "item.aktentasche-leder",
+    "name": "Lederaktentasche",
+    "subject": "Braune Lederaktentasche mit Messingschlössern, geschlossen stehend",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.aktenkoffer-alu",
+    "itemId": "item.aktenkoffer-alu",
+    "name": "Alu-Aktenkoffer",
+    "subject": "Silberner Aluminiumkoffer mit Riegelschlössern, geschlossen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.handtasche-designer",
+    "itemId": "item.handtasche-designer",
+    "name": "Designer-Handtasche",
+    "subject": "Strukturierte schwarze Ledertasche mit Henkeln, ohne Logo",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.clutch-abend",
+    "itemId": "item.clutch-abend",
+    "name": "Abend-Clutch",
+    "subject": "Kleine schwarze Satin-Clutch mit Bügelverschluss",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.bauchtasche",
+    "itemId": "item.bauchtasche",
+    "name": "Bauchtasche",
+    "subject": "Schwarze Nylon-Bauchtasche mit verstellbarem Gurt",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.sporttasche",
+    "itemId": "item.sporttasche",
+    "name": "Sporttasche",
+    "subject": "Schwarze Sporttasche mit Seitentaschen und Schultergurt",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.seesack-canvas",
+    "itemId": "item.seesack-canvas",
+    "name": "Canvas-Seesack",
+    "subject": "Aufrechter khakifarbener Canvas-Seesack mit Kordelzug",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.rollkoffer-handgepaeck",
+    "itemId": "item.rollkoffer-handgepaeck",
+    "name": "Handgepäck-Rollkoffer",
+    "subject": "Dunkelgrauer Hartschalentrolley mit ausgezogenem Griff",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.schrankkoffer-antik",
+    "itemId": "item.schrankkoffer-antik",
+    "name": "Antiker Schrankkoffer",
+    "subject": "Großer stehender Schrankkoffer mit Holzleisten und Messingecken, geschlossen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.werkzeugkiste-metall",
+    "itemId": "item.werkzeugkiste-metall",
+    "name": "Metall-Werkzeugkiste",
+    "subject": "Rote Stahlwerkzeugkiste mit Klappdeckel, geschlossen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.munitionskiste-blech",
+    "itemId": "item.munitionskiste-blech",
+    "name": "Blechkiste mit Gummidichtung",
+    "subject": "Olivgrüne Stahlkiste mit Klappgriff und Verschlusshebel",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.kassette-geld",
+    "itemId": "item.kassette-geld",
+    "name": "Geldkassette",
+    "subject": "Graue Stahlgeldkassette mit Griff und Schlüssel im Schloss",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.tresor-moebel",
+    "itemId": "item.tresor-moebel",
+    "name": "Möbeltresor",
+    "subject": "Würfelförmiger dunkelgrauer Tresor mit Tastenfeld",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.buchsafe",
+    "itemId": "item.buchsafe",
+    "name": "Buchattrappe mit Geheimfach",
+    "subject": "Geschlossenes dunkles Buch mit Lederrücken ohne Titel, leicht geöffnet mit Hohlraum",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.dosensafe",
+    "itemId": "item.dosensafe",
+    "name": "Getränkedose mit Geheimfach",
+    "subject": "Neutrale Aluminiumdose mit leicht abgeschraubtem Boden",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.geldguertel",
+    "itemId": "item.geldguertel",
+    "name": "Geldgürtel",
+    "subject": "Schwarzer Stoffgürtel mit innen geöffnetem Reißverschluss",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.brustbeutel",
+    "itemId": "item.brustbeutel",
+    "name": "Brustbeutel",
+    "subject": "Flacher hautfarbener Brustbeutel mit Halsschnur",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.geldboerse-leder",
+    "itemId": "item.geldboerse-leder",
+    "name": "Lederportemonnaie",
+    "subject": "Braune Leder-Klappbörse leicht geöffnet",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.kartenetui-rfid",
+    "itemId": "item.kartenetui-rfid",
+    "name": "Kartenetui mit RFID-Schutz",
+    "subject": "Schmales Alu-Etui mit herausgefächerten neutralen Karten",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.schluesseletui",
+    "itemId": "item.schluesseletui",
+    "name": "Schlüsseletui",
+    "subject": "Kleines schwarzes Lederetui mit Druckknopf",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.brotdose-blech",
+    "itemId": "item.brotdose-blech",
+    "name": "Blechbrotdose",
+    "subject": "Rechteckige Edelstahl-Brotdose mit Klappverschlüssen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.einkaufstasche-stoff",
+    "itemId": "item.einkaufstasche-stoff",
+    "name": "Stoffeinkaufstasche",
+    "subject": "Beige Baumwolltasche mit langen Henkeln, leicht gefüllt",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.plastiktuete-discounter",
+    "itemId": "item.plastiktuete-discounter",
+    "name": "Plastiktüte vom Discounter",
+    "subject": "Weiße Plastiktüte ohne Aufdruck mit Henkeln",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.gitarrenkoffer",
+    "itemId": "item.gitarrenkoffer",
+    "name": "Gitarrenkoffer",
+    "subject": "Schwarzer Hartschalen-Gitarrenkoffer mit Plüschinnenleben, geschlossen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.fotokoffer-gepolstert",
+    "itemId": "item.fotokoffer-gepolstert",
+    "name": "Fotorucksack",
+    "subject": "Grauer Rucksack mit geöffnetem Polsterfach und Trennern",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.notfallrucksack-leer",
+    "itemId": "item.notfallrucksack-leer",
+    "name": "Notfallrucksack",
+    "subject": "Roter Rucksack mit aufgeklappter Front und farbigen Innentaschen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.kanister-wasser",
+    "itemId": "item.kanister-wasser",
+    "name": "Faltbarer Wasserkanister",
+    "subject": "Transparenter Faltkanister halb aufgefaltet mit Hahn",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.benzinkanister",
+    "itemId": "item.benzinkanister",
+    "name": "Benzinkanister",
+    "subject": "Roter Stahlkanister mit Bügelgriff",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.thermobox-picknick",
+    "itemId": "item.thermobox-picknick",
+    "name": "Kühltasche",
+    "subject": "Dunkelblaue Weichkühltasche mit Reißverschlussdeckel",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.leichensack",
+    "itemId": "item.leichensack",
+    "name": "Leichentransporthülle",
+    "subject": "Zusammengefaltete schwarze Plane mit Reißverschluss und Tragegriffen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.pelicase",
+    "itemId": "item.pelicase",
+    "name": "Wasserdichter Schutzkoffer",
+    "subject": "Schwarzer schlagfester Kunststoffkoffer mit zwei Klappverschlüssen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.schmuckschatulle",
+    "itemId": "item.schmuckschatulle",
+    "name": "Schmuckschatulle",
+    "subject": "Dunkel lackierte Holzschatulle mit geöffnetem Deckel und rotem Samtinnenleben",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.urne-bronze",
+    "itemId": "item.urne-bronze",
+    "name": "Leere Bronzeurne",
+    "subject": "Bauchige Bronzeurne mit Deckel und Patina",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.rolltop-rucksack",
+    "itemId": "item.rolltop-rucksack",
+    "name": "Rolltop-Rucksack 25 l",
+    "subject": "Anthrazitfarbener Rolltop-Rucksack aus matter Plane, Verschluss zweimal eingerollt und mit Steckschnalle geschlossen, plastisch aufrecht stehend",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.sling-rucksack",
+    "itemId": "item.sling-rucksack",
+    "name": "Einschultriger Sling-Rucksack",
+    "subject": "Schmaler schwarzer Sling-Rucksack mit diagonalem Gurt, leicht gedreht, Reißverschlüsse sichtbar",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.weekender-reisetasche",
+    "itemId": "item.weekender-reisetasche",
+    "name": "Weekender-Reisetasche",
+    "subject": "Olivbraune Reisetasche aus gewachstem Canvas mit dunklen Lederhenkeln und Messingbeschlägen, prall gefüllt wirkend",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.laptoptasche-nylon",
+    "itemId": "item.laptoptasche-nylon",
+    "name": "Laptop-Umhängetasche",
+    "subject": "Schwarze gepolsterte Nylon-Laptoptasche mit Schultergurt und Vorderfach, aufrecht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.molle-guerteltasche",
+    "itemId": "item.molle-guerteltasche",
+    "name": "Taktische Gürteltasche",
+    "subject": "Kleine olivfarbene Cordura-Gürteltasche mit Klettlasche und Gurtbandschlaufen",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.planrolle-koecher",
+    "itemId": "item.planrolle-koecher",
+    "name": "Teleskop-Planköcher",
+    "subject": "Schwarze ausziehbare Kunststoffröhre mit Schraubdeckel und Schultergurt, schräg liegend",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.werkzeugtasche-elektriker",
+    "itemId": "item.werkzeugtasche-elektriker",
+    "name": "Offene Elektriker-Werkzeugtasche",
+    "subject": "Offene schwarze Werkzeugtasche mit festem Gummiboden und gelben Nähten, leer, formstabil",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.lieferrucksack-thermo",
+    "itemId": "item.lieferrucksack-thermo",
+    "name": "Thermo-Lieferrucksack",
+    "subject": "Kastenförmiger dunkelgrauer Isolierrucksack ohne Logo mit Klappdeckel, frontal leicht gedreht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.waeschesack-gross",
+    "itemId": "item.waeschesack-gross",
+    "name": "Großer Wäschesack",
+    "subject": "Halbvoller gebrochen-weißer Canvas-Wäschesack mit Kordelzug, aufrecht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.einkaufstrolley",
+    "itemId": "item.einkaufstrolley",
+    "name": "Einkaufstrolley",
+    "subject": "Dunkel karierter Einkaufstrolley mit zwei Rädern und Teleskopgriff, aufrecht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.golf-reisetasche",
+    "itemId": "item.golf-reisetasche",
+    "name": "Golf-Reisetasche",
+    "subject": "Lange schwarze gepolsterte Golf-Reisetasche auf Rollen, liegend",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.geigenkasten",
+    "itemId": "item.geigenkasten",
+    "name": "Geigenkasten",
+    "subject": "Dunkelbrauner Geigenformkoffer mit Ledergriff, geschlossen liegend",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.hutschachtel",
+    "itemId": "item.hutschachtel",
+    "name": "Runde Hutschachtel",
+    "subject": "Runde schwarze Pappschachtel mit Kordelgriff, Deckel leicht versetzt",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.zigarrenkiste-holz",
+    "itemId": "item.zigarrenkiste-holz",
+    "name": "Zigarrenkiste aus Zedernholz",
+    "subject": "Flache Zedernholzkiste mit Messingverschluss, Deckel halb geöffnet, Innen leer",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.kulturbeutel",
+    "itemId": "item.kulturbeutel",
+    "name": "Lederner Kulturbeutel",
+    "subject": "Dunkelbrauner Leder-Kulturbeutel mit Reißverschluss und Griffschlaufe",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.tiertransportbox",
+    "itemId": "item.tiertransportbox",
+    "name": "Tiertransportbox",
+    "subject": "Graue Kunststoff-Transportbox mit Metallgittertür und Griff oben",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.pilotenkoffer",
+    "itemId": "item.pilotenkoffer",
+    "name": "Pilotenkoffer",
+    "subject": "Kastenförmiger schwarzer Lederkoffer mit Klappdeckel und zwei Zahlenschlössern",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.packsack-wasserdicht",
+    "itemId": "item.packsack-wasserdicht",
+    "name": "Wasserdichter Packsack 10 l",
+    "subject": "Leuchtend gelber kleiner Packsack mit eingerolltem Verschluss, aufrecht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.lederumhaengetasche",
+    "itemId": "item.lederumhaengetasche",
+    "name": "Leder-Messengertasche",
+    "subject": "Cognacfarbene Leder-Umhängetasche mit Überschlag und zwei Schnallen, aufrecht",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  },
+  {
+    "assetId": "item.sicherheitskoffer-kette",
+    "itemId": "item.sicherheitskoffer-kette",
+    "name": "Sicherheitsaktenkoffer mit Handgelenkskette",
+    "subject": "Mattsilberner Aktenkoffer mit kurzer Stahlkette und gepolsterter Handgelenksmanschette",
+    "artStyle": "urban-noir-plastic-single-v1",
+    "status": "planned"
+  }
+]

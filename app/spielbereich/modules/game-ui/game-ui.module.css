@@ -1,0 +1,19 @@
+.hints{position:fixed;left:50%;bottom:14px;z-index:40;transform:translateX(-50%);display:flex;flex-wrap:wrap;justify-content:center;gap:6px 16px;max-width:min(980px,calc(100vw - 24px));padding:9px 16px;border:1px solid #c6ab7455;border-radius:999px;background:linear-gradient(180deg,#0f1a26f2,#08111bf2);box-shadow:0 10px 30px #0009,inset 0 1px 0 #ffffff0d;color:#d9d3c4;font-size:12px;letter-spacing:.02em;animation:hintsIn .22s ease-out}
+.hint{display:inline-flex;align-items:center;gap:6px;white-space:nowrap}
+.key,.pad{display:inline-grid;place-items:center;min-width:22px;height:22px;padding:0 6px;border:1px solid #c6ab7480;border-bottom-width:2px;border-radius:5px;background:#1a2636;color:#f1dfb5;font:600 11px/1 ui-monospace,SFMono-Regular,Menlo,monospace}
+.pad{border-radius:50%;min-width:24px;height:24px;padding:0;font-family:inherit}
+.pad[data-pad=A]{background:#2c5a3a;border-color:#6fbf86}
+.pad[data-pad=B]{background:#5a2c2c;border-color:#d77a7a}
+.pad[data-pad=X]{background:#2c3f5a;border-color:#7aa6d7}
+.pad[data-pad=Y]{background:#5a502c;border-color:#d7c37a}
+.pad[data-pad=LB],.pad[data-pad=RB]{border-radius:6px;min-width:30px}
+@keyframes hintsIn{from{opacity:0;transform:translate(-50%,8px)}}
+@media (pointer:coarse){.hints{display:none}}
+@media (prefers-reduced-motion:reduce){.hints{animation:none}}
+
+/* Ornamente aus dem D.I.T.O.-Satz: Messingecken für Hauptpaneele (data-ornate). */
+:global([data-ornate]){position:relative}
+:global([data-ornate])::before,:global([data-ornate])::after{content:"";position:absolute;z-index:2;width:58px;height:58px;background:url(/graphics/game-ui/ornament-ecke.webp) no-repeat 0 0/contain;pointer-events:none;opacity:1;filter:drop-shadow(0 1px 2px #000c) brightness(1.25)}
+:global([data-ornate])::before{left:3px;top:3px}
+:global([data-ornate])::after{right:3px;bottom:3px;transform:rotate(180deg)}
+@media (max-width:640px){:global([data-ornate])::before,:global([data-ornate])::after{width:30px;height:30px}}

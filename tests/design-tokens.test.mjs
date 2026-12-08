@@ -2,8 +2,9 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import {readFileSync,readdirSync,statSync} from 'node:fs';
 import {join} from 'node:path';
+import {fileURLToPath} from 'node:url';
 
-const root=new URL('..',import.meta.url).pathname.replace(/^\/([A-Za-z]:)/,'$1');
+const root=fileURLToPath(new URL('..',import.meta.url));
 const read=p=>readFileSync(join(root,p),'utf8');
 const block=s=>{const a=s.indexOf('/* cp-tokens:start */'),b=s.indexOf('/* cp-tokens:end */');assert.ok(a>=0&&b>a,'token markers present');return s.slice(a,b);};
 const tokens=s=>new Map([...block(s).matchAll(/(--cp-[a-z0-9-]+)\s*:\s*([^;]+);/g)].map(m=>[m[1],m[2].trim()]));

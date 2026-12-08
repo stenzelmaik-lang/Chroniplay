@@ -1,0 +1,2441 @@
+[
+  {
+    "id": "item.bargeld-buendel",
+    "name": "Bündel Bargeld",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Zehn gebrauchte Hunderter mit Gummiband. Bargeld hinterlässt keine Kontobewegung – nur Fingerabdrücke und Fragen bei der Einzahlung.",
+    "unitWeightGrams": 10,
+    "stackLimit": 50,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 100000,
+      "status": "draft",
+      "basis": "Nennwert 1.000 EUR"
+    },
+    "availability": "common",
+    "assetId": "item.bargeld-buendel",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bezahlen",
+        "label": "Bar bezahlen",
+        "kind": "narrative",
+        "note": "Hinterlässt keine Kontospur."
+      },
+      {
+        "id": "bestechen",
+        "label": "Bestechen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Kein automatischer Erfolg; Folgen nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bargeld",
+      "scheine",
+      "bündel",
+      "anonym"
+    ]
+  },
+  {
+    "id": "item.goldmuenze-unze",
+    "name": "Goldmünze, eine Unze",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Feingold-Anlagemünze. Kompakter Wert, international handelbar und ohne Kontoverbindung. Preis ist eine redaktionelle Spielannahme, kein Live-Kurs.",
+    "unitWeightGrams": 31,
+    "stackLimit": 20,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 240000,
+      "status": "draft",
+      "basis": "Redaktionelle Annahme, kein Marktkurs"
+    },
+    "availability": "specialist",
+    "assetId": "item.goldmuenze-unze",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "goldmünze",
+      "anlage",
+      "gold",
+      "wert"
+    ]
+  },
+  {
+    "id": "item.silberbarren-100g",
+    "name": "Silberbarren 100 g",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Kleiner geprägter Silberbarren. Für manche ein Wertspeicher, für andere ein Symbol – eine besondere Wirkung ist nicht festgelegt.",
+    "unitWeightGrams": 100,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Redaktionelle Annahme"
+    },
+    "availability": "specialist",
+    "assetId": "item.silberbarren-100g",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "silberbarren",
+      "silber",
+      "anlage",
+      "symbol"
+    ]
+  },
+  {
+    "id": "item.diamant-lose",
+    "name": "Loser Diamant",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Ein Brillant von über einem Karat in einem gefalteten Papierbriefchen. Klein, wertvoll und schwer zurückzuverfolgen – sofern keine Laserinschrift existiert.",
+    "unitWeightGrams": 1,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 450000,
+      "status": "draft",
+      "basis": "Großhandelsschätzung, Herkunft offen"
+    },
+    "availability": "restricted",
+    "assetId": "item.diamant-lose",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "diamant",
+      "brillant",
+      "edelstein",
+      "wert"
+    ]
+  },
+  {
+    "id": "item.uhr-luxus-automatik",
+    "name": "Luxus-Automatikuhr",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Schwere Stahluhr eines Schweizer Hauses mit Automatikwerk. Statussymbol und tragbare Reserve. Jede hat eine Seriennummer.",
+    "unitWeightGrams": 160,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 950000,
+      "status": "draft",
+      "basis": "Händlerpreis gebraucht"
+    },
+    "availability": "specialist",
+    "assetId": "item.uhr-luxus-automatik",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      },
+      {
+        "id": "status",
+        "label": "Status zeigen",
+        "kind": "check-draft",
+        "attribute": "Erscheinungsbild",
+        "ability": "Etikette",
+        "note": "Wirkt nur bei Kennern."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "uhr",
+      "luxus",
+      "automatik",
+      "status"
+    ]
+  },
+  {
+    "id": "item.taschenuhr-gold",
+    "name": "Goldene Taschenuhr",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Savonnette-Taschenuhr von 1902 mit Gravur im Deckel und Kette. Geht noch, wenn man sie täglich aufzieht. Die Gravur nennt einen Namen.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 280000,
+      "status": "draft",
+      "basis": "Uhrmacherschätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.taschenuhr-gold",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "taschenuhr",
+      "gold",
+      "gravur",
+      "antik"
+    ]
+  },
+  {
+    "id": "item.siegelring-familie",
+    "name": "Familiensiegelring",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Massiver Goldring mit eingeschnittenem Wappen. Für Heraldiker eine Spur zu einer Familie, für die Familie ein Erbstück, das sie zurückwill.",
+    "unitWeightGrams": 18,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 120000,
+      "status": "draft",
+      "basis": "Juwelierschätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.siegelring-familie",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "siegelring",
+      "wappen",
+      "gold",
+      "erbstück"
+    ]
+  },
+  {
+    "id": "item.perlenkette",
+    "name": "Perlenkette",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Doppelreihige Kette aus Zuchtperlen mit Goldschließe. Klassisch für Oper und Empfang.",
+    "unitWeightGrams": 45,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 190000,
+      "status": "draft",
+      "basis": "Juwelierpreis"
+    },
+    "availability": "specialist",
+    "assetId": "item.perlenkette",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "perlenkette",
+      "perlen",
+      "schmuck",
+      "oper"
+    ]
+  },
+  {
+    "id": "item.krawattennadel-gold",
+    "name": "Goldene Krawattennadel",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Krawattennadel aus Gelbgold mit kleinem Rubin. Diskreter Luxus für das Revers, der Kennern Wohlstand signalisiert und sich bei Bedarf unauffällig zu Geld machen lässt.",
+    "unitWeightGrams": 8,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Juwelierpreis"
+    },
+    "availability": "specialist",
+    "assetId": "item.krawattennadel-gold",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "krawattennadel",
+      "gold",
+      "rubin",
+      "revers"
+    ]
+  },
+  {
+    "id": "item.gemaelde-klein",
+    "name": "Kleines Ölgemälde",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Ein Stillleben in Goldrahmen, vermutlich niederländisch, 17. Jahrhundert. Ob echt, Kopie oder Raubkunst, muss ein Gutachten klären.",
+    "unitWeightGrams": 1800,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 350000,
+      "status": "draft",
+      "basis": "Kunsthandel, Gutachten offen"
+    },
+    "availability": "unique",
+    "assetId": "item.gemaelde-klein",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      },
+      {
+        "id": "provenienz",
+        "label": "Provenienz recherchieren",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Kann zu Besitzern und Verlusten führen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "gemälde",
+      "öl",
+      "stillleben",
+      "raubkunst"
+    ]
+  },
+  {
+    "id": "item.briefmarkenalbum",
+    "name": "Briefmarkensammlung",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Ein Einsteckalbum mit Marken aus Kaiserreich und Weimarer Republik, darunter ein paar seltene Fehldrucke. Nur ein Philatelist kennt den echten Wert.",
+    "unitWeightGrams": 1600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 80000,
+      "status": "draft",
+      "basis": "Philatelistenschätzung"
+    },
+    "availability": "specialist",
+    "assetId": "item.briefmarkenalbum",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "briefmarken",
+      "sammlung",
+      "philatelie",
+      "fehldruck"
+    ]
+  },
+  {
+    "id": "item.kunstfigur-jade",
+    "name": "Jadefigur",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "Geschnitzter Jadedrache auf Holzsockel, angeblich aus einer chinesischen Kaiserwerkstatt. Herkunftsnachweise fehlen.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 220000,
+      "status": "draft",
+      "basis": "Asiatikahandel, Schätzung"
+    },
+    "availability": "unique",
+    "assetId": "item.kunstfigur-jade",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schaetzen",
+        "label": "Wert schätzen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Finanzen",
+        "note": "Ergebnis ist eine Schätzung, kein garantierter Erlös."
+      },
+      {
+        "id": "verkaufen",
+        "label": "Diskret verkaufen",
+        "kind": "check-draft",
+        "attribute": "Manipulation",
+        "ability": "Szenekenntnis",
+        "note": "Hehlerei hat Folgen; Preis nach Händler und SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "jade",
+      "figur",
+      "drache",
+      "asiatika"
+    ]
+  },
+  {
+    "id": "item.kryptowallet-hardware",
+    "name": "Hardware-Wallet",
+    "category": "Sonstiges",
+    "subcategory": "Wertsachen",
+    "description": "USB-Gerät, das Schlüssel zu digitalen Vermögenswerten speichert. Der Gerätepreis ist gering, der Inhalt unbekannt – ohne PIN nichts wert.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Gerätepreis; Inhalt nicht bewertet"
+    },
+    "availability": "common",
+    "assetId": "item.kryptowallet-hardware",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "zugreifen",
+        "label": "Zugang versuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Computer",
+        "note": "Ohne PIN und Wiederherstellungswörter praktisch aussichtslos."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "wallet",
+      "krypto",
+      "usb",
+      "pin"
+    ]
+  },
+  {
+    "id": "item.tarotdeck-alt",
+    "name": "Altes Tarotdeck",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Abgegriffenes Marseiller Tarot in Seidentuch, Ecken gerundet vom Gebrauch. Ein Werkzeug für Deutung und Gespräche; die Karten sagen nur, was die SL zulässt.",
+    "unitWeightGrams": 220,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Antiquariat"
+    },
+    "availability": "specialist",
+    "assetId": "item.tarotdeck-alt",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "legen",
+        "label": "Karten legen",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Vortrag",
+        "note": "Erzählerische Deutung; keine Prophezeiung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tarot",
+      "karten",
+      "deutung",
+      "wahrsagen"
+    ]
+  },
+  {
+    "id": "item.pendel-messing",
+    "name": "Messingpendel",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Spitz zulaufendes Pendel an einer Kette, wie es Rutengänger und Esoteriker verwenden. Bewegt sich, wie Hände es bewegen.",
+    "unitWeightGrams": 30,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Esoterikbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.pendel-messing",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pendel",
+      "messing",
+      "rutengänger",
+      "esoterik"
+    ]
+  },
+  {
+    "id": "item.ouija-brett",
+    "name": "Hexenbrett",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Hölzernes Sprechbrett mit Alphabet-Symbolen und Planchette aus den Dreißigern. Ob jemand antwortet, entscheidet die SL – und meist antworten die Spieler selbst.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Antiquitätenhandel"
+    },
+    "availability": "common",
+    "assetId": "item.ouija-brett",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "hexenbrett",
+      "séance",
+      "planchette",
+      "geister"
+    ]
+  },
+  {
+    "id": "item.rosenkranz-silber",
+    "name": "Silberner Rosenkranz",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Rosenkranz mit Silberkreuz und Hämatitperlen. Ein Glaubensobjekt; ob Glaube hier Kraft hat, ist eine Frage der Spielregeln, nicht des Silbers.",
+    "unitWeightGrams": 40,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 8500,
+      "status": "draft",
+      "basis": "Devotionalienhandel"
+    },
+    "availability": "common",
+    "assetId": "item.rosenkranz-silber",
+    "equipmentSlots": [
+      "ACCESSORY",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      },
+      {
+        "id": "beten",
+        "label": "Beten",
+        "kind": "narrative",
+        "note": "Wirkung von Glaube legt allein die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rosenkranz",
+      "kreuz",
+      "glaube",
+      "silber"
+    ]
+  },
+  {
+    "id": "item.weihwasser-flakon",
+    "name": "Fläschchen Weihwasser",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Gesegnetes Wasser aus einer Kirche in einem kleinen Kunststoffflakon. Keine automatische Wirkung auf irgendwen.",
+    "unitWeightGrams": 60,
+    "stackLimit": 5,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 300,
+      "status": "draft",
+      "basis": "Spende in der Kirche"
+    },
+    "availability": "common",
+    "assetId": "item.weihwasser-flakon",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "weihwasser",
+      "kirche",
+      "segen",
+      "flakon"
+    ]
+  },
+  {
+    "id": "item.knochenwuerfel",
+    "name": "Knochenwürfel",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Handgeschnitzte Würfel aus Knochen mit eingebrannten Punkten, alt und glatt. Für Spiel oder Orakel, je nach Besitzer.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.knochenwuerfel",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "würfel",
+      "knochen",
+      "orakel",
+      "alt"
+    ]
+  },
+  {
+    "id": "item.alraune-getrocknet",
+    "name": "Getrocknete Alraune",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Eine menschenähnlich gewachsene Wurzel in einem Glas mit Korken. Volkstümlich mit Zauber verbunden, tatsächlich giftig und nur symbolisch bedeutsam.",
+    "unitWeightGrams": 50,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Kräuterhandel/Kuriositäten"
+    },
+    "availability": "specialist",
+    "assetId": "item.alraune-getrocknet",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "alraune",
+      "wurzel",
+      "kräuter",
+      "volksglaube"
+    ]
+  },
+  {
+    "id": "item.schaedel-anatomisch",
+    "name": "Anatomischer Schädel",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Ein echter menschlicher Schädel aus einer alten Lehrsammlung, mit Inventarnummer. Ein Verkauf wirft unangenehme Fragen auf; für manche ein Memento mori, für andere ein Fall.",
+    "unitWeightGrams": 700,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Lehrsammlung, Herkunft heikel"
+    },
+    "availability": "restricted",
+    "assetId": "item.schaedel-anatomisch",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "untersuchen",
+        "label": "Forensisch untersuchen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Medizin",
+        "note": "Alter, Geschlecht und Herkunft grob bestimmen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schädel",
+      "anatomie",
+      "lehrsammlung",
+      "memento mori"
+    ]
+  },
+  {
+    "id": "item.kristallkugel",
+    "name": "Kristallkugel",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Bergkristallkugel auf Messingständer. Bricht Licht wunderschön. Bilder darin entstehen im Kopf des Betrachters – oder durch die SL.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Esoterikbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kristallkugel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kristallkugel",
+      "bergkristall",
+      "wahrsagen",
+      "ständer"
+    ]
+  },
+  {
+    "id": "item.taxidermie-rabe",
+    "name": "Ausgestopfter Rabe",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Präparierter Kolkrabe auf Ast, Glasaugen. Aus einem alten Herrenhaus. Für Sammler ein Kuriosum; Herkunftspapiere fehlen.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Kuriositätenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.taxidermie-rabe",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rabe",
+      "präparat",
+      "taxidermie",
+      "kuriosität"
+    ]
+  },
+  {
+    "id": "item.amulett-unbekannt",
+    "name": "Amulett mit unbekannten Zeichen",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Ein Bronzeamulett an Lederband mit eingravierten Zeichen, die keinem bekannten Alphabet entsprechen. Gefunden bei einem Toten. Wirkung: unbekannt und ungeregelt.",
+    "unitWeightGrams": 25,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat, nicht bewertet"
+    },
+    "availability": "unique",
+    "assetId": "item.amulett-unbekannt",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      },
+      {
+        "id": "schrift",
+        "label": "Zeichen vergleichen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Archive und Fachleute nötig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "amulett",
+      "zeichen",
+      "unbekannt",
+      "fund"
+    ]
+  },
+  {
+    "id": "item.spiegel-handspiegel-silber",
+    "name": "Silberner Handspiegel",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Viktorianischer Handspiegel mit Silberrahmen. Was er zeigt oder nicht zeigt, ist eine Frage der Natur des Betrachters – geregelt ist hier nichts.",
+    "unitWeightGrams": 450,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 22000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.spiegel-handspiegel-silber",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spiegel",
+      "silber",
+      "viktorianisch",
+      "spiegelbild"
+    ]
+  },
+  {
+    "id": "item.reliquiar-klein",
+    "name": "Kleines Reliquiar",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Vergoldeter Schaubehälter mit Glasfenster, darin ein Stoffstück und ein Knochensplitter. Aus einer Kirche verschwunden, wird es von mehreren Parteien gesucht.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 160000,
+      "status": "draft",
+      "basis": "Unikat, kirchlicher Kunstwert"
+    },
+    "availability": "unique",
+    "assetId": "item.reliquiar-klein",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "reliquiar",
+      "reliquie",
+      "kirche",
+      "gestohlen"
+    ]
+  },
+  {
+    "id": "item.kreide-ritual",
+    "name": "Kerzen- und Kreideset für Rituale",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Schwarze Kerzen, Kreide, Salzdose und ein Messingschälchen aus einem Esoterikladen. Requisiten für Rituale, deren Wirkung niemand garantiert.",
+    "unitWeightGrams": 400,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Esoterikbedarf"
+    },
+    "availability": "common",
+    "assetId": "item.kreide-ritual",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ritual",
+      "kerzen",
+      "kreide",
+      "salz"
+    ]
+  },
+  {
+    "id": "item.puppe-porzellan",
+    "name": "Porzellanpuppe",
+    "category": "Sonstiges",
+    "subcategory": "Okkulte & erzählerische Objekte",
+    "description": "Biedermeierpuppe mit Porzellankopf und verblichenem Kleid. Ihr Blick folgt angeblich dem Betrachter. Stoff für Geschichten, nicht für Regeln.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.puppe-porzellan",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "deuten",
+        "label": "Symbolik deuten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Okkultismus",
+        "note": "Liefert Wissen und Kontext; keine automatische Magie."
+      },
+      {
+        "id": "gespuer",
+        "label": "Ungewöhnliches erspüren",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Magiegespür",
+        "note": "Ob überhaupt etwas da ist, entscheidet allein die SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "puppe",
+      "porzellan",
+      "biedermeier",
+      "unheimlich"
+    ]
+  },
+  {
+    "id": "item.ehering",
+    "name": "Ehering",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Schlichter Goldring mit Datum innen. Wer ihn trägt, wer ihn abgelegt hat und warum, sind Geschichten für sich.",
+    "unitWeightGrams": 6,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 50000,
+      "status": "draft",
+      "basis": "Goldwert plus Fassung"
+    },
+    "availability": "common",
+    "assetId": "item.ehering",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "ehering",
+      "gold",
+      "ehe",
+      "erinnerung"
+    ]
+  },
+  {
+    "id": "item.medaillon-foto",
+    "name": "Medaillon mit Foto",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Silbernes Klappmedaillon mit einem winzigen Foto. Der Mensch darauf ist seit Jahrzehnten tot oder nie gealtert.",
+    "unitWeightGrams": 20,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Silberwert"
+    },
+    "availability": "common",
+    "assetId": "item.medaillon-foto",
+    "equipmentSlots": [
+      "ACCESSORY"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "medaillon",
+      "foto",
+      "silber",
+      "erinnerung"
+    ]
+  },
+  {
+    "id": "item.teddybaer-alt",
+    "name": "Abgeliebter Teddybär",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Ein Plüschbär mit nur einem Knopfauge und geflicktem Bauch. Gehört einem Kind, das danach suchen wird.",
+    "unitWeightGrams": 300,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.teddybaer-alt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "teddy",
+      "kind",
+      "plüsch",
+      "erinnerung"
+    ]
+  },
+  {
+    "id": "item.zigarettenetui-silber",
+    "name": "Silbernes Zigarettenetui",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Graviertes Etui aus den Zwanzigern, im Deckel eine Widmung. Aufgeklappt eine Geste aus einer anderen Zeit.",
+    "unitWeightGrams": 120,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 18000,
+      "status": "draft",
+      "basis": "Antiquitätenhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.zigarettenetui-silber",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zigarettenetui",
+      "silber",
+      "gravur",
+      "zwanziger"
+    ]
+  },
+  {
+    "id": "item.mundharmonika",
+    "name": "Mundharmonika",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Diatonische Blues-Harp. Wer sie spielt, füllt Stille in Wartezimmern und Hinterhöfen.",
+    "unitWeightGrams": 70,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Musikfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.mundharmonika",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "spielen",
+        "label": "Musizieren",
+        "kind": "check-draft",
+        "attribute": "Charisma",
+        "ability": "Vortrag",
+        "note": "Schafft Stimmung, keine Regelwirkung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "mundharmonika",
+      "blues",
+      "musik",
+      "harp"
+    ]
+  },
+  {
+    "id": "item.schachspiel-reise",
+    "name": "Reiseschach",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Magnetisches Klappschachbrett. Ein Zeitvertreib für lange Nächte und alte Gegner.",
+    "unitWeightGrams": 350,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Spielwarenhandel"
+    },
+    "availability": "common",
+    "assetId": "item.schachspiel-reise",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "spielen",
+        "label": "Partie spielen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Akademisches Wissen",
+        "note": "Schafft Gesprächsanlässe."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schach",
+      "reise",
+      "magnetisch",
+      "spiel"
+    ]
+  },
+  {
+    "id": "item.feuerzeug-gravur-toter",
+    "name": "Graviertes Feuerzeug eines Toten",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Ein Benzinfeuerzeug mit eingravierten Initialen und einer Delle. Gehörte jemandem, der nicht mehr lebt; der Finder will wissen, wem.",
+    "unitWeightGrams": 60,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Unikat"
+    },
+    "availability": "unique",
+    "assetId": "item.feuerzeug-gravur-toter",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feuerzeug",
+      "gravur",
+      "initialen",
+      "toter"
+    ]
+  },
+  {
+    "id": "item.spielkarten-gezinkt",
+    "name": "Gezinktes Kartenspiel",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Ein Pokerdeck, dessen Rückseiten für Kundige lesbar sind. Ein Werkzeug von Falschspielern – und ein Grund für Ärger am Tisch.",
+    "unitWeightGrams": 100,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Zaubereibedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.spielkarten-gezinkt",
+    "equipmentSlots": [
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "falschspiel",
+        "label": "Falschspielen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Diebstahl",
+        "note": "Entdeckung hat soziale Folgen."
+      },
+      {
+        "id": "erkennen",
+        "label": "Markierung erkennen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Szenekenntnis",
+        "note": "Nur mit Hinweis oder Erfahrung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "spielkarten",
+      "gezinkt",
+      "poker",
+      "falschspiel"
+    ]
+  },
+  {
+    "id": "item.notizbuch-moleskin",
+    "name": "Ledernotizbuch mit Adressen",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Schwarzes Notizbuch mit Gummiband, gefüllt mit Adressen, Telefonnummern und Kürzeln. Ein soziales Netz auf Papier.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Schreibwaren"
+    },
+    "availability": "common",
+    "assetId": "item.notizbuch-moleskin",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "notizbuch",
+      "adressen",
+      "kontakte",
+      "kürzel"
+    ]
+  },
+  {
+    "id": "item.kinderzeichnung",
+    "name": "Kinderzeichnung",
+    "category": "Sonstiges",
+    "subcategory": "Persönliche Gegenstände",
+    "description": "Ein mit Wachsmalstiften gemaltes Bild: ein Haus, eine Familie, eine schwarze Figur im Fenster. Gefaltet in einer Brieftasche.",
+    "unitWeightGrams": 5,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.kinderzeichnung",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "bedeutung",
+        "label": "Persönliche Bedeutung",
+        "kind": "narrative",
+        "note": "Rein erzählerisch; kann Erinnerungen und Szenen auslösen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zeichnung",
+      "kind",
+      "familie",
+      "erinnerung"
+    ]
+  },
+  {
+    "id": "item.fahrrad-stadt",
+    "name": "Stadtfahrrad",
+    "category": "Sonstiges",
+    "subcategory": "Fortbewegung",
+    "description": "Robustes Achtgang-Rad mit Nabendynamo und Gepäckträger. Leise, wendig und unabhängig von Parkplätzen.",
+    "unitWeightGrams": 14000,
+    "stackLimit": 1,
+    "slotCost": 10,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 45000,
+      "status": "draft",
+      "basis": "Fahrradfachhandel"
+    },
+    "availability": "common",
+    "assetId": "item.fahrrad-stadt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "fahren",
+        "label": "Fahren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Keine Fahrzeugregeln festgelegt; Wirkung erzählerisch."
+      },
+      {
+        "id": "abstellen",
+        "label": "Abstellen und sichern",
+        "kind": "narrative",
+        "note": "Diebstahlrisiko nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "fahrrad",
+      "stadtrad",
+      "leise",
+      "gepäckträger"
+    ]
+  },
+  {
+    "id": "item.e-scooter",
+    "name": "E-Scooter",
+    "category": "Sonstiges",
+    "subcategory": "Fortbewegung",
+    "description": "Klappbarer Elektroroller mit 25 km/h und 30 km Reichweite. Lädt an jeder Steckdose; zusammengeklappt passt er in Kofferraum und Flur.",
+    "unitWeightGrams": 15000,
+    "stackLimit": 1,
+    "slotCost": 10,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 55000,
+      "status": "draft",
+      "basis": "Elektronikmarkt"
+    },
+    "availability": "common",
+    "assetId": "item.e-scooter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "fahren",
+        "label": "Fahren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Keine Fahrzeugregeln festgelegt; Wirkung erzählerisch."
+      },
+      {
+        "id": "abstellen",
+        "label": "Abstellen und sichern",
+        "kind": "narrative",
+        "note": "Diebstahlrisiko nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "e-scooter",
+      "roller",
+      "elektrisch",
+      "klappbar"
+    ]
+  },
+  {
+    "id": "item.skateboard",
+    "name": "Skateboard",
+    "category": "Sonstiges",
+    "subcategory": "Fortbewegung",
+    "description": "Ausgefahrenes Board mit großen weichen Rollen für Asphalt. Ein Szenezeichen und schnelle Fortbewegung über Plätze.",
+    "unitWeightGrams": 2300,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9000,
+      "status": "draft",
+      "basis": "Skateshop"
+    },
+    "availability": "common",
+    "assetId": "item.skateboard",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "tricks",
+        "label": "Fahren und Tricks",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Erzählerisch."
+      },
+      {
+        "id": "fahren",
+        "label": "Fahren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Keine Fahrzeugregeln festgelegt; Wirkung erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "skateboard",
+      "szene",
+      "rollen",
+      "straße"
+    ]
+  },
+  {
+    "id": "item.motorroller-50",
+    "name": "Motorroller",
+    "category": "Sonstiges",
+    "subcategory": "Fortbewegung",
+    "description": "Kleiner 50-ccm-Roller mit Helmfach unter der Sitzbank. Kommt durch jede Gasse, braucht Versicherungskennzeichen.",
+    "unitWeightGrams": 95000,
+    "stackLimit": 1,
+    "slotCost": 20,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 220000,
+      "status": "draft",
+      "basis": "Zweiradhändler gebraucht"
+    },
+    "availability": "common",
+    "assetId": "item.motorroller-50",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "fahren",
+        "label": "Fahren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Keine Fahrzeugregeln festgelegt; Wirkung erzählerisch."
+      },
+      {
+        "id": "abstellen",
+        "label": "Abstellen und sichern",
+        "kind": "narrative",
+        "note": "Diebstahlrisiko nach SL."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 8000,
+      "capacityStatus": "draft",
+      "note": "Helmfach unter der Sitzbank."
+    },
+    "tags": [
+      "motorroller",
+      "roller",
+      "gasse",
+      "helmfach"
+    ]
+  },
+  {
+    "id": "item.kinderwagen-alt",
+    "name": "Gebrauchter Kinderwagen",
+    "category": "Sonstiges",
+    "subcategory": "Fortbewegung",
+    "description": "Ein ausrangierter Kinderwagen. Niemand hält eine Person mit Kinderwagen an – was er wirklich transportiert, ist eine andere Sache.",
+    "unitWeightGrams": 11000,
+    "stackLimit": 1,
+    "slotCost": 10,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6000,
+      "status": "draft",
+      "basis": "Kleinanzeigen"
+    },
+    "availability": "common",
+    "assetId": "item.kinderwagen-alt",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "schieben",
+        "label": "Unauffällig transportieren",
+        "kind": "narrative",
+        "note": "Schützt nicht vor gründlicher Kontrolle."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 15000,
+      "capacityStatus": "draft",
+      "note": "Wanne und Ablagekorb."
+    },
+    "tags": [
+      "kinderwagen",
+      "tarnung",
+      "transport",
+      "gebraucht"
+    ]
+  },
+  {
+    "id": "item.sackkarre",
+    "name": "Sackkarre",
+    "category": "Sonstiges",
+    "subcategory": "Fortbewegung",
+    "description": "Stahl-Sackkarre mit Luftreifen für Kisten bis 200 kg. Wer eine schiebt, ist einfach ein Lieferant.",
+    "unitWeightGrams": 9000,
+    "stackLimit": 1,
+    "slotCost": 8,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.sackkarre",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "fahren",
+        "label": "Fahren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Fahren",
+        "note": "Keine Fahrzeugregeln festgelegt; Wirkung erzählerisch."
+      },
+      {
+        "id": "abstellen",
+        "label": "Abstellen und sichern",
+        "kind": "narrative",
+        "note": "Diebstahlrisiko nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sackkarre",
+      "transport",
+      "lieferant",
+      "kisten"
+    ]
+  },
+  {
+    "id": "item.schlafsack-winter",
+    "name": "Winterschlafsack",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Mumienschlafsack bis minus zehn Grad. Für Sterbliche in kalten Unterschlüpfen lebenswichtig.",
+    "unitWeightGrams": 1900,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 15000,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.schlafsack-winter",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schlafsack",
+      "winter",
+      "mumie",
+      "unterschlupf"
+    ]
+  },
+  {
+    "id": "item.verdunkelungsfolie",
+    "name": "Verdunkelungsfolie",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Selbsthaftende schwarze Fensterfolie und Klebeband, um Fenster lichtdicht zu machen. Für einen Tagschläfer womöglich die wichtigste Anschaffung.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 3,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.verdunkelungsfolie",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      },
+      {
+        "id": "abdichten",
+        "label": "Raum lichtdicht machen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Lücken bleiben möglich; Wirkung nach SL."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "verdunkelung",
+      "folie",
+      "fenster",
+      "tagschlaf"
+    ]
+  },
+  {
+    "id": "item.feldbett",
+    "name": "Feldbett",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Klappbares Aluminium-Feldbett mit Stoffbespannung. Ein Schlafplatz in Lagerhallen und Kellern.",
+    "unitWeightGrams": 7000,
+    "stackLimit": 1,
+    "slotCost": 6,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 6500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.feldbett",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "feldbett",
+      "klappbar",
+      "schlafplatz",
+      "lager"
+    ]
+  },
+  {
+    "id": "item.campingkocher",
+    "name": "Gaskocher",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Einflammiger Kocher mit Schraubkartusche. Warmes Essen und Kaffee abseits jeder Küche.",
+    "unitWeightGrams": 600,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.campingkocher",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "kocher",
+      "gas",
+      "camping",
+      "kaffee"
+    ]
+  },
+  {
+    "id": "item.isomatte-selbstaufblasend",
+    "name": "Isomatte, selbstaufblasend",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Selbstaufblasende Isomatte, die gegen kalten Beton- und Kellerboden isoliert. Rollt sich klein zusammen und macht aus jeder Ecke einen erträglichen Schlafplatz.",
+    "unitWeightGrams": 900,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5500,
+      "status": "draft",
+      "basis": "Outdoorhandel"
+    },
+    "availability": "common",
+    "assetId": "item.isomatte-selbstaufblasend",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "isomatte",
+      "selbstaufblasend",
+      "boden",
+      "camping"
+    ]
+  },
+  {
+    "id": "item.bewegungsmelder-licht",
+    "name": "Akku-Bewegungsmelderleuchte",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Kleine Lampe mit Bewegungssensor, die bei Annäherung angeht. Warnt im Treppenhaus des Unterschlupfs.",
+    "unitWeightGrams": 300,
+    "stackLimit": 2,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2500,
+      "status": "draft",
+      "basis": "Baumarkt"
+    },
+    "availability": "common",
+    "assetId": "item.bewegungsmelder-licht",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bewegungsmelder",
+      "lampe",
+      "warnung",
+      "treppenhaus"
+    ]
+  },
+  {
+    "id": "item.sarg-schlicht",
+    "name": "Schlichter Kiefernsarg",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Ein unbenutzter Sarg aus dem Bestatterlager. Für die meisten ein morbider Gegenstand, für manche ein sehr praktischer Schlafplatz.",
+    "unitWeightGrams": 35000,
+    "stackLimit": 1,
+    "slotCost": 20,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 90000,
+      "status": "draft",
+      "basis": "Bestatterbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.sarg-schlicht",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      },
+      {
+        "id": "ruhen",
+        "label": "Darin ruhen",
+        "kind": "narrative",
+        "note": "Schutz und Komfort rein erzählerisch."
+      }
+    ],
+    "container": {
+      "maxContentWeightGrams": 120000,
+      "capacityStatus": "draft",
+      "note": "Innenraum für eine liegende Person; zu mehreren tragbar."
+    },
+    "tags": [
+      "sarg",
+      "kiefer",
+      "bestatter",
+      "schlafplatz"
+    ]
+  },
+  {
+    "id": "item.fluchtliste-laminiert",
+    "name": "Laminierte Fluchtliste",
+    "category": "Sonstiges",
+    "subcategory": "Haushalt & Unterschlupf",
+    "description": "Eine laminierte Packliste mit Notfallkontakten, Treffpunkten und Codewörtern für die schnelle Flucht. Das Wissen ist der eigentliche Wert.",
+    "unitWeightGrams": 200,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Kein Handelswert"
+    },
+    "availability": "common",
+    "assetId": "item.fluchtliste-laminiert",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Gegenstand ohne Kampfanwendung."
+    },
+    "actions": [
+      {
+        "id": "einrichten",
+        "label": "Unterschlupf einrichten",
+        "kind": "narrative",
+        "note": "Komfort und Sicherheit rein erzählerisch."
+      },
+      {
+        "id": "planen",
+        "label": "Flucht vorbereiten",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Überleben",
+        "note": "Erleichtert den Aufbruch erzählerisch."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "packliste",
+      "flucht",
+      "treffpunkt",
+      "notfall"
+    ]
+  }
+]
