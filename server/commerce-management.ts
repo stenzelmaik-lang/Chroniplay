@@ -29,6 +29,8 @@ export async function manageCommerce(db:D1Database,a:Actor,input:z.infer<typeof 
   let plan;
   if(input.action==='merchant'){
     if((input.expectedRevision>0)!==!!input.id)throw new HttpError(400,'Händlerkennung und Stand passen nicht zusammen.');
+    const twin=input.id?null:await db.prepare("SELECT id FROM commerce_merchants WHERE campaign_id=? AND lower(trim(name))=lower(trim(?)) AND status<>'archived'").bind(a.campaignId,input.name).first<{id:string}>();
+    if(twin)throw new HttpError(409,'Einen Händler mit diesem Namen gibt es bereits. Bearbeite den vorhandenen oder archiviere ihn zuerst.');
     plan=merchantPlan({...base,...input,id:input.id??'merchant.'+crypto.randomUUID()});
   }else if(input.action==='stock'){
     if((input.expectedRevision>0)!==!!input.id)throw new HttpError(400,'Angebotskennung und Stand passen nicht zusammen.');

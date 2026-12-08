@@ -5,7 +5,7 @@ import { api } from './api-client';
 import ui from './commerce-shelf.module.css';
 
 type Row = { characterId: string; name: string | null; period: string; outcome: 'paid' | 'absent' | 'none'; resources: number; amountMinor: number };
-type Overview = { period: string; label: string; rows: Row[]; table: { resources: number; startMinor: number; monthlyMinor: number }[]; result?: { start: number; paid: number; absent: number; none: number } };
+type Overview = { period: string; label: string; rows: Row[]; waiting?: { characterId: string; name: string; reason: string }[]; table: { resources: number; startMinor: number; monthlyMinor: number }[]; result?: { start: number; paid: number; absent: number; none: number } };
 const euro = (minor: number) => (minor / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR', maximumFractionDigits: 0 });
 const outcome = { paid: 'ausgezahlt', absent: 'verfallen (nicht online)', none: 'kein Gehalt' };
 
@@ -34,5 +34,7 @@ export function SalaryPanel() {
       <span>{e.start ? `Startkapital ${euro(e.start.amountMinor)} (Ressourcen ${e.start.resources})` : ''}</span>
       <span data-outcome={e.month?.outcome}>{e.month ? (e.month.outcome === 'paid' ? `${data.label}: ${euro(e.month.amountMinor)}` : `${data.label}: ${outcome[e.month.outcome]}`) : `${data.label}: noch offen`}</span>
     </li>)}</ul> : <p className={ui.empty}>In diesem Monat ist noch nichts gebucht.</p>)}
+    {data?.waiting?.length ? <><p className={ui.hint}><strong>Noch ohne Startkapital</strong></p><ul className={ui.salaryList}>{data.waiting.map(w => <li key={w.characterId}>
+      <Coins size={15} aria-hidden="true" /><strong>{w.name}</strong><span>{w.reason}</span></li>)}</ul></> : null}
   </div>;
 }

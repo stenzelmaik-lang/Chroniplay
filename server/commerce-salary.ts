@@ -99,5 +99,21 @@ export async function salaryOverview(db: D1Database, campaignId: string, nowMs =
   const rows = (await db.prepare(`SELECT l.character_id characterId,r.title name,l.period,l.outcome,l.resources,l.amount_minor amountMinor FROM commerce_salary_log l
     LEFT JOIN records r ON r.id=l.character_id AND r.campaign_id=l.campaign_id WHERE l.campaign_id=? AND l.period IN ('start',?) ORDER BY r.title,l.period`).bind(campaignId, period)
     .all<{ characterId: string; name: string | null; period: string; outcome: string; resources: number; amountMinor: number }>()).results;
-  return { period, label: periodLabel(period), rows };
+  // Figuren ohne Startkapital-Eintrag: Grund nennen, damit die SL nicht rätseln muss.
+  const paid = new Set(rows.filter(r => r.period === 'start').map(r => r.characterId));
+  const all = (await db.prepare(`SELECT r.id,r.title,r.body,e.canon_status canon FROM records r JOIN entities e ON e.id=r.id AND e.campaign_id=r.campaign_id
+    WHERE r.campaign_id=? AND r.kind='charaktere' AND e.type='CHARACTER' LIMIT 500`).bind(campaignId).all<{ id: string; title: string; body: string; canon: string }>()).results;
+  const waiting: { characterId: string; name: string; reason: string }[] = [];
+  for (const c of all) {
+    if (paid.has(c.id)) continue;
+    let body: Record<string, unknown> = {};
+    try { body = JSON.parse(c.body) ?? {}; } catch { /* leer */ }
+    const reason = c.canon === 'GM_SECRET' ? 'geheime SL-Figur, bekommt kein Konto'
+      : body.testData === true ? 'als Test-/Demofigur markiert, bekommt bewusst kein Geld'
+      : body.archived === true || body.lifecycleStatus === 'ARCHIVED' || body.recoveryOnly === true ? 'archiviert'
+      : !characterReadyForMoney(body) ? 'noch nicht fertig angelegt (Entwurf), zahlt aus, sobald die Figur bestätigt ist'
+      : 'fertig, Startkapital kommt mit dem nächsten Lauf (nachts oder per Knopf)';
+    waiting.push({ characterId: c.id, name: c.title || 'Figur', reason });
+  }
+  return { period, label: periodLabel(period), rows, waiting };
 }
