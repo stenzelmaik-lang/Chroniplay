@@ -1,0 +1,307 @@
+/**
+ * Visual-Novel-Engine: reiner Zustandsautomat ohne Datenbank und ohne Oberfläche.
+ * - Jeder Schritt hat eine stabile Adresse (pos). Aktionen tragen die Adresse, an der sie gemeint waren (at);
+ *   passt sie nicht mehr (Doppelklick, zweiter Tab, Neuladen), bleibt der Stand unverändert.
+ * - Würfe entstehen genau einmal mit dem eingespeisten Würfelzieher (Server: domain/w10.ts, crypto) und werden
+ *   gespeichert. Neuladen würfelt nie neu.
+ * - EP, Heilung und Kartenverbrauch laufen über ein Hauptbuch mit Schlüssel Spielstand:Kapitel:Aktion und zählen nur einmal.
+ * - project() liefert die Spieleransicht. Bilder aus gatedAssets erscheinen dort erst nach ihrem Reveal-Schritt.
+ */
+import { evaluateNormalV20 } from '../w10.ts';
+import { applyVitals, readVitals } from '../character-vitals.ts';
+import { readSheet, poolFor } from '../quest-engine.ts';
+import type { CastMember, CheckSpec, Cond, HeroDef, Intent, JournalEntry, NovelDef, Step } from './types.ts';
+
+export const NOVEL_SAVE_FORMAT = 1;
+export type DiceSource = (pool: number) => number[];
+
+export type RollRecord = {
+  checkId: string; label: string; poolLabel: string; dice: number[]; difficulty: number; bonusDice: number; cards: string[];
+  successes: number; outcome: 'success' | 'failure' | 'botch'; rule: string;
+};
+export type StageState = { bg: string | null; cut: string | null; cast: CastMember[]; chapter: { label: string; title: string; image?: string } | null; caption: string | null; fx: 'flicker' | null; prop: 'akte' | 'schluessel' | null };
+export type NovelSave = {
+  format: number; saveId: string; novelId: string; chapterId: string; createdAt: string; updatedAt: string; revision: number;
+  heroId: string | null; pos: string | null; flags: string[]; vars: Record<string, string>;
+  journal: JournalEntry[]; sheet: Record<string, unknown> | null; inventory: { id: string; charges: number }[];
+  rolls: Record<string, RollRecord>; lastRoll: (RollRecord & { at: string }) | null; spotsDone: string[];
+  revealed: string[]; ledger: { key: string; label: string; xp: number }[]; xp: number;
+  stage: StageState; status: 'playing' | 'done';
+};
+
+export type NovelAction =
+  | { type: 'next'; at: string }
+  | { type: 'choose'; at: string; option: string }
+  | { type: 'spot'; at: string; spot: string }
+  | { type: 'leave'; at: string }
+  | { type: 'roll'; at: string; check: string; cards?: string[] };
+
+export class NovelError extends Error { status: number; constructor(status: number, message: string) { super(message); this.status = status; } }
+
+// ---------- Adressen ----------
+type Seg = string | number;
+const enc = (segs: Seg[]) => segs.join('/');
+const dec = (pos: string): Seg[] => pos.split('/').map((s, i) => i > 0 && /^\d+$/.test(s) ? Number(s) : s);
+
+function childList(step: Step, key: string): Step[] | null {
+  if (step.t === 'choice' && key.startsWith('o:')) return step.options.find(o => o.id === key.slice(2))?.steps ?? null;
+  if (step.t === 'examine' && key.startsWith('s:')) return step.spots.find(s => s.id === key.slice(2))?.steps ?? null;
+  if (step.t === 'examine' && key.startsWith('k:')) { const [, id, out] = key.split(':'); const c = step.checks?.find(x => x.id === id); return c ? outcomeSteps(c, out) : null; }
+  if (step.t === 'check' && key.startsWith('k:')) return outcomeSteps(step.spec, key.split(':')[2]);
+  if (step.t === 'if') return key === 'then' ? step.then : key === 'else' ? step.else ?? [] : null;
+  return null;
+}
+function outcomeSteps(c: CheckSpec, out: string) { return out === 'success' ? c.onSuccess : out === 'botch' ? c.onBotch ?? c.onFailure : c.onFailure; }
+
+/** Liste, in der die Adresse liegt, plus Index. */
+function locate(novel: NovelDef, segs: Seg[]): { list: Step[]; index: number } {
+  const scene = novel.scenes[segs[0] as string];
+  if (!scene) throw new NovelError(500, `Szene ${String(segs[0])} fehlt.`);
+  let list = scene.steps;
+  for (let i = 1; i < segs.length - 1; i += 2) {
+    const step = list[segs[i] as number]; const next = step && childList(step, segs[i + 1] as string);
+    if (!next) throw new NovelError(500, `Adresse ${enc(segs)} ist ungültig.`);
+    list = next;
+  }
+  return { list, index: segs[segs.length - 1] as number };
+}
+export function stepAt(novel: NovelDef, pos: string): Step { const { list, index } = locate(novel, dec(pos)); const s = list[index]; if (!s) throw new NovelError(500, `Kein Schritt bei ${pos}.`); return s; }
+
+/** Nächste Adresse nach dem Schritt bei pos. Eine abgeschlossene Betrachtung kehrt zur Betrachtung zurück. */
+function after(novel: NovelDef, segs: Seg[]): Seg[] | null {
+  const { list, index } = locate(novel, segs);
+  if (index + 1 < list.length) return [...segs.slice(0, -1), index + 1];
+  if (segs.length === 2) return null; // Szenenende
+  const parent = segs.slice(0, -2), parentStep = locate(novel, parent);
+  if (parentStep.list[parentStep.index].t === 'examine') return parent;
+  return after(novel, parent);
+}
+
+// ---------- Bedingungen ----------
+const arr = (v: string | string[] | undefined) => v === undefined ? [] : Array.isArray(v) ? v : [v];
+export function holds(novel: NovelDef, s: NovelSave, c?: Cond): boolean {
+  if (!c) return true;
+  if (c.hero && !arr(c.hero).includes(s.heroId ?? '')) return false;
+  if (c.flag && !arr(c.flag).every(f => s.flags.includes(f))) return false;
+  if (c.notFlag && arr(c.notFlag).some(f => s.flags.includes(f))) return false;
+  if (c.var && !Object.entries(c.var).every(([k, v]) => arr(v).includes(s.vars[k] ?? ''))) return false;
+  if (c.item) { const it = s.inventory.find(i => i.id === c.item); if (!it || it.charges === 0) return false; }
+  if (c.discipline) { const d = readSheet(s.sheet ?? {}).disciplines[c.discipline.name] ?? 0; if (d < c.discipline.min) return false; }
+  if (c.damaged !== undefined) { const dmg = readVitals(s.sheet ?? {}).health.track.length > 0; if (dmg !== c.damaged) return false; }
+  return true;
+}
+const stepCond = (st: Step): Cond | undefined => 'cond' in st && st.t !== 'if' ? st.cond : undefined;
+
+// ---------- Start ----------
+export function newSave(novel: NovelDef, saveId: string, now: string): NovelSave {
+  const s: NovelSave = {
+    format: NOVEL_SAVE_FORMAT, saveId, novelId: novel.id, chapterId: novel.chapterId, createdAt: now, updatedAt: now, revision: 0,
+    heroId: null, pos: enc([novel.start, 0]), flags: [], vars: {}, journal: [], sheet: null, inventory: [], rolls: {}, lastRoll: null,
+    spotsDone: [], revealed: [], ledger: [], xp: 0, stage: { bg: null, cut: null, cast: [], chapter: null, caption: null, fx: null, prop: null }, status: 'playing',
+  };
+  return settle(novel, s);
+}
+function chooseHero(novel: NovelDef, s: NovelSave, heroId: string) {
+  const hero = novel.heroes.find(h => h.id === heroId);
+  if (!hero) throw new NovelError(400, 'Unbekannte Heldin.');
+  // Eigener Bogen und eigenes Inventar dieses Spielstands. Kein Import aus Spielerbögen.
+  s.heroId = hero.id; s.sheet = structuredClone(hero.sheet);
+  s.inventory = hero.inventory.map(id => ({ id, charges: novel.cards[id]?.charges ?? -1 }));
+}
+
+// ---------- Automatische Schritte ----------
+function ledgerKey(s: NovelSave, key: string) { return `${s.saveId}:${s.chapterId}:${key}`; }
+function once(s: NovelSave, key: string, label: string, xp = 0) {
+  const k = ledgerKey(s, key);
+  if (s.ledger.some(l => l.key === k)) return false;
+  s.ledger.push({ key: k, label, xp }); s.xp += xp; return true;
+}
+function addJournal(s: NovelSave, e: JournalEntry) { if (!s.journal.some(j => j.id === e.id)) s.journal.push(e); }
+
+/** Führt automatische Schritte aus, bis ein Schritt eine Handlung der Spielerin braucht. */
+function settle(novel: NovelDef, s: NovelSave): NovelSave {
+  for (let guard = 0; guard < 500 && s.pos; guard++) {
+    const segs = dec(s.pos), st = stepAt(novel, s.pos);
+    if (!holds(novel, s, stepCond(st))) { advance(novel, s, segs); continue; }
+    switch (st.t) {
+      case 'stage':
+        if (st.bg !== undefined) s.stage.bg = st.bg;
+        if (st.cut !== undefined) s.stage.cut = st.cut;
+        if (st.cast) s.stage.cast = st.cast;
+        if (st.caption !== undefined) s.stage.caption = st.caption;
+        if (st.fx !== undefined) s.stage.fx = st.fx;
+        if (st.prop !== undefined) s.stage.prop = st.prop;
+        s.stage.chapter = st.chapter ?? null;
+        if (st.chapter) return s; // Kapitelkarte wartet auf „Weiter“
+        advance(novel, s, segs); continue;
+      case 'set':
+        for (const f of arr(st.flag)) if (!s.flags.includes(f)) s.flags.push(f);
+        for (const [k, v] of Object.entries(st.var ?? {})) { s.vars[k] = v; if (k === 'hero') chooseHero(novel, s, v); }
+        advance(novel, s, segs); continue;
+      case 'journal': addJournal(s, st.entry); advance(novel, s, segs); continue;
+      case 'item':
+        if (!s.inventory.some(i => i.id === st.id)) s.inventory.push({ id: st.id, charges: novel.cards[st.id]?.charges ?? -1 });
+        if (novel.items[st.id]?.kind === 'journal') addJournal(s, { id: 'item:' + st.id, kind: 'gegenstand', title: novel.items[st.id].title, text: novel.items[st.id].text });
+        advance(novel, s, segs); continue;
+      case 'vitals': {
+        const key = 'vitals:' + st.once;
+        if (s.sheet && !s.ledger.some(l => l.key === ledgerKey(s, key))) {
+          const cmd = st.op === 'damage-bashing' ? { op: 'damage' as const, type: 'bashing' as const, levels: 1 } : { op: 'heal.blood' as const, aggravated: false, extraSameDay: false };
+          try { s.sheet = applyVitals(s.sheet, cmd, { gm: true }).body; once(s, key, st.op === 'damage-bashing' ? 'Übungsschaden' : 'Erholung mit Blut'); }
+          catch { /* Regel greift nicht (z. B. kein Schaden, kein Blut): nichts buchen. */ }
+        }
+        advance(novel, s, segs); continue;
+      }
+      case 'if': { const branch = holds(novel, s, st.cond) ? 'then' : 'else'; const list = branch === 'then' ? st.then : st.else ?? [];
+        if (list.length) { s.pos = enc([...segs, branch, 0]); continue; } advance(novel, s, segs); continue; }
+      case 'goto': s.pos = enc([st.scene, 0]); s.spotsDone = []; continue;
+      case 'reward': once(s, 'reward:' + st.key, st.label, st.xp); advance(novel, s, segs); continue;
+      case 'reveal': if (!s.revealed.includes(st.asset)) s.revealed.push(st.asset); s.vars['reveal:' + st.asset] = st.name; return s;
+      case 'end': s.status = 'done'; return s;
+      default: return s; // line, choice, examine, check, closeup warten
+    }
+  }
+  return s;
+}
+function advance(novel: NovelDef, s: NovelSave, segs: Seg[]) { const n = after(novel, segs); s.pos = n ? enc(n) : null; }
+
+// ---------- Aktionen ----------
+export function act(novel: NovelDef, prev: NovelSave, action: NovelAction, dice: DiceSource, now: string): { save: NovelSave; changed: boolean } {
+  if (prev.status === 'done' || !prev.pos || action.at !== prev.pos) return { save: prev, changed: false };
+  const s: NovelSave = structuredClone(prev), segs = dec(s.pos!), st = stepAt(novel, s.pos!);
+  s.lastRoll = null;
+  if (action.type === 'next') {
+    if (!['line', 'closeup', 'reveal', 'stage'].includes(st.t)) throw new NovelError(409, 'Hier ist eine Entscheidung nötig.');
+    if (st.t === 'closeup') { const item = novel.items[st.id]; if (item && !s.inventory.some(i => i.id === st.id)) { s.inventory.push({ id: st.id, charges: -1 }); if (item.kind === 'journal') addJournal(s, { id: 'item:' + st.id, kind: 'gegenstand', title: item.title, text: item.text }); } }
+    if (st.t === 'stage') s.stage.chapter = null;
+    advance(novel, s, segs);
+  } else if (action.type === 'choose') {
+    if (st.t !== 'choice') throw new NovelError(409, 'Hier gibt es keine Auswahl.');
+    const o = st.options.find(x => x.id === action.option && holds(novel, s, x.cond));
+    if (!o) throw new NovelError(400, 'Diese Antwort steht nicht zur Wahl.');
+    s.vars['wahl:' + st.id] = o.id;
+    if (o.steps.length) s.pos = enc([...segs, 'o:' + o.id, 0]); else advance(novel, s, segs);
+  } else if (action.type === 'spot') {
+    if (st.t !== 'examine') throw new NovelError(409, 'Hier gibt es nichts zu betrachten.');
+    const spot = st.spots.find(x => x.id === action.spot && holds(novel, s, x.cond));
+    if (!spot) throw new NovelError(400, 'Diese Stelle ist nicht verfügbar.');
+    const doneKey = `${st.id}:${spot.id}`;
+    if (s.spotsDone.includes(doneKey) && !spot.repeatable) return { save: prev, changed: false };
+    if (!s.spotsDone.includes(doneKey)) s.spotsDone.push(doneKey);
+    if (spot.steps.length) s.pos = enc([...segs, 's:' + spot.id, 0]);
+  } else if (action.type === 'leave') {
+    if (st.t !== 'examine' || !holds(novel, s, st.leave.cond)) throw new NovelError(409, 'Noch nicht.');
+    advance(novel, s, segs);
+  } else if (action.type === 'roll') {
+    const spec = st.t === 'check' ? st.spec : st.t === 'examine' ? st.checks?.find(c => c.id === action.check) : undefined;
+    if (!spec || (st.t === 'check' && spec.id !== action.check) || !holds(novel, s, spec.cond)) throw new NovelError(409, 'Hier gibt es diese Probe nicht.');
+    const rollKey = `${s.pos}#${spec.id}`;
+    if (s.rolls[rollKey]) return { save: prev, changed: false }; // ein Wurf je Probe, Neuladen würfelt nicht neu
+    const record = rollCheck(novel, s, spec, action.cards ?? [], dice);
+    s.rolls[rollKey] = record; s.lastRoll = { ...record, at: s.pos! };
+    s.pos = enc([...segs, `k:${spec.id}:${record.outcome}`, 0]);
+    if (!outcomeSteps(spec, record.outcome).length) advance(novel, s, segs);
+  }
+  s.revision++; s.updatedAt = now;
+  return { save: settle(novel, s), changed: true };
+}
+
+/** Würfelpool aus dem Novel-Bogen (Unterbau der Nachtgeschäfte: poolFor), Auswertung mit evaluateNormalV20. */
+export function checkPool(novel: NovelDef, s: NovelSave, spec: CheckSpec, cards: string[]) {
+  const sheet = readSheet(s.sheet ?? {});
+  const p = poolFor(sheet, spec.pool, spec.difficulty);
+  const usable = (spec.cards ?? []).filter(id => holds(novel, s, { item: id }));
+  const chosen = cards.filter(c => usable.includes(c)).slice(0, 1); // nie zwei Kartenboni auf einem Wurf
+  const bonus = chosen.reduce((n, id) => n + (novel.cards[id]?.bonusDice ?? 0), 0);
+  return { dice: Math.min(30, p.dice + bonus), base: p.dice, difficulty: p.diff, label: p.label, untrained: p.untrained, bonus, chosen, usable };
+}
+function rollCheck(novel: NovelDef, s: NovelSave, spec: CheckSpec, cards: string[], dice: DiceSource): RollRecord {
+  const p = checkPool(novel, s, spec, cards);
+  const faces = dice(p.dice);
+  const report = evaluateNormalV20(faces, p.difficulty);
+  for (const id of p.chosen) { // Karte wird erst mit dem bestätigten Wurf verbraucht
+    if (once(s, 'card:' + id, `Karte ${novel.cards[id]?.title ?? id} eingesetzt`)) { const it = s.inventory.find(i => i.id === id); if (it && it.charges > 0) it.charges--; }
+  }
+  return { checkId: spec.id, label: spec.label, poolLabel: p.label, dice: [...report.dice], difficulty: p.difficulty, bonusDice: p.bonus, cards: p.chosen, successes: report.netSuccesses, outcome: report.outcome, rule: report.rule };
+}
+
+// ---------- Spieleransicht ----------
+export type CastView = { asset: string; kind: 'sprite' | 'card'; who: string; name: string; active: boolean; mask?: 'counter'; near?: boolean; isHero: boolean };
+export type NovelView = ReturnType<typeof project>;
+
+const intentLabel: Record<Intent, string> = { gespraech: 'Gespräch', nachfragen: 'Nachfragen', zuhoeren: 'Zuhören', untersuchen: 'Untersuchen', probe: 'Probe', ruhe: 'Ruhe', entscheidung: 'Entscheidung', anmelden: 'Anmelden', weiter: 'Weiter' };
+export { intentLabel };
+
+function hero(novel: NovelDef, s: NovelSave): HeroDef | null { return novel.heroes.find(h => h.id === s.heroId) ?? null; }
+export function companions(novel: NovelDef, s: NovelSave) { return novel.heroes.filter(h => h.id !== s.heroId); }
+function resolveWho(novel: NovelDef, s: NovelSave, who: string): string {
+  const c = companions(novel, s);
+  if (who === '@hero' || who === 'spielfigur') return s.heroId ?? who;
+  if (who === '@c1') return c[0]?.id ?? who;
+  if (who === '@c2') return c[1]?.id ?? who;
+  if (who === '@companion') return s.vars.companion ?? who;
+  return who;
+}
+function nameOf(novel: NovelDef, id: string) { return novel.heroes.find(h => h.id === id)?.name ?? novel.speakers[id]?.name ?? id; }
+function text(novel: NovelDef, s: NovelSave, t: string) { return t.replaceAll('{spielfigur.name}', hero(novel, s)?.name ?? 'Ich'); }
+
+export function project(novel: NovelDef, s: NovelSave) {
+  const h = hero(novel, s), st = s.pos ? stepAt(novel, s.pos) : null;
+  const gated = (asset: string | null | undefined) => !!asset && novel.gatedAssets.includes(asset) && !s.revealed.includes(asset);
+  const safe = (asset: string | null | undefined) => (asset && !gated(asset) ? asset : null);
+  let speaker: { id: string; name: string; isHero: boolean; asset: string | null } | null = null, line: string | null = null;
+  if (st?.t === 'line') {
+    const id = resolveWho(novel, s, st.who), hd = novel.heroes.find(x => x.id === id);
+    speaker = id === 'regie' ? null : { id, name: id === 'stimme' ? 'Stimme' : nameOf(novel, id), isHero: id === s.heroId, asset: hd ? hd.portrait : novel.speakers[id]?.portrait ?? novel.speakers[id]?.sprite ?? null };
+    line = text(novel, s, st.text);
+  }
+  const cast: CastView[] = s.stage.cast.map(m => {
+    const id = resolveWho(novel, s, m.who), hd = novel.heroes.find(x => x.id === id);
+    const asset = hd ? hd.poses[m.pose ?? 'neutral'] ?? hd.poses.neutral : m.pose ?? novel.speakers[id]?.sprite ?? id;
+    return { asset, kind: m.kind ?? 'sprite', who: id, name: nameOf(novel, id), active: speaker ? speaker.id === id : false, mask: m.mask, near: m.near, isHero: id === s.heroId };
+  }).filter((c, i, all) => !gated(c.asset) && all.findIndex(x => x.who === c.who) === i);
+  const options = st?.t === 'choice' ? st.options.filter(o => holds(novel, s, o.cond)).map(o => ({ id: o.id, label: text(novel, s, o.label), intent: o.intent, intentLabel: intentLabel[o.intent], hint: o.hint ?? null,
+    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null })) : [];
+  const examine = st?.t === 'examine' ? {
+    id: st.id, prompt: st.prompt, bg: st.bg,
+    spots: st.spots.filter(x => holds(novel, s, x.cond)).map(x => ({ id: x.id, label: x.label, intent: x.intent, intentLabel: intentLabel[x.intent], hint: x.hint, box: x.box, crop: x.crop ?? null, done: s.spotsDone.includes(`${st.id}:${x.id}`) })),
+    checks: (st.checks ?? []).filter(c => holds(novel, s, c.cond)).map(c => { const p = checkPool(novel, s, c, []); const rolled = s.rolls[`${s.pos}#${c.id}`] ?? null;
+      return { id: c.id, label: c.label, poolLabel: p.label, dice: p.base, untrained: p.untrained, risk: c.risk, rolled: !!rolled,
+        cards: p.usable.map(id => ({ ...novel.cards[id] })) }; }),
+    canLeave: holds(novel, s, st.leave.cond), leaveLabel: st.leave.label,
+  } : null;
+  const check = st?.t === 'check' ? (() => { const p = checkPool(novel, s, st.spec, []); return { id: st.spec.id, label: st.spec.label, poolLabel: p.label, dice: p.base, untrained: p.untrained, risk: st.spec.risk, cards: p.usable.map(id => ({ ...novel.cards[id] })) }; })() : null;
+  const vit = s.sheet ? readVitals(s.sheet) : null, sh = s.sheet ? readSheet(s.sheet) : null;
+  const mode = !st ? 'end' : st.t === 'stage' ? 'chapter' : st.t === 'line' ? 'line' : st.t === 'choice' ? 'choice' : st.t === 'examine' ? 'examine' : st.t === 'check' ? 'check' : st.t === 'closeup' ? 'closeup' : st.t === 'reveal' ? 'reveal' : st.t === 'end' ? 'end' : 'line';
+  return {
+    saveId: s.saveId, revision: s.revision, at: s.pos ?? '', mode, status: s.status,
+    scene: s.pos ? novel.scenes[dec(s.pos)[0] as string]?.title ?? '' : '',
+    hero: h ? { id: h.id, name: h.name, clan: h.clan, portrait: h.portrait } : null,
+    companions: h ? companions(novel, s).map(c => ({ id: c.id, name: c.name, portrait: c.portrait })) : [],
+    stage: { bg: safe(s.stage.bg), cut: safe(s.stage.cut), cast, chapter: s.stage.chapter, caption: s.stage.caption, fx: s.stage.fx, prop: s.stage.prop,
+      ...(() => { const photo = s.stage.prop === 'akte' ? s.revealed.find(a => novel.gatedAssets.includes(a)) ?? null : null; return { photo, photoName: photo ? s.vars['reveal:' + photo] ?? null : null }; })() },
+    speaker, line, narration: st?.t === 'line' && st.who === 'regie', options, examine, check, prompt: st?.t === 'choice' ? st.prompt ?? null : null,
+    closeup: st?.t === 'closeup' ? { id: st.id, title: st.title, lines: st.lines, seal: st.seal ?? null } : null,
+    reveal: st?.t === 'reveal' ? { asset: st.asset, name: st.name } : null,
+    revealed: s.revealed.filter(a => novel.gatedAssets.includes(a)),
+    end: st?.t === 'end' ? { title: st.title, text: text(novel, s, st.text) } : null,
+    lastRoll: s.lastRoll,
+    journal: s.journal,
+    inventory: s.inventory.map(i => ({ id: i.id, charges: i.charges, item: novel.items[i.id] ?? null, card: novel.cards[i.id] ?? null })),
+    sheet: sh && vit ? { attributes: sh.attributes, skills: Object.fromEntries(Object.entries(sh.skills).filter(([, v]) => v > 0)), disciplines: sh.disciplines,
+      blood: vit.blood.current, bloodMax: vit.blood.max, willpower: vit.willpower.temporary, willpowerMax: vit.willpower.permanent, health: vit.health.level, damage: vit.health.track.length, note: h?.sheetNote ?? '' } : null,
+    xp: s.xp, ledger: s.ledger.map(l => ({ label: l.label, xp: l.xp })),
+  };
+}
+export function heroCard(novel: NovelDef, id: string) {
+  const h = novel.heroes.find(x => x.id === id); if (!h) return null;
+  const sh = readSheet(h.sheet);
+  return { id: h.id, name: h.name, clan: h.clan, tagline: h.tagline, portrait: h.portrait, sprite: h.poses.neutral, place: h.origin.place, bg: h.origin.bg,
+    disciplines: sh.disciplines, top: Object.entries(sh.skills).sort((a, b) => b[1] - a[1]).slice(0, 4), note: h.sheetNote,
+    tools: h.inventory.map(i => novel.items[i]?.title ?? novel.cards[i]?.title ?? i) };
+}
+
+/** Darf dieses Bild für diesen Spielstand ausgeliefert werden? */
+export function assetAllowed(novel: NovelDef, s: NovelSave | null, asset: string) {
+  return !novel.gatedAssets.includes(asset) || (!!s && s.revealed.includes(asset));
+}
