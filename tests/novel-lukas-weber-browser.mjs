@@ -54,9 +54,9 @@ const desk = { width: 1440, height: 900 };
 // ---------- Block 1: drei Einstiege und sichtbare Folgen ----------
 if (!only || only === '1') {
   let p = await session(desk, { scale: 2 });
-  await until(p, at('I01/3'), 'I01'); await shot(p, '1-01-intro-hardenberg');
+  await until(p, v => v.line?.includes('Er weiß, dass drei'), 'I01'); await shot(p, '1-01-intro-hardenberg');
   await until(p, v => v.mode === 'choice' && v.at.startsWith('I03'), 'I03'); await shot(p, '1-02-auswahl-drei-heldinnen');
-  await choose(p, 'held-mara'); await until(p, v => v.at === 'K01/4', 'K01'); await shot(p, '1-03-mara-alaric');
+  await choose(p, 'held-mara'); await until(p, v => v.line?.includes('Hast du mich gesucht'), 'K01'); await shot(p, '1-03-mara-alaric');
   await until(p, v => v.mode === 'closeup', 'K01 Brief'); await shot(p, '1-04-mara-vorladung-betrachten');
   await until(p, v => v.mode === 'choice', 'K01 Wahl'); await shot(p, '1-05-mara-wahl');
   await choose(p, 'frage'); await until(p, v => v.line?.includes('Lieferwagen'), 'K04 Folge'); await shot(p, '1-06-mara-folge-umschlag-neben-ihr');
@@ -73,9 +73,9 @@ if (!only || only === '1') {
   await until(p, v => v.mode === 'choice', 'I03'); await choose(p, 'held-elisa');
   await until(p, v => v.mode === 'choice' && v.at.startsWith('K03'), 'K03 Wahl'); await shot(p, '1-10-elisa-stahl-wahl');
   await choose(p, 'ultio'); await until(p, v => v.at.startsWith('K04') && v.stage.bg === 'bg-reise-nachtzug', 'K04 Zug'); await shot(p, '1-11-elisa-nachtzug');
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K05/4'), 'K05 Pforte'); await shot(p, '1-12-pforte-nele');
-  await choose(p, 'warten'); await until(p, v => v.mode === 'choice' && v.at.startsWith('K05/8'), 'K05'); await choose(p, 'zuhoeren');
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K05/10'), 'K05 Absender'); await shot(p, '1-13-elisa-folge-absender-nachfrage');
+  await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'warten'), 'K05 Pforte'); await shot(p, '1-12-pforte-nele');
+  await choose(p, 'warten'); await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'zuhoeren'), 'K05'); await choose(p, 'zuhoeren');
+  await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'absender'), 'K05 Absender'); await shot(p, '1-13-elisa-folge-absender-nachfrage');
   await p.context().close();
 }
 
@@ -85,10 +85,12 @@ if (!only || only === '2') {
   let p = await session(desk, { scale: 2 });
   await until(p, v => v.mode === 'choice', 'I03'); await choose(p, 'held-mara');
   await until(p, v => v.mode === 'choice', 'K01'); await choose(p, 'weigern');
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K05/4'), 'K05'); await choose(p, 'ausgang');
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K05/8'), 'K05 Audienz'); await choose(p, 'nachfragen');
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K05/9'), 'K05 Nachhaken'); await shot(p, '2-01-mara-folge-ausgang-nachhaken'); await choose(p, 'ausgang');
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K07'), 'K07'); await shot(p, '2-02-schaefer-schluessel'); await choose(p, 'gitter');
+  await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'warten'), 'K05'); await choose(p, 'ausgang');
+  await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'nachfragen'), 'K05 Audienz'); await choose(p, 'nachfragen');
+  await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'still'), 'K05 Nachhaken'); await shot(p, '2-01-mara-folge-ausgang-nachhaken'); await choose(p, 'ausgang');
+  await until(p, v => v.mode === 'choice' && v.at.startsWith('K07'), 'K07'); await shot(p, '2-02-schaefer-schluessel');
+  await p.locator('[class*=hotspot]').first().click(); await p.waitForTimeout(300);
+  if ((await view(p)).at.startsWith('K07') && (await view(p)).mode === 'choice') problems.push('Schlüsselbund-Klick ohne Wirkung');
   await until(p, v => v.mode === 'examine', 'K08'); await shot(p, '2-03-betrachtung-ohne-werkzeug');
   await p.keyboard.press('1'); await p.waitForTimeout(300); await shot(p, '2-04-hocker-nahansicht');
   await p.keyboard.press('2'); await p.waitForTimeout(300);
@@ -104,17 +106,22 @@ if (!only || only === '2') {
   await shot(p, '2-07-nach-dem-wurf');
   await until(p, v => v.mode === 'examine' || v.at.startsWith('K09'), 'K08 zurück');
   let v = await view(p); if (v.mode === 'examine') { await p.getByRole('button', { name: 'Silas den Befund nennen' }).click(); await p.waitForTimeout(300); }
-  await until(p, v => v.mode === 'choice' && v.at.startsWith('K09/1'), 'K09'); await choose(p, 'ausweichen');
+  await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'ausweichen'), 'K09'); await choose(p, 'ausweichen');
   await until(p, v => v.mode === 'check', 'K09 Probe'); await shot(p, '2-08-k09-probe-risiko');
   await p.getByRole('button', { name: 'Würfeln' }).click(); await p.waitForTimeout(4500);
   await until(p, v => v.mode === 'choice' && v.at.startsWith('K09'), 'K09 Wahl'); await shot(p, '2-09-k09-nach-probe');
   v = await view(p); if (v.options.some(o => o.id === 'blut')) { await choose(p, 'blut'); }
   await until(p, v => v.mode === 'choice' && v.options.some(o => o.id === 'ruhe'), 'K09 Begleitung'); await shot(p, '2-10-k09-begleitung'); await choose(p, 'elisa');
   await until(p, v => v.mode === 'choice', 'K09 Elisa'); await choose(p, 'nein');
-  await until(p, v => v.at.startsWith('K11/1'), 'K11'); await shot(p, '2-11-k11-foto-verdeckt');
+  await until(p, v => v.at.startsWith('K11') && v.line?.includes('Forstgarten'), 'K11'); await shot(p, '2-11-k11-foto-verdeckt');
   const leak = await p.evaluate(async () => { const html = document.documentElement.outerHTML; const r = await fetch('/novel-asset/lukas-steckbrief'); return { name: html.includes('Lukas'), img: html.includes('lukas-steckbrief'), status: r.status }; });
   if (leak.name || leak.img || leak.status !== 404) problems.push('Reveal vorab sichtbar: ' + JSON.stringify(leak));
-  await until(p, v => v.mode === 'reveal', 'K11 Reveal'); await p.waitForTimeout(900); await shot(p, '2-12-k11-reveal');
+  await until(p, v => v.mode === 'reveal', 'K11 Reveal'); await shot(p, '2-12a-k11-foto-zum-umdrehen');
+  const leak2 = await p.evaluate(async () => (await fetch('/novel-asset/lukas-steckbrief?save=' + localStorage.getItem('cp.novel.letzter-spielstand'))).status);
+  if (leak2 !== 404) problems.push('Steckbrief vor dem Umdrehen auslieferbar: ' + leak2);
+  // Umdrehen per Klick auf das Foto in der Szene (dieselbe Aktion wie der Knopf)
+  await p.getByRole('button', { name: 'Foto umdrehen' }).first().click(); await p.waitForTimeout(1100); await shot(p, '2-12-k11-reveal');
+  if (!(await view(p)).revealed.length) problems.push('Klick aufs Foto hat nicht umgedreht');
   await until(p, v => v.mode === 'choice', 'K11 Wahl'); await shot(p, '2-13-k11-drei-vorhaben');
   await choose(p, 'contact');
   await until(p, v => v.mode === 'end', 'Ende'); await shot(p, '2-14-kapitelende-ep');
@@ -158,7 +165,7 @@ if (!only || only === '3') {
     else if (v.mode === 'examine') { const n = v.examine.spots.findIndex(s => !s.done); if (n >= 0) await p.keyboard.press(String(n + 1)); else { await p.keyboard.press('Tab'); const label = await p.evaluate(() => document.activeElement?.textContent); if (/Befund/.test(label ?? '')) await p.keyboard.press('Enter'); else { for (let k = 0; k < 12; k++) { await p.keyboard.press('Tab'); if (/Befund/.test(await p.evaluate(() => document.activeElement?.textContent ?? ''))) break; } await p.keyboard.press('Enter'); } } }
     else if (v.mode === 'check') await p.keyboard.press('Enter');
     await p.waitForTimeout(120);
-    if (v.at === 'K11/9') { await shot(p, '3-desk-05-reveal-reduziert'); }
+    if (v.mode === 'reveal') { await shot(p, '3-desk-05-reveal-reduziert'); }
   }
   const last = await view(p); if (last.mode !== 'end') problems.push('Tastaturdurchlauf endete bei ' + last.at);
   await shot(p, '3-desk-06-ende-nur-tastatur');

@@ -31,10 +31,16 @@ function play({ hero, picks = {}, spots = [], roll = null, cards = [], dice = fi
 }
 
 test('Skript: alle Bild-IDs stehen im Manifest-Umfang, jede Szene ist erreichbar adressierbar', () => {
-  const manifest = new Set(['hero-elisa-neutral', 'hero-elisa-druck', 'hero-elisa-beobachten', 'hero-elisa-portraet', 'hero-mara-neutral', 'hero-mara-wachsam', 'hero-mara-hockend', 'hero-mara-portraet', 'hero-toreador-neutral', 'hero-toreador-nachdenken', 'hero-toreador-geste', 'hero-toreador-portraet', 'bg-intro-elise-atelier', 'bg-intro-hardenberg-arbeitszimmer', 'bg-intro-jette-hafen', 'bg-intro-mara-wald', 'elara-buehne', 'elara-szene', 'hardenberg-portraet', 'hardenberg-szene', 'konstantin-buehne', 'konstantin-szene', 'lukas-steckbrief', 'rhino-buehne', 'rhino-szene', 'schaefer-buehne', 'schaefer-szene', 'silas-buehne', 'silas-portraet', 'bg-richterhof-vorplatz', 'bg-richterhof-pforte', 'bg-richterhof-audienz', 'bg-richterhof-nebenraum', 'bg-kaserne-flur', 'bg-kaserne-uebungsraum', 'bg-villa-aussen', 'bg-reise-nachtzug', 'bg-kaserne-aufenthalt', 'bg-elara-auftrag', 'npc-alaric', 'npc-vivienne', 'npc-stahl', 'npc-nele', 'roman-prolog', 'roman-kapitel-01']);
+  const manifest = new Set(['hero-elisa-neutral', 'hero-elisa-druck', 'hero-elisa-beobachten', 'hero-elisa-portraet', 'hero-mara-neutral', 'hero-mara-wachsam', 'hero-mara-hockend', 'hero-mara-portraet', 'hero-toreador-neutral', 'hero-toreador-nachdenken', 'hero-toreador-geste', 'hero-toreador-portraet', 'bg-intro-elise-atelier', 'bg-intro-hardenberg-arbeitszimmer', 'bg-intro-jette-hafen', 'bg-intro-mara-wald', 'elara-buehne', 'elara-szene', 'hardenberg-portraet', 'hardenberg-szene', 'konstantin-buehne', 'konstantin-szene', 'lukas-steckbrief', 'rhino-buehne', 'rhino-szene', 'schaefer-buehne', 'schaefer-szene', 'silas-buehne', 'silas-portraet', 'bg-richterhof-vorplatz', 'bg-richterhof-pforte', 'bg-richterhof-audienz', 'bg-richterhof-nebenraum', 'bg-kaserne-flur', 'bg-kaserne-uebungsraum', 'bg-villa-aussen', 'bg-reise-nachtzug', 'bg-kaserne-aufenthalt', 'bg-elara-auftrag', 'npc-alaric', 'npc-vivienne', 'npc-stahl', 'npc-nele', 'roman-prolog', 'roman-kapitel-01',
+    // Paket 05 (BILDMANIFEST-05.tsv)
+    'cam-atelier-seite','cam-atelier-tuer','cam-audienz-seite','cam-aufenthalt-fenster','cam-aufenthalt-tisch','cam-elara-gegen','cam-hamburg-fenster','cam-hamburg-flur','cam-kaserne-eingang','cam-kaserne-flur-seite','cam-nebenraum-tuer','cam-pforte-seite','cam-pforte-telefon','cam-richterhof-schwelle','cam-villa-gegen','cam-villa-seite','cam-wald-bach','cam-wald-pfad','cut-flur-licht','cut-reise-wagen','cut-reise-zug','cut-schatten-wand','cut-staub-rechteck','cut-tuer-lichtkante','detail-bandagen','detail-drei-briefe','detail-farbe-pinsel','detail-foto-verdeckt','detail-glas-karte','detail-schluessel-blau','fg-gaestestuhl-ruecken','fg-holztuervorderkante','fg-kaserne-tuer','fg-lederstuhl-ruecken','fg-milchglasscheibe','fg-pforte-tresen','fg-richter-tisch','fg-stahlrahmen-rechts','fg-steinbogen-links','fg-villa-schreibtisch','fg-wald-zweige','hand-alaric-umschlag','hand-elara-fotorueckseite','hand-elisa-bandagen','hand-hardenberg-glas','hand-romy-musik','hand-schaefer-schluessel','pose-elara-foto-verdeckt','pose-elara-sitzt-mappe','pose-elara-weist','pose-hardenberg-hand-karte','pose-hardenberg-rollt','pose-hardenberg-wendet-sich','pose-konstantin-bittet-zu-sitzen','pose-konstantin-blick-tuer','pose-konstantin-sitzt','pose-rhino-geht','pose-rhino-haelt-tuer','pose-rhino-tuerblick','pose-schaefer-haelt-schluessel','pose-schaefer-legt-schluessel','pose-schaefer-zeigt','pose-silas-hoert','pose-silas-kniet','pose-silas-zeigt','prop-bandagen','prop-banklampe','prop-brief-offen','prop-brief-zu','prop-drei-briefe','prop-farblappen','prop-foto-rueckseite','prop-hocker-gekippt','prop-hocker-stehend','prop-karte-gerollt','prop-karte-offen','prop-mappe-offen','prop-mappe-zu','prop-pappbecher','prop-schluesselbund','prop-telefon','prop-wasserflasche','prop-wasserglas','prop-zwei-blaetter','shade-flur','shade-gast-sitzend','shade-nachtdienst','shade-passerby','shot-hocker-tief','shot-pforte-milchglas','shot-villa-gaesteschulter','shot-wartebank-becher']);
   const used = new Set();
   const walk = steps => { for (const st of steps) {
     if (st.t === 'stage') { [st.bg, st.cut, st.chapter?.image].filter(Boolean).forEach(x => used.add(x)); }
+    const lay = l => l && ['mid', 'props', 'front'].forEach(k => (l[k] ?? []).forEach(x => used.add(x.asset)));
+    const poses = c => (c ?? []).forEach(m => { if (m.pose && m.pose.startsWith('pose-')) used.add(m.pose); });
+    if (st.t === 'stage' || st.t === 'examine') { lay(st.layers); poses(st.cast); }
+    if (st.t === 'examine') st.spots.forEach(x => x.zoom && used.add(x.zoom));
     if (st.t === 'examine') used.add(st.bg);
     if (st.t === 'reveal') used.add(st.asset);
     if (st.t === 'choice') st.options.forEach(o => walk(o.steps));
@@ -161,4 +167,45 @@ test('Novel-Bogen: eigener Startbogen, kein Import; Hauptdaten unberührt', () =
   assert.notEqual(r.s.sheet, N.heroes[1].sheet, 'Kopie, nicht Referenz');
   assert.equal(N.heroes[1].sheet.blood, 7, 'Vorlage bleibt unverändert');
   assert.match(r.v.sheet.note, /Novel-Startwerte/);
+});
+
+test('Paket 05: Foto bleibt verdeckt, bis die Spielerin es umdreht; Bild erst danach auslieferbar', () => {
+  const r = play({ hero: 'mara', spots: ['boden'], stopAt: v => v.mode === 'reveal' });
+  assert.equal(r.v.mode, 'reveal');
+  assert.equal(r.v.revealed.length, 0);
+  assert.ok(!JSON.stringify(r.v).includes('Lukas'));
+  assert.equal(assetAllowed(N, r.s, 'lukas-steckbrief'), false);
+  const after = act(N, r.s, { type: 'next', at: r.v.at }, fixed(8), T).save;
+  assert.equal(assetAllowed(N, after, 'lukas-steckbrief'), true);
+  assert.equal(project(N, after).stage.photoName, 'Lukas Weber');
+});
+
+test('Paket 05: Silas kniet erst nach der Grundspur, Ebenen kommen in der Ansicht an', () => {
+  const before = play({ hero: 'elisa', stopAt: v => v.mode === 'examine' });
+  const silas = v => v.stage.cast.find(c => c.who === 'silas');
+  assert.equal(silas(before.v).asset, 'pose-silas-zeigt');
+  assert.ok(before.v.stage.layers.front.length > 0);
+  const s2 = act(N, before.s, { type: 'spot', at: before.v.at, spot: 'boden' }, fixed(8), T).save;
+  let v = project(N, s2);
+  while (v.mode !== 'examine') v = project(N, act(N, s2, { type: 'next', at: v.at }, fixed(8), T).save);
+  assert.equal(silas(v).asset, 'pose-silas-kniet');
+});
+
+test('Paket 05: Schwerpunkt wirkt als V20-Spezialisierung, wird mit dem Wurf fest', () => {
+  const r = play({ hero: 'mara', stopAt: v => v.mode === 'examine' && v.examine.checks.length > 0, spots: ['boden'], leaveExamine: false });
+  let s = act(N, r.s, { type: 'focus', at: r.v.at, focus: 'faehrtenlesen' }, fixed(8), T).save;
+  assert.equal(project(N, s).examine.checks[0].focus, 'Fährtenlesen');
+  // Zwei Zehnen + Rest Fehlwürfe: mit Spezialisierung 4 Erfolge.
+  const dice = n => Array.from({ length: n }, (_, i) => (i < 2 ? 10 : 2));
+  s = act(N, s, { type: 'roll', at: project(N, s).at, check: 'detail', cards: [] }, dice, T).save;
+  const roll = Object.values(s.rolls)[0];
+  assert.equal(roll.successes, 4); assert.equal(roll.focus, 'Fährtenlesen'); assert.equal(roll.rule, 'v20-normal+spezialisierung');
+  assert.throws(() => act(N, s, { type: 'focus', at: s.pos, focus: 'wachsamkeit' }, fixed(8), T), /schon in einem Wurf/);
+  assert.throws(() => act(N, s, { type: 'focus', at: s.pos, focus: 'komposition' }, fixed(8), T), /gibt es für diese Heldin nicht/);
+});
+
+test('Paket 05: Schlüsselbund in der Szene ist dieselbe Wahl wie der Knopf', () => {
+  const r = play({ hero: 'elisa', stopAt: v => v.mode === 'choice' && v.options.some(o => o.hotspot) });
+  const o = r.v.options.find(x => x.hotspot);
+  assert.equal(o.id, 'schluessel'); assert.equal(o.hotspot.label, 'Schlüsselbund');
 });

@@ -20,7 +20,17 @@ export type Cond = {
 };
 
 /** Eine Figur auf der Bühne. sprite = freigestellte Ganzfigur, card = gerahmtes Bild (Szenenbild/Porträt ohne Transparenz). */
-export type CastMember = { who: string; pose?: string; kind?: 'sprite' | 'card'; mask?: 'counter'; near?: boolean };
+export type CastMember = { who: string; pose?: string; kind?: 'sprite' | 'card'; mask?: 'counter'; near?: boolean;
+  /** Diorama-Platz in Prozent der Bühne: x = Mitte, h = Höhe, b = Abstand unten (darf negativ sein, Sichtkante verdeckt). */
+  place?: Place; cond?: Cond };
+export type Place = { x: number; h: number; b: number };
+/** Ein Bild auf einer Diorama-Ebene. x = linke Kante in %, w/h = Breite oder Höhe in %, b = Abstand unten in %.
+ *  plate: die Hintergrundplatte selbst, mit clip als Sichtkante zugeschnitten (z. B. Tischkante vor einer sitzenden Figur). */
+export type LayerSprite = { asset: string; x?: number; r?: number; w?: number; h?: number; b: number; opacity?: number; tilt?: boolean; plate?: string; cond?: Cond };
+/** Fünf Welt-Ebenen: 1 Rückraum (bg), 2 Mittelgrund, 3 Figuren (cast), 4 Greifbares, 5 Sichtkante. Bedienung liegt immer darüber. */
+export type Layers = { mid?: LayerSprite[]; props?: LayerSprite[]; front?: LayerSprite[] };
+/** Klickbares Objekt in der Szene. Dieselbe Aktion steht immer auch als Knopf im Handlungstext. */
+export type Hotspot = { box: [number, number, number, number]; label: string };
 /** Platzhalter in cast/pose: '@hero' ist die gespielte Heldin, '@c1'/'@c2' die beiden Mitfiguren, '@companion' die K09-Begleitung. */
 
 export type Intent = 'gespraech' | 'nachfragen' | 'zuhoeren' | 'untersuchen' | 'probe' | 'ruhe' | 'entscheidung' | 'anmelden' | 'weiter';
@@ -43,6 +53,8 @@ export type ExamineSpot = {
   box: [number, number, number, number];
   crop?: [number, number, number, number];
   cond?: Cond; repeatable?: boolean;
+  /** Nahaufnahme statt Bildausschnitt (eigenes Insert-Bild). */
+  zoom?: string;
   steps: Step[];
 };
 
@@ -51,20 +63,22 @@ export type Option = {
   /** Kurze Lesehilfe zu Absicht und Risiko. Verrät kein Ergebnis. */
   hint?: string;
   cond?: Cond;
+  /** Dieselbe Wahl als anklickbares Objekt in der Szene. */
+  hotspot?: Hotspot;
   steps: Step[];
 };
 
 export type Step =
-  | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | 'schluessel' | null }
+  | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null }
   | { t: 'line'; who: string; text: string; cond?: Cond; pose?: string }
   | { t: 'choice'; id: string; prompt?: string; options: Option[]; cond?: Cond }
-  | { t: 'examine'; id: string; prompt: string; bg: string; spots: ExamineSpot[]; leave: { label: string; cond?: Cond }; checks?: CheckSpec[]; cond?: Cond }
+  | { t: 'examine'; id: string; prompt: string; bg: string; cast?: CastMember[]; layers?: Layers; spots: ExamineSpot[]; leave: { label: string; cond?: Cond }; checks?: CheckSpec[]; cond?: Cond }
   | { t: 'check'; spec: CheckSpec; cond?: Cond }
   | { t: 'set'; flag?: string | string[]; var?: Record<string, string>; cond?: Cond }
   | { t: 'journal'; entry: JournalEntry; cond?: Cond }
   | { t: 'item'; id: string; cond?: Cond }
   | { t: 'closeup'; id: string; title: string; lines: string[]; seal?: string; cond?: Cond }
-  | { t: 'reveal'; asset: string; name: string; cond?: Cond }
+  | { t: 'reveal'; asset: string; name: string; cond?: Cond; hotspot?: Hotspot }
   | { t: 'vitals'; op: 'damage-bashing' | 'heal-blood'; once: string; cond?: Cond }
   | { t: 'if'; cond: Cond; then: Step[]; else?: Step[] }
   | { t: 'goto'; scene: string; cond?: Cond }
@@ -83,7 +97,10 @@ export type HeroDef = {
   /** Welche Werte Novel-Startwerte sind (nicht aus einem Spielerbogen übernommen). */
   sheetNote: string;
   inventory: string[];
+  /** Wählbarer Schwerpunkt (V20-Spezialisierung): Zehnen zählen bei den genannten Proben doppelt. */
+  focus: FocusDef[];
 };
+export type FocusDef = { id: string; label: string; text: string; checks: string[] };
 
 export type CardDef = { id: string; title: string; trigger: string; effect: string; consumption: string; window: string; bonusDice?: number; charges: number };
 export type ItemDef = { id: string; title: string; text: string; kind: 'journal' | 'tool' | 'card' };

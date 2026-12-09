@@ -2,7 +2,7 @@
  * Lokaler Vorschau-Server der Visual Novel „Die Jagd nach Lukas Weber“ (läuft als Vite-Middleware, nur 127.0.0.1).
  * Er spielt die Rolle des späteren Servers: Skript, Würfel und Spielstände bleiben hier, der Browser erhält nur die
  * Spieleransicht (project). Bilder kommen direkt aus dem Übergabeordner auf dem PC und werden vorher gegen die
- * SHA256-Prüfsummen aus 12 BILDMANIFEST.tsv geprüft. Nichts davon liegt im (öffentlichen) Repository.
+ * SHA256-Prüfsummen aus 12 BILDMANIFEST.tsv und BILDMANIFEST-05.tsv geprüft. Nichts davon liegt im (öffentlichen) Repository.
  * Spielstände: .local-test/lukas-weber-novel/saves/*.json (gitignoriert), getrennt von allen ChroniPlay-Daten.
  */
 import { createHash, randomUUID } from 'node:crypto';
@@ -26,15 +26,18 @@ export function createPreview(root: string) {
 
   // Manifest lesen und jede Datei einmal prüfen. Abweichende oder fehlende Dateien werden nie ausgeliefert.
   const assets = new Map<string, AssetRow>();
-  const manifestFile = assetDir ? path.join(assetDir, '12 BILDMANIFEST.tsv') : '';
-  if (manifestFile && existsSync(manifestFile)) {
+  // 12 BILDMANIFEST.tsv (Paket 04) und 15 Diorama und Spielvorschau/BILDMANIFEST-05.tsv (Paket 05, Pfade relativ zu seinem Ordner).
+  const manifests = assetDir ? [['12 BILDMANIFEST.tsv', ''], [path.join('15 Diorama und Spielvorschau', 'BILDMANIFEST-05.tsv'), '15 Diorama und Spielvorschau']] : [];
+  for (const [file, base] of manifests) {
+    const manifestFile = path.join(assetDir, file);
+    if (!existsSync(manifestFile)) continue;
     const rows = readFileSync(manifestFile, 'utf8').replace(/^\uFEFF/, '').split(/\r?\n/).filter(Boolean).map(l => l.split('\t').map(c => c.replace(/^"|"$/g, '')));
     const head = rows.shift() ?? [], iId = head.indexOf('ID'), iFile = head.indexOf('Datei'), iSha = head.indexOf('SHA256');
     for (const r of rows) {
-      const file = path.join(assetDir, ...r[iFile].split('/')), sha = r[iSha].toLowerCase();
+      const f = path.join(assetDir, base, ...r[iFile].split('/')), sha = r[iSha].toLowerCase();
       let status: AssetRow['status'] = 'fehlt';
-      if (existsSync(file)) status = createHash('sha256').update(readFileSync(file)).digest('hex') === sha ? 'ok' : 'abweichend';
-      assets.set(r[iId], { id: r[iId], file, sha, status });
+      if (existsSync(f)) status = createHash('sha256').update(readFileSync(f)).digest('hex') === sha ? 'ok' : 'abweichend';
+      if (!assets.has(r[iId])) assets.set(r[iId], { id: r[iId], file: f, sha, status });
     }
   }
   const assetReport = { dir: assetDir || null, total: assets.size, ok: [...assets.values()].filter(a => a.status === 'ok').length,
@@ -79,7 +82,7 @@ export function createPreview(root: string) {
         const s = saveId && /^[a-z0-9-]{8,64}$/.test(saveId) && existsSync(savePath(saveId)) ? load(saveId) : null;
         if (!row || !assetAllowed(NOVEL, s, a[1])) { res.statusCode = 404; return res.end('Nicht verfügbar.'); }
         if (row.status !== 'ok') { res.statusCode = 409; return res.end(`Bild ${row.id}: ${row.status} (Prüfsumme).`); }
-        res.setHeader('content-type', 'image/png');
+        res.setHeader('content-type', row.file.endsWith('.webp') ? 'image/webp' : row.file.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
         res.setHeader('cache-control', NOVEL.gatedAssets.includes(row.id) ? 'no-store' : 'private, max-age=3600');
         return res.end(readFileSync(row.file));
       }

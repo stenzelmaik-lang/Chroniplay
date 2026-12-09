@@ -23,6 +23,10 @@ export const HEROES: HeroDef[] = [
       virtues: { Gewissen: 3, Selbstbeherrschung: 3, Mut: 4 }, humanity: 6, ...vitals(4, 7),
     },
     sheetNote: NOTE, inventory: ['notizstreifen'],
+    focus: [
+      { id: 'faehrtenlesen', label: 'Fährtenlesen', text: 'Spuren am Boden und im Staub. Gilt beim Detailwurf im Übungsraum.', checks: ['detail'] },
+      { id: 'wachsamkeit', label: 'Wachsamkeit', text: 'Gefahr kommen sehen. Gilt beim Ausweichen in der Übung mit Vance.', checks: ['deckung'] },
+    ],
   },
   {
     id: 'toreador', name: 'Romy Dorn', clan: 'Toreador', tagline: 'Sieht zuerst, wohin ein Raum den Blick lenkt.',
@@ -35,6 +39,10 @@ export const HEROES: HeroDef[] = [
       virtues: { Gewissen: 4, Selbstbeherrschung: 3, Mut: 3 }, humanity: 7, ...vitals(3, 7),
     },
     sheetNote: NOTE, inventory: ['notizstreifen'],
+    focus: [
+      { id: 'komposition', label: 'Komposition', text: 'Erkennen, wohin ein Raum den Blick lenkt. Gilt beim Detailwurf im Übungsraum.', checks: ['detail'] },
+      { id: 'menschenkenntnis', label: 'Menschenkenntnis', text: 'Absicht im Körper lesen. Gilt beim Ausweichen in der Übung mit Vance.', checks: ['deckung'] },
+    ],
   },
   {
     id: 'elisa', name: 'Elisa', clan: 'Brujah', tagline: 'Will wissen, in welcher Reihenfolge etwas passiert ist.',
@@ -47,5 +55,9 @@ export const HEROES: HeroDef[] = [
       virtues: { Gewissen: 3, Selbstbeherrschung: 2, Mut: 5 }, humanity: 5, ...vitals(5, 7),
     },
     sheetNote: NOTE, inventory: ['lupe', 'notizstreifen'],
+    focus: [
+      { id: 'ablaufanalyse', label: 'Ablaufanalyse', text: 'Reihenfolgen rekonstruieren. Gilt beim Detailwurf im Übungsraum.', checks: ['detail'] },
+      { id: 'selbstbeherrschung', label: 'Selbstbeherrschung', text: 'Unter Druck ruhig bleiben. Gilt beim Ausweichen in der Übung mit Vance.', checks: ['deckung'] },
+    ],
   },
 ];

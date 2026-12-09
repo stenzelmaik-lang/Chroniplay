@@ -8,9 +8,10 @@
  * - project() liefert die Spieleransicht. Bilder aus gatedAssets erscheinen dort erst nach ihrem Reveal-Schritt.
  */
 import { evaluateNormalV20 } from '../w10.ts';
+import { evaluateV20 } from '../w10-core.ts';
 import { applyVitals, readVitals } from '../character-vitals.ts';
 import { readSheet, poolFor } from '../quest-engine.ts';
-import type { CastMember, CheckSpec, Cond, HeroDef, Intent, JournalEntry, NovelDef, Step } from './types.ts';
+import type { CastMember, CheckSpec, Cond, HeroDef, Intent, JournalEntry, Layers, LayerSprite, NovelDef, Step } from './types.ts';
 
 export const NOVEL_SAVE_FORMAT = 1;
 export type DiceSource = (pool: number) => number[];
@@ -18,14 +19,18 @@ export type DiceSource = (pool: number) => number[];
 export type RollRecord = {
   checkId: string; label: string; poolLabel: string; dice: number[]; difficulty: number; bonusDice: number; cards: string[];
   successes: number; outcome: 'success' | 'failure' | 'botch'; rule: string;
+  /** Schwerpunkt (V20-Spezialisierung), der bei diesem Wurf galt: Zehnen zählten doppelt. */
+  focus?: string | null;
 };
-export type StageState = { bg: string | null; cut: string | null; cast: CastMember[]; chapter: { label: string; title: string; image?: string } | null; caption: string | null; fx: 'flicker' | null; prop: 'akte' | 'schluessel' | null };
+export type StageState = { bg: string | null; cut: string | null; cast: CastMember[]; chapter: { label: string; title: string; image?: string } | null; caption: string | null; fx: 'flicker' | null; prop: 'akte' | null; layers?: Layers | null };
 export type NovelSave = {
   format: number; saveId: string; novelId: string; chapterId: string; createdAt: string; updatedAt: string; revision: number;
   heroId: string | null; pos: string | null; flags: string[]; vars: Record<string, string>;
   journal: JournalEntry[]; sheet: Record<string, unknown> | null; inventory: { id: string; charges: number }[];
   rolls: Record<string, RollRecord>; lastRoll: (RollRecord & { at: string }) | null; spotsDone: string[];
   revealed: string[]; ledger: { key: string; label: string; xp: number }[]; xp: number;
+  /** Gewählter Schwerpunkt der Heldin (FocusDef.id). Fest, sobald ein Wurf ihn genutzt hat. */
+  focus?: string | null;
   stage: StageState; status: 'playing' | 'done';
 };
 
@@ -34,7 +39,8 @@ export type NovelAction =
   | { type: 'choose'; at: string; option: string }
   | { type: 'spot'; at: string; spot: string }
   | { type: 'leave'; at: string }
-  | { type: 'roll'; at: string; check: string; cards?: string[] };
+  | { type: 'roll'; at: string; check: string; cards?: string[] }
+  | { type: 'focus'; at: string; focus: string };
 
 export class NovelError extends Error { status: number; constructor(status: number, message: string) { super(message); this.status = status; } }
 
@@ -97,7 +103,7 @@ export function newSave(novel: NovelDef, saveId: string, now: string): NovelSave
   const s: NovelSave = {
     format: NOVEL_SAVE_FORMAT, saveId, novelId: novel.id, chapterId: novel.chapterId, createdAt: now, updatedAt: now, revision: 0,
     heroId: null, pos: enc([novel.start, 0]), flags: [], vars: {}, journal: [], sheet: null, inventory: [], rolls: {}, lastRoll: null,
-    spotsDone: [], revealed: [], ledger: [], xp: 0, stage: { bg: null, cut: null, cast: [], chapter: null, caption: null, fx: null, prop: null }, status: 'playing',
+    spotsDone: [], revealed: [], ledger: [], xp: 0, focus: null, stage: { bg: null, cut: null, cast: [], chapter: null, caption: null, fx: null, prop: null, layers: null }, status: 'playing',
   };
   return settle(novel, s);
 }
@@ -131,6 +137,7 @@ function settle(novel: NovelDef, s: NovelSave): NovelSave {
         if (st.caption !== undefined) s.stage.caption = st.caption;
         if (st.fx !== undefined) s.stage.fx = st.fx;
         if (st.prop !== undefined) s.stage.prop = st.prop;
+        if (st.layers !== undefined) s.stage.layers = st.layers;
         s.stage.chapter = st.chapter ?? null;
         if (st.chapter) return s; // Kapitelkarte wartet auf „Weiter“
         advance(novel, s, segs); continue;
@@ -156,9 +163,13 @@ function settle(novel: NovelDef, s: NovelSave): NovelSave {
         if (list.length) { s.pos = enc([...segs, branch, 0]); continue; } advance(novel, s, segs); continue; }
       case 'goto': s.pos = enc([st.scene, 0]); s.spotsDone = []; continue;
       case 'reward': once(s, 'reward:' + st.key, st.label, st.xp); advance(novel, s, segs); continue;
-      case 'reveal': if (!s.revealed.includes(st.asset)) s.revealed.push(st.asset); s.vars['reveal:' + st.asset] = st.name; return s;
       case 'end': s.status = 'done'; return s;
-      default: return s; // line, choice, examine, check, closeup warten
+      case 'examine': // Die Betrachtung bringt ihre eigene Bühne mit (Figuren und Ebenen; Bedingungen wertet project aus).
+        s.stage.bg = st.bg; s.stage.cut = null;
+        if (st.cast) s.stage.cast = st.cast;
+        if (st.layers) s.stage.layers = st.layers;
+        return s;
+      default: return s; // line, choice, check, closeup warten
     }
   }
   return s;
@@ -170,10 +181,20 @@ export function act(novel: NovelDef, prev: NovelSave, action: NovelAction, dice:
   if (prev.status === 'done' || !prev.pos || action.at !== prev.pos) return { save: prev, changed: false };
   const s: NovelSave = structuredClone(prev), segs = dec(s.pos!), st = stepAt(novel, s.pos!);
   s.lastRoll = null;
+  if (action.type === 'focus') {
+    const f = hero(novel, s)?.focus.find(x => x.id === action.focus);
+    if (!f) throw new NovelError(400, 'Diesen Schwerpunkt gibt es für diese Heldin nicht.');
+    if (focusLocked(s)) throw new NovelError(409, 'Der Schwerpunkt ist schon in einem Wurf verwendet worden.');
+    if (s.focus === f.id) return { save: prev, changed: false };
+    s.focus = f.id; s.revision++; s.updatedAt = now;
+    return { save: s, changed: true }; // Stand bleibt auf derselben Adresse
+  }
   if (action.type === 'next') {
     if (!['line', 'closeup', 'reveal', 'stage'].includes(st.t)) throw new NovelError(409, 'Hier ist eine Entscheidung nötig.');
     if (st.t === 'closeup') { const item = novel.items[st.id]; if (item && !s.inventory.some(i => i.id === st.id)) { s.inventory.push({ id: st.id, charges: -1 }); if (item.kind === 'journal') addJournal(s, { id: 'item:' + st.id, kind: 'gegenstand', title: item.title, text: item.text }); } }
     if (st.t === 'stage') s.stage.chapter = null;
+    // Das Umdrehen ist die Handlung der Spielerin: erst jetzt werden Bild und Name freigegeben.
+    if (st.t === 'reveal') { if (!s.revealed.includes(st.asset)) s.revealed.push(st.asset); s.vars['reveal:' + st.asset] = st.name; }
     advance(novel, s, segs);
   } else if (action.type === 'choose') {
     if (st.t !== 'choice') throw new NovelError(409, 'Hier gibt es keine Auswahl.');
@@ -213,20 +234,29 @@ export function checkPool(novel: NovelDef, s: NovelSave, spec: CheckSpec, cards:
   const usable = (spec.cards ?? []).filter(id => holds(novel, s, { item: id }));
   const chosen = cards.filter(c => usable.includes(c)).slice(0, 1); // nie zwei Kartenboni auf einem Wurf
   const bonus = chosen.reduce((n, id) => n + (novel.cards[id]?.bonusDice ?? 0), 0);
-  return { dice: Math.min(30, p.dice + bonus), base: p.dice, difficulty: p.diff, label: p.label, untrained: p.untrained, bonus, chosen, usable };
+  const f = focusFor(novel, s, spec.id);
+  return { dice: Math.min(30, p.dice + bonus), base: p.dice, difficulty: p.diff, label: p.label, untrained: p.untrained, bonus, chosen, usable, focus: f };
 }
 function rollCheck(novel: NovelDef, s: NovelSave, spec: CheckSpec, cards: string[], dice: DiceSource): RollRecord {
   const p = checkPool(novel, s, spec, cards);
   const faces = dice(p.dice);
-  const report = evaluateNormalV20(faces, p.difficulty);
+  // Ohne Schwerpunkt unverändert die Normalprobe; mit Schwerpunkt der V20-Kern mit Spezialisierung (Zehnen doppelt).
+  const report = p.focus ? (() => { const r = evaluateV20(faces, { difficulty: p.difficulty, specialtyApplies: true });
+    return { dice: faces, netSuccesses: r.netRolledSuccesses, outcome: r.outcome, rule: 'v20-normal+spezialisierung' }; })() : evaluateNormalV20(faces, p.difficulty);
+  if (p.focus) once(s, 'focus-used', `Schwerpunkt ${p.focus.label} in einem Wurf verwendet`);
   for (const id of p.chosen) { // Karte wird erst mit dem bestätigten Wurf verbraucht
     if (once(s, 'card:' + id, `Karte ${novel.cards[id]?.title ?? id} eingesetzt`)) { const it = s.inventory.find(i => i.id === id); if (it && it.charges > 0) it.charges--; }
   }
-  return { checkId: spec.id, label: spec.label, poolLabel: p.label, dice: [...report.dice], difficulty: p.difficulty, bonusDice: p.bonus, cards: p.chosen, successes: report.netSuccesses, outcome: report.outcome, rule: report.rule };
+  return { checkId: spec.id, label: spec.label, poolLabel: p.label, dice: [...report.dice], difficulty: p.difficulty, bonusDice: p.bonus, cards: p.chosen, successes: report.netSuccesses, outcome: report.outcome, rule: report.rule, focus: p.focus?.label ?? null };
 }
+function focusFor(novel: NovelDef, s: NovelSave, checkId: string) {
+  const f = hero(novel, s)?.focus.find(x => x.id === s.focus);
+  return f && f.checks.includes(checkId) ? f : null;
+}
+function focusLocked(s: NovelSave) { return s.ledger.some(l => l.key === ledgerKey(s, 'focus-used')); }
 
 // ---------- Spieleransicht ----------
-export type CastView = { asset: string; kind: 'sprite' | 'card'; who: string; name: string; active: boolean; mask?: 'counter'; near?: boolean; isHero: boolean };
+export type CastView = { asset: string; kind: 'sprite' | 'card'; who: string; name: string; active: boolean; mask?: 'counter'; near?: boolean; isHero: boolean; place: { x: number; h: number; b: number } | null };
 export type NovelView = ReturnType<typeof project>;
 
 const intentLabel: Record<Intent, string> = { gespraech: 'Gespräch', nachfragen: 'Nachfragen', zuhoeren: 'Zuhören', untersuchen: 'Untersuchen', probe: 'Probe', ruhe: 'Ruhe', entscheidung: 'Entscheidung', anmelden: 'Anmelden', weiter: 'Weiter' };
@@ -255,22 +285,27 @@ export function project(novel: NovelDef, s: NovelSave) {
     speaker = id === 'regie' ? null : { id, name: id === 'stimme' ? 'Stimme' : nameOf(novel, id), isHero: id === s.heroId, asset: hd ? hd.portrait : novel.speakers[id]?.portrait ?? novel.speakers[id]?.sprite ?? null };
     line = text(novel, s, st.text);
   }
-  const cast: CastView[] = s.stage.cast.map(m => {
+  const cast: CastView[] = s.stage.cast.filter(m => holds(novel, s, m.cond)).map(m => {
     const id = resolveWho(novel, s, m.who), hd = novel.heroes.find(x => x.id === id);
     const asset = hd ? hd.poses[m.pose ?? 'neutral'] ?? hd.poses.neutral : m.pose ?? novel.speakers[id]?.sprite ?? id;
-    return { asset, kind: m.kind ?? 'sprite', who: id, name: nameOf(novel, id), active: speaker ? speaker.id === id : false, mask: m.mask, near: m.near, isHero: id === s.heroId };
+    return { asset, kind: m.kind ?? 'sprite', who: id, name: nameOf(novel, id), active: speaker ? speaker.id === id : false, mask: m.mask, near: m.near, isHero: id === s.heroId, place: m.place ?? null };
   }).filter((c, i, all) => !gated(c.asset) && all.findIndex(x => x.who === c.who) === i);
   const options = st?.t === 'choice' ? st.options.filter(o => holds(novel, s, o.cond)).map(o => ({ id: o.id, label: text(novel, s, o.label), intent: o.intent, intentLabel: intentLabel[o.intent], hint: o.hint ?? null,
-    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null })) : [];
+    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null, hotspot: o.hotspot ?? null })) : [];
+  const layer = (xs?: LayerSprite[]) => (xs ?? []).filter(x => holds(novel, s, x.cond) && !gated(x.asset)).map(({ cond: _c, ...x }) => x);
+  const L = s.stage.layers ?? null;
+  const layers = L ? { mid: layer(L.mid), props: layer(L.props), front: layer(L.front) } : null;
+  const focusDef = h?.focus.find(f => f.id === s.focus) ?? null;
+  const focusView = (checkId: string) => focusDef && focusDef.checks.includes(checkId) ? focusDef.label : null;
   const examine = st?.t === 'examine' ? {
     id: st.id, prompt: st.prompt, bg: st.bg,
-    spots: st.spots.filter(x => holds(novel, s, x.cond)).map(x => ({ id: x.id, label: x.label, intent: x.intent, intentLabel: intentLabel[x.intent], hint: x.hint, box: x.box, crop: x.crop ?? null, done: s.spotsDone.includes(`${st.id}:${x.id}`) })),
+    spots: st.spots.filter(x => holds(novel, s, x.cond)).map(x => ({ id: x.id, label: x.label, intent: x.intent, intentLabel: intentLabel[x.intent], hint: x.hint, box: x.box, crop: x.crop ?? null, zoom: x.zoom ?? null, done: s.spotsDone.includes(`${st.id}:${x.id}`) })),
     checks: (st.checks ?? []).filter(c => holds(novel, s, c.cond)).map(c => { const p = checkPool(novel, s, c, []); const rolled = s.rolls[`${s.pos}#${c.id}`] ?? null;
-      return { id: c.id, label: c.label, poolLabel: p.label, dice: p.base, untrained: p.untrained, risk: c.risk, rolled: !!rolled,
+      return { id: c.id, label: c.label, poolLabel: p.label, dice: p.base, untrained: p.untrained, risk: c.risk, rolled: !!rolled, focus: focusView(c.id),
         cards: p.usable.map(id => ({ ...novel.cards[id] })) }; }),
     canLeave: holds(novel, s, st.leave.cond), leaveLabel: st.leave.label,
   } : null;
-  const check = st?.t === 'check' ? (() => { const p = checkPool(novel, s, st.spec, []); return { id: st.spec.id, label: st.spec.label, poolLabel: p.label, dice: p.base, untrained: p.untrained, risk: st.spec.risk, cards: p.usable.map(id => ({ ...novel.cards[id] })) }; })() : null;
+  const check = st?.t === 'check' ? (() => { const p = checkPool(novel, s, st.spec, []); return { id: st.spec.id, label: st.spec.label, poolLabel: p.label, dice: p.base, untrained: p.untrained, risk: st.spec.risk, focus: focusView(st.spec.id), cards: p.usable.map(id => ({ ...novel.cards[id] })) }; })() : null;
   const vit = s.sheet ? readVitals(s.sheet) : null, sh = s.sheet ? readSheet(s.sheet) : null;
   const mode = !st ? 'end' : st.t === 'stage' ? 'chapter' : st.t === 'line' ? 'line' : st.t === 'choice' ? 'choice' : st.t === 'examine' ? 'examine' : st.t === 'check' ? 'check' : st.t === 'closeup' ? 'closeup' : st.t === 'reveal' ? 'reveal' : st.t === 'end' ? 'end' : 'line';
   return {
@@ -278,18 +313,19 @@ export function project(novel: NovelDef, s: NovelSave) {
     scene: s.pos ? novel.scenes[dec(s.pos)[0] as string]?.title ?? '' : '',
     hero: h ? { id: h.id, name: h.name, clan: h.clan, portrait: h.portrait } : null,
     companions: h ? companions(novel, s).map(c => ({ id: c.id, name: c.name, portrait: c.portrait })) : [],
-    stage: { bg: safe(s.stage.bg), cut: safe(s.stage.cut), cast, chapter: s.stage.chapter, caption: s.stage.caption, fx: s.stage.fx, prop: s.stage.prop,
+    stage: { bg: safe(s.stage.bg), cut: safe(s.stage.cut), cast, chapter: s.stage.chapter, caption: s.stage.caption, fx: s.stage.fx, prop: s.stage.prop, layers,
       ...(() => { const photo = s.stage.prop === 'akte' ? s.revealed.find(a => novel.gatedAssets.includes(a)) ?? null : null; return { photo, photoName: photo ? s.vars['reveal:' + photo] ?? null : null }; })() },
     speaker, line, narration: st?.t === 'line' && st.who === 'regie', options, examine, check, prompt: st?.t === 'choice' ? st.prompt ?? null : null,
     closeup: st?.t === 'closeup' ? { id: st.id, title: st.title, lines: st.lines, seal: st.seal ?? null } : null,
-    reveal: st?.t === 'reveal' ? { asset: st.asset, name: st.name } : null,
+    reveal: st?.t === 'reveal' ? { hotspot: st.hotspot ?? null } : null,
     revealed: s.revealed.filter(a => novel.gatedAssets.includes(a)),
     end: st?.t === 'end' ? { title: st.title, text: text(novel, s, st.text) } : null,
     lastRoll: s.lastRoll,
     journal: s.journal,
     inventory: s.inventory.map(i => ({ id: i.id, charges: i.charges, item: novel.items[i.id] ?? null, card: novel.cards[i.id] ?? null })),
     sheet: sh && vit ? { attributes: sh.attributes, skills: Object.fromEntries(Object.entries(sh.skills).filter(([, v]) => v > 0)), disciplines: sh.disciplines,
-      blood: vit.blood.current, bloodMax: vit.blood.max, willpower: vit.willpower.temporary, willpowerMax: vit.willpower.permanent, health: vit.health.level, damage: vit.health.track.length, note: h?.sheetNote ?? '' } : null,
+      blood: vit.blood.current, bloodMax: vit.blood.max, willpower: vit.willpower.temporary, willpowerMax: vit.willpower.permanent, health: vit.health.level, damage: vit.health.track.length, note: h?.sheetNote ?? '',
+      focus: { chosen: s.focus ?? null, locked: focusLocked(s), options: h?.focus.map(f => ({ id: f.id, label: f.label, text: f.text })) ?? [] } } : null,
     xp: s.xp, ledger: s.ledger.map(l => ({ label: l.label, xp: l.xp })),
   };
 }
@@ -298,7 +334,7 @@ export function heroCard(novel: NovelDef, id: string) {
   const sh = readSheet(h.sheet);
   return { id: h.id, name: h.name, clan: h.clan, tagline: h.tagline, portrait: h.portrait, sprite: h.poses.neutral, place: h.origin.place, bg: h.origin.bg,
     disciplines: sh.disciplines, top: Object.entries(sh.skills).sort((a, b) => b[1] - a[1]).slice(0, 4), note: h.sheetNote,
-    tools: h.inventory.map(i => novel.items[i]?.title ?? novel.cards[i]?.title ?? i) };
+    tools: h.inventory.map(i => novel.items[i]?.title ?? novel.cards[i]?.title ?? i), focus: h.focus.map(f => f.label) };
 }
 
 /** Darf dieses Bild für diesen Spielstand ausgeliefert werden? */

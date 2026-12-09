@@ -1,7 +1,7 @@
 import type { NovelAction, NovelView } from '@/domain/novel/engine';
 
 export type View = NovelView & { stale?: boolean };
-export type HeroCard = { id: string; name: string; clan: string; tagline: string; portrait: string; sprite: string; place: string; bg: string; disciplines: Record<string, number>; top: [string, number][]; note: string; tools: string[] };
+export type HeroCard = { id: string; name: string; clan: string; tagline: string; portrait: string; sprite: string; place: string; bg: string; disciplines: Record<string, number>; top: [string, number][]; note: string; tools: string[]; focus?: string[] };
 export type Overview = {
   title: string; heroes: HeroCard[];
   saves: { saveId: string; hero: string; scene: string; status: string; updatedAt: string; xp: number }[];
