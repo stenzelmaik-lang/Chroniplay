@@ -127,6 +127,14 @@ function once(s: NovelSave, key: string, label: string, xp = 0) {
 function addJournal(s: NovelSave, e: JournalEntry) { if (!s.journal.some(j => j.id === e.id)) s.journal.push(e); }
 
 /** Führt automatische Schritte aus, bis ein Schritt eine Handlung der Spielerin braucht. */
+/** Wechselt nur Pose oder Reihenfolge derselben freien Figuren, bleiben alle an ihrem Platz (sonst springt jemand quer über die Bühne). */
+function keepOrder(novel: NovelDef, s: NovelSave, before: CastMember[], next: CastMember[]): CastMember[] {
+  if (next.some(m => m.place) || before.some(m => m.place) || next.length !== before.length) return next;
+  const was = before.map(m => resolveWho(novel, s, m.who)), ids = next.map(m => resolveWho(novel, s, m.who));
+  if (!ids.every(id => was.includes(id)) || new Set(ids).size !== ids.length) return next;
+  return [...next].sort((a, b) => was.indexOf(resolveWho(novel, s, a.who)) - was.indexOf(resolveWho(novel, s, b.who)));
+}
+
 function settle(novel: NovelDef, s: NovelSave): NovelSave {
   for (let guard = 0; guard < 500 && s.pos; guard++) {
     const segs = dec(s.pos), st = stepAt(novel, s.pos);
@@ -135,7 +143,7 @@ function settle(novel: NovelDef, s: NovelSave): NovelSave {
       case 'stage':
         if (st.bg !== undefined) s.stage.bg = st.bg;
         if (st.cut !== undefined) s.stage.cut = st.cut;
-        if (st.cast) s.stage.cast = st.cast;
+        if (st.cast) s.stage.cast = keepOrder(novel, s, s.stage.cast, st.cast);
         if (st.caption !== undefined) s.stage.caption = st.caption;
         if (st.fx !== undefined) s.stage.fx = st.fx;
         if (st.prop !== undefined) s.stage.prop = st.prop;

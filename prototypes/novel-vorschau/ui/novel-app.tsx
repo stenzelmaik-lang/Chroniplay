@@ -169,8 +169,11 @@ function effectOf(prev: View, next: View, action: { type: string; option?: unkno
 type Ref = React.RefObject<HTMLButtonElement | null>;
 
 function Subtitle({ view, onNext, busy, firstRef }: { view: View; onNext: () => void; busy: boolean; firstRef: Ref }) {
+  // Sprecherin nicht im Bild (Gegenschuss fehlt): kleines Porträt am Namen, damit klar ist, wer redet.
+  const offscreen = !!view.speaker && !view.stage.cut && !view.stage.cast.some(c => c.who === view.speaker!.id);
   return <div className={css.subtitle} key={view.at}>
-    {view.speaker && <p className={css.speakerName} data-hero={view.speaker.isHero || undefined}>{view.speaker.name}</p>}
+    {view.speaker && <p className={css.speakerName} data-hero={view.speaker.isHero || undefined}>
+      {offscreen && view.speaker.asset && <img className={css.offVoice} src={assetUrl(view.speaker.asset, view.saveId)} alt="" />}{view.speaker.name}</p>}
     <p className={view.narration ? css.narration : css.line} aria-live="polite">{view.line}</p>
     <button ref={firstRef} className={css.advance} onClick={onNext} disabled={busy} aria-label="Weiter (Leertaste)"><span>Weiter</span> <kbd>Leertaste</kbd></button>
   </div>;
