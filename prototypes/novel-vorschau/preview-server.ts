@@ -1,9 +1,9 @@
 /**
- * Lokaler Vorschau-Server der Visual Novel „Die Jagd nach Lukas Weber“ (läuft als Vite-Middleware, nur 127.0.0.1).
+ * Lokaler Vorschau-Server der Visual Novel (läuft als Vite-Middleware, nur 127.0.0.1).
  * Er spielt die Rolle des späteren Servers: Skript, Würfel und Spielstände bleiben hier, der Browser erhält nur die
- * Spieleransicht (project). Bilder kommen direkt aus dem Übergabeordner auf dem PC und werden vorher gegen die
- * SHA256-Prüfsummen aus 12 BILDMANIFEST.tsv und BILDMANIFEST-05.tsv geprüft. Nichts davon liegt im (öffentlichen) Repository.
- * Spielstände: .local-test/lukas-weber-novel/saves/*.json (gitignoriert), getrennt von allen ChroniPlay-Daten.
+ * Spieleransicht (project). Skript und Bilder liegen im privaten Inhaltsordner auf dem PC, nicht im (öffentlichen) Repository.
+ * Bilder werden vorher gegen die SHA256-Prüfsummen der Bildmanifeste des Inhaltsordners geprüft (novel.manifests, novel.extraAssets).
+ * Spielstände: .local-test/novel-vorschau/<novel-id>/*.json (gitignoriert), getrennt von allen ChroniPlay-Daten.
  */
 import { createHash, randomUUID } from 'node:crypto';
 import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFileSync } from 'node:fs';
@@ -11,23 +11,19 @@ import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { rollD10Pool } from '../../domain/w10.ts';
 import { act, assetAllowed, heroCard, newSave, NovelError, project, type NovelAction, type NovelSave } from '../../domain/novel/engine.ts';
-import { LUKAS_WEBER as NOVEL } from '../../domain/novel/lukas-weber/script.ts';
+import type { NovelDef } from '../../domain/novel/types.ts';
 
-const DEFAULT_DIRS = [
-  'C:\\Users\\Stenz\\Desktop\\ChroniPlay Projekt\\11 - Erzähltexte und Roman\\Lukas Weber - Visual Novel',
-  path.join(process.env.USERPROFILE ?? '', 'Desktop', 'ChroniPlay Projekt', '11 - Erzähltexte und Roman', 'Lukas Weber - Visual Novel'),
-];
 type AssetRow = { id: string; file: string; sha: string; status: 'ok' | 'fehlt' | 'abweichend' };
+export type PreviewSource = { novel: NovelDef; contentDir: string | null; script: string | null; problem: string | null };
 
-export function createPreview(root: string) {
-  const assetDir = process.env.LUKAS_NOVEL_ASSETS || DEFAULT_DIRS.find(d => d && existsSync(d)) || '';
-  const saveDir = path.join(root, '.local-test', 'lukas-weber-novel', 'saves');
+export function createPreview(root: string, src: PreviewSource) {
+  const NOVEL = src.novel, assetDir = src.contentDir ?? '';
+  const saveDir = path.join(root, '.local-test', 'novel-vorschau', NOVEL.id);
   mkdirSync(saveDir, { recursive: true });
 
   // Manifest lesen und jede Datei einmal prüfen. Abweichende oder fehlende Dateien werden nie ausgeliefert.
   const assets = new Map<string, AssetRow>();
-  // 12 BILDMANIFEST.tsv (Paket 04) und 15 Diorama und Spielvorschau/BILDMANIFEST-05.tsv (Paket 05, Pfade relativ zu seinem Ordner).
-  const manifests = assetDir ? [['12 BILDMANIFEST.tsv', ''], [path.join('15 Diorama und Spielvorschau', 'BILDMANIFEST-05.tsv'), '15 Diorama und Spielvorschau']] : [];
+  const manifests = assetDir ? (NOVEL.manifests ?? []).map(m => [m.file, m.base]) : [];
   for (const [file, base] of manifests) {
     const manifestFile = path.join(assetDir, file);
     if (!existsSync(manifestFile)) continue;
@@ -40,13 +36,18 @@ export function createPreview(root: string) {
       if (!assets.has(r[iId])) assets.set(r[iId], { id: r[iId], file: f, sha, status });
     }
   }
-  const assetReport = { dir: assetDir || null, total: assets.size, ok: [...assets.values()].filter(a => a.status === 'ok').length,
+  for (const x of assetDir ? NOVEL.extraAssets ?? [] : []) { // Zusatzbilder außerhalb der Manifeste, ebenfalls nur mit Prüfsumme
+    const f = path.resolve(assetDir, ...x.file.split('/'));
+    const status: AssetRow['status'] = !existsSync(f) ? 'fehlt' : createHash('sha256').update(readFileSync(f)).digest('hex') === x.sha256.toLowerCase() ? 'ok' : 'abweichend';
+    if (!assets.has(x.id)) assets.set(x.id, { id: x.id, file: f, sha: x.sha256, status });
+  }
+  const assetReport = { dir: assetDir || null, script: src.script, problem: src.problem, demo: NOVEL.id === 'demo', total: assets.size, ok: [...assets.values()].filter(a => a.status === 'ok').length,
     problems: [...assets.values()].filter(a => a.status !== 'ok').map(a => `${a.id}: ${a.status}`) };
 
-  // Nur für Prüfläufe der Vorschau: feste Würfelaugen (z. B. LUKAS_NOVEL_TESTWUERFEL=1,2,3), sonst echter Zufall aus domain/w10.ts.
-  const fixed = (process.env.LUKAS_NOVEL_TESTWUERFEL ?? '').split(',').map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 10);
+  // Nur für Prüfläufe der Vorschau: feste Würfelaugen (z. B. NOVEL_TESTWUERFEL=1,2,3), sonst echter Zufall aus domain/w10.ts.
+  const fixed = (process.env.NOVEL_TESTWUERFEL ?? '').split(',').map(Number).filter(n => Number.isInteger(n) && n >= 1 && n <= 10);
   const dice = fixed.length ? (n: number) => Array.from({ length: n }, (_, i) => fixed[i % fixed.length]) : rollD10Pool;
-  if (fixed.length) console.warn('[lukas-weber-novel] PRÜFMODUS: feste Würfel', fixed.join(','));
+  if (fixed.length) console.warn('[novel-vorschau] PRÜFMODUS: feste Würfel', fixed.join(','));
   const savePath = (id: string) => { if (!/^[a-z0-9-]{8,64}$/.test(id)) throw new NovelError(400, 'Ungültiger Spielstand.'); return path.join(saveDir, id + '.json'); };
   const load = (id: string): NovelSave => { const p = savePath(id); if (!existsSync(p)) throw new NovelError(404, 'Spielstand nicht gefunden.'); return JSON.parse(readFileSync(p, 'utf8')); };
   const store = (s: NovelSave) => { const p = savePath(s.saveId), tmp = p + '.tmp'; writeFileSync(tmp, JSON.stringify(s, null, 1)); renameSync(tmp, p); };
@@ -65,7 +66,7 @@ export function createPreview(root: string) {
     const url = new URL(req.url ?? '/', 'http://local');
     try {
       if (url.pathname === '/novel-api/state' && req.method === 'GET')
-        return json(res, 200, { title: NOVEL.title, saves: list(), heroes: NOVEL.heroes.map(h => heroCard(NOVEL, h.id)), assets: assetReport });
+        return json(res, 200, { title: NOVEL.title, subtitle: NOVEL.subtitle ?? '', keyArt: NOVEL.keyArt ?? null, saves: list(), heroes: NOVEL.heroes.map(h => heroCard(NOVEL, h.id)), assets: assetReport });
       if (url.pathname === '/novel-api/new' && req.method === 'POST') { const s = newSave(NOVEL, randomUUID(), new Date().toISOString()); store(s); return json(res, 200, project(NOVEL, s)); }
       const m = url.pathname.match(/^\/novel-api\/save\/([a-z0-9-]+)(\/act)?$/);
       if (m && req.method === 'GET' && !m[2]) return json(res, 200, project(NOVEL, load(m[1])));
@@ -84,12 +85,12 @@ export function createPreview(root: string) {
         if (!row || !assetAllowed(NOVEL, s, a[1])) { res.statusCode = 404; return res.end('Nicht verfügbar.'); }
         if (row.status !== 'ok') { res.statusCode = 409; return res.end(`Bild ${row.id}: ${row.status} (Prüfsumme).`); }
         res.setHeader('content-type', row.file.endsWith('.webp') ? 'image/webp' : row.file.endsWith('.jpg') ? 'image/jpeg' : 'image/png');
-        res.setHeader('cache-control', NOVEL.gatedAssets.includes(row.id) ? 'no-store' : 'private, max-age=3600');
+        res.setHeader('cache-control', NOVEL.gatedAssets.includes(NOVEL.gateAlias?.[row.id] ?? row.id) ? 'no-store' : 'private, max-age=3600');
         return res.end(readFileSync(row.file));
       }
     } catch (e) {
       const err = e instanceof NovelError ? e : null;
-      if (!err) console.error('[lukas-weber-novel]', e);
+      if (!err) console.error('[novel-vorschau]', e);
       return json(res, err?.status ?? 500, { error: err?.message ?? 'Interner Fehler in der Vorschau.' });
     }
     next();

@@ -1,5 +1,6 @@
 /**
- * Visual Novel: settingunabhängiges Datenformat (erstmals für „Die Jagd nach Lukas Weber“, 09.12.2026).
+ * Visual Novel: settingunabhängiges Datenformat (09.12.2026). Inhalte (Skript, Figuren, Bildpfade) liegen nicht im Repo,
+ * sondern im privaten Projektordner und werden von der lokalen Vorschau zur Laufzeit geladen.
  * Sprechertext, Bühne, Wahl, Proben und Belohnungen sind getrennte Schritte. Nichts davon berührt Hauptkampagne,
  * Spielstände am Tisch oder Nachtgeschäfte: Ein Novel-Spielstand trägt seinen eigenen Bogen und sein eigenes Inventar.
  */
@@ -26,7 +27,11 @@ export type CastMember = { who: string; pose?: string; kind?: 'sprite' | 'card';
 export type Place = { x: number; h: number; b: number };
 /** Ein Bild auf einer Diorama-Ebene. x = linke Kante in %, w/h = Breite oder Höhe in %, b = Abstand unten in %.
  *  plate: die Hintergrundplatte selbst, mit clip als Sichtkante zugeschnitten (z. B. Tischkante vor einer sitzenden Figur). */
-export type LayerSprite = { asset: string; x?: number; r?: number; w?: number; h?: number; b: number; opacity?: number; tilt?: boolean; plate?: string; cond?: Cond };
+export type LayerSprite = { asset: string; x?: number; r?: number; w?: number; h?: number; b: number; opacity?: number; tilt?: boolean; plate?: string; cond?: Cond;
+  /** Freie CSS-Transformation, z. B. Perspektive für ein Foto, das flach auf dem Tisch liegt. */
+  transform?: string;
+  /** Weiche Maske (CSS mask-image) für Platten, z. B. ein ausgeblendeter Flicken. */
+  mask?: string };
 /** Fünf Welt-Ebenen: 1 Rückraum (bg), 2 Mittelgrund, 3 Figuren (cast), 4 Greifbares, 5 Sichtkante. Bedienung liegt immer darüber. */
 export type Layers = { mid?: LayerSprite[]; props?: LayerSprite[]; front?: LayerSprite[] };
 /** Klickbares Objekt in der Szene. Dieselbe Aktion steht immer auch als Knopf im Handlungstext. */
@@ -65,27 +70,39 @@ export type Option = {
   cond?: Cond;
   /** Dieselbe Wahl als anklickbares Objekt in der Szene. */
   hotspot?: Hotspot;
+  /** Kurze Einblendung nach der Wahl, z. B. „X wird sich das merken.“ Reine Anzeige, keine Regelwirkung. */
+  remember?: string;
   steps: Step[];
 };
+/** Fahndungsblatt/Akte, die nach einem Reveal als Objekt auf der Bühne liegt. Texte kommen aus dem (privaten) Skript. */
+export type Poster = { photo?: string; kicker?: string; title: string; ref?: string; fields: [string, string][]; stamp?: string; note?: string; sign?: string };
 
 export type Step =
-  | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null }
+  | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null; poster?: null }
   | { t: 'line'; who: string; text: string; cond?: Cond; pose?: string }
-  | { t: 'choice'; id: string; prompt?: string; options: Option[]; cond?: Cond }
+  | { t: 'choice'; id: string; prompt?: string; options: Option[]; cond?: Cond;
+      /** Sekunden bis zur Standardantwort (erste Option mit intent 'ruhe'). Nur mit einer solchen Option; in den Einstellungen abschaltbar. */
+      timer?: number;
+      /** Überschrift für die Entscheidungsübersicht am Kapitelende. */
+      recap?: string }
   | { t: 'examine'; id: string; prompt: string; bg: string; cast?: CastMember[]; layers?: Layers; spots: ExamineSpot[]; leave: { label: string; cond?: Cond }; checks?: CheckSpec[]; cond?: Cond }
   | { t: 'check'; spec: CheckSpec; cond?: Cond }
   | { t: 'set'; flag?: string | string[]; var?: Record<string, string>; cond?: Cond }
   | { t: 'journal'; entry: JournalEntry; cond?: Cond }
   | { t: 'item'; id: string; cond?: Cond }
   | { t: 'closeup'; id: string; title: string; lines: string[]; seal?: string; cond?: Cond }
-  | { t: 'reveal'; asset: string; name: string; cond?: Cond; hotspot?: Hotspot }
+  | { t: 'reveal'; asset: string; name: string; cond?: Cond; hotspot?: Hotspot;
+      /** Erzählzeile und Rückseiten-Bild, solange das Motiv verdeckt ist. */
+      prompt?: string; back?: string; poster?: Poster }
   | { t: 'vitals'; op: 'damage-bashing' | 'heal-blood'; once: string; cond?: Cond }
   | { t: 'if'; cond: Cond; then: Step[]; else?: Step[] }
   | { t: 'goto'; scene: string; cond?: Cond }
   | { t: 'reward'; key: string; xp: number; label: string }
   | { t: 'end'; title: string; text: string };
 
-export type Scene = { id: string; title: string; steps: Step[] };
+export type Scene = { id: string; title: string; steps: Step[];
+  /** Kopfzeile während der Szene, z. B. „Kapitel 1 · …“. */
+  chapter?: string };
 
 export type HeroDef = {
   id: string; name: string; clan: string; tagline: string;
@@ -115,4 +132,14 @@ export type NovelDef = {
   start: string;
   /** Bilder, die erst nach ihrem Reveal-Schritt ausgeliefert werden dürfen. */
   gatedAssets: string[];
+  /** Weitere Bilder, die mit einem Reveal-Motiv freigegeben werden (Bild-ID → Reveal-Motiv). */
+  gateAlias?: Record<string, string>;
+  /** Untertitel für den Titelbildschirm. */
+  subtitle?: string;
+  /** Schlüsselbild des Titelbildschirms. */
+  keyArt?: string;
+  /** Zusätzliche lokale Bilder außerhalb der Bildmanifeste: Pfad relativ zum Inhaltsordner, Prüfsumme Pflicht. */
+  extraAssets?: { id: string; file: string; sha256: string }[];
+  /** Bildmanifeste (TSV mit Spalten ID, Datei, SHA256) im Inhaltsordner; base = Ordner, relativ zu dem die Dateipfade gelten. */
+  manifests?: { file: string; base: string }[];
 };

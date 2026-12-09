@@ -22,7 +22,9 @@ export type RollRecord = {
   /** Schwerpunkt (V20-Spezialisierung), der bei diesem Wurf galt: Zehnen zählten doppelt. */
   focus?: string | null;
 };
-export type StageState = { bg: string | null; cut: string | null; cast: CastMember[]; chapter: { label: string; title: string; image?: string } | null; caption: string | null; fx: 'flicker' | null; prop: 'akte' | null; layers?: Layers | null };
+export type StageState = { bg: string | null; cut: string | null; cast: CastMember[]; chapter: { label: string; title: string; image?: string } | null; caption: string | null; fx: 'flicker' | null; prop: 'akte' | null; layers?: Layers | null;
+  /** Reveal-Motiv, dessen Akte gerade auf der Bühne liegt. */
+  poster?: string | null };
 export type NovelSave = {
   format: number; saveId: string; novelId: string; chapterId: string; createdAt: string; updatedAt: string; revision: number;
   heroId: string | null; pos: string | null; flags: string[]; vars: Record<string, string>;
@@ -138,6 +140,7 @@ function settle(novel: NovelDef, s: NovelSave): NovelSave {
         if (st.fx !== undefined) s.stage.fx = st.fx;
         if (st.prop !== undefined) s.stage.prop = st.prop;
         if (st.layers !== undefined) s.stage.layers = st.layers;
+        if (st.poster !== undefined) s.stage.poster = null;
         s.stage.chapter = st.chapter ?? null;
         if (st.chapter) return s; // Kapitelkarte wartet auf „Weiter“
         advance(novel, s, segs); continue;
@@ -194,7 +197,7 @@ export function act(novel: NovelDef, prev: NovelSave, action: NovelAction, dice:
     if (st.t === 'closeup') { const item = novel.items[st.id]; if (item && !s.inventory.some(i => i.id === st.id)) { s.inventory.push({ id: st.id, charges: -1 }); if (item.kind === 'journal') addJournal(s, { id: 'item:' + st.id, kind: 'gegenstand', title: item.title, text: item.text }); } }
     if (st.t === 'stage') s.stage.chapter = null;
     // Das Umdrehen ist die Handlung der Spielerin: erst jetzt werden Bild und Name freigegeben.
-    if (st.t === 'reveal') { if (!s.revealed.includes(st.asset)) s.revealed.push(st.asset); s.vars['reveal:' + st.asset] = st.name; }
+    if (st.t === 'reveal') { if (!s.revealed.includes(st.asset)) s.revealed.push(st.asset); s.vars['reveal:' + st.asset] = st.name; s.stage.poster = st.asset; }
     advance(novel, s, segs);
   } else if (action.type === 'choose') {
     if (st.t !== 'choice') throw new NovelError(409, 'Hier gibt es keine Auswahl.');
@@ -291,7 +294,7 @@ export function project(novel: NovelDef, s: NovelSave) {
     return { asset, kind: m.kind ?? 'sprite', who: id, name: nameOf(novel, id), active: speaker ? speaker.id === id : false, mask: m.mask, near: m.near, isHero: id === s.heroId, place: m.place ?? null };
   }).filter((c, i, all) => !gated(c.asset) && all.findIndex(x => x.who === c.who) === i);
   const options = st?.t === 'choice' ? st.options.filter(o => holds(novel, s, o.cond)).map(o => ({ id: o.id, label: text(novel, s, o.label), intent: o.intent, intentLabel: intentLabel[o.intent], hint: o.hint ?? null,
-    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null, hotspot: o.hotspot ?? null })) : [];
+    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null, hotspot: o.hotspot ?? null, remember: o.remember ?? null })) : [];
   const layer = (xs?: LayerSprite[]) => (xs ?? []).filter(x => holds(novel, s, x.cond) && !gated(x.asset)).map(({ cond: _c, ...x }) => x);
   const L = s.stage.layers ?? null;
   const layers = L ? { mid: layer(L.mid), props: layer(L.props), front: layer(L.front) } : null;
@@ -314,10 +317,14 @@ export function project(novel: NovelDef, s: NovelSave) {
     hero: h ? { id: h.id, name: h.name, clan: h.clan, portrait: h.portrait } : null,
     companions: h ? companions(novel, s).map(c => ({ id: c.id, name: c.name, portrait: c.portrait })) : [],
     stage: { bg: safe(s.stage.bg), cut: safe(s.stage.cut), cast, chapter: s.stage.chapter, caption: s.stage.caption, fx: s.stage.fx, prop: s.stage.prop, layers,
-      ...(() => { const photo = s.stage.prop === 'akte' ? s.revealed.find(a => novel.gatedAssets.includes(a)) ?? null : null; return { photo, photoName: photo ? s.vars['reveal:' + photo] ?? null : null }; })() },
+      poster: (() => { const a = s.stage.poster; if (!a || !s.revealed.includes(a)) return null; const r = revealDef(novel, a);
+        return { asset: a, name: s.vars['reveal:' + a] ?? r?.name ?? '', ...(r?.poster ?? { title: '', fields: [] }) }; })() },
     speaker, line, narration: st?.t === 'line' && st.who === 'regie', options, examine, check, prompt: st?.t === 'choice' ? st.prompt ?? null : null,
     closeup: st?.t === 'closeup' ? { id: st.id, title: st.title, lines: st.lines, seal: st.seal ?? null } : null,
-    reveal: st?.t === 'reveal' ? { hotspot: st.hotspot ?? null } : null,
+    reveal: st?.t === 'reveal' ? { hotspot: st.hotspot ?? null, prompt: st.prompt ?? null, back: st.back ?? null } : null,
+    chapterLabel: s.pos ? novel.scenes[dec(s.pos)[0] as string]?.chapter ?? null : null,
+    timer: st?.t === 'choice' && st.timer ? (() => { const f = st.options.find(o => o.intent === 'ruhe' && holds(novel, s, o.cond)); return f ? { seconds: st.timer, fallback: f.id } : null; })() : null,
+    decisions: st?.t === 'end' ? decisions(novel, s) : [],
     revealed: s.revealed.filter(a => novel.gatedAssets.includes(a)),
     end: st?.t === 'end' ? { title: st.title, text: text(novel, s, st.text) } : null,
     lastRoll: s.lastRoll,
@@ -339,5 +346,24 @@ export function heroCard(novel: NovelDef, id: string) {
 
 /** Darf dieses Bild für diesen Spielstand ausgeliefert werden? */
 export function assetAllowed(novel: NovelDef, s: NovelSave | null, asset: string) {
-  return !novel.gatedAssets.includes(asset) || (!!s && s.revealed.includes(asset));
+  const gate = novel.gateAlias?.[asset] ?? asset;
+  return !novel.gatedAssets.includes(gate) || (!!s && s.revealed.includes(gate));
+}
+
+/** Alle Schritte des Skripts in Lesereihenfolge (auch in Wahlen, Proben, Betrachtungen und Verzweigungen). */
+function allSteps(novel: NovelDef): Step[] {
+  const out: Step[] = [];
+  const walk = (xs: Step[] | undefined) => { for (const st of xs ?? []) { out.push(st);
+    if (st.t === 'choice') st.options.forEach(o => walk(o.steps));
+    else if (st.t === 'if') { walk(st.then); walk(st.else); }
+    else if (st.t === 'check') { walk(st.spec.onSuccess); walk(st.spec.onFailure); walk(st.spec.onBotch); }
+    else if (st.t === 'examine') { st.spots.forEach(x => walk(x.steps)); st.checks?.forEach(c => { walk(c.onSuccess); walk(c.onFailure); walk(c.onBotch); }); } } };
+  Object.values(novel.scenes).forEach(sc => walk(sc.steps));
+  return out;
+}
+const revealDef = (novel: NovelDef, asset: string) => allSteps(novel).find((x): x is Extract<Step, { t: 'reveal' }> => x.t === 'reveal' && x.asset === asset) ?? null;
+/** Entscheidungsübersicht: jede Wahl mit recap, die in diesem Spielstand getroffen wurde. */
+function decisions(novel: NovelDef, s: NovelSave) {
+  return allSteps(novel).flatMap(x => { if (x.t !== 'choice' || !x.recap) return [];
+    const o = x.options.find(o => o.id === s.vars['wahl:' + x.id]); return o ? [{ id: x.id, title: x.recap, choice: text(novel, s, o.label) }] : []; });
 }
