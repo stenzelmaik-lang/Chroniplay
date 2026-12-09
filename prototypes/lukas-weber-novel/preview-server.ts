@@ -52,7 +52,8 @@ export function createPreview(root: string) {
   const store = (s: NovelSave) => { const p = savePath(s.saveId), tmp = p + '.tmp'; writeFileSync(tmp, JSON.stringify(s, null, 1)); renameSync(tmp, p); };
   const list = () => readdirSync(saveDir).filter(f => f.endsWith('.json')).map(f => { try { return JSON.parse(readFileSync(path.join(saveDir, f), 'utf8')) as NovelSave; } catch { return null; } })
     .filter((s): s is NovelSave => !!s).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))
-    .map(s => ({ saveId: s.saveId, hero: NOVEL.heroes.find(h => h.id === s.heroId)?.name ?? 'Noch keine Heldin', scene: project(NOVEL, s).scene, status: s.status, updatedAt: s.updatedAt, xp: s.xp }));
+    .map(s => { let scene: string; try { scene = project(NOVEL, s).scene; } catch { scene = 'Älterer Skriptstand, bitte neu beginnen'; } // Skript geändert: Adresse fehlt
+      return { saveId: s.saveId, hero: NOVEL.heroes.find(h => h.id === s.heroId)?.name ?? 'Noch keine Heldin', scene, status: s.status, updatedAt: s.updatedAt, xp: s.xp }; });
 
   const json = (res: ServerResponse, status: number, body: unknown) => { res.statusCode = status; res.setHeader('content-type', 'application/json; charset=utf-8'); res.setHeader('cache-control', 'no-store'); res.end(JSON.stringify(body)); };
   const readBody = (req: IncomingMessage) => new Promise<Record<string, unknown>>((resolve, reject) => {
