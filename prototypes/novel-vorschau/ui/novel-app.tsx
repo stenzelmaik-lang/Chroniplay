@@ -6,6 +6,7 @@ import { DiceBowl, type Verdict } from '@/app/spielbereich/modules/nachtgeschaef
 import { api, assetUrl, type HeroCard, type Overview, type View } from './api';
 import { Stage } from './stage';
 import { DocumentView } from './document';
+import { BoardView } from './board';
 import { PosterSheet } from './poster';
 import { Inventory, Journal, SheetPanel } from './panels';
 import css from './novel.module.css';
@@ -101,12 +102,15 @@ export function NovelApp() {
   const letterbox = ['line', 'chapter', 'closeup', 'reveal'].includes(v.mode) && !isHeroPick;
   const blocked = busy || !!rolling || !!tab || paused;
   const doc = v.mode === 'closeup' && v.closeup?.doc ? v.closeup.doc : null;
+  const board = v.stage.board && !doc && v.mode !== 'end' ? v.stage.board : null;
+  const boardPick = !!board && v.mode === 'choice' && v.options.length > 0 && v.options.every(o => o.card);
 
   return <div className={css.app} data-reduced={reduced || undefined}>
     <div className={css.frame} data-mode={v.mode} data-letterbox={letterbox || undefined} data-idle={idle && !tab && !paused ? true : undefined}
       onClick={e => { if (blocked || doc || !ADVANCE.includes(v.mode) || (e.target as HTMLElement).closest('button,a,input,label')) return; void send({ type: 'next' }); }}>
       <Stage view={v} saveId={save} lastSpot={lastSpot} disabled={busy} posterBig={posterBig}
         onSpot={id => send({ type: 'spot', spot: id })} onChoose={id => send({ type: 'choose', option: id })} onReveal={() => send({ type: 'next' })} onPoster={() => setPosterBig(b => !b)} />
+      {board && <BoardView board={board} view={v} saveId={save} busy={busy} onChoose={id => send({ type: 'choose', option: id })} />}
       <div className={css.bars} aria-hidden="true"><i /><i /></div>
 
       <header className={css.hud}>
@@ -133,7 +137,7 @@ export function NovelApp() {
         onSettled={() => setTimeout(() => setRolling(null), reduced ? 0 : 1300)} /></div>}
 
       {isHeroPick && <HeroPick prompt={v.prompt} options={v.options} heroes={overview?.heroes ?? []} onPick={id => send({ type: 'choose', option: id })} disabled={busy} firstRef={primary} />}
-      <section className={css.ui} aria-label="Handlung">
+      <section className={css.ui} aria-label="Handlung" data-boardpick={boardPick || undefined}>
         {v.lastRoll && !rolling && v.mode !== 'check' && <RollLine roll={v.lastRoll} />}
         {v.mode === 'line' && <Subtitle view={v} onNext={() => send({ type: 'next' })} busy={busy} firstRef={primary} />}
         {v.mode === 'chapter' && <button ref={primary} className={css.cta} onClick={() => send({ type: 'next' })} disabled={busy}>Beginnen <kbd>Leertaste</kbd></button>}

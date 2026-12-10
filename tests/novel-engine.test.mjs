@@ -114,3 +114,34 @@ test('Schriftstück als Papier: Umschlag und Seiten kommen mit, verdeckte Bilder
   const plain = play({ stopAt: x => x.mode === 'closeup' }).seen.at(-1);
   assert.equal(plain.closeup.doc, null, 'ohne doc bleibt die Textkarte');
 });
+
+test('Ermittlungsakte: Karten, Verbindungen und Stempel folgen dem Spielstand, Wahl per Karte', () => {
+  const steps = N.scenes.A1.steps, i = steps.findIndex(x => x.t === 'choice' && x.id === 't1');
+  const board = { id: 'akte', title: 'Testakte', bg: 'demo-geheim', cards: [
+    { id: 'k1', kind: 'foto', title: 'Eins', text: 'a', photo: 'demo-geheim', at: [20, 30] },
+    { id: 'k2', kind: 'notiz', title: 'Zwei', text: 'b', at: [60, 30] },
+    { id: 'k3', kind: 'schluss', title: 'Drei', text: 'c', at: [60, 70], cond: { flag: 'gefragt' } } ],
+    links: [{ from: 'k2', to: 'k3', tone: 'fest' }, { from: 'k1', to: 'k2', cond: { flag: 'gefragt' } }],
+    stamps: [{ card: 'k2', text: 'BELEG', cond: { flag: 'gefragt' } }] };
+  const choice = { ...steps[i], drag: 'k2', options: steps[i].options.map(o => ({ ...o, card: o.id === 'frage' ? 'k1' : 'k2' })) };
+  const M = { ...N, boards: { akte: board }, scenes: { ...N.scenes, A1: { ...N.scenes.A1, steps: [...steps.slice(0, i), { t: 'stage', board: 'akte' }, choice, { t: 'line', who: 'stimme', text: 'Akte offen.' }, { t: 'stage', board: null }, ...steps.slice(i + 1)] } } };
+  let s = newSave(M, 'akte', T), v;
+  for (let n = 0; n < 50; n++) { v = project(M, s); if (v.mode === 'choice' && v.at.startsWith('A1')) break;
+    const a = v.mode === 'choice' ? { type: 'choose', at: v.at, option: v.options[0].id } : { type: 'next', at: v.at }; s = rt(act(M, s, a, fixed(8), T).save); }
+  assert.equal(v.stage.board.title, 'Testakte');
+  assert.equal(v.stage.board.bg, null, 'verdecktes Bild bleibt verdeckt');
+  assert.equal(v.stage.board.cards[0].photo, null);
+  assert.deepEqual(v.stage.board.cards.map(c => c.id), ['k1', 'k2'], 'Karte mit Bedingung fehlt noch');
+  assert.deepEqual(v.stage.board.links, [], 'Verbindung zu fehlender Karte und ungültige Verbindung fehlen');
+  assert.deepEqual(v.stage.board.stamps, []);
+  assert.equal(v.stage.board.drag, 'k2');
+  assert.deepEqual(v.options.map(o => o.card), ['k1', 'k2']);
+  s = rt(act(M, s, { type: 'choose', at: v.at, option: 'frage' }, fixed(8), T).save); v = project(M, s);
+  for (let n = 0; n < 5 && !v.stage.board.cards.some(c => c.id === 'k3'); n++) { s = rt(act(M, s, { type: 'next', at: v.at }, fixed(8), T).save); v = project(M, s); }
+  assert.deepEqual(v.stage.board.cards.map(c => c.id), ['k1', 'k2', 'k3']);
+  assert.equal(v.stage.board.links.length, 2);
+  assert.deepEqual(v.stage.board.stamps, [{ card: 'k2', text: 'BELEG' }]);
+  assert.equal(v.stage.board.drag, null, 'außerhalb der Wahl nichts zu ziehen');
+  for (let n = 0; n < 10 && v.stage.board; n++) { s = rt(act(M, s, { type: 'next', at: v.at }, fixed(8), T).save); v = project(M, s); }
+  assert.equal(v.stage.board, null, 'board: null schließt die Akte');
+});

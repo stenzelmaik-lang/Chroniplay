@@ -24,7 +24,7 @@ export type RollRecord = {
 };
 export type StageState = { bg: string | null; cut: string | null; cast: CastMember[]; chapter: { label: string; title: string; image?: string } | null; caption: string | null; fx: 'flicker' | null; prop: 'akte' | null; layers?: Layers | null;
   /** Reveal-Motiv, dessen Akte gerade auf der Bühne liegt. */
-  poster?: string | null };
+  poster?: string | null; board?: string | null };
 export type NovelSave = {
   format: number; saveId: string; novelId: string; chapterId: string; createdAt: string; updatedAt: string; revision: number;
   heroId: string | null; pos: string | null; flags: string[]; vars: Record<string, string>;
@@ -149,6 +149,7 @@ function settle(novel: NovelDef, s: NovelSave): NovelSave {
         if (st.prop !== undefined) s.stage.prop = st.prop;
         if (st.layers !== undefined) s.stage.layers = st.layers;
         if (st.poster !== undefined) s.stage.poster = null;
+        if (st.board !== undefined) s.stage.board = st.board;
         s.stage.chapter = st.chapter ?? null;
         if (st.chapter) return s; // Kapitelkarte wartet auf „Weiter“
         advance(novel, s, segs); continue;
@@ -302,7 +303,7 @@ export function project(novel: NovelDef, s: NovelSave) {
     return { asset, kind: m.kind ?? 'sprite', who: id, name: nameOf(novel, id), active: speaker ? speaker.id === id : false, mask: m.mask, near: m.near, isHero: id === s.heroId, place: m.place ?? null };
   }).filter((c, i, all) => !gated(c.asset) && all.findIndex(x => x.who === c.who) === i);
   const options = st?.t === 'choice' ? st.options.filter(o => holds(novel, s, o.cond)).map(o => ({ id: o.id, label: text(novel, s, o.label), intent: o.intent, intentLabel: intentLabel[o.intent], hint: o.hint ?? null,
-    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null, hotspot: o.hotspot ?? null, remember: o.remember ?? null })) : [];
+    hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null, hotspot: o.hotspot ?? null, remember: o.remember ?? null, card: o.card ?? null })) : [];
   const layer = (xs?: LayerSprite[]) => (xs ?? []).filter(x => holds(novel, s, x.cond) && !gated(x.asset)).map(({ cond: _c, ...x }) => x);
   const L = s.stage.layers ?? null;
   const layers = L ? { mid: layer(L.mid), props: layer(L.props), front: layer(L.front) } : null;
@@ -326,7 +327,14 @@ export function project(novel: NovelDef, s: NovelSave) {
     companions: h ? companions(novel, s).map(c => ({ id: c.id, name: c.name, portrait: c.portrait })) : [],
     stage: { bg: safe(s.stage.bg), cut: safe(s.stage.cut), cast, chapter: s.stage.chapter, caption: s.stage.caption, fx: s.stage.fx, prop: s.stage.prop, layers,
       poster: (() => { const a = s.stage.poster; if (!a || !s.revealed.includes(a)) return null; const r = revealDef(novel, a);
-        return { asset: a, name: s.vars['reveal:' + a] ?? r?.name ?? '', ...(r?.poster ?? { title: '', fields: [] }) }; })() },
+        return { asset: a, name: s.vars['reveal:' + a] ?? r?.name ?? '', ...(r?.poster ?? { title: '', fields: [] }) }; })(),
+      board: (() => { const b = s.stage.board ? novel.boards?.[s.stage.board] : null; if (!b) return null;
+        const cards = b.cards.filter(c => holds(novel, s, c.cond)).map(({ cond: _c, photo, ...c }) => ({ ...c, photo: safe(photo) }));
+        const has = (id: string) => cards.some(c => c.id === id);
+        return { id: b.id, title: b.title, ref: b.ref ?? null, bg: safe(b.bg), cards,
+          links: (b.links ?? []).filter(l => holds(novel, s, l.cond) && has(l.from) && has(l.to)).map(({ cond: _c, ...l }) => l),
+          stamps: (b.stamps ?? []).filter(x => holds(novel, s, x.cond) && has(x.card)).map(({ cond: _c, ...x }) => x),
+          drag: st?.t === 'choice' ? st.drag ?? null : null, target: st?.t === 'choice' ? st.target ?? null : null }; })() },
     speaker, line, narration: st?.t === 'line' && st.who === 'regie', options, examine, check, prompt: st?.t === 'choice' ? st.prompt ?? null : null,
     closeup: st?.t === 'closeup' ? { id: st.id, title: st.title, lines: st.lines, seal: st.seal ?? null,
       doc: st.doc ? { envelope: st.doc.envelope && !gated(st.doc.envelope.sealed) && !gated(st.doc.envelope.open) ? { sealed: st.doc.envelope.sealed, open: st.doc.envelope.open, shard: safe(st.doc.envelope.shard) } : null,

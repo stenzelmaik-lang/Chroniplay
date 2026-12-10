@@ -388,3 +388,53 @@ button:focus-visible,label:focus-within{outline:2px solid var(--gold-hi);outline
 .desk[data-photo] .envelopeHit img{filter:sepia(.18) brightness(.9) contrast(1.04) drop-shadow(16px 26px 22px #000d) drop-shadow(2px 3px 3px #000a)}
 .desk[data-photo] .sheet{filter:sepia(.16) brightness(.94) drop-shadow(18px 30px 28px #000d) drop-shadow(2px 3px 3px #0009)}
 .desk[data-photo] .sheetWrap[data-tall] .sheet{filter:sepia(.28) brightness(.86) contrast(1.05) drop-shadow(18px 30px 28px #000d)}
+
+/* Ermittlungsakte: aufgeschlagene Mappe auf dem Schreibtisch, Karten, Nadeln, roter Faden, Stempel. */
+.board{position:absolute;inset:0;z-index:13;container-type:inline-size;background:radial-gradient(ellipse at 50% 55%,#2a1d12,#070504 80%);animation:fade .45s ease both}
+.board[data-photo]{background-size:118% auto;background-position:50% 62%;background-repeat:no-repeat}
+.board::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 12vw 3vw #000c}
+.boardArea{position:absolute;inset:0}
+.boardLabel{position:absolute;left:22%;top:21.5%;z-index:3;margin:0;padding:.5cqw 1.2cqw;background:#ead9b4;color:#2b2015;rotate:-2.5deg;box-shadow:2px 4px 8px #0008;font:700 1.05cqw/1.2 "Courier New",ui-monospace,monospace;letter-spacing:.18em;text-transform:uppercase}
+.boardLabel span{display:block;font-weight:400;font-size:.8cqw;letter-spacing:.1em;opacity:.75}
+.boardThreads{position:absolute;inset:0;width:100%;height:100%;z-index:6;pointer-events:none;overflow:visible}
+.boardThreads path{fill:none;stroke:#b0151d;stroke-width:4;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;animation:thread .9s cubic-bezier(.4,0,.2,1) forwards;filter:drop-shadow(3px 5px 2px #000a)}
+.boardThreads path[data-tone="verworfen"]{stroke:#8d867a;stroke-width:3;stroke-dasharray:2.2 1.6;stroke-dashoffset:0;animation:fade .5s both;opacity:.95}
+@keyframes thread{to{stroke-dashoffset:0}}
+.pin{position:absolute;z-index:7;width:1cqw;height:1cqw;min-width:10px;min-height:10px;translate:-50% -50%;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9585,#b3121b 55%,#4a0508);box-shadow:2px 3px 3px #000a;pointer-events:none}
+.threadLabel{position:absolute;z-index:8;translate:-50% -50%;rotate:-3deg;padding:.25cqw .7cqw;background:#efe3c6;box-shadow:2px 4px 6px #0009;font:700 .9cqw/1.15 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#8e1218;white-space:nowrap;pointer-events:none;animation:fade .5s .5s both}
+.threadLabel[data-tone="verworfen"]{color:#5d574d;background:#d9d2c3;rotate:2deg}
+
+.bcard{position:absolute;z-index:4;translate:-50% -50%;width:15cqw;padding:.9cqw 1cqw 1cqw;border:0;border-radius:2px;text-align:left;color:#2a2116;background:#efe6d1;box-shadow:3px 8px 14px #000b,0 1px 1px #0006;font:400 .95cqw/1.38 var(--cp-font-text);cursor:default;transition:transform .18s,box-shadow .18s,rotate .25s;animation:cardIn .5s cubic-bezier(.2,.8,.3,1) both;touch-action:none;user-select:none}
+@keyframes cardIn{from{opacity:0;transform:translateY(-30px) scale(1.08)}}
+.bcard strong{display:block;margin-bottom:.35cqw;font:700 .8cqw/1.2 "Courier New",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#5b2a1e}
+.btext{display:block;white-space:pre-line}
+.bcard[data-kind="foto"]{width:14cqw;padding:.8cqw .8cqw 1.4cqw;background:#f5f2ea}
+.bcard[data-kind="foto"] strong{margin-top:.6cqw;font:700 1.05cqw/1.15 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;letter-spacing:0;text-transform:none;color:#22304f}
+.bcard[data-kind="foto"] .btext{font:400 .95cqw/1.3 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#2b3550}
+.bphoto{display:block;aspect-ratio:4/3;background:#222 center/cover no-repeat;box-shadow:inset 0 0 0 1px #0003,inset 0 0 1.5cqw #0007;filter:sepia(.25) contrast(1.05) saturate(.85)}
+.bcard[data-kind="aussage"]{width:16cqw;padding-left:2.2cqw;background:repeating-linear-gradient(#efe7d4 0 1.32cqw,#c9d3e1 1.32cqw calc(1.32cqw + 1px)),#efe7d4;background-image:linear-gradient(90deg,transparent 1.5cqw,#c0392b66 1.5cqw calc(1.5cqw + 1px),transparent calc(1.5cqw + 1px)),repeating-linear-gradient(#efe7d4 0 1.32cqw,#c9d3e1 1.32cqw calc(1.32cqw + 1px));font-family:"Courier New",ui-monospace,monospace}
+.bcard[data-kind="aussage"] .bphoto{float:right;width:4.6cqw;aspect-ratio:3/4;margin:0 0 .4cqw .6cqw;rotate:3deg;box-shadow:1px 2px 4px #0008}
+.bcard[data-kind="notiz"]{width:12.5cqw;min-height:10cqw;padding:1.2cqw 1.1cqw;background:linear-gradient(170deg,#f7e27d,#ecd05a);box-shadow:4px 10px 14px #000a;font:400 1.1cqw/1.3 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;color:#2a2410}
+.bcard[data-kind="notiz"] strong{font:700 1.15cqw/1.2 "Segoe Print","Bradley Hand","Comic Sans MS",cursive;letter-spacing:0;text-transform:none;color:#7a1b12}
+.bcard[data-kind="frage"]{width:13cqw;background:#f4efe4;border-top:.5cqw solid #b0151d;font:400 1.05cqw/1.3 "Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+.bcard[data-kind="frage"] strong{color:#b0151d}
+.bcard[data-kind="schluss"]{width:15cqw;background:linear-gradient(#f7f4ec 0 2.2cqw,#d9534f 2.2cqw calc(2.2cqw + 2px),transparent 0),repeating-linear-gradient(#f7f4ec 0 1.32cqw,#b8cbe0 1.32cqw calc(1.32cqw + 1px));padding-top:.7cqw;font:400 1.05cqw/1.32 "Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+.clip{position:absolute;left:12%;top:-1.1cqw;width:1cqw;height:2.6cqw;border:2px solid #c9ccd1;border-radius:1cqw;box-shadow:1px 1px 1px #0007;rotate:-8deg;z-index:2}
+.bkey{position:absolute;right:-.6cqw;top:-.6cqw;min-width:1.7cqw;padding:.15cqw .3cqw;border-radius:999px;background:#16120b;color:var(--gold-hi);border-color:var(--gold);font-size:.8cqw}
+.bstamp{position:absolute;right:-.8cqw;bottom:-.9cqw;rotate:-12deg;padding:.15cqw .6cqw;border:.22cqw double currentColor;border-radius:.3cqw;background:#f3ead8cc;color:#b0151d;font:800 .95cqw/1.1 "Courier New",ui-monospace,monospace;font-style:normal;letter-spacing:.12em;text-transform:uppercase;white-space:nowrap;mix-blend-mode:multiply;opacity:.88;animation:stampIn .35s cubic-bezier(.3,1.6,.5,1) both;pointer-events:none}
+.bstamp[data-tone="blau"]{color:#1d4c95}
+@keyframes stampIn{from{opacity:0;transform:scale(2.2)}}
+.bcard[data-state="pick"]{cursor:pointer;box-shadow:0 0 0 2px #e8cf9acc,0 0 22px #e8cf9a66,3px 8px 14px #000b;animation:cardIn .5s cubic-bezier(.2,.8,.3,1) both,glow 1.8s ease-in-out .5s infinite}
+.bcard[data-state="pick"]:hover:not(:disabled),.bcard[data-state="pick"]:focus-visible{transform:translateY(-6px) scale(1.04);rotate:0deg;z-index:9}
+.bcard[data-state="grab"]{cursor:grab;box-shadow:0 0 0 2px #e8cf9a,0 0 28px #e8cf9a88,3px 8px 14px #000b;animation:cardIn .5s both,wiggle 2.4s ease-in-out .6s infinite}
+.bcard[data-dragging]{cursor:grabbing;transform:scale(1.07);box-shadow:0 0 0 2px #e8cf9a,10px 26px 30px #000c;animation:none;transition:none}
+.bcard[data-state="drop"]{transform:scale(1.06);box-shadow:0 0 0 3px #f6e2b0,0 0 36px #f6e2b0;z-index:9}
+@keyframes glow{50%{box-shadow:0 0 0 2px #e8cf9a,0 0 34px #e8cf9a99,3px 8px 14px #000b}}
+@keyframes wiggle{0%,100%{transform:none}50%{transform:translateY(-4px) rotate(1.5deg)}}
+.bcard:focus-visible{outline:2px solid var(--gold-hi);outline-offset:4px}
+.boardTask{position:absolute;left:50%;top:8.5%;z-index:12;translate:-50% 0;max-width:min(62%,760px);padding:.8cqw 1.8cqw;background:#e9dcbf;color:#2a2116;rotate:-.8deg;box-shadow:3px 8px 16px #000b;text-align:center;animation:fade .4s both}
+.boardTask p{margin:0;font:700 1.35cqw/1.3 var(--cp-font-title)}
+.boardTask small{display:block;margin-top:.3cqw;font:italic 400 .95cqw var(--cp-font-text);color:#5b4a35}
+/* Auf großen Bildschirmen wird an den Karten gewählt; auf dem Handy bleibt zusätzlich die Liste darunter. */
+@media (min-width:761px){.ui[data-boardpick] .choices{display:none}}
+

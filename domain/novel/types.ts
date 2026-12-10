@@ -72,10 +72,22 @@ export type Option = {
   hotspot?: Hotspot;
   /** Kurze Einblendung nach der Wahl, z. B. „X wird sich das merken.“ Reine Anzeige, keine Regelwirkung. */
   remember?: string;
+  /** Diese Wahl als Karte in der offenen Ermittlungsakte (Karten-ID). */
+  card?: string;
   steps: Step[];
 };
 /** Fahndungsblatt/Akte, die nach einem Reveal als Objekt auf der Bühne liegt. Texte kommen aus dem (privaten) Skript. */
 export type Poster = { photo?: string; kicker?: string; title: string; ref?: string; fields: [string, string][]; stamp?: string; note?: string; sign?: string };
+
+/** Ermittlungsakte: Karten liegen auf einer Mappe, Verbindungen und Stempel erscheinen je nach Spielstand. Texte kommen aus dem Skript. */
+export type BoardCard = { id: string; kind: 'foto' | 'aussage' | 'notiz' | 'schluss' | 'frage'; title: string; text: string;
+  /** Foto-Asset und optional Ausschnitt [x, y, w, h] in Prozent. */
+  photo?: string; crop?: [number, number, number, number];
+  /** Mittelpunkt auf der Mappe in Prozent und Drehung in Grad. */
+  at: [number, number]; rot?: number; cond?: Cond };
+export type BoardLink = { from: string; to: string; label?: string; tone?: 'fest' | 'verworfen'; cond?: Cond };
+export type BoardStamp = { card: string; text: string; tone?: 'rot' | 'blau'; cond?: Cond };
+export type BoardSpec = { id: string; title: string; ref?: string; bg?: string; cards: BoardCard[]; links?: BoardLink[]; stamps?: BoardStamp[] };
 
 /** Bilder eines Schriftstücks (Asset-IDs). */
 export type DocSpec = { envelope?: { sealed: string; open: string; shard?: string }; pages: string[];
@@ -83,13 +95,19 @@ export type DocSpec = { envelope?: { sealed: string; open: string; shard?: strin
   desk?: string; paper?: string };
 
 export type Step =
-  | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null; poster?: null }
+  | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null; poster?: null;
+      /** Ermittlungsakte (ID aus NovelDef.boards) offen auf dem Tisch, bis board: null. */
+      board?: string | null }
   | { t: 'line'; who: string; text: string; cond?: Cond; pose?: string }
   | { t: 'choice'; id: string; prompt?: string; options: Option[]; cond?: Cond;
       /** Sekunden bis zur Standardantwort (erste Option mit intent 'ruhe'). Nur mit einer solchen Option; in den Einstellungen abschaltbar. */
       timer?: number;
       /** Überschrift für die Entscheidungsübersicht am Kapitelende. */
-      recap?: string }
+      recap?: string;
+      /** In der offenen Akte: diese Karte wird auf die Karte der gewählten Option gezogen. */
+      drag?: string;
+      /** In der offenen Akte: die Karten der Optionen werden auf diese Karte gelegt. */
+      target?: string }
   | { t: 'examine'; id: string; prompt: string; bg: string; cast?: CastMember[]; layers?: Layers; spots: ExamineSpot[]; leave: { label: string; cond?: Cond }; checks?: CheckSpec[]; cond?: Cond }
   | { t: 'check'; spec: CheckSpec; cond?: Cond }
   | { t: 'set'; flag?: string | string[]; var?: Record<string, string>; cond?: Cond }
@@ -150,4 +168,6 @@ export type NovelDef = {
   extraAssets?: { id: string; file: string; sha256: string }[];
   /** Bildmanifeste (TSV mit Spalten ID, Datei, SHA256) im Inhaltsordner; base = Ordner, relativ zu dem die Dateipfade gelten. */
   manifests?: { file: string; base: string }[];
+  /** Ermittlungsakten, die eine Bühne mit board: <id> aufschlägt. */
+  boards?: Record<string, BoardSpec>;
 };
