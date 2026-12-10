@@ -67,6 +67,10 @@ button:focus-visible,label:focus-within{outline:2px solid var(--gold-hi);outline
 .closeup strong{display:block;font:700 22px var(--cp-font-title);letter-spacing:.08em;text-transform:uppercase}
 .closeup ul{display:flex;gap:18px;margin:12px 0 0;padding:0;list-style:none;font:700 20px var(--cp-font-title)}
 .closeup li{border-bottom:2px solid #8a2b22}
+/* Langes Schriftstück: Seite zum Lesen, scrollbar, Zeilen untereinander. */
+.closeup[data-doc]{top:9%;width:min(58%,640px);max-height:66%;overflow:auto;rotate:-.4deg;overscroll-behavior:contain}
+.closeup[data-doc] ul{display:block;font:400 15px/1.5 var(--cp-font-text)}
+.closeup[data-doc] li{border:0;min-height:.8em;white-space:pre-wrap}
 .seal{position:absolute;right:18px;top:-18px;width:60px;height:60px;display:grid;place-items:center;border-radius:50%;background:radial-gradient(circle at 40% 35%,#c4473c,#7a1712);color:#f6d6c6;font:800 10px var(--cp-font-text);letter-spacing:.08em;box-shadow:0 4px 10px #0008}
 
 /* ---------- Kopfzeile, Spielerin, Einblendungen ---------- */
@@ -303,6 +307,7 @@ button:focus-visible,label:focus-within{outline:2px solid var(--gold-hi);outline
   .poster[data-big]{position:fixed;inset:auto;left:50%;top:50%;translate:-50% -50%;width:min(84vw,420px);rotate:0deg;z-index:30}
   .zoom{width:48%;top:auto;bottom:4%}
   .closeup{width:78%;top:10%}
+  .closeup[data-doc]{width:88%;top:8%;max-height:62%}
   .chapterCard{position:absolute;grid-template-columns:1fr;padding:6%;aspect-ratio:16/9;inset:0 0 auto}
   .chapterCard img{display:none}
   .chapterCard h2{font-size:26px}

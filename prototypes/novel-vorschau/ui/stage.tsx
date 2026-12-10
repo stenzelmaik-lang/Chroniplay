@@ -122,10 +122,10 @@ export function Stage({ view, saveId, lastSpot, onSpot, onChoose, onReveal, onPo
 
     {st.poster && view.mode !== 'end' && <Poster poster={st.poster} saveId={saveId} big={posterBig} onToggle={onPoster} />}
 
-    {view.mode === 'closeup' && view.closeup && <div className={css.closeup} role="dialog" aria-label={view.closeup.title}>
+    {view.mode === 'closeup' && view.closeup && <div className={css.closeup} role="dialog" aria-label={view.closeup.title} data-doc={view.closeup.lines.length > 4 ? '' : undefined} tabIndex={-1}>
       {view.closeup.seal && <span className={css.seal}>{view.closeup.seal}</span>}
       <strong>{view.closeup.title}</strong>
-      <ul>{view.closeup.lines.map(l => <li key={l}>{l}</li>)}</ul>
+      <ul>{view.closeup.lines.map((l, i) => <li key={i}>{l}</li>)}</ul>
     </div>}
     <div className={css.grade} aria-hidden="true" />
   </div>;
