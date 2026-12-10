@@ -77,6 +77,9 @@ export type Option = {
 /** Fahndungsblatt/Akte, die nach einem Reveal als Objekt auf der Bühne liegt. Texte kommen aus dem (privaten) Skript. */
 export type Poster = { photo?: string; kicker?: string; title: string; ref?: string; fields: [string, string][]; stamp?: string; note?: string; sign?: string };
 
+/** Bilder eines Schriftstücks (Asset-IDs). */
+export type DocSpec = { envelope?: { sealed: string; open: string; shard?: string }; pages: string[] };
+
 export type Step =
   | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null; poster?: null }
   | { t: 'line'; who: string; text: string; cond?: Cond; pose?: string }
@@ -90,7 +93,10 @@ export type Step =
   | { t: 'set'; flag?: string | string[]; var?: Record<string, string>; cond?: Cond }
   | { t: 'journal'; entry: JournalEntry; cond?: Cond }
   | { t: 'item'; id: string; cond?: Cond }
-  | { t: 'closeup'; id: string; title: string; lines: string[]; seal?: string; cond?: Cond }
+  | { t: 'closeup'; id: string; title: string; lines: string[]; seal?: string; cond?: Cond;
+      /** Schriftstück als echtes Papier: optional erst ein Umschlag (versiegelt → Siegel brechen → geöffnet), dann die Seitenbilder.
+       *  `lines` bleiben der Lesetext für Vorlesen und Akte. */
+      doc?: DocSpec }
   | { t: 'reveal'; asset: string; name: string; cond?: Cond; hotspot?: Hotspot;
       /** Erzählzeile und Rückseiten-Bild, solange das Motiv verdeckt ist. */
       prompt?: string; back?: string; poster?: Poster }

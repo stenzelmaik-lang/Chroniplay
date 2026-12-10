@@ -5,6 +5,7 @@ import type { NovelAction } from '@/domain/novel/engine';
 import { DiceBowl, type Verdict } from '@/app/spielbereich/modules/nachtgeschaefte/dice-bowl';
 import { api, assetUrl, type HeroCard, type Overview, type View } from './api';
 import { Stage } from './stage';
+import { DocumentView } from './document';
 import { PosterSheet } from './poster';
 import { Inventory, Journal, SheetPanel } from './panels';
 import css from './novel.module.css';
@@ -78,6 +79,7 @@ export function NovelApp() {
       if (k === 'f' && view.stage.poster) { if (tab) openTab('fahndung'); else setPosterBig(b => !b); return; }
       if (k === 's') return openTab('spielstaende');
       if (tab || rolling) return;
+      if (view.mode === 'closeup' && view.closeup?.doc) return; // Schriftstück steuert sich selbst
       if ((e.key === ' ' || e.key === 'Enter') && tag !== 'BUTTON' && (ADVANCE.includes(view.mode) || view.mode === 'reveal')) { e.preventDefault(); void send({ type: 'next' }); return; }
       const n = Number(e.key);
       if (n >= 1 && n <= 9) {
@@ -98,10 +100,11 @@ export function NovelApp() {
   const isHeroPick = v.mode === 'choice' && v.options.some(o => o.hero);
   const letterbox = ['line', 'chapter', 'closeup', 'reveal'].includes(v.mode) && !isHeroPick;
   const blocked = busy || !!rolling || !!tab || paused;
+  const doc = v.mode === 'closeup' && v.closeup?.doc ? v.closeup.doc : null;
 
   return <div className={css.app} data-reduced={reduced || undefined}>
     <div className={css.frame} data-mode={v.mode} data-letterbox={letterbox || undefined} data-idle={idle && !tab && !paused ? true : undefined}
-      onClick={e => { if (blocked || !ADVANCE.includes(v.mode) || (e.target as HTMLElement).closest('button,a,input,label')) return; void send({ type: 'next' }); }}>
+      onClick={e => { if (blocked || doc || !ADVANCE.includes(v.mode) || (e.target as HTMLElement).closest('button,a,input,label')) return; void send({ type: 'next' }); }}>
       <Stage view={v} saveId={save} lastSpot={lastSpot} disabled={busy} posterBig={posterBig}
         onSpot={id => send({ type: 'spot', spot: id })} onChoose={id => send({ type: 'choose', option: id })} onReveal={() => send({ type: 'next' })} onPoster={() => setPosterBig(b => !b)} />
       <div className={css.bars} aria-hidden="true"><i /><i /></div>
@@ -134,7 +137,7 @@ export function NovelApp() {
         {v.lastRoll && !rolling && v.mode !== 'check' && <RollLine roll={v.lastRoll} />}
         {v.mode === 'line' && <Subtitle view={v} onNext={() => send({ type: 'next' })} busy={busy} firstRef={primary} />}
         {v.mode === 'chapter' && <button ref={primary} className={css.cta} onClick={() => send({ type: 'next' })} disabled={busy}>Beginnen <kbd>Leertaste</kbd></button>}
-        {v.mode === 'closeup' && v.closeup && <div className={css.subtitle}><p className={css.narration}>{v.closeup.title}. Kommt in deine Akte.</p>
+        {v.mode === 'closeup' && v.closeup && !doc && <div className={css.subtitle}><p className={css.narration}>{v.closeup.title}. Kommt in deine Akte.</p>
           <button ref={primary} className={css.cta} onClick={() => send({ type: 'next' })} disabled={busy}>Einstecken <kbd>Leertaste</kbd></button></div>}
         {v.mode === 'reveal' && <div className={css.subtitle}>{v.reveal?.prompt && <p className={css.narration}>{v.reveal.prompt}</p>}
           <button ref={primary} className={css.cta} data-strong onClick={() => send({ type: 'next' })} disabled={busy}>{v.reveal?.hotspot?.label ?? 'Umdrehen'} <kbd>Leertaste</kbd></button></div>}
@@ -143,6 +146,8 @@ export function NovelApp() {
         {v.mode === 'check' && v.check && <CheckCard check={v.check} cards={cards} setCards={setCards} onRoll={() => send({ type: 'roll', check: v.check!.id, cards })} busy={busy} firstRef={primary} onSheet={() => openTab('bogen')} />}
         {error && <p className={css.error} role="alert">{error}</p>}
       </section>
+
+      {doc && v.closeup && !tab && !paused && <DocumentView key={v.at} closeup={v.closeup} doc={doc} saveId={save} reduced={reduced} busy={busy} onDone={() => send({ type: 'next' })} />}
 
       {v.mode === 'end' && v.end && <EndCard view={v} onAkte={() => openTab('notizbuch')} onTitle={toTitle} firstRef={primary} />}
     </div>

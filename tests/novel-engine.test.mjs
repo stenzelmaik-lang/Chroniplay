@@ -99,3 +99,18 @@ test('Übungsschaden zählt nur einmal', () => {
   const { s } = play({ spots: ['boden'], picks: { t2: 'ausweichen' }, dice: fixed(2) });
   assert.equal(s.ledger.filter(l => l.key.endsWith(':t2')).length, 1);
 });
+
+test('Schriftstück als Papier: Umschlag und Seiten kommen mit, verdeckte Bilder nicht', () => {
+  const steps = N.scenes.A1.steps;
+  const i = steps.findIndex(x => x.t === 'closeup');
+  const doc = { envelope: { sealed: 'demo-zu', open: 'demo-auf', shard: 'demo-geheim' }, pages: ['demo-s1', 'demo-geheim', 'demo-s2'] };
+  const M = { ...N, scenes: { ...N.scenes, A1: { ...N.scenes.A1, steps: steps.map((x, k) => k === i ? { ...x, doc } : x) } } };
+  const { v } = (() => { let s = newSave(M, 'doc', T); for (let n = 0; n < 200; n++) { const w = project(M, s); if (w.mode === 'closeup' || s.status === 'done') return { v: w };
+    const a = w.mode === 'choice' ? { type: 'choose', at: w.at, option: w.options[0].id } : w.mode === 'examine' ? { type: 'leave', at: w.at } : w.mode === 'check' ? { type: 'roll', at: w.at, check: w.check.id, cards: [] } : { type: 'next', at: w.at };
+    s = rt(act(M, s, a, fixed(8), T).save); } return { v: null }; })();
+  assert.equal(v?.mode, 'closeup');
+  assert.deepEqual(v.closeup.doc, { envelope: { sealed: 'demo-zu', open: 'demo-auf', shard: null }, pages: ['demo-s1', 'demo-s2'] });
+  assert.deepEqual(v.closeup.lines, ['Eins', 'Zwei', 'Drei'], 'Lesetext bleibt');
+  const plain = play({ stopAt: x => x.mode === 'closeup' }).seen.at(-1);
+  assert.equal(plain.closeup.doc, null, 'ohne doc bleibt die Textkarte');
+});
