@@ -54,7 +54,8 @@ export function DocumentView({ closeup, doc, saveId, reduced, busy, onDone }: { 
 
   const env = doc.envelope;
   const label = phase === 'sealed' ? 'Siegel brechen' : phase === 'reading' ? (last ? 'Einstecken' : 'Umblättern') : 'Herausnehmen';
-  return <div className={css.desk} data-phase={phase} data-text={text || undefined} role="dialog" aria-label={closeup.title} onClick={e => e.stopPropagation()}>
+  const deskStyle = doc.desk ? { backgroundImage: `url(${assetUrl(doc.desk, saveId)})` } : undefined;
+  return <div className={css.desk} data-phase={phase} data-text={text || undefined} data-photo={doc.desk ? true : undefined} style={deskStyle} role="dialog" aria-label={closeup.title} onClick={e => e.stopPropagation()}>
     {env && phase !== 'reading' && <div className={css.envelope} data-phase={phase}>
       <button type="button" className={css.envelopeHit} onClick={advance} disabled={busy} aria-label={phase === 'sealed' ? 'Siegel brechen' : 'Blatt herausnehmen'}>
         <img className={css.envSealed} src={assetUrl(env.sealed, saveId)} alt="" draggable={false} />
@@ -65,9 +66,11 @@ export function DocumentView({ closeup, doc, saveId, reduced, busy, onDone }: { 
     </div>}
 
     {phase === 'reading' && doc.pages[page] && <div ref={sheet} className={css.sheetWrap} data-tall={tall[page] || undefined} data-entering={env && page === 0 ? 'envelope' : undefined}>
-      <img key={page} className={css.sheet} data-dir={dir > 0 ? 'next' : 'prev'} src={assetUrl(doc.pages[page], saveId)} draggable={false}
-        alt={`${closeup.title}${doc.pages.length > 1 ? `, Seite ${page + 1} von ${doc.pages.length}` : ''}`}
-        />
+      <div key={page} className={css.sheet} data-dir={dir > 0 ? 'next' : 'prev'}>
+        <img src={assetUrl(doc.pages[page], saveId)} draggable={false} alt={`${closeup.title}${doc.pages.length > 1 ? `, Seite ${page + 1} von ${doc.pages.length}` : ''}`} />
+        {doc.paper && !tallNow && <span className={css.paperTex} aria-hidden="true"
+          style={{ backgroundImage: `url(${assetUrl(doc.paper, saveId)})`, maskImage: `url(${assetUrl(doc.pages[page], saveId)})`, WebkitMaskImage: `url(${assetUrl(doc.pages[page], saveId)})` }} />}
+      </div>
     </div>}
 
     {text && phase === 'reading' && <aside className={css.readText} aria-label="Lesetext"><strong>{closeup.title}</strong>{closeup.lines.map((l, i) => <p key={i}>{l || ' '}</p>)}</aside>}

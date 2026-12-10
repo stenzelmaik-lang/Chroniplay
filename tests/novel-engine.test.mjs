@@ -109,7 +109,7 @@ test('Schriftstück als Papier: Umschlag und Seiten kommen mit, verdeckte Bilder
     const a = w.mode === 'choice' ? { type: 'choose', at: w.at, option: w.options[0].id } : w.mode === 'examine' ? { type: 'leave', at: w.at } : w.mode === 'check' ? { type: 'roll', at: w.at, check: w.check.id, cards: [] } : { type: 'next', at: w.at };
     s = rt(act(M, s, a, fixed(8), T).save); } return { v: null }; })();
   assert.equal(v?.mode, 'closeup');
-  assert.deepEqual(v.closeup.doc, { envelope: { sealed: 'demo-zu', open: 'demo-auf', shard: null }, pages: ['demo-s1', 'demo-s2'] });
+  assert.deepEqual(v.closeup.doc, { envelope: { sealed: 'demo-zu', open: 'demo-auf', shard: null }, pages: ['demo-s1', 'demo-s2'], desk: null, paper: null });
   assert.deepEqual(v.closeup.lines, ['Eins', 'Zwei', 'Drei'], 'Lesetext bleibt');
   const plain = play({ stopAt: x => x.mode === 'closeup' }).seen.at(-1);
   assert.equal(plain.closeup.doc, null, 'ohne doc bleibt die Textkarte');

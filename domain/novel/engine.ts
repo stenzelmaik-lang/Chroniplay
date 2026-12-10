@@ -330,7 +330,7 @@ export function project(novel: NovelDef, s: NovelSave) {
     speaker, line, narration: st?.t === 'line' && st.who === 'regie', options, examine, check, prompt: st?.t === 'choice' ? st.prompt ?? null : null,
     closeup: st?.t === 'closeup' ? { id: st.id, title: st.title, lines: st.lines, seal: st.seal ?? null,
       doc: st.doc ? { envelope: st.doc.envelope && !gated(st.doc.envelope.sealed) && !gated(st.doc.envelope.open) ? { sealed: st.doc.envelope.sealed, open: st.doc.envelope.open, shard: safe(st.doc.envelope.shard) } : null,
-        pages: st.doc.pages.filter(p => !gated(p)) } : null } : null,
+        pages: st.doc.pages.filter(p => !gated(p)), desk: safe(st.doc.desk), paper: safe(st.doc.paper) } : null } : null,
     reveal: st?.t === 'reveal' ? { hotspot: st.hotspot ?? null, prompt: st.prompt ?? null, back: st.back ?? null } : null,
     chapterLabel: s.pos ? novel.scenes[dec(s.pos)[0] as string]?.chapter ?? null : null,
     timer: st?.t === 'choice' && st.timer ? (() => { const f = st.options.find(o => o.intent === 'ruhe' && holds(novel, s, o.cond)); return f ? { seconds: st.timer, fallback: f.id } : null; })() : null,

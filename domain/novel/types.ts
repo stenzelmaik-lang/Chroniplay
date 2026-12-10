@@ -78,7 +78,9 @@ export type Option = {
 export type Poster = { photo?: string; kicker?: string; title: string; ref?: string; fields: [string, string][]; stamp?: string; note?: string; sign?: string };
 
 /** Bilder eines Schriftstücks (Asset-IDs). */
-export type DocSpec = { envelope?: { sealed: string; open: string; shard?: string }; pages: string[] };
+export type DocSpec = { envelope?: { sealed: string; open: string; shard?: string }; pages: string[];
+  /** Optionale Bilder für die Darstellung: Unterlage (Schreibtisch) und Papierstruktur, die über Briefseiten gelegt wird. */
+  desk?: string; paper?: string };
 
 export type Step =
   | { t: 'stage'; bg?: string; cut?: string | null; cast?: CastMember[]; chapter?: { label: string; title: string; image?: string } | null; caption?: string | null; fx?: 'flicker' | null; prop?: 'akte' | null; layers?: Layers | null; poster?: null }
