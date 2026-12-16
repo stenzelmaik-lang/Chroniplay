@@ -203,14 +203,14 @@ function Choices({ view, send, busy, firstRef, timerOn, halted }: { view: View; 
   const hint = view.options.find(o => o.id === focus)?.hint;
   return <div className={css.choices}>
     {view.prompt && <p className={css.prompt}>{view.prompt}</p>}
-    {timer && <div className={css.timer} role="timer" aria-label={`Noch ${Math.ceil(left)} Sekunden, danach: ${view.options.find(o => o.id === timer.fallback)?.label}`}>
+    {timer && <div className={css.timer} role="timer" aria-label={`Noch ${Math.ceil(left)} Sekunden, danach: ${timer.label}`}>
       <i style={{ transform: `scaleX(${left / timer.seconds})` }} /></div>}
     <ol className={css.options} data-count={view.options.length}>{view.options.map((o, i) => <li key={o.id}>
       <button ref={i === 0 ? firstRef : undefined} onClick={() => send({ type: 'choose', option: o.id })} disabled={busy} data-intent={o.intent}
         data-fallback={timer?.fallback === o.id || undefined} onMouseEnter={() => setFocus(o.id)} onFocus={() => setFocus(o.id)}>
         <kbd>{i + 1}</kbd><span>{o.label}</span><em className={css.intent}>{o.intentLabel}</em>
       </button></li>)}</ol>
-    <p className={css.hintLine} aria-live="polite">{hint ?? (timer ? `Wenn du nichts wählst: ${view.options.find(o => o.id === timer.fallback)?.label}` : '')}</p>
+    <p className={css.hintLine} aria-live="polite">{hint ?? (timer ? `Wenn du nichts wählst: ${timer.label}` : '')}</p>
   </div>;
 }
 

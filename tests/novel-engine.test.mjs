@@ -2,7 +2,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { DEMO_NOVEL as N } from '../domain/novel/demo/demo-novel.ts';
-import { act, assetAllowed, newSave, project, stepAt } from '../domain/novel/engine.ts';
+import { act, assetAllowed, newSave, project, reconcile, stepAt } from '../domain/novel/engine.ts';
 
 const T = '2026-12-09T20:00:00.000Z';
 const fixed = face => n => Array.from({ length: n }, () => face);
@@ -55,7 +55,7 @@ test('Reveal: Bild, Akte und Name erst nach dem Umdrehen', () => {
 
 test('Zeitdruck nur mit Ruhe-Option, „merken“ steht an der Option', () => {
   const { v } = play({ stopAt: v => v.mode === 'choice' && v.at.startsWith('A1') });
-  assert.deepEqual(v.timer, { seconds: 8, fallback: 'still' });
+  assert.deepEqual(v.timer, { seconds: 8, fallback: 'still', label: 'Schweigen' });
   assert.equal(v.options.find(o => o.id === 'frage').remember, 'Die Leitung wird sich das merken.');
   assert.equal(v.chapterLabel, 'Teil 1 · Der Raum');
   const { v: v2 } = play({ spots: ['boden'], stopAt: v => v.mode === 'choice' && v.options.some(o => o.id === 'ausweichen') });
@@ -144,4 +144,34 @@ test('Ermittlungsakte: Karten, Verbindungen und Stempel folgen dem Spielstand, W
   assert.equal(v.stage.board.drag, null, 'außerhalb der Wahl nichts zu ziehen');
   for (let n = 0; n < 10 && v.stage.board; n++) { s = rt(act(M, s, { type: 'next', at: v.at }, fixed(8), T).save); v = project(M, s); }
   assert.equal(v.stage.board, null, 'board: null schließt die Akte');
+});
+
+test('Zeitablauf-Option: unsichtbar, nur als Standardantwort des Timers, wählbar per Timer', () => {
+  const M = structuredClone(N);
+  const t1 = Object.values(M.scenes).flatMap(sc => sc.steps).find(st => st.t === 'choice' && st.id === 't1');
+  t1.options.push({ id: 'zoegern', label: 'Zu lange gezögert', intent: 'ruhe', onTimeout: true, steps: [] });
+  let s = newSave(M, 'test-timeout', T);
+  for (let i = 0; i < 50; i++) { const v = project(M, s); if (v.mode === 'choice' && v.at.startsWith('A1')) break;
+    const a = v.mode === 'choice' ? { type: 'choose', at: v.at, option: v.options.find(o => o.id === 'held-a')?.id ?? v.options[0].id } : { type: 'next', at: v.at };
+    s = rt(act(M, s, a, fixed(8), T).save); }
+  const v = project(M, s);
+  assert.ok(!v.options.some(o => o.id === 'zoegern'), 'nicht sichtbar');
+  assert.deepEqual(v.timer, { seconds: 8, fallback: 'zoegern', label: 'Zu lange gezögert' });
+  const after = act(M, s, { type: 'choose', at: v.at, option: 'zoegern' }, fixed(8), T).save;
+  assert.equal(after.vars['wahl:t1'], 'zoegern');
+});
+
+test('Geänderte Szene: Spielstand beginnt die Szene neu und behält seine Werte', () => {
+  const { s } = play({ stopAt: v => v.mode === 'choice' && v.at.startsWith('A1') });
+  assert.ok(s.sceneSig);
+  assert.equal(reconcile(N, s).restarted, false, 'gleiche Fassung bleibt, wo sie ist');
+  const scene = s.pos.split('/')[0];
+  const M = structuredClone(N); M.scenes[scene].steps.unshift({ t: 'line', who: 'regie', text: 'Neu eingefügt.' });
+  const r = reconcile(M, s);
+  assert.equal(r.restarted, true);
+  assert.equal(r.save.pos.split('/')[0], scene);
+  assert.notEqual(r.save.pos, s.pos);
+  assert.deepEqual(r.save.vars, s.vars); assert.deepEqual(r.save.flags, s.flags); assert.equal(r.save.heroId, s.heroId);
+  const old = { ...s }; delete old.sceneSig;
+  assert.equal(reconcile(N, old).restarted, true, 'alter Spielstand ohne Prüfsumme beginnt die Szene neu');
 });

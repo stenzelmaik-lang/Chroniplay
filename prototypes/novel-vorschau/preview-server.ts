@@ -10,7 +10,7 @@ import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, writeFile
 import path from 'node:path';
 import type { IncomingMessage, ServerResponse } from 'node:http';
 import { rollD10Pool } from '../../domain/w10.ts';
-import { act, assetAllowed, heroCard, newSave, NovelError, project, type NovelAction, type NovelSave } from '../../domain/novel/engine.ts';
+import { act, assetAllowed, heroCard, newSave, NovelError, project, reconcile, type NovelAction, type NovelSave } from '../../domain/novel/engine.ts';
 import type { NovelDef } from '../../domain/novel/types.ts';
 
 type AssetRow = { id: string; file: string; sha: string; status: 'ok' | 'fehlt' | 'abweichend' };
@@ -49,7 +49,7 @@ export function createPreview(root: string, src: PreviewSource) {
   const dice = fixed.length ? (n: number) => Array.from({ length: n }, (_, i) => fixed[i % fixed.length]) : rollD10Pool;
   if (fixed.length) console.warn('[novel-vorschau] PRÜFMODUS: feste Würfel', fixed.join(','));
   const savePath = (id: string) => { if (!/^[a-z0-9-]{8,64}$/.test(id)) throw new NovelError(400, 'Ungültiger Spielstand.'); return path.join(saveDir, id + '.json'); };
-  const load = (id: string): NovelSave => { const p = savePath(id); if (!existsSync(p)) throw new NovelError(404, 'Spielstand nicht gefunden.'); return JSON.parse(readFileSync(p, 'utf8')); };
+  const load = (id: string): NovelSave => { const p = savePath(id); if (!existsSync(p)) throw new NovelError(404, 'Spielstand nicht gefunden.'); return reconcile(NOVEL, JSON.parse(readFileSync(p, 'utf8')) as NovelSave).save; };
   const store = (s: NovelSave) => { const p = savePath(s.saveId), tmp = p + '.tmp'; writeFileSync(tmp, JSON.stringify(s, null, 1)); renameSync(tmp, p); };
   const list = () => readdirSync(saveDir).filter(f => f.endsWith('.json')).map(f => { try { return JSON.parse(readFileSync(path.join(saveDir, f), 'utf8')) as NovelSave; } catch { return null; } })
     .filter((s): s is NovelSave => !!s).sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))

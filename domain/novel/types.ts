@@ -70,6 +70,8 @@ export type Option = {
   cond?: Cond;
   /** Dieselbe Wahl als anklickbares Objekt in der Szene. */
   hotspot?: Hotspot;
+  /** Nur bei abgelaufenem Timer: nicht sichtbar, nie bewusst wählbar (Zögern ist keine Entscheidung). Ohne Timer unerreichbar. */
+  onTimeout?: boolean;
   /** Kurze Einblendung nach der Wahl, z. B. „X wird sich das merken.“ Reine Anzeige, keine Regelwirkung. */
   remember?: string;
   /** Diese Wahl als Karte in der offenen Ermittlungsakte (Karten-ID). */

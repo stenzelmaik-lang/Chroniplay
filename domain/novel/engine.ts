@@ -31,6 +31,8 @@ export type NovelSave = {
   journal: JournalEntry[]; sheet: Record<string, unknown> | null; inventory: { id: string; charges: number }[];
   rolls: Record<string, RollRecord>; lastRoll: (RollRecord & { at: string }) | null; spotsDone: string[];
   revealed: string[]; ledger: { key: string; label: string; xp: number }[]; xp: number;
+  /** Prüfsumme der Szene, in der der Spielstand steht. Weicht sie beim Laden ab, beginnt die Szene neu (siehe reconcile). */
+  sceneSig?: string | null;
   /** Gewählter Schwerpunkt der Heldin (FocusDef.id). Fest, sobald ein Wurf ihn genutzt hat. */
   focus?: string | null;
   stage: StageState; status: 'playing' | 'done';
@@ -135,7 +137,13 @@ function keepOrder(novel: NovelDef, s: NovelSave, before: CastMember[], next: Ca
   return [...next].sort((a, b) => was.indexOf(resolveWho(novel, s, a.who)) - was.indexOf(resolveWho(novel, s, b.who)));
 }
 
+/** Läuft die automatischen Schritte ab und merkt sich die Fassung der Szene, in der der Spielstand danach steht. */
 function settle(novel: NovelDef, s: NovelSave): NovelSave {
+  const out = runAuto(novel, s);
+  out.sceneSig = out.pos ? sceneSig(novel, dec(out.pos)[0] as string) : null;
+  return out;
+}
+function runAuto(novel: NovelDef, s: NovelSave): NovelSave {
   for (let guard = 0; guard < 500 && s.pos; guard++) {
     const segs = dec(s.pos), st = stepAt(novel, s.pos);
     if (!holds(novel, s, stepCond(st))) { advance(novel, s, segs); continue; }
@@ -185,6 +193,27 @@ function settle(novel: NovelDef, s: NovelSave): NovelSave {
     }
   }
   return s;
+}
+
+// ---------- Szenenfassung ----------
+const sigCache = new WeakMap<object, string>();
+/** Kurze Prüfsumme (FNV-1a) über den Inhalt einer Szene. Ändert sich die Szene, passen gespeicherte Schrittadressen nicht mehr. */
+export function sceneSig(novel: NovelDef, scene: string): string | null {
+  const sc = novel.scenes[scene]; if (!sc) return null;
+  const hit = sigCache.get(sc); if (hit) return hit;
+  const txt = JSON.stringify(sc.steps); let h = 0x811c9dc5;
+  for (let i = 0; i < txt.length; i++) { h ^= txt.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+  const out = h.toString(16).padStart(8, '0'); sigCache.set(sc, out); return out;
+}
+/** Beim Laden: Steht der Spielstand in einer Szene, die sich seitdem geändert hat (oder ohne Prüfsumme), beginnt diese Szene neu.
+ *  Werte, Flags, Akte, Bogen, Inventar und Ledger bleiben; einmalige Belohnungen und Würfe bleiben einmalig. */
+export function reconcile(novel: NovelDef, save: NovelSave): { save: NovelSave; restarted: boolean } {
+  if (save.status === 'done' || !save.pos) return { save, restarted: false };
+  const scene = dec(save.pos)[0] as string, sig = sceneSig(novel, scene);
+  if (!sig || save.sceneSig === sig) return { save, restarted: false };
+  const s: NovelSave = structuredClone(save);
+  s.pos = enc([scene, 0]); s.spotsDone = []; s.lastRoll = null;
+  return { save: settle(novel, s), restarted: true };
 }
 function advance(novel: NovelDef, s: NovelSave, segs: Seg[]) { const n = after(novel, segs); s.pos = n ? enc(n) : null; }
 
@@ -302,7 +331,7 @@ export function project(novel: NovelDef, s: NovelSave) {
     const asset = hd ? hd.poses[m.pose ?? 'neutral'] ?? hd.poses.neutral : m.pose ?? novel.speakers[id]?.sprite ?? id;
     return { asset, kind: m.kind ?? 'sprite', who: id, name: nameOf(novel, id), active: speaker ? speaker.id === id : false, mask: m.mask, near: m.near, isHero: id === s.heroId, place: m.place ?? null };
   }).filter((c, i, all) => !gated(c.asset) && all.findIndex(x => x.who === c.who) === i);
-  const options = st?.t === 'choice' ? st.options.filter(o => holds(novel, s, o.cond)).map(o => ({ id: o.id, label: text(novel, s, o.label), intent: o.intent, intentLabel: intentLabel[o.intent], hint: o.hint ?? null,
+  const options = st?.t === 'choice' ? st.options.filter(o => !o.onTimeout && holds(novel, s, o.cond)).map(o => ({ id: o.id, label: text(novel, s, o.label), intent: o.intent, intentLabel: intentLabel[o.intent], hint: o.hint ?? null,
     hero: st.id === 'held' ? heroCard(novel, o.id.replace('held-', '')) : null, hotspot: o.hotspot ?? null, remember: o.remember ?? null, card: o.card ?? null })) : [];
   const layer = (xs?: LayerSprite[]) => (xs ?? []).filter(x => holds(novel, s, x.cond) && !gated(x.asset)).map(({ cond: _c, ...x }) => x);
   const L = s.stage.layers ?? null;
@@ -341,7 +370,7 @@ export function project(novel: NovelDef, s: NovelSave) {
         pages: st.doc.pages.filter(p => !gated(p)), desk: safe(st.doc.desk), paper: safe(st.doc.paper) } : null } : null,
     reveal: st?.t === 'reveal' ? { hotspot: st.hotspot ?? null, prompt: st.prompt ?? null, back: st.back ?? null } : null,
     chapterLabel: s.pos ? novel.scenes[dec(s.pos)[0] as string]?.chapter ?? null : null,
-    timer: st?.t === 'choice' && st.timer ? (() => { const f = st.options.find(o => o.intent === 'ruhe' && holds(novel, s, o.cond)); return f ? { seconds: st.timer, fallback: f.id } : null; })() : null,
+    timer: st?.t === 'choice' && st.timer ? (() => { const f = st.options.find(o => o.onTimeout && holds(novel, s, o.cond)) ?? st.options.find(o => o.intent === 'ruhe' && holds(novel, s, o.cond)); return f ? { seconds: st.timer, fallback: f.id, label: text(novel, s, f.label) } : null; })() : null,
     decisions: st?.t === 'end' ? decisions(novel, s) : [],
     revealed: s.revealed.filter(a => novel.gatedAssets.includes(a)),
     end: st?.t === 'end' ? { title: st.title, text: text(novel, s, st.text) } : null,
