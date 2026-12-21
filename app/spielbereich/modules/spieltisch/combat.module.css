@@ -93,7 +93,9 @@
 .packs button:disabled{opacity:.4;cursor:not-allowed}
 .empty{margin:0;padding:14px;border:1px dashed #4a586e;border-radius:5px;color:#c4cddb}
 .alert{margin:0;color:#ffc4b8}
-.field{display:grid;gap:5px;font-weight:600}
+.single{min-width:0;grid-template-columns:minmax(0,1fr)}
+.field{display:grid;grid-template-columns:minmax(0,1fr);gap:5px;font-weight:600;min-width:0}
+.field select,.field input{width:100%;min-width:0}
 .field input,.field select,.number input{min-height:42px;padding:6px 10px;border:1px solid #4a586e;border-radius:5px;background:#0b1019;color:#f1e8d4;font:15px system-ui,sans-serif}
 .numbers{display:grid;grid-template-columns:repeat(auto-fit,minmax(120px,1fr));gap:10px}
 .number{display:grid;gap:5px;font-weight:600;align-content:end}

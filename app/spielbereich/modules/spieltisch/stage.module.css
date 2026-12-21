@@ -76,6 +76,8 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
   .diceTitle h2{font-size:17px}.diceTitle p{font-size:10px;gap:6px}.diceSeal{width:30px;height:30px}.diceSeal svg{width:17px;height:17px}
   .diceEffect button{min-width:40px}.nextRoll{top:145px}.diceHelp{font-size:10px}
   .diceCanvasArea,.diceEffect[data-large=true] .diceCanvasArea{height:calc(100% - 240px)}
+  /* Am Handy liegt der Wurf über „Kontext“; die Zustandstafeln weichen so lange (vitals.module.css). */
+  .effects:has(.diceEffect){z-index:21}
   .diceReadout{bottom:84px;padding:9px 10px}.diceValues{max-height:96px}
   .diceStaticTray{gap:7px;padding:50px 24px}.staticDie svg{width:36px}
 }

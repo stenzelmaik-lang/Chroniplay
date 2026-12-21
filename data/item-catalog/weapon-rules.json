@@ -1,6 +1,6 @@
 {
  "version": "waffen-1",
- "sourceStatus": "zweitquelle",
+ "sourceStatus": "am-buch-geprueft",
  "weapons": {
   "item.klappmesser-einhand": {
    "kind": "melee",
@@ -165,7 +165,7 @@
    "damage": {
     "kind": "lethal",
     "base": "strength",
-    "dice": 3
+    "dice": 2
    },
    "accuracy": 0,
    "minStrength": 2,
@@ -471,7 +471,7 @@
    "damage": {
     "kind": "lethal",
     "base": "strength",
-    "dice": 0
+    "dice": 1
    },
    "accuracy": 0,
    "minStrength": 1,
@@ -597,7 +597,7 @@
    "minStrength": 2,
    "hands": 1,
    "concealment": "J",
-   "range": 30,
+   "range": 25,
    "rate": 3,
    "capacity": 8,
    "ammoGroup": "handgun",
@@ -793,7 +793,7 @@
   },
   "item.karabiner-halbautomat": {
    "kind": "ranged",
-   "basis": "v20",
+   "basis": "haus",
    "attack": {
     "attribute": "Geschick",
     "ability": "Schusswaffen"
@@ -885,7 +885,7 @@
    "minStrength": 2,
    "hands": 1,
    "concealment": "J",
-   "range": 30,
+   "range": 25,
    "rate": 3,
    "capacity": 13,
    "ammoGroup": "handgun",
@@ -941,7 +941,7 @@
    "minStrength": 2,
    "hands": 1,
    "concealment": "J",
-   "range": 25,
+   "range": 20,
    "rate": 3,
    "capacity": 30,
    "ammoGroup": "handgun",

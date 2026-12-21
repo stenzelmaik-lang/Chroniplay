@@ -585,9 +585,9 @@
       "damage": {
         "kind": "lethal",
         "base": "strength",
-        "dice": 3
+        "dice": 2
       },
-      "note": "Entwurf nach V20-Muster Schwert: Kraft+3 tödlich."
+      "note": "V20 Schwert: Kraft+2 tödlich."
     },
     "actions": [
       {
@@ -1879,9 +1879,9 @@
       "damage": {
         "kind": "lethal",
         "base": "strength",
-        "dice": 0
+        "dice": 1
       },
-      "note": "Entwurf: Kraft tödlich; Pfählung braucht eigene SL-Regel."
+      "note": "V20 Pflock: Kraft+1 tödlich; Pfählung entscheidet die SL."
     },
     "actions": [
       {

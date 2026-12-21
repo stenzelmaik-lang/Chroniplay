@@ -87,10 +87,12 @@ export function deriveAttack(w: WeaponRules, t: AttackTraits, c: AttackChoice, l
     if (mode === 'burst') { shots = 3; add('burst', 'Feuerstoß', 2, 'v20'); raise('recoil', 'Rückstoß', recoil(1), 'v20'); }
     else if (mode === 'auto') {
       shots = loaded ?? 0; add('auto', 'Dauerfeuer', 10, 'v20'); raise('recoil', 'Rückstoß', recoil(2), 'v20');
+      if (c.zone !== 'body') blocked ??= 'Dauerfeuer lässt sich nicht auf eine Körperstelle richten.';
       if (loaded !== null && w.capacity && loaded * 2 < w.capacity) blocked ??= 'Für Dauerfeuer muss das Magazin mindestens halb voll sein.';
     } else shots = 1;
     if (loaded !== null && loaded < Math.max(1, mode === 'burst' ? 3 : 1)) blocked ??= loaded ? 'Zu wenig Munition für diese Feuerart.' : 'Das Magazin ist leer. Lade zuerst nach.';
-    const aim = mode === 'single' ? Math.min(c.aim, t.perception) : 0;
+    // V20: Zielen gilt nur für einen einzelnen Schuss und braucht mindestens einen Punkt in der Fähigkeit.
+    const aim = mode === 'single' && t.ability > 0 ? Math.min(c.aim, t.perception) : 0;
     add('aim', 'Gezielt', aim, 'v20');
     if (aim > 0 && gear.has('scope')) add('scope', 'Zielfernrohr', 2, 'v20');
     else if (gear.has('reddot') && c.range !== 'long') add('reddot', 'Rotpunktvisier', 1, 'haus');
@@ -121,7 +123,8 @@ export function deriveDamage(w: WeaponRules, t: Pick<AttackTraits, 'strength' | 
   else { add('weapon', 'Waffe', w.damage.dice, w.basis); add('ammo', ammo?.label ?? '', ammo?.damage ?? 0, 'haus'); }
   add('successes', 'Zusätzliche Erfolge', netSuccesses - 1, 'v20');
   add('zone', 'Gezielter Treffer: ' + zoneLabels[zone], zoneDamage[zone], 'v20');
-  const kind = ammo?.kind ?? w.damage.kind;
+  // V20: Stumpfe Nahkampfwaffen verletzen mit einem gezielten Kopftreffer tödlich.
+  const kind = w.kind === 'melee' && w.damage.kind === 'bashing' && zone === 'head' ? 'lethal' : ammo?.kind ?? w.damage.kind;
   // V20: Kugeln und Bolzen richten bei Kainiten nur Wuchtschaden an, außer der Kopf (Bolzen auch: das Herz) wird gezielt getroffen.
   const vital = zone === 'head' || zone === 'heart' && ['crossbow', 'arrow'].includes(w.ammoGroup ?? '');
   return Object.freeze({ pool: Math.max(1, Math.min(POOL_LIMIT, parts.reduce((n, p) => n + p.amount, 0))), difficulty: 6, kind,

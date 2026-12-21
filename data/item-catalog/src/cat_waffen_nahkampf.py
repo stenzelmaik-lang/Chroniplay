@@ -58,7 +58,7 @@ ITEMS = [
     ("saebel-kavallerie", "Kavalleriesäbel", "Klingen", 1300, 1, 4, 95000, "u", "BK,H",
      "Echter Säbel des 19. Jahrhunderts aus einem Nachlass, geschärft von einem früheren Besitzer. Für Sammler ein Schatz, für Kainiten der alten Schule ein vertrautes Gewicht in der Hand. Nicht verbergbar.",
      "Einzelstück aus Nachlass, Schätzung", "säbel,antik,schwert,nachlass,unikat", "Gebogener Säbel mit Messingkorb und Lederscheide, Klinge ein Stück gezogen",
-     melee("Nahkampf", "lethal", "strength", 3, "Entwurf nach V20-Muster Schwert: Kraft+3 tödlich.")),
+     melee("Nahkampf", "lethal", "strength", 2, "V20 Schwert: Kraft+2 tödlich.")),
     # --- Erweiterung 21.12.2026: Spieltisch-Waffen ---------------------------------
     ("katana-geschliffen", "Geschliffenes Katana", "Klingen", 1200, 1, 4, 380000, "u", "BK,H",
      "Von Hand geschmiedetes Schwert mit scharfer Schneide und fester Griffwicklung. Kein Wandschmuck, sondern ein Werkzeug mit Geschichte. Verlangt Übung und verzeiht keine Nachlässigkeit.",
@@ -144,7 +144,7 @@ ITEMS = [
     ("holzpflock-esche", "Eschenpflock, gedrechselt", "Pflöcke & Sonderanfertigungen", 180, 3, 1, 2500, "s", "J,C,B",
      "Sauber gedrechselter, angespitzter Pflock aus Esche mit Griffrillen. Ein Gegenstand, der in einer bestimmten Welt nur einen Zweck hat. Eine automatische Pfählungswirkung ist nicht festgelegt – die Regel bleibt offen.",
      "Handarbeit Drechsler, Einzelanfertigung", "pflock,esche,holz,pfählung,jäger", "Gedrechselter heller Holzpflock mit feiner Spitze und umlaufenden Griffrillen",
-     melee("Nahkampf", "lethal", "strength", 0, "Entwurf: Kraft tödlich; Pfählung braucht eigene SL-Regel.")),
+     melee("Nahkampf", "lethal", "strength", 1, "V20 Pflock: Kraft+1 tödlich; Pfählung entscheidet die SL.")),
     ("zeltheringe-holz", "Bündel Holzheringe", "Pflöcke & Sonderanfertigungen", 400, 5, 1, 600, "c", "",
      "Sechs grobe Holzheringe aus dem Campingbedarf, mit Schnur gebündelt. Für Zelte gedacht und für Jäger mit wenig Budget ein unauffälliger Vorrat.",
      "Campingbedarf, Massenware", "holzheringe,camping,holz,bündel", "Sechs grobe Holzheringe mit Schnur zusammengebunden"),

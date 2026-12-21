@@ -18,14 +18,17 @@ Branch `claude/project-thread-c8jydw`, Basis `07a571c` (Live 2.9.3). Nicht deplo
 
 Handrechnung (auch als Test): Geschick 3 + Schusswaffen 2 + Bonus 1 = 6 Würfel gegen 6. Bei 3 Erfolgen: Pistole 4 + 2 = 6 Schadenswürfel gegen 6.
 
+## Abgleich mit dem Regelbuch
+Am 21.12.2026 am V20-Grundregelwerk gegengelesen: Kampf S. 272–281, Schaden S. 284/285, Potenz S. 192, fehlende Fertigkeit S. 257. Korrigiert: schwere Pistole Reichweite 25 statt 30, kleine Maschinenpistole 20 statt 25, Säbel Kraft+2 statt +3, Pflock Kraft+1 statt +0. Ergänzt: Zielen braucht einen Punkt Schusswaffen, Dauerfeuer lässt keine Trefferzone zu, stumpfe Waffen schlagen am Kopf tödlich. Magazingrößen folgen dem jeweiligen Modell und weichen von der Tabelle ab.
+
 ## Hausregeln
 Der Schuss- und Führungsbonus je Waffe, Rotpunkt, Laser, Waffenlicht, Zweibein, Munitionssorten und der eine Würfel für passende Ausrüstung sind Hausregeln und in der Rechnung so benannt. Eine Waffe ohne gespeicherten Ladezustand gilt als voll geladen.
 
 ## Prüfgrenzen und Offenes
-- **Die V20-Zahlen sind nur mit Zweitquellen verglichen, nicht am Buch.** Vor dem Live-Gang Kampfkapitel und Waffentabelle (S. 280) gegenlesen.
+- Vereinfacht gegenüber dem Buch: Mehrfachschüsse, Streufeuer über eine Fläche, Flanke und Rücken sowie zerstörte Rüstung rechnet das System nicht; die SL regelt sie über „Ansage der Spielleitung“.
 - Waffen von NSC und Gegnern führt die SL noch nicht über die Karte.
 - Ausgespielte Würfe hängen nicht am Proben-Gate der SL.
-- Auf einem echten Handy und mit echter Runde nicht erprobt.
+- In Handygröße (390 px) nur im Testbrowser durchgespielt, nicht auf einem echten Gerät und nicht mit echter Runde.
 
 ## Prüfen
 `tests/weapon-rules.test.mjs` (Teil von `pnpm test`), `tests/role-matrix-integration.mjs` (Route ohne Anmeldung) und `tests/weapon-combat-integration.mjs` gegen eine laufende `--zustandswerte`-Instanz.

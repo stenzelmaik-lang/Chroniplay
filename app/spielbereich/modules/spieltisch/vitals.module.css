@@ -164,3 +164,5 @@
  :global([data-chroniplay-stage]):has(:global([data-spielpause]:not([data-blocked=true]):not([data-suspended=true]))) .hudBox>:not(.hudTitle){display:none}
  :global([data-chroniplay-stage]):has(:global([data-spielpause]:not([data-blocked=true]):not([data-suspended=true]))) .hudName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+/* Am Handy verdecken die Tafeln sonst das Wurfergebnis. Sie kommen zurück, sobald der Wurf geschlossen ist. */
+@media(max-width:650px){:global(body):has([data-dice-open]) .hudSlot{visibility:hidden}}

@@ -1,7 +1,7 @@
 """weapon-rules.json: Spielwerte für das Ausspielen am Spieltisch (Angriff, Schaden, Munition, Zubehör).
 
 Schaden, Reichweite, Schussfolge und Magazin folgen der V20-Tabelle (Grundregelwerk S. 280), soweit das Buch eine
-passende Zeile hat ("v20"); abgeglichen mit einer Zweitquelle, am Buch selbst noch gegenzulesen. Alles andere ist eine ChroniPlay-Hausregel ("haus") und am Tisch als solche beschriftet:
+passende Zeile hat ("v20"); am 21.12.2026 am Buch gegengelesen. Alles andere ist eine ChroniPlay-Hausregel ("haus") und am Tisch als solche beschriftet:
 Schuss-Bonus (accuracy), Mindest-Körperkraft, Zubehör und Spezialmunition kennt die V20-Tabelle nicht.
 """
 
@@ -26,7 +26,7 @@ GUNS = {
     "scharfschuetzengewehr-schwer": ("haus", 0, 4, 2, 2, [S], ["scope", "bipod"]),
     "praezisionsgewehr-selbstlader": ("haus", 1, 2, 2, 1, [S], ["scope"]),
     "unterhebelrepetierer": ("haus", 0, 2, 2, 2, [S], []),
-    "karabiner-halbautomat": ("v20", 1, 2, 2, 1, [S], []),
+    "karabiner-halbautomat": ("haus", 1, 2, 2, 1, [S], []),
     "kleinkaliber-gewehr": ("haus", 1, 1, 2, 1, [S], []),
     "sturmgewehr-modern": ("v20", 1, 2, 2, 1, [S, B, A], []),
     "sturmgewehr-holzschaft": ("v20", 0, 2, 2, 1, [S, B, A], []),
@@ -114,4 +114,4 @@ def build(items, enrichment):
     ammo = {f"item.{s}": {"group": g, "rounds": n, "label": label, "damage": d, "kind": k, "fixedDamage": f, "armor": a, "rangeFactor": r}
             for s, (g, n, label, d, k, f, a, r) in AMMO.items()}
     accessories = {f"item.{s}": {"kind": k, "slot": slot, "groups": groups, "note": note} for s, (k, slot, groups, note) in ACCESSORIES.items()}
-    return {"version": "waffen-1", "sourceStatus": "zweitquelle", "weapons": weapons, "ammo": ammo, "accessories": accessories}
+    return {"version": "waffen-1", "sourceStatus": "am-buch-geprueft", "weapons": weapons, "ammo": ammo, "accessories": accessories}

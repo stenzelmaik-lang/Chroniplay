@@ -86,3 +86,18 @@ test('Fachgerät gibt einen Würfel, und verschossene Munition geht vom Vorrat a
  assert.equal(equipmentBonus('Werkzeug'),1);assert.equal(equipmentBonus('Kleidung'),0);
  assert.equal(roundsLeft(2,A('munition-pistole-schachtel'),17),83);assert.equal(roundsLeft(1,A('munition-brandschrot'),9),0);
 });
+
+test('Am Buch gegengelesen (V20 S. 280/281): Schaden, Reichweite und Schussfolge der Tabellenwaffen',()=>{
+ const rows={'revolver-kurzlauf':[4,12,3],'revolver-magnum':[6,35,2],'pistole-dienst-9mm':[4,20,4],'pistole-gross-45':[5,25,3],'pistole-taktisch-45':[5,25,3],'jagdgewehr-repetier':[8,200,1],
+  'mp-klein':[4,20,3],'mp-gross':[4,50,3],'sturmgewehr-modern':[7,150,3],'flinte-pump':[8,20,1],'flinte-halbautomatisch':[8,20,3],'armbrust-jagd':[5,20,1]};
+ for(const [id,row] of Object.entries(rows))assert.deepEqual([W(id).damage.dice,W(id).range,W(id).rate],row,id);
+ for(const [id,dice] of Object.entries({'totschlaeger-leder':1,'baseballschlaeger-holz':2,'kuechenmesser-chef':1,'langschwert':2,'saebel-kavallerie':2,'feuerwehraxt':3,'holzpflock-esche':1}))assert.equal(W(id).damage.dice,dice,id);
+ assert.equal(W('armbrust-jagd').reloadTurns,5);
+});
+test('Zielen braucht einen Punkt Schusswaffen; Dauerfeuer trifft keine Körperstelle gezielt; Knüppel auf den Kopf ist tödlich',()=>{
+ assert.deepEqual(part(attack('scharfschuetzengewehr',{aim:2},{ability:0}),'aim'),[]);assert.deepEqual(part(attack('scharfschuetzengewehr',{aim:2},{ability:0}),'scope'),[]);
+ assert.match(attack('mp-klein',{mode:'auto',zone:'head'}).blocked,/Körperstelle/);assert.equal(attack('mp-klein',{mode:'auto'}).blocked,null);
+ // Körperkraft 2 + Schläger 2 + Kopf 1 = 5 tödlich; am Körper bleibt es Wucht.
+ const club=deriveDamage(W('baseballschlaeger-holz'),traits,1,'head');assert.deepEqual([club.pool,club.kind,club.kindAgainstVampire],[5,'lethal','lethal']);
+ assert.equal(deriveDamage(W('baseballschlaeger-holz'),traits,1,'body').kind,'bashing');
+});
