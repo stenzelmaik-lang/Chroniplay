@@ -5,8 +5,8 @@ import {catalogItemSchema,parseItemCatalog,parseCatalogEnrichment,searchItemCata
 const dir=new URL('../data/item-catalog/catalog/',import.meta.url);
 const raw=readdirSync(dir).flatMap(file=>JSON.parse(readFileSync(new URL(file,dir),'utf8')));
 
-test('all 570 actual definitions validate against current category, slot, trait and safe action contracts',()=>{
- const items=parseItemCatalog(raw);assert.equal(items.length,570);assert.equal(new Set(items.map(i=>i.id)).size,570);
+test('all 612 actual definitions validate against current category, slot, trait and safe action contracts',()=>{
+ const items=parseItemCatalog(raw);assert.equal(items.length,612);assert.equal(new Set(items.map(i=>i.id)).size,612);
  assert.equal(items.filter(i=>i.container).length,62);
 });
 test('search normalizes accents, searches descriptions and tags, and returns bounded independent pages',()=>{
@@ -38,9 +38,9 @@ test('untrusted formulas, unknown slots, fake traits, duplicate IDs and invalid 
 test('corrected enrichment covers every item, separates currency and narrative props, and keeps weapon assumptions inactive',()=>{
  const items=parseItemCatalog(raw),source=JSON.parse(readFileSync(new URL('../data/item-catalog/catalog-enrichment.json',import.meta.url),'utf8'));
  const entries=parseCatalogEnrichment(source,items);
- assert.equal(new Set(entries.map(e=>e.distinctUseKey)).size,527);
- assert.equal(entries.filter(e=>e.acquisition==='tradable').length,505);
- assert.equal(entries.filter(e=>e.weaponTemplate).length,45);
+ assert.equal(new Set(entries.map(e=>e.distinctUseKey)).size,558);
+ assert.equal(entries.filter(e=>e.acquisition==='tradable').length,546);
+ assert.equal(entries.filter(e=>e.weaponTemplate).length,72);
  assert.equal(entries.find(e=>e.itemId==='item.bargeld-buendel').acquisition,'currency');
  assert.equal(entries.find(e=>e.itemId==='item.fuehrerschein').acquisition,'narrative-only');
  assert.throws(()=>parseCatalogEnrichment(source.slice(1),items));

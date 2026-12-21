@@ -25,7 +25,7 @@
         "value": 3,
         "dexterityPenalty": -1
       },
-      "note": "Entwurf nach V20-Klasse 3; keine Stichschutzwirkung."
+      "note": "V20-Klasse 3; keine Stichschutzwirkung."
     },
     "actions": [
       {
@@ -85,7 +85,7 @@
         "value": 4,
         "dexterityPenalty": -2
       },
-      "note": "Entwurf nach V20-Klasse 4; Platten verändern Wert nach SL."
+      "note": "V20-Klasse 4; Platten verändern Wert nach SL."
     },
     "actions": [
       {
@@ -117,6 +117,66 @@
       "weste",
       "molle",
       "taktisch"
+    ]
+  },
+  {
+    "id": "item.vollschutz-einsatz",
+    "name": "Vollschutzanzug für Einsatzkräfte",
+    "category": "Schutz / Rüstung",
+    "subcategory": "Ballistischer Schutz",
+    "description": "Komplette Einsatzmontur mit Plattenweste, Schulter- und Beinschutz. Wer darin steckt, überlebt viel und rennt wenig. In einer Fußgängerzone wirkt sie wie eine Durchsage.",
+    "unitWeightGrams": 11500,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 340000,
+      "status": "draft",
+      "basis": "Behördenbestand, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.vollschutz-einsatz",
+    "equipmentSlots": [
+      "TORSO"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "armor": {
+        "value": 5,
+        "dexterityPenalty": -3
+      },
+      "note": "V20-Klasse 5: Einsatz-Vollschutz."
+    },
+    "actions": [
+      {
+        "id": "tragen",
+        "label": "Anlegen",
+        "kind": "narrative",
+        "note": "Rüstungswerte sind Entwurf und werden nicht automatisch verrechnet."
+      },
+      {
+        "id": "kaschieren",
+        "label": "Unter Kleidung kaschieren",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Gelingt nur mit passender, weiter Oberbekleidung."
+      },
+      {
+        "id": "begutachten",
+        "label": "Zustand prüfen",
+        "kind": "check-draft",
+        "attribute": "Wahrnehmung",
+        "ability": "Handwerk",
+        "note": "Erkennt Beschädigungen und abgelaufene Schutzklassen."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "vollschutz",
+      "einsatz",
+      "panzerung",
+      "schwer"
     ]
   },
   {
@@ -451,7 +511,7 @@
         "value": 1,
         "dexterityPenalty": 0
       },
-      "note": "Entwurf nach V20-Klasse 1."
+      "note": "V20-Klasse 1."
     },
     "actions": [
       {
@@ -555,7 +615,7 @@
         "value": 2,
         "dexterityPenalty": -1
       },
-      "note": "Entwurf nach V20-Klasse 2."
+      "note": "V20-Klasse 2."
     },
     "actions": [
       {

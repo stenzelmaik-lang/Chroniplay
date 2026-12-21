@@ -41,7 +41,7 @@ export const catalogEnrichmentSchema = z.object({
     status:z.literal('draft'),sourceStatus:z.literal('editorial-unverified'),
     weaponType:z.enum(['FIREARM','MELEE','OTHER']),concealmentClass:z.enum(['T','J','M','N']),
     rangeMeters:z.number().int().min(1).max(10000).nullable(),ratePerTurn:z.number().int().min(1).max(100).nullable(),
-    capacity:z.number().int().min(1).max(1000).nullable(),ammoGroup:z.enum(['handgun','revolver','rifle','shotgun','blank','signal','crossbow']).nullable(),note:text,
+    capacity:z.number().int().min(1).max(1000).nullable(),ammoGroup:z.enum(['handgun','revolver','rifle','shotgun','assault','arrow','blank','signal','crossbow']).nullable(),note:text,
   }).strict().nullable(),
 }).strict();
 export type CatalogEnrichment = z.infer<typeof catalogEnrichmentSchema>;

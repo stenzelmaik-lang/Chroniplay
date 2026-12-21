@@ -25,7 +25,7 @@ NARRATIVE = {
     "bankschliessfach-schluessel", "tresorschluessel-buero", "schliessfach-bahnhof", "waffenschrank-schluessel", "postfach-schluessel",
     "kirchenportal-schluessel", "schluessel-gruft", "uhrenschluessel", "kryptengitter-schluessel",
     # Erinnerungsstücke, Unikate, Fundstücke
-    "amulett-unbekannt", "teddybaer-alt", "feuerzeug-gravur-toter", "kinderzeichnung", "fluchtliste-laminiert", "flaschenhals",
+    "amulett-unbekannt", "teddybaer-alt", "feuerzeug-gravur-toter", "kinderzeichnung", "fluchtliste-laminiert", "flaschenhals", "brandflasche",
 }
 
 # Preis 0, aber ein möglicher Wert ist nur noch nicht bewertet (statt: kein Markt).
@@ -56,8 +56,13 @@ GROUPS = {
     "precious-metal-bullion": (["goldmuenze-unze", "silberbarren-100g"], "Edelmetall als Wertanlage; Metall und Form sind Varianten."),
     "folding-knife": (["klappmesser-einhand", "springmesser-alt"], "Klappmesser; der Öffnungsmechanismus ist eine Variante."),
     "fixed-blade-knife": (["kampfmesser-feststehend", "bajonett-antik"], "Feststehendes Messer mit Scheide; Alter und Herkunft sind Varianten."),
-    "sword": (["katana-deko", "saebel-kavallerie"], "Langes Schwert; Bauform und Qualität sind Varianten."),
-    "service-pistol": (["pistole-kompakt-9mm", "pistole-wehrmacht-alt"], "Dienstpistole mittlerer Größe; Epoche ist eine Variante."),
+    "sword": (["katana-deko", "saebel-kavallerie", "katana-geschliffen", "langschwert"], "Langes Schwert; Bauform und Qualität sind Varianten."),
+    "service-pistol": (["pistole-kompakt-9mm", "pistole-wehrmacht-alt", "pistole-dienst-9mm"], "Dienstpistole mittlerer Größe; Epoche ist eine Variante."),
+    "heavy-pistol": (["pistole-gross-45", "pistole-taktisch-45"], "Schwere Pistole; Schiene und Magazin sind Varianten."),
+    "submachine-gun": (["mp-gross", "mp-schallgedaempft"], "Große Maschinenpistole; der Dämpferlauf ist eine Variante."),
+    "assault-rifle": (["sturmgewehr-modern", "sturmgewehr-holzschaft", "sturmgewehr-kompakt"], "Sturmgewehr; Bauart und Länge sind Varianten."),
+    "pump-shotgun": (["flinte-pump", "flinte-taktisch", "flinte-pump-abgesaegt"], "Pumpflinte; Ausstattung und Kürzung sind Varianten."),
+    "double-barrel": (["flinte-doppellauf", "flinte-abgesaegt"], "Doppelflinte; die Kürzung ist eine Variante."),
     "hidden-body-pouch": (["geldguertel", "brustbeutel"], "Verborgenes Körperfach für Geld und Papiere."),
     "diversion-safe": (["buchsafe", "dosensafe"], "Attrappe mit Geheimfach; Tarnform ist eine Variante."),
     "instrument-case": (["gitarrenkoffer", "geigenkasten"], "Instrumentenkoffer; Instrumentform ist eine Variante."),
@@ -65,7 +70,12 @@ GROUPS = {
 
 AMMO = {"munition-pistole-schachtel": "handgun", "munition-revolver-schachtel": "revolver", "munition-buechse-schachtel": "rifle",
         "munition-schrot-schachtel": "shotgun", "munition-knall-schachtel": "blank", "munition-leuchtkugeln": "signal",
-        "munition-armbrustbolzen-holz": "crossbow"}
+        "munition-armbrustbolzen-holz": "crossbow",
+        "munition-gewehr-schachtel": "assault", "munition-hohlspitz": "handgun", "munition-panzerbrechend": "handgun",
+        "munition-flintenlauf": "shotgun", "munition-gummischrot": "shotgun", "munition-brandschrot": "shotgun",
+        "munition-jagdbolzen": "crossbow", "munition-pfeile": "arrow"}
+
+SPECIAL_AMMO = {"munition-hohlspitz", "munition-panzerbrechend", "munition-flintenlauf", "munition-gummischrot", "munition-brandschrot"}
 
 # --- Waffenentwürfe -------------------------------------------------------
 # (weaponType, concealmentClass, rangeMeters, ratePerTurn, capacity, ammoGroup, note)
@@ -100,19 +110,47 @@ WEAPONS = {
     "eispickel-bar": (M, "T", None, None, None, None, f"Schmal und kurz. {MELEE_NOTE}"),
     "holzpflock-esche": (M, "J", None, None, None, None, f"Innentaschentauglich. Keine Pfählungswirkung festgelegt. {MELEE_NOTE}"),
     "silberdolch-zeremoniell": (M, "J", None, None, None, None, f"Dolchgröße. Keine Silberwirkung festgelegt. {MELEE_NOTE}"),
-    # Schusswaffen: Annahmen = wirksame Einsatzdistanz, gezielte Schüsse je Kampfrunde, Magazin/Trommel; keine V20-Werte.
-    "pistole-kompakt-9mm": ("FIREARM", "J", 25, 3, 15, "handgun", "Annahme: kompakte Halbautomatik, ca. 15 Schuss, wirksam auf Raumdistanz bis ca. 25 m."),
-    "pistole-gross-45": ("FIREARM", "J", 25, 2, 8, "handgun", "Annahme: einreihiges Magazin mit 8 Schuss, starker Rückstoß senkt die Schussfolge."),
-    "pistole-taschen-380": ("FIREARM", "T", 10, 2, 6, "handgun", "Annahme: kurze Visierlinie, nur Nahdistanz sinnvoll, 6 Schuss."),
-    "pistole-wehrmacht-alt": ("FIREARM", "J", 25, 2, 8, "handgun", "Annahme: historische Bauart mit 8 Schuss; Zuverlässigkeit erzählerisch."),
-    "revolver-kurzlauf": ("FIREARM", "J", 15, 2, 5, "revolver", "Annahme: Fünfschüsser mit kurzem Lauf, Nahdistanz."),
-    "revolver-magnum": ("FIREARM", "M", 30, 1, 6, "revolver", "Annahme: langer Lauf, sechs Schuss, Rückstoß begrenzt die Schussfolge."),
-    "jagdgewehr-repetier": ("FIREARM", "N", 200, 1, 4, "rifle", "Annahme: Kammerverschluss mit kleinem Magazin; Optik für große Distanz."),
-    "flinte-pump": ("FIREARM", "N", 30, 1, 5, "shotgun", "Annahme: Röhrenmagazin mit 5 Patronen, wirksam auf kurze bis mittlere Distanz."),
-    "flinte-abgesaegt": ("FIREARM", "M", 10, 2, 2, "shotgun", "Annahme: zwei Läufe, gekürzt, sehr kurze wirksame Distanz."),
-    "karabiner-halbautomat": ("FIREARM", "N", 150, 3, 10, "rifle", "Annahme: Sportmagazin mit 10 Schuss; Halbautomatik-Regel bleibt offen."),
-    "kleinkaliber-gewehr": ("FIREARM", "N", 50, 1, 1, "rifle", "Annahme: Einzellader; ammoGroup rifle ist eine Grobzuordnung, Kaliber legt die SL fest."),
-    "handarmbrust-pistolengriff": ("OTHER", "M", 15, 1, 1, "crossbow", "Annahme: ein Bolzen, Spannen kostet Zeit; Fertigkeitszuordnung offen."),
+    "katana-geschliffen": (M, "N", None, None, None, None, f"Langes Schwert, nicht verbergbar. {MELEE_NOTE}"),
+    "langschwert": (M, "M", None, None, None, None, f"Schwert, nur unter langem Mantel. {MELEE_NOTE}"),
+    "tomahawk-taktisch": (M, "J", None, None, None, None, f"Kurzer Stiel, unter der Jacke tragbar. {MELEE_NOTE}"),
+    # Schusswaffen: Reichweite in m, Schüsse je Runde, Magazin. An die Regelbuchtabelle (S. 280) angelehnt und mit einer
+    # Zweitquelle abgeglichen, am Buch noch gegenzulesen. Würfelbonus, Feuerarten, Mindest-Körperkraft: weapon_rules.py.
+    "pistole-kompakt-9mm": ("FIREARM", "T", 20, 4, 15, "handgun", "Waffenklasse: leichte Pistole."),
+    "pistole-dienst-9mm": ("FIREARM", "J", 20, 4, 17, "handgun", "Waffenklasse: leichte Pistole; große Bauform, daher Jacke statt Tasche."),
+    "pistole-gross-45": ("FIREARM", "J", 30, 3, 8, "handgun", "Waffenklasse: schwere Pistole; einreihiges Magazin."),
+    "pistole-taktisch-45": ("FIREARM", "J", 30, 3, 13, "handgun", "Waffenklasse: schwere Pistole mit größerem Magazin."),
+    "pistole-reihenfeuer": ("FIREARM", "J", 20, 3, 20, "handgun", "Hausregel: leichte Pistole mit Feuerstoß und Dauerfeuer."),
+    "pistole-taschen-380": ("FIREARM", "T", 10, 3, 6, "handgun", "Hausregel: Kleinstwaffe unterhalb der Waffentabelle."),
+    "pistole-wehrmacht-alt": ("FIREARM", "J", 20, 3, 8, "handgun", "Waffenklasse: leichte Pistole, langsamer und mit kleinem Magazin."),
+    "revolver-kurzlauf": ("FIREARM", "T", 12, 3, 5, "revolver", "Waffenklasse: leichter Revolver; Trommel mit fünf Kammern."),
+    "revolver-magnum": ("FIREARM", "J", 35, 2, 6, "revolver", "Waffenklasse: schwerer Revolver."),
+    "mp-klein": ("FIREARM", "J", 25, 3, 30, "handgun", "Waffenklasse: kleine Maschinenpistole."),
+    "mp-gross": ("FIREARM", "M", 50, 3, 30, "handgun", "Waffenklasse: große Maschinenpistole."),
+    "mp-schallgedaempft": ("FIREARM", "M", 40, 3, 30, "handgun", "Waffenklasse: große Maschinenpistole; Dämpfer kostet Reichweite (Hausregel)."),
+    "jagdgewehr-repetier": ("FIREARM", "N", 200, 1, 5, "rifle", "Waffenklasse: Gewehr."),
+    "scharfschuetzengewehr": ("FIREARM", "N", 400, 1, 5, "rifle", "Waffenklasse: Gewehr; doppelte Reichweite durch schweren Lauf (Hausregel)."),
+    "scharfschuetzengewehr-schwer": ("FIREARM", "N", 800, 1, 5, "rifle", "Hausregel: schweres Kaliber jenseits der Waffentabelle."),
+    "praezisionsgewehr-selbstlader": ("FIREARM", "N", 250, 2, 10, "rifle", "Waffenklasse: Gewehr als Selbstlader (Hausregel)."),
+    "unterhebelrepetierer": ("FIREARM", "N", 100, 2, 8, "revolver", "Hausregel: Revolverpatronen aus langem Lauf."),
+    "karabiner-halbautomat": ("FIREARM", "N", 150, 3, 10, "assault", "Waffenklasse: Sturmgewehr ohne Dauerfeuer; Sportmagazin."),
+    "sturmgewehr-modern": ("FIREARM", "N", 150, 3, 30, "assault", "Waffenklasse: Sturmgewehr."),
+    "sturmgewehr-holzschaft": ("FIREARM", "N", 150, 3, 30, "assault", "Waffenklasse: Sturmgewehr."),
+    "sturmgewehr-kompakt": ("FIREARM", "M", 80, 3, 30, "assault", "Hausregel: gekürztes Sturmgewehr, geringere Reichweite, unter langem Mantel tragbar."),
+    "maschinengewehr-leicht": ("FIREARM", "N", 200, 3, 100, "assault", "Hausregel: Gurtkasten, nur Feuerstoß und Dauerfeuer."),
+    "flinte-pump": ("FIREARM", "M", 20, 1, 5, "shotgun", "Waffenklasse: Schrotflinte."),
+    "flinte-taktisch": ("FIREARM", "M", 20, 1, 7, "shotgun", "Waffenklasse: Schrotflinte mit größerem Röhrenmagazin."),
+    "flinte-pump-abgesaegt": ("FIREARM", "J", 10, 1, 4, "shotgun", "Hausregel: gekürzte Schrotflinte, halbe Reichweite."),
+    "flinte-doppellauf": ("FIREARM", "N", 20, 2, 2, "shotgun", "Waffenklasse: Schrotflinte mit zwei Läufen."),
+    "flinte-abgesaegt": ("FIREARM", "J", 10, 2, 2, "shotgun", "Hausregel: gekürzte Doppelflinte, halbe Reichweite."),
+    "flinte-halbautomatisch": ("FIREARM", "M", 20, 3, 8, "shotgun", "Waffenklasse: halbautomatische Schrotflinte."),
+    "kleinkaliber-gewehr": ("FIREARM", "N", 50, 1, 1, "rifle", "Hausregel: Einzellader für den Schießstand."),
+    "handarmbrust-pistolengriff": ("OTHER", "M", 15, 1, 1, "crossbow", "Hausregel: kleine Armbrust, ein Bolzen."),
+    "armbrust-jagd": ("OTHER", "M", 20, 1, 1, "crossbow", "Waffenklasse: Armbrust; Spannen dauert fünf Runden."),
+    "compoundbogen": ("OTHER", "N", 40, 1, 1, "arrow", "Hausregel: Jagdbogen."),
+    "granate-splitter": ("OTHER", "T", 20, 1, None, None, "Hausregel: Wurf mit Geschick und Sportlichkeit."),
+    "granate-blend": ("OTHER", "T", 20, 1, None, None, "Wirkung auf Sinne legt die SL fest; kein Schadensprofil."),
+    "granate-rauch": ("OTHER", "T", 20, 1, None, None, "Sichtschutz; kein Schadensprofil."),
+    "brandflasche": ("OTHER", "J", 12, 1, None, None, "Hausregel: Feuer verursacht schweren Schaden."),
     # Abwehr- und Signalmittel: fachlich beurteilt, ohne Schadenswert
     "pfefferspray": ("OTHER", "T", 3, 1, None, None, "Sprühstoß auf wenige Meter; Wirkung erzählerisch, kein Schadensprofil."),
     "abwehrspray-gel": ("OTHER", "T", 4, 1, None, None, "Gelstrahl, weniger windanfällig; Wirkung erzählerisch, kein Schadensprofil."),
@@ -142,7 +180,7 @@ def build(items):
         if s in group_of:
             key, note = group_of[s]
         elif s in AMMO:
-            key, note = f"ammo-{AMMO[s]}", f"Munition der Waffengruppe '{AMMO[s]}'; Kaliberzuordnung legt die SL fest."
+            key, note = (f"ammo-{AMMO[s]}" if s not in SPECIAL_AMMO else s), f"Munition der Waffengruppe '{AMMO[s]}'."
         else:
             key, note = s, f"{it['name']}: eigenständige Objektart ({it['subcategory']}), keine bloße Variante eines anderen Eintrags."
         wt = None

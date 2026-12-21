@@ -35,7 +35,7 @@
         "base": "fixed",
         "dice": 4
       },
-      "note": "Entwurf nach V20-Muster leichte Pistole: 4 tödlich."
+      "note": "V20 leichte Pistole: 4 tödlich."
     },
     "actions": [
       {
@@ -103,7 +103,7 @@
         "base": "fixed",
         "dice": 5
       },
-      "note": "Entwurf: schwere Pistole 5 tödlich."
+      "note": "V20 schwere Pistole: 5 tödlich."
     },
     "actions": [
       {
@@ -174,7 +174,7 @@
         "base": "fixed",
         "dice": 3
       },
-      "note": "Entwurf: 3 tödlich, kurze Reichweite."
+      "note": "Hausregel: 3 tödlich, kurze Reichweite."
     },
     "actions": [
       {
@@ -242,7 +242,7 @@
         "base": "fixed",
         "dice": 4
       },
-      "note": "Entwurf: 4 tödlich; Ladehemmungen nach SL."
+      "note": "Hausregel: 4 tödlich; Ladehemmungen nach SL."
     },
     "actions": [
       {
@@ -315,7 +315,7 @@
         "base": "fixed",
         "dice": 4
       },
-      "note": "Entwurf: leichter Revolver 4 tödlich."
+      "note": "V20 leichter Revolver: 4 tödlich."
     },
     "actions": [
       {
@@ -383,7 +383,7 @@
         "base": "fixed",
         "dice": 6
       },
-      "note": "Entwurf: schwerer Revolver 6 tödlich."
+      "note": "V20 schwerer Revolver: 6 tödlich."
     },
     "actions": [
       {
@@ -450,7 +450,7 @@
         "base": "fixed",
         "dice": 8
       },
-      "note": "Entwurf: Gewehr 8 tödlich, Feuerrate 1."
+      "note": "V20 Gewehr: 8 tödlich, Feuerrate 1."
     },
     "actions": [
       {
@@ -515,7 +515,7 @@
         "base": "fixed",
         "dice": 8
       },
-      "note": "Entwurf: Schrotflinte 8 tödlich, Abzug auf Distanz nach SL."
+      "note": "V20 Schrotflinte: 8 tödlich."
     },
     "actions": [
       {
@@ -581,7 +581,7 @@
         "base": "fixed",
         "dice": 8
       },
-      "note": "Entwurf: 8 tödlich, nur 2 Schuss."
+      "note": "Hausregel: 8 tödlich, nur 2 Schuss."
     },
     "actions": [
       {
@@ -646,7 +646,7 @@
         "base": "fixed",
         "dice": 7
       },
-      "note": "Entwurf: 7 tödlich; Halbautomatik-Regel offen."
+      "note": "Hausregel: 7 tödlich; ohne Dauerfeuer."
     },
     "actions": [
       {
@@ -711,7 +711,7 @@
         "base": "fixed",
         "dice": 3
       },
-      "note": "Entwurf: 3 tödlich."
+      "note": "Hausregel: 3 tödlich."
     },
     "actions": [
       {
@@ -743,6 +743,1548 @@
       "schützenverein",
       "leicht",
       "einzellader"
+    ]
+  },
+  {
+    "id": "item.pistole-dienst-9mm",
+    "name": "Große Dienstpistole",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Ausgewachsene Polizeipistole mit vollem Magazin und Griffstück für große Hände. Gutmütig im Schuss, robust und in jedem Streifenwagen zu finden. Wer sie trägt, wird für einen Beamten gehalten oder für jemanden, der einem Beamten begegnet ist.",
+    "unitWeightGrams": 750,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 78000,
+      "status": "draft",
+      "basis": "Behördenmodell, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.pistole-dienst-9mm",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "V20 leichte Pistole: 4 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pistole",
+      "dienstpistole",
+      "polizei",
+      "polymer"
+    ]
+  },
+  {
+    "id": "item.pistole-taktisch-45",
+    "name": "Taktische Pistole",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Schwere Einsatzpistole in Sandfarbe mit Montageschiene, verlängertem Lauf und griffiger Oberfläche. Nimmt Licht, Laser und Schalldämpfer auf. Kein Modell für die Jackentasche, sondern für Leute, die wissen, dass es laut wird.",
+    "unitWeightGrams": 980,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 165000,
+      "status": "draft",
+      "basis": "Spezialhändler, Einsatzbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.pistole-taktisch-45",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 5
+      },
+      "note": "V20 schwere Pistole: 5 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pistole",
+      "taktisch",
+      "großkaliber",
+      "schiene"
+    ]
+  },
+  {
+    "id": "item.pistole-reihenfeuer",
+    "name": "Reihenfeuerpistole",
+    "category": "Waffe",
+    "subcategory": "Pistolen",
+    "description": "Umgebaute Dienstpistole mit Anschlagschaft und langem Magazin, die auf Dauerfeuer geschaltet werden kann. Kaum zu bändigen und in Sekunden leer. Ein Stück für Leibwächter, die keine Zeugen erwarten.",
+    "unitWeightGrams": 1050,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 320000,
+      "status": "draft",
+      "basis": "Einzelstück aus dunklem Bestand"
+    },
+    "availability": "unique",
+    "assetId": "item.pistole-reihenfeuer",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "V20 leichte Pistole: 4 tödlich; Feuerstoß und Dauerfeuer als Hausregel."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pistole",
+      "dauerfeuer",
+      "umbau",
+      "selten"
+    ]
+  },
+  {
+    "id": "item.mp-klein",
+    "name": "Kleine Maschinenpistole",
+    "category": "Waffe",
+    "subcategory": "Maschinenpistolen",
+    "description": "Kastenförmige Maschinenpistole, kaum länger als ein Unterarm. Verschwindet unter einer weiten Jacke und verteilt ihr Magazin in wenigen Augenblicken über einen Raum. Treffsicher ist etwas anderes.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 240000,
+      "status": "draft",
+      "basis": "Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.mp-klein",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "V20 kleine MP: 4 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "maschinenpistole",
+      "kompakt",
+      "dauerfeuer",
+      "verdeckt"
+    ]
+  },
+  {
+    "id": "item.mp-gross",
+    "name": "Große Maschinenpistole",
+    "category": "Waffe",
+    "subcategory": "Maschinenpistolen",
+    "description": "Präzise Maschinenpistole mit Schulterstütze, wie sie Sondereinheiten benutzen. Ruhig im Feuerstoß, zuverlässig und auf Fotos sofort als Polizeiwaffe zu erkennen. Unter einem langen Mantel gerade noch zu verbergen.",
+    "unitWeightGrams": 2900,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 380000,
+      "status": "draft",
+      "basis": "Behördenbestand, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.mp-gross",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "V20 große MP: 4 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "maschinenpistole",
+      "sondereinheit",
+      "feuerstoß",
+      "präzise"
+    ]
+  },
+  {
+    "id": "item.mp-schallgedaempft",
+    "name": "Schallgedämpfte Maschinenpistole",
+    "category": "Waffe",
+    "subcategory": "Maschinenpistolen",
+    "description": "Maschinenpistole mit fest eingebautem, dickem Dämpferlauf. Man hört vor allem den Verschluss und die Hülsen auf dem Boden. Wer so etwas besitzt, hat Auftraggeber.",
+    "unitWeightGrams": 3300,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 620000,
+      "status": "draft",
+      "basis": "Sonderanfertigung, dunkler Bestand"
+    },
+    "availability": "unique",
+    "assetId": "item.mp-schallgedaempft",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "V20 große MP: 4 tödlich; Schalldämpfung erzählerisch."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Verdeckt tragen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Abhängig von Kleidung und Holster; Abtasten deckt sie meist auf."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "maschinenpistole",
+      "schallgedämpft",
+      "leise",
+      "sondereinheit"
+    ]
+  },
+  {
+    "id": "item.sturmgewehr-modern",
+    "name": "Modernes Sturmgewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Modulares Sturmgewehr mit Schienen, verstellbarem Schaft und gebogenem Magazin. Halbautomatisch, im Feuerstoß oder durchgehend. In einer deutschen Kleinstadt gibt es keinen harmlosen Grund, es dabei zu haben.",
+    "unitWeightGrams": 3600,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 520000,
+      "status": "draft",
+      "basis": "Militärbestand, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.sturmgewehr-modern",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 7
+      },
+      "note": "V20 Sturmgewehr: 7 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sturmgewehr",
+      "militär",
+      "feuerstoß",
+      "modular"
+    ]
+  },
+  {
+    "id": "item.sturmgewehr-holzschaft",
+    "name": "Altes Sturmgewehr mit Holzschaft",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Millionenfach gebautes Gewehr aus Pressblech und Schichtholz. Rau, laut und praktisch unzerstörbar. Dieses Exemplar kam über drei Grenzen und hat an jeder eine Kerbe bekommen.",
+    "unitWeightGrams": 4100,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 280000,
+      "status": "draft",
+      "basis": "Schmuggelware"
+    },
+    "availability": "restricted",
+    "assetId": "item.sturmgewehr-holzschaft",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 7
+      },
+      "note": "V20 Sturmgewehr: 7 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sturmgewehr",
+      "holzschaft",
+      "schmuggel",
+      "robust"
+    ]
+  },
+  {
+    "id": "item.sturmgewehr-kompakt",
+    "name": "Kompaktes Sturmgewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Auf das Nötigste gekürztes Sturmgewehr mit Klappschaft und Mündungsfeuerdämpfer. Gebaut für Fahrzeuge und enge Flure. Der kurze Lauf kostet Reichweite, nicht Lautstärke.",
+    "unitWeightGrams": 3000,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 560000,
+      "status": "draft",
+      "basis": "Einsatzbedarf, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.sturmgewehr-kompakt",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 6
+      },
+      "note": "Hausregel: gekürzter Lauf, 6 statt 7 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "sturmgewehr",
+      "kompakt",
+      "klappschaft",
+      "taktisch"
+    ]
+  },
+  {
+    "id": "item.scharfschuetzengewehr",
+    "name": "Scharfschützengewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Repetiergewehr mit schwerem Lauf, Zielfernrohr und Zweibein. Kein Gewehr für ein Gefecht, sondern für genau einen Schuss und den Rückweg. Wer zielt, trifft weiter, als das Opfer sehen kann.",
+    "unitWeightGrams": 6400,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 480000,
+      "status": "draft",
+      "basis": "Präzisionsschützenbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.scharfschuetzengewehr",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "V20 Gewehr: 8 tödlich; fest montiertes Zielfernrohr."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "scharfschütze",
+      "präzision",
+      "zielfernrohr",
+      "zweibein"
+    ]
+  },
+  {
+    "id": "item.scharfschuetzengewehr-schwer",
+    "name": "Schweres Präzisionsgewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Mannslanges Gewehr für Fahrzeuge und Mauerwerk, mit Mündungsbremse und Zweibein. Nur liegend sinnvoll und nach dem ersten Schuss im ganzen Stadtteil bekannt. Selbst ein Ahn sollte davon gehört haben.",
+    "unitWeightGrams": 13500,
+    "stackLimit": 1,
+    "slotCost": 6,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1450000,
+      "status": "draft",
+      "basis": "Militärisches Einzelstück"
+    },
+    "availability": "unique",
+    "assetId": "item.scharfschuetzengewehr-schwer",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 10
+      },
+      "note": "Hausregel: schweres Kaliber, 10 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "scharfschütze",
+      "schwer",
+      "großkaliber",
+      "militär"
+    ]
+  },
+  {
+    "id": "item.praezisionsgewehr-selbstlader",
+    "name": "Selbstlade-Präzisionsgewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Halbautomatisches Gewehr mit Zielfernrohr für den Schützen, der einen zweiten und dritten Schuss braucht. Schneller als ein Repetierer, auf große Entfernung etwas weniger ruhig.",
+    "unitWeightGrams": 4800,
+    "stackLimit": 1,
+    "slotCost": 5,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 590000,
+      "status": "draft",
+      "basis": "Einsatzbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.praezisionsgewehr-selbstlader",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "V20 Gewehr: 8 tödlich; Selbstlader-Rate als Hausregel."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "präzision",
+      "halbautomat",
+      "zielfernrohr",
+      "taktisch"
+    ]
+  },
+  {
+    "id": "item.unterhebelrepetierer",
+    "name": "Unterhebelrepetierer",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Westerngewehr mit Unterhebel und Messinggehäuse. Bei Jägern beliebt, bei Sammlern geliebt. Das Durchladen klingt in einer dunklen Lagerhalle wie ein Satz mit Punkt.",
+    "unitWeightGrams": 3100,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 110000,
+      "status": "draft",
+      "basis": "Jagdfachhandel, Sammlermodell"
+    },
+    "availability": "specialist",
+    "assetId": "item.unterhebelrepetierer",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 7
+      },
+      "note": "Hausregel: Revolverkaliber aus langem Lauf, 7 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "unterhebel",
+      "western",
+      "jagd",
+      "klassiker"
+    ]
+  },
+  {
+    "id": "item.maschinengewehr-leicht",
+    "name": "Leichtes Maschinengewehr",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Gurtgespeistes Maschinengewehr mit Zweibein und Trommelkasten. Eine Waffe, um einen Eingang geschlossen zu halten, nicht um durch einen Eingang zu gehen. Ihr Auftauchen allein ist ein Maskeradeproblem.",
+    "unitWeightGrams": 7900,
+    "stackLimit": 1,
+    "slotCost": 6,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 1900000,
+      "status": "draft",
+      "basis": "Militärisches Einzelstück"
+    },
+    "availability": "unique",
+    "assetId": "item.maschinengewehr-leicht",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 7
+      },
+      "note": "V20 Sturmgewehr: 7 tödlich; Gurtmagazin als Hausregel."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "maschinengewehr",
+      "dauerfeuer",
+      "militär",
+      "schwer"
+    ]
+  },
+  {
+    "id": "item.flinte-pump-abgesaegt",
+    "name": "Abgesägte Pumpflinte",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Pumpflinte mit gekürztem Lauf und Pistolengriff statt Schaft. Passt unter einen Mantel und reicht genau bis zur anderen Seite des Tresens. Die Säge war kein Büchsenmacherwerkzeug.",
+    "unitWeightGrams": 2300,
+    "stackLimit": 1,
+    "slotCost": 3,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 42000,
+      "status": "draft",
+      "basis": "Hinterhofarbeit"
+    },
+    "availability": "restricted",
+    "assetId": "item.flinte-pump-abgesaegt",
+    "equipmentSlots": [
+      "COAT_INNER",
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "V20 Schrotflinte: 8 tödlich, kürzere Reichweite."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pumpgun",
+      "abgesägt",
+      "flinte",
+      "nahkampf"
+    ]
+  },
+  {
+    "id": "item.flinte-doppellauf",
+    "name": "Doppelflinte",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Klassische Jagdflinte mit zwei nebeneinanderliegenden Läufen und Nussholzschaft. Zwei Schuss, zwei Entscheidungen. Hängt auf jedem zweiten Hof im Schrank und fällt erst auf, wenn sie nicht mehr dort hängt.",
+    "unitWeightGrams": 3200,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 95000,
+      "status": "draft",
+      "basis": "Jagdfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.flinte-doppellauf",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "V20 Schrotflinte: 8 tödlich, 2 Schuss."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "doppelflinte",
+      "jagd",
+      "schrot",
+      "klassiker"
+    ]
+  },
+  {
+    "id": "item.flinte-halbautomatisch",
+    "name": "Halbautomatische Flinte",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Selbstladeflinte mit verlängertem Röhrenmagazin. Sie lädt schneller nach, als die meisten Menschen in Deckung kommen. Laut, schwer und auf kurze Entfernung kaum zu überbieten.",
+    "unitWeightGrams": 3500,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 210000,
+      "status": "draft",
+      "basis": "Spezialhändler"
+    },
+    "availability": "restricted",
+    "assetId": "item.flinte-halbautomatisch",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "V20 halbautomatische Flinte: 8 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "flinte",
+      "halbautomat",
+      "schrot",
+      "schnell"
+    ]
+  },
+  {
+    "id": "item.flinte-taktisch",
+    "name": "Taktische Flinte",
+    "category": "Waffe",
+    "subcategory": "Langwaffen",
+    "description": "Einsatzflinte mit Teleskopschaft, Waffenlicht und Patronenhalter am Gehäuse. Türen, Schlösser und Diskussionen beendet sie gleichermaßen. Gut ausbalanciert und mit Handschuhen bedienbar.",
+    "unitWeightGrams": 3700,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 185000,
+      "status": "draft",
+      "basis": "Einsatzbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.flinte-taktisch",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "V20 Schrotflinte: 8 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder im Futteral; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "flinte",
+      "taktisch",
+      "pumpgun",
+      "waffenlicht"
+    ]
+  },
+  {
+    "id": "item.armbrust-jagd",
+    "name": "Jagdarmbrust",
+    "category": "Waffe",
+    "subcategory": "Bögen & Armbrüste",
+    "description": "Moderne Armbrust mit Umlenkrollen, Zieloptik und Fußbügel. Fast lautlos und in der Lage, einen Holzbolzen genau dorthin zu setzen, wo er einem Kainiten wehtut. Das Spannen dauert eine kleine Ewigkeit.",
+    "unitWeightGrams": 3400,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 62000,
+      "status": "draft",
+      "basis": "Jagd- und Sportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.armbrust-jagd",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 5
+      },
+      "note": "V20 Armbrust: 5 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder in einer großen Tasche; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "armbrust",
+      "leise",
+      "bolzen",
+      "pflock"
+    ]
+  },
+  {
+    "id": "item.compoundbogen",
+    "name": "Compoundbogen",
+    "category": "Waffe",
+    "subcategory": "Bögen & Armbrüste",
+    "description": "Jagdbogen mit Umlenkrollen und Visier. Leise, unregistriert und in geübten Händen erstaunlich schnell. Ohne Übung schießt man vor allem Pfeile in Hecken.",
+    "unitWeightGrams": 1900,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 54000,
+      "status": "draft",
+      "basis": "Bogensportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.compoundbogen",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Schusswaffen"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 4
+      },
+      "note": "Hausregel: Jagdbogen 4 tödlich."
+    },
+    "actions": [
+      {
+        "id": "schiessen",
+        "label": "Schuss abgeben (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Schusswaffen",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      },
+      {
+        "id": "transport",
+        "label": "Verdeckt transportieren",
+        "kind": "narrative",
+        "note": "Nur zerlegt oder in einer großen Tasche; offen getragen sofort auffällig."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bogen",
+      "compound",
+      "leise",
+      "jagd"
+    ]
+  },
+  {
+    "id": "item.granate-splitter",
+    "name": "Splitterhandgranate",
+    "category": "Waffe",
+    "subcategory": "Wurfkörper",
+    "description": "Olivgrüne Handgranate mit Sicherungsbügel und Ring. Fragt nicht, wer Freund ist. Schon ihr Fund löst eine Fahndung aus, ihr Einsatz erst recht.",
+    "unitWeightGrams": 400,
+    "stackLimit": 4,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 60000,
+      "status": "draft",
+      "basis": "Militärischer Restbestand"
+    },
+    "availability": "unique",
+    "assetId": "item.granate-splitter",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "fixed",
+        "dice": 8
+      },
+      "note": "Hausregel: 8 tödlich im Zentrum, je 2 m Abstand 2 Würfel weniger."
+    },
+    "actions": [
+      {
+        "id": "werfen",
+        "label": "Gezielt werfen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Reichweite und Deckung nennt die SL."
+      },
+      {
+        "id": "einsetzen",
+        "label": "Einsetzen",
+        "kind": "narrative",
+        "note": "Einmalig; Wirkung auf Umstehende legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "granate",
+      "splitter",
+      "explosion",
+      "militär"
+    ]
+  },
+  {
+    "id": "item.granate-blend",
+    "name": "Blendgranate",
+    "category": "Waffe",
+    "subcategory": "Wurfkörper",
+    "description": "Gelochter Metallzylinder, der mit grellem Blitz und Knall hochgeht. Für empfindliche Augen und geschärfte Sinne eine besonders schlechte Überraschung.",
+    "unitWeightGrams": 380,
+    "stackLimit": 4,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 14000,
+      "status": "draft",
+      "basis": "Einsatzbedarf"
+    },
+    "availability": "restricted",
+    "assetId": "item.granate-blend",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "werfen",
+        "label": "Gezielt werfen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Reichweite und Deckung nennt die SL."
+      },
+      {
+        "id": "einsetzen",
+        "label": "Einsetzen",
+        "kind": "narrative",
+        "note": "Einmalig; Wirkung auf Umstehende legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "granate",
+      "blendgranate",
+      "blitz",
+      "knall"
+    ]
+  },
+  {
+    "id": "item.granate-rauch",
+    "name": "Rauchgranate",
+    "category": "Waffe",
+    "subcategory": "Wurfkörper",
+    "description": "Zylindrische Dose, die einen Raum in wenigen Sekunden mit dichtem grauem Rauch füllt. Gut für Rückzüge, Auftritte und Orte ohne Rauchmelder.",
+    "unitWeightGrams": 420,
+    "stackLimit": 4,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Übungsbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.granate-rauch",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "werfen",
+        "label": "Gezielt werfen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Reichweite und Deckung nennt die SL."
+      },
+      {
+        "id": "einsetzen",
+        "label": "Einsetzen",
+        "kind": "narrative",
+        "note": "Einmalig; Wirkung auf Umstehende legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "granate",
+      "rauch",
+      "nebel",
+      "rückzug"
+    ]
+  },
+  {
+    "id": "item.brandflasche",
+    "name": "Brandflasche",
+    "category": "Waffe",
+    "subcategory": "Wurfkörper",
+    "description": "Glasflasche mit Lappen, improvisiert und unberechenbar. Feuer ist das Einzige, wovor auch alte Kainiten zurückweichen. Wer sie wirft, sollte wissen, wo der Ausgang ist.",
+    "unitWeightGrams": 900,
+    "stackLimit": 3,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 0,
+      "status": "draft",
+      "basis": "Improvisiert, kein Marktwert"
+    },
+    "availability": "common",
+    "assetId": "item.brandflasche",
+    "equipmentSlots": [
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit"
+      },
+      "damage": {
+        "kind": "aggravated",
+        "base": "fixed",
+        "dice": 2
+      },
+      "note": "Hausregel: Feuer, 2 schwer je Runde; Ausbreitung und Rötschreck entscheidet die SL."
+    },
+    "actions": [
+      {
+        "id": "werfen",
+        "label": "Gezielt werfen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Sportlichkeit",
+        "note": "Reichweite und Deckung nennt die SL."
+      },
+      {
+        "id": "einsetzen",
+        "label": "Einsetzen",
+        "kind": "narrative",
+        "note": "Einmalig; Wirkung auf Umstehende legt die SL fest."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "brandflasche",
+      "feuer",
+      "improvisiert",
+      "rötschreck"
     ]
   },
   {
@@ -1167,6 +2709,673 @@
       "armbrust",
       "holz",
       "munition"
+    ]
+  },
+  {
+    "id": "item.munition-gewehr-schachtel",
+    "name": "Schachtel Sturmgewehrpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Dreißig schlanke Gewehrpatronen für Sturmgewehre und Selbstlader. Im Fachhandel kaum zu erklären, unter der Hand nach Gewicht verkauft.",
+    "unitWeightGrams": 700,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4200,
+      "status": "draft",
+      "basis": "Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-gewehr-schachtel",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "sturmgewehr",
+      "patronen",
+      "schachtel"
+    ]
+  },
+  {
+    "id": "item.munition-hohlspitz",
+    "name": "Hohlspitzpatronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Fünfzig Pistolenpatronen, deren Spitze sich beim Aufprall weitet. Verheerend gegen ungeschützte Körper, enttäuschend gegen eine Weste.",
+    "unitWeightGrams": 600,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4800,
+      "status": "draft",
+      "basis": "Spezialhändler"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-hohlspitz",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "hohlspitz",
+      "pistole",
+      "schaden"
+    ]
+  },
+  {
+    "id": "item.munition-panzerbrechend",
+    "name": "Panzerbrechende Patronen",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Fünfzig Pistolenpatronen mit gehärtetem Kern. Sie gehen durch eine Weste, aber auch durch die Wand dahinter.",
+    "unitWeightGrams": 620,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 9500,
+      "status": "draft",
+      "basis": "Dunkler Bestand"
+    },
+    "availability": "unique",
+    "assetId": "item.munition-panzerbrechend",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "panzerbrechend",
+      "weste",
+      "selten"
+    ]
+  },
+  {
+    "id": "item.munition-flintenlauf",
+    "name": "Flintenlaufgeschosse",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Zehn Flintenpatronen mit einem einzigen schweren Bleigeschoss statt Schrot. Macht aus der Flinte auf mittlere Entfernung ein grobes Gewehr.",
+    "unitWeightGrams": 850,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 3200,
+      "status": "draft",
+      "basis": "Jagdfachhandel"
+    },
+    "availability": "restricted",
+    "assetId": "item.munition-flintenlauf",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "flinte",
+      "slug",
+      "blei"
+    ]
+  },
+  {
+    "id": "item.munition-gummischrot",
+    "name": "Gummigeschosse für Flinten",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Zehn Flintenpatronen mit Hartgummigeschossen. Sie brechen Rippen statt sie zu durchschlagen. Weniger tödlich heißt nicht harmlos.",
+    "unitWeightGrams": 500,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 2600,
+      "status": "draft",
+      "basis": "Behördenbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.munition-gummischrot",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "gummi",
+      "flinte",
+      "betäuben"
+    ]
+  },
+  {
+    "id": "item.munition-brandschrot",
+    "name": "Brandpatronen für Flinten",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Fünf Flintenpatronen, die eine Funkengarbe statt Schrot verschießen. Eindrucksvoll, unzuverlässig und genau das, was Kainiten nachts nicht sehen wollen.",
+    "unitWeightGrams": 560,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 12000,
+      "status": "draft",
+      "basis": "Kuriositätenhändler"
+    },
+    "availability": "unique",
+    "assetId": "item.munition-brandschrot",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "munition",
+      "brand",
+      "feuer",
+      "flinte"
+    ]
+  },
+  {
+    "id": "item.munition-jagdbolzen",
+    "name": "Jagdbolzen aus Carbon",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Sechs Carbonbolzen mit Stahlspitze für die Jagdarmbrust. Wiederverwendbar, sofern man sie wiederfindet.",
+    "unitWeightGrams": 200,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 4500,
+      "status": "draft",
+      "basis": "Jagd- und Sportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.munition-jagdbolzen",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "bolzen",
+      "armbrust",
+      "carbon",
+      "munition"
+    ]
+  },
+  {
+    "id": "item.munition-pfeile",
+    "name": "Satz Jagdpfeile",
+    "category": "Waffe",
+    "subcategory": "Munition",
+    "description": "Sechs Carbonpfeile mit Jagdspitzen und bunten Federn. Fliegen leise und fallen im Laub auf.",
+    "unitWeightGrams": 260,
+    "stackLimit": 10,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 5200,
+      "status": "draft",
+      "basis": "Bogensportbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.munition-pfeile",
+    "equipmentSlots": [],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "laden",
+        "label": "Waffe nachladen",
+        "kind": "narrative",
+        "note": "Nur mit passender Waffe; Kaliberzuordnung pflegt die SL."
+      },
+      {
+        "id": "zuordnen",
+        "label": "Herkunft einschätzen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Nachforschungen",
+        "note": "Ermittlungsnutzen; keine Rückverfolgung ohne passende Kontakte."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "pfeile",
+      "bogen",
+      "jagd",
+      "munition"
+    ]
+  },
+  {
+    "id": "item.schalldaempfer",
+    "name": "Schalldämpfer",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Schwarzes Gewinderohr mit echtem Innenleben. Aus einem Knall wird ein hartes Klacken, das trotzdem niemand für eine Tür hält. Passt auf Pistolen, Maschinenpistolen und viele Gewehre.",
+    "unitWeightGrams": 320,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 85000,
+      "status": "draft",
+      "basis": "Spezialhändler, Schwarzmarkt"
+    },
+    "availability": "restricted",
+    "assetId": "item.schalldaempfer",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "schalldämpfer",
+      "leise",
+      "gewinde",
+      "heimlich"
+    ]
+  },
+  {
+    "id": "item.zielfernrohr",
+    "name": "Zielfernrohr",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Präzises Zielfernrohr mit Montageringen für Langwaffen. Zeigt, was der Schütze trifft, wenn er sich Zeit nimmt. Wer es eilig hat, sieht vor allem den schwarzen Rand.",
+    "unitWeightGrams": 620,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 48000,
+      "status": "draft",
+      "basis": "Jagdfachhandel"
+    },
+    "availability": "specialist",
+    "assetId": "item.zielfernrohr",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zielfernrohr",
+      "optik",
+      "präzision",
+      "gewehr"
+    ]
+  },
+  {
+    "id": "item.rotpunktvisier",
+    "name": "Rotpunktvisier",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Kleine Reflexoptik mit leuchtendem Zielpunkt. Beide Augen offen, Punkt aufs Ziel, fertig. Für schnelle Schüsse auf mittlere Entfernung gedacht.",
+    "unitWeightGrams": 180,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 32000,
+      "status": "draft",
+      "basis": "Sportschützenbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.rotpunktvisier",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "rotpunkt",
+      "optik",
+      "reflexvisier",
+      "schnell"
+    ]
+  },
+  {
+    "id": "item.laserzielgeraet",
+    "name": "Laserzielgerät",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Winziger Laser für die Montageschiene. Der rote Punkt auf der Brust beendet Gespräche oft schon vor dem ersten Schuss.",
+    "unitWeightGrams": 90,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 19000,
+      "status": "draft",
+      "basis": "Sportschützenbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.laserzielgeraet",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "laser",
+      "zielhilfe",
+      "schiene",
+      "einschüchtern"
+    ]
+  },
+  {
+    "id": "item.waffenlicht",
+    "name": "Waffenlicht",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Kräftige Lampe für die Montageschiene. Leuchtet den Keller aus und blendet, wer darin wartet. Verrät allerdings ebenso zuverlässig den eigenen Standort.",
+    "unitWeightGrams": 130,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 14000,
+      "status": "draft",
+      "basis": "Einsatzbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.waffenlicht",
+    "equipmentSlots": [
+      "JACKET_INNER_LEFT",
+      "JACKET_INNER_RIGHT",
+      "TROUSER_POCKET_LEFT",
+      "TROUSER_POCKET_RIGHT"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "licht",
+      "taschenlampe",
+      "schiene",
+      "blenden"
+    ]
+  },
+  {
+    "id": "item.zweibein",
+    "name": "Zweibein",
+    "category": "Waffe",
+    "subcategory": "Waffenzubehör",
+    "description": "Klappbare Aluminiumstütze für Langwaffen. Aufgelegt schießt es sich ruhiger, besonders wenn es bei einem Schuss nicht bleibt.",
+    "unitWeightGrams": 380,
+    "stackLimit": 1,
+    "slotCost": 1,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16000,
+      "status": "draft",
+      "basis": "Sportschützenbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.zweibein",
+    "equipmentSlots": [
+      "BACK_EXTERNAL"
+    ],
+    "combat": {
+      "applicability": "not-applicable",
+      "reason": "Zubehör oder Munition ohne eigenen Angriff; Wirkung entsteht nur mit passender Waffe."
+    },
+    "actions": [
+      {
+        "id": "anlegen",
+        "label": "Anlegen oder montieren",
+        "kind": "narrative",
+        "note": "Erzählerische Anpassung; keine automatischen Boni."
+      },
+      {
+        "id": "warten",
+        "label": "Waffe reinigen und prüfen",
+        "kind": "check-draft",
+        "attribute": "Intelligenz",
+        "ability": "Handwerk",
+        "note": "Erkennt Defekte und Ladehemmungsrisiken erzählerisch; keine Bauanleitung."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "zweibein",
+      "stütze",
+      "gewehr",
+      "präzision"
     ]
   },
   {

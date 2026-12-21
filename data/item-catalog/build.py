@@ -113,6 +113,9 @@ def main():
     enrichment, acquisition = importlib.import_module("enrichment").build(all_items)
     (ROOT / "catalog-enrichment.json").write_text(json.dumps(enrichment, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
 
+    rules = importlib.import_module("weapon_rules").build(all_items, enrichment)
+    (ROOT / "weapon-rules.json").write_text(json.dumps(rules, ensure_ascii=False, indent=1) + "\n", encoding="utf-8")
+
     merchants_mod = importlib.import_module("merchants")
     merchants = merchants_mod.build(all_items, acquisition)
     (ROOT / "merchants.json").write_text(json.dumps(merchants, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
