@@ -179,7 +179,7 @@
 .catTabs button svg { color: var(--accent); }
 .catTabs button[aria-pressed=true] { border-color: var(--accent); color: #fff4da; background: color-mix(in srgb, var(--wine, #4a3519) 60%, #0a0d12); }
 .waresGrid { display: grid; grid-template-columns: repeat(auto-fill, minmax(118px, 1fr)); gap: 8px; }
-.ware { --cat: #7d8a99; position: relative; display: grid; grid-template-rows: 92px auto auto; justify-items: center; gap: 4px; padding: 10px 8px 9px; border: 1px solid #ffffff1a; border-bottom: 3px solid var(--cat); border-radius: 5px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--wine, #1b2a3c) 30%, #141a22), #090c11 72%); color: #ece2cf; cursor: pointer; box-shadow: inset 0 2px 8px #000a; transition: border-color .15s, transform .15s; }
+.ware { --cat: #7d8a99; position: relative; display: grid; grid-template-rows: 92px auto; justify-items: center; gap: 4px; padding: 10px 8px 9px; border: 1px solid #ffffff1a; border-bottom: 3px solid var(--cat); border-radius: 5px; background: radial-gradient(circle at 50% 30%, color-mix(in srgb, var(--wine, #1b2a3c) 30%, #141a22), #090c11 72%); color: #ece2cf; cursor: pointer; box-shadow: inset 0 2px 8px #000a; transition: border-color .15s, transform .15s; }
 .ware img, .ware > span:first-child { width: 88px; height: 88px; object-fit: contain; filter: drop-shadow(0 6px 8px #000c); }
 .ware .noImage { width: 88px; height: 88px; font-size: 32px; }
 .wareStock { position: absolute; top: 6px; right: 6px; padding: 1px 6px; border: 1px solid #ffffff26; border-radius: 3px; background: #07080bd9; font: 600 10px system-ui, sans-serif; color: #e9dcc0; }
@@ -224,3 +224,34 @@
 .salary { display: grid; gap: 6px; padding: 18px 24px; border: 1px solid var(--line); border-left: 3px solid var(--brass); border-radius: 6px; background: linear-gradient(180deg, #13203a, #0e1828); }
 .salary h2 { margin: 0; font: 400 20px Georgia, serif; }
 .salary p { margin: 0; font-size: 14px; line-height: 1.55; }
+
+/* Spielwerte und Steuerung an der Theke */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; }
+.sort { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); }
+.sort select { min-height: 40px; padding: 6px 10px; border: 1px solid #a78c534a; border-radius: 4px; background: #0b1421; color: var(--paper); }
+.onlyMine { display: flex; align-items: center; gap: 8px; min-height: 40px; font-size: 13px; color: #e2d8c5; cursor: pointer; }
+.onlyMine input { width: 18px; height: 18px; accent-color: #d6a94f; }
+.kinds { display: flex; flex-wrap: wrap; gap: 4px; }
+.kinds button { min-height: 34px; padding: 5px 12px; border: 1px solid #ffffff1c; border-radius: 3px; background: transparent; color: #cfc6b6; font-size: 13px; cursor: pointer; }
+.kinds button[aria-pressed=true] { border-color: var(--accent); background: #c8a96a26; color: #fff4da; }
+.kinds button:focus-visible, .fitting button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+.wareFacts { display: grid; grid-template-columns: 1fr auto; gap: 1px; width: 100%; margin-top: 2px; border: 1px solid #c9a45c33; border-radius: 3px; overflow: hidden; background: #c9a45c26; font: 12px/1.3 system-ui, sans-serif; }
+.wareFacts > span { display: grid; padding: 3px 7px; background: #0b111b; text-align: left; }
+.wareFacts i { font-style: normal; font-size: 11px; color: #a9b4c5; }
+.wareFacts b { font-weight: 600; color: #f0d79c; }
+.page .waresGrid { grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 10px; }
+.page .ware { grid-template-rows: 122px auto; }
+.page .ware img, .page .ware > span:first-child { width: 100%; height: 118px; }
+.page .wareName { font-size: 14px; }
+.page .priceTag { font-size: 13px; padding: 3px 11px; margin-top: 3px; }
+.page .banner[data-slim] { min-height: 0; padding-block: 14px; align-items: center; }
+.ware .priceTag { align-self: end; }
+.rules { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1px; margin: 0; border: 1px solid #c9a45c44; border-radius: 4px; overflow: hidden; background: #c9a45c33; }
+.rules > div { padding: 7px 9px; background: #0d131d; }
+.rules dt { font-size: 11px; color: #9fb0c8; }
+.rules dd { margin: 1px 0 0; font: 600 14px/1.25 system-ui, sans-serif; color: #f1e8d4; font-variant-numeric: tabular-nums; }
+.ruleNote { margin: 0; font-size: 13px; line-height: 1.5; color: #d9c08a; }
+.fitting { display: grid; gap: 5px; font-size: 13px; color: var(--muted); }
+.fitting button { display: flex; justify-content: space-between; gap: 10px; min-height: 36px; padding: 6px 10px; border: 1px solid #ffffff22; border-radius: 4px; background: #0b1019; color: #efe3cb; text-align: left; cursor: pointer; }
+.fitting button:hover { border-color: var(--accent); }
+.fitting button b { color: #f4d690; font-weight: 600; white-space: nowrap; }

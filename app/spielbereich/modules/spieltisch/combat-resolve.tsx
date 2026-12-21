@@ -12,7 +12,7 @@ export function CombatResolve({events,figures,busy,run}:{events:readonly DiceEve
  const [openId,setOpenId]=useState(''),[skipped,setSkipped]=useState<string[]>([]);
  const waiting=openDamage(events).filter(e=>!skipped.includes(e.id)),current=events.find(e=>e.id===openId),next=waiting.at(-1);
  return <>
-  {next&&!openId&&<div className={styles.notice} role="status"><Swords aria-hidden="true"/><span><small>{next.authorName} · Treffer{waiting.length>1?' (+'+(waiting.length-1)+')':''}</small><strong>{next.combatRef!.itemName}: {next.result.netSuccesses} {damageKindLabels[next.combatRef!.damageKind!]}</strong></span><button type="button" onClick={()=>setOpenId(next.id)}>Abwickeln</button><button type="button" aria-label="Treffer nicht abwickeln" title="Nicht abwickeln" onClick={()=>setSkipped(old=>[...old,next.id])}><X/></button></div>}
+  {next&&!openId&&<div className={styles.notice} role="status"><Swords aria-hidden="true"/><span><small>{next.authorName} · Treffer{waiting.length>1?' (+'+(waiting.length-1)+')':''}</small><strong>{next.combatRef!.itemName}: {next.result.netSuccesses} {next.result.netSuccesses===1?'Stufe':'Stufen'}, {damageKindLabels[next.combatRef!.damageKind!].toLowerCase()}</strong></span><button type="button" onClick={()=>setOpenId(next.id)}>Abwickeln</button><button type="button" aria-label="Treffer nicht abwickeln" title="Nicht abwickeln" onClick={()=>setSkipped(old=>[...old,next.id])}><X/></button></div>}
   {current&&<ResolveDialog key={current.id} event={current} figures={figures} busy={busy} run={run} onClose={()=>setOpenId('')}/>}
  </>;
 }

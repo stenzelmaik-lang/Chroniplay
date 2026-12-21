@@ -11,6 +11,8 @@ import {stageSchema,type StageObject} from '@/domain/live-stage';
  */
 /** Shown items lie side by side across the middle of the table, a second row a little lower. */
 const slot=(n:number)=>({x:.2+(n%4)*.19,y:.22+(Math.floor(n/4)%3)*.08,w:.18,h:.44});
+/** Waffen tragen Werte und Knöpfe auf der Karte und brauchen mehr Höhe. */
+const weaponSlot=(n:number)=>({x:[.3,.5,.7,.1][n%4],y:.11+(Math.floor(n/4)%3)*.05,w:.18,h:.56});
 export async function showStageItem(a:Actor,sessionId:string,itemId:string,use:boolean){
  if(a.gm)throw new HttpError(403,'Die Spielleitung legt Gegenstände über die Regie auf.');
  const db=database(),row=await ownItem(db,a,itemId);
@@ -26,7 +28,7 @@ export async function showStageItem(a:Actor,sessionId:string,itemId:string,use:b
   const {row:stageRow,room}=await stageRoom(a,sessionId),state=storedStage(room);
   const existing=state.objects.find((o):o is Exclude<StageObject,{kind:'note'}>=>o.kind!=='note'&&o.item?.itemId===item.id);
   const image=!item.catalogAssetPath&&item.imageFileId?{media:'image' as const,sourceFileId:item.imageFileId}:{};
-  const placed:Exclude<StageObject,{kind:'note'}>={id:existing?.id||crypto.randomUUID(),kind:'document',title:item.name.slice(0,200),rect:existing?.rect||slot(state.objects.filter(o=>o.kind!=='note'&&o.item).length),
+  const placed:Exclude<StageObject,{kind:'note'}>={id:existing?.id||crypto.randomUUID(),kind:'document',title:item.name.slice(0,200),rect:existing?.rect||(item.category==='Waffe'?weaponSlot:slot)(state.objects.filter(o=>o.kind!=='note'&&o.item).length),
    visibility:'group',recipients:null,sourceId:item.id,sourceKind:'record',ownerId:a.id,...(item.description?{documentContent:item.description.slice(0,50000)}:{}),...image,
    item:{itemId:item.id,holder:holder.slice(0,200),category:item.category,quantity:item.quantity,...(item.catalogAssetPath&&/^\/[A-Za-z0-9/_.-]{1,300}$/.test(item.catalogAssetPath)?{assetPath:item.catalogAssetPath}:{}),...(use?{used:true}:{}),...(contents?{contents}:{})}};
   if(!existing&&state.objects.length>=160)throw new HttpError(409,'Auf dem Tisch ist kein Platz mehr. Die SL muss erst etwas abräumen.');

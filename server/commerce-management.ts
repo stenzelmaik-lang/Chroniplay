@@ -1,3 +1,4 @@
+import {itemFacts} from './item-facts';
 import {z} from 'zod';
 import type {D1Database} from '@cloudflare/workers-types';
 import {gmOnly,HttpError,type Actor} from './access';
@@ -58,7 +59,7 @@ export async function commerceManagementView(db:D1Database,a:Actor,merchantId:st
   ]);
   const selected=merchants.results.find(row=>row.id===merchantId);
   const resolve=await wareResolver(db,a.campaignId);
-  const stock=selected?(await db.prepare('SELECT id,catalog_item_id,unit_price_minor,quantity,status,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? ORDER BY catalog_item_id').bind(a.campaignId,merchantId).all<{id:string;catalog_item_id:string;unit_price_minor:number|null;quantity:number;status:string;version:number}>()).results.map(row=>{const ware=resolve(row.catalog_item_id,false);return {...row,name:ware?.name??row.catalog_item_id,category:ware?.category??'Sonstiges',custom:!!ware?.custom,asset:ware?.asset};}):[];
+  const stock=selected?(await db.prepare('SELECT id,catalog_item_id,unit_price_minor,quantity,status,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? ORDER BY catalog_item_id').bind(a.campaignId,merchantId).all<{id:string;catalog_item_id:string;unit_price_minor:number|null;quantity:number;status:string;version:number}>()).results.map(row=>{const ware=resolve(row.catalog_item_id,false);return {...row,rules:itemFacts(row.catalog_item_id),name:ware?.name??row.catalog_item_id,category:ware?.category??'Sonstiges',custom:!!ware?.custom,asset:ware?.asset};}):[];
   return {scope:a.campaignId+':'+a.id,merchants:merchants.results,selectedMerchant:selected??null,stock,characters:selection.characters,templates:templateView(),customWares:await listCustomWares(db,a.campaignId)};
 }
 

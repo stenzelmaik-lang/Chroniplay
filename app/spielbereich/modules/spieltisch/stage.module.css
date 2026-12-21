@@ -49,31 +49,27 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
   padding:10px 14px;border:1px solid #c0a46e66;border-radius:8px;background:#10201ef5;box-shadow:0 8px 24px #0007;pointer-events:auto;
 }
 .diceValues{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;list-style:none;max-height:125px;overflow:auto;padding:0;margin:0}
-.diceValues li{
-  display:grid;place-items:center;min-width:33px;height:34px;padding:0 5px;border:1px solid #c0a46e60;border-radius:5px;
-  background:#1d2e2c;color:#f2e5cc;box-shadow:inset 0 1px #ffe0a818;font:600 18px Georgia,serif;
-}
+.diceValues li{display:block}
+.diceValues li svg{width:38px;height:auto}
+.diceEffect[data-large=true] .diceValues li svg{width:31px}
 .diceScope{display:flex;align-items:center;justify-content:center;gap:6px 9px;flex-wrap:wrap;font:12px/1.4 Arial,sans-serif;color:#e4e3d8;margin:8px 0 0}
 .diceScope strong{padding:3px 6px;border:1px solid currentColor;border-radius:4px;font-size:11px;font-weight:600}
 .diceScope small{color:#c2c9bd;font-size:11px}
 .diceSummary .diceReadout{top:50%;bottom:auto;transform:translate(-50%,-50%);width:min(390px,calc(100% - 32px));padding:50px 36px;background:#29172fee;border:0;clip-path:polygon(28% 0,72% 0,100% 28%,100% 72%,72% 100%,28% 100%,0 72%,0 28%);filter:drop-shadow(0 10px 22px #0008)}
 .drawerBody :global(.dice-panel>a){display:none}
-.drawerBody :global(.dice-results){display:flex;flex-wrap:wrap;gap:5px;margin-top:15px}.drawerBody :global(.dice-results .die){display:grid;place-items:center;min-width:27px;height:30px;padding:0 6px;border:1px solid #bca27166;border-radius:4px;background:#203033;color:#e7dac0;font:600 16px Georgia,serif}.drawerBody :global(.dice-results .die.success){border-color:#d6b36f;color:#ffe3a2}
-.diceValues li.successDie{color:#c2e7cc;border-color:#82ad8c;background:#244039}
-.diceValues li.oneDie{color:#ffc2bd;border-color:#b66368;background:#38272c}
-.diceValues li.cancelledDie{text-decoration:line-through;color:#c7c2b8;border-style:dashed}
 .diceScope strong[data-outcome=success]{color:#b5dcbd}.diceScope strong[data-outcome=failure]{color:#ead2a9}.diceScope strong[data-outcome=botch]{color:#f2aca8}
-.drawerBody :global(.dice-results .die.cancelled){text-decoration:line-through;border-style:dashed;color:#ab9a9c}.drawerBody :global(.dice-results .die.one){color:#ff969d;border-color:#a34c57}
 .drawerBody :global(.v20-result){border-left:3px solid #b09b73;padding:12px 14px;background:#19272b;margin-top:15px;line-height:1.5}.drawerBody :global(.v20-result p){margin:5px 0 0;font-size:12px}.drawerBody :global(.v20-result small){display:block;font-size:11px;margin-top:6px}.drawerBody :global(.v20-result.success){border-color:#77ae8d}.drawerBody :global(.v20-result.botch){border-color:#b84956;background:#302126;color:#ffd4d7}
 .drawerBody :global(.w10-history){margin-top:17px;border-top:1px solid var(--line);padding-top:12px}.drawerBody :global(.w10-history summary){cursor:pointer;color:#d9c8a2}.drawerBody :global(.w10-history ol){list-style:none;padding:0;margin:12px 0}.drawerBody :global(.w10-history li){border-bottom:1px solid var(--line);padding:12px 0;font-size:12px}.drawerBody :global(.w10-history header){display:flex;justify-content:space-between;gap:12px}.drawerBody :global(.w10-history time){color:#b8b4aa;font-size:11px}.drawerBody :global(.w10-history p){margin:7px 0;overflow-wrap:anywhere}.drawerBody :global(.w10-history small){display:block;color:#c3bcb0;line-height:1.5}
 
 /* W10 v1.2: scoped ChroniPlay materials, persistent central result, accessible scope controls. */
 .diceCanvasArea{inset:auto;left:50%;top:50%;transform:translate(-50%,-50%);width:min(1000px,calc(100% - 24px));height:min(600px,calc(100% - 190px))}
 .diceEffect[data-large=true] .diceCanvasArea{width:min(1260px,calc(100% - 24px));height:min(720px,calc(100% - 190px))}
+/* Mit Rechnung und Folgeknopf ist die Ergebnistafel höher: die Schale rückt nach oben und bleibt frei. */
+.diceEffect[data-detail] .diceCanvasArea,.diceEffect[data-detail][data-large=true] .diceCanvasArea{top:84px;transform:translateX(-50%);height:calc(100% - 384px)}
 .diceHelp{display:block;text-align:center;margin-top:6px;color:#b8c5c7;font:11px/1.5 Arial,sans-serif}
 .nextRoll,.pendingRoll{position:absolute;left:50%;transform:translateX(-50%);z-index:3;pointer-events:auto;min-height:42px;border:1px solid #bca27166;border-radius:6px;background:#0b1f27ed;color:#eae3d2;padding:9px 15px;font-size:12px}.nextRoll{top:96px}.pendingRoll{top:18px}
 .diceStaticTray{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);display:flex;flex-wrap:wrap;align-content:center;justify-content:center;gap:12px;width:min(700px,calc(100% - 40px));min-height:220px;padding:65px 50px;background:#10323af5;border:5px solid #242c2e;clip-path:polygon(26% 0,74% 0,100% 26%,100% 74%,74% 100%,26% 100%,0 74%,0 26%)}
-.staticDie{display:grid;place-items:center;width:48px;height:51px;background:linear-gradient(135deg,#41484b,#101619 70%);clip-path:polygon(50% 0,100% 29%,92% 75%,50% 100%,8% 75%,0 29%);font:600 23px Georgia,serif;color:#f2d7aa;text-shadow:0 1px 2px #000}
+.staticDie svg{width:52px;height:auto}
 @media(max-width:1100px){.diceEffect>header{top:12px;gap:10px}.diceEffect button span{display:none}.diceReadout{bottom:87px}}
 @media(max-width:650px){
   .diceEffect>header{top:50px;gap:8px;max-width:calc(100% - 24px)}
@@ -81,7 +77,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
   .diceEffect button{min-width:40px}.nextRoll{top:145px}.diceHelp{font-size:10px}
   .diceCanvasArea,.diceEffect[data-large=true] .diceCanvasArea{height:calc(100% - 240px)}
   .diceReadout{bottom:84px;padding:9px 10px}.diceValues{max-height:96px}
-  .diceStaticTray{gap:7px;padding:50px 24px}.staticDie{width:32px;height:36px;font-size:20px}
+  .diceStaticTray{gap:7px;padding:50px 24px}.staticDie svg{width:36px}
 }
 .app *{box-sizing:border-box}.app button,.app select,.app input,.app textarea{font:inherit}.app button{cursor:pointer}.app button:disabled{opacity:.5;cursor:wait}.app button:focus-visible,.app select:focus-visible,.app input:focus-visible,.app textarea:focus-visible{outline:2px solid #d6b36f;outline-offset:3px}.app button{color:inherit}.sceneInfo{position:absolute;left:28px;top:28px;max-width:min(720px,80%);padding:18px;background:#10191de6;z-index:1;max-height:36%;overflow:auto}.readerViewport img,.readerViewport video{max-width:100%;max-height:75vh}.empty{padding:2rem;color:#b7bdb6}
 
@@ -168,14 +164,8 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
   background:#182a29;box-shadow:inset 0 1px #efce8c1c;
 }
 .diceDesk :global(.dice-panel h2){margin:0 0 10px;font-size:21px}
-.diceDesk :global(.dice-panel .form-grid){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
-.diceDesk :global(.dice-panel .field){align-content:start;margin:0 0 12px;font-size:12px}
-.diceDesk :global(.dice-panel > .button){
-  width:100%;min-height:44px;background:linear-gradient(#e8c98f,#d0a86d);font-weight:700;color:#171c19;
-}
 .diceDesk :global(.dice-panel .muted){font-size:12px;line-height:1.5;color:#c2c9bd}
 .diceDesk :global(.dice-panel .muted:last-of-type){margin-bottom:0}
-.diceDesk :global(.dice-results:empty){display:none}
 .diceDesk .diceJournalTitle{margin:21px 0 10px}
 .rawRoll>summary{cursor:pointer;margin:0 0 8px;color:#e4c48b}
 

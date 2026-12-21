@@ -9,20 +9,22 @@ import styles from './combat.module.css';
 
 type Own=NonNullable<CombatView['own']>;
 type Base={view:CombatView;own:Own;image?:string;busy:boolean;run:CombatRun;onClose:()=>void};
-const signed=(n:number)=>n>0?'+'+n:'−'+Math.abs(n);
+const signed=(n:number)=>n>0?'+'+n:n<0?'−'+Math.abs(n):'0';
 const basisLabel={bogen:'Bogen',v20:'V20',haus:'Hausregel',sl:'SL'} as const;
 
+// Das Fenster hängt im Baum unter der Karte. Ohne diese Bremse würde jeder Klick darin auch die Karte anfassen.
+const stop=(e:{stopPropagation:()=>void})=>e.stopPropagation();
 /** Gemeinsames Fenster: modal, mit Escape schließbar, der Fokus kehrt zur Karte zurück. */
 function Frame({title,kicker,image,onClose,children}:{title:string;kicker:string;image?:string;onClose:()=>void;children:ReactNode}){
  const ref=useRef<HTMLDialogElement>(null);
  useEffect(()=>{const el=ref.current;if(el&&!el.open)el.showModal();return()=>el?.close();},[]);
- return <dialog ref={ref} className={styles.dialog} aria-label={kicker+': '+title} onCancel={onClose} onKeyDown={e=>e.stopPropagation()}>
+ return <dialog ref={ref} className={styles.dialog} aria-label={kicker+': '+title} onCancel={onClose} onKeyDown={stop} onPointerDown={stop} onPointerMove={stop} onPointerUp={stop} onClick={stop} onDoubleClick={stop}>
   <header className={styles.dialogHead}><span className={styles.dialogImage}>{image?<img src={image} alt=""/>:<Package aria-hidden="true"/>}</span><div><small>{kicker}</small><h2>{title}</h2></div><button type="button" aria-label="Fenster schließen" onClick={onClose}><X/></button></header>
   {children}
  </dialog>;
 }
 function Choice<T extends string>({legend,value,options,onChange}:{legend:string;value:T;options:{id:T;label:string;note?:string;disabled?:boolean}[];onChange:(next:T)=>void}){
- return <fieldset className={styles.choice}><legend>{legend}</legend><div>{options.map(o=><label key={o.id} data-on={o.id===value||undefined} data-off={o.disabled||undefined}><input type="radio" name={legend} checked={o.id===value} disabled={o.disabled} onChange={()=>onChange(o.id)}/><span>{o.label}</span>{o.note&&<small>{o.note}</small>}</label>)}</div></fieldset>;
+ return <fieldset className={styles.choice}><legend>{legend}</legend><div data-pairs={options.length===4||undefined}>{options.map(o=><label key={o.id} data-on={o.id===value||undefined} data-off={o.disabled||undefined}><input type="radio" name={legend} checked={o.id===value} disabled={o.disabled} onChange={()=>onChange(o.id)}/><span>{o.label}</span>{o.note&&<small>{o.note}</small>}</label>)}</div></fieldset>;
 }
 function Stepper({label,value,min,max,onChange,format=String}:{label:string;value:number;min:number;max:number;onChange:(n:number)=>void;format?:(n:number)=>string}){
  return <div className={styles.stepper} role="group" aria-label={label}><span>{label}</span><button type="button" aria-label={label+' verringern'} disabled={value<=min} onClick={()=>onChange(value-1)}><Minus/></button><output>{format(value)}</output><button type="button" aria-label={label+' erhöhen'} disabled={value>=max} onClick={()=>onChange(value+1)}><Plus/></button></div>;
