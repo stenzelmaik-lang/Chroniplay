@@ -52,10 +52,10 @@ test('Fertigkeit ohne Wert: SG +1 bei Schusswaffen und Nahkampf, nicht beim Wurf
 test('Nahkampf braucht weder Munition noch Reichweite und kennt keine Deckung',()=>{
  const r=attack('katana-geschliffen',{range:'long',cover:'good',mode:'auto'});assert.equal(r.shots,0);assert.equal(r.difficulty,6);
 });
-test('Schaden: Grundwert plus Erfolge über den ersten hinaus, Kopf +1, Nahkampf mit Körperkraft und Stärke',()=>{
+test('Schaden: Grundwert plus Erfolge über den ersten hinaus, Kopf +1, Nahkampf mit Körperkraft und Potenz',()=>{
  const d=deriveDamage(W('pistole-dienst-9mm'),traits,3,'body');assert.equal(d.pool,6);assert.equal(d.kind,'lethal');assert.equal(d.kindAgainstVampire,'bashing');
  const head=deriveDamage(W('pistole-dienst-9mm'),traits,3,'head');assert.equal(head.pool,7);assert.equal(head.kindAgainstVampire,'lethal');
- // Katana: Körperkraft 2 + Stärke 1 + 3, zwei Erfolge → +1 = 7 tödlich, auch gegen Kainiten.
+ // Katana: Körperkraft 2 + Potenz 1 + 3, zwei Erfolge → +1 = 7 tödlich, auch gegen Kainiten.
  const k=deriveDamage(W('katana-geschliffen'),{strength:2,potence:1},2,'body');assert.equal(k.pool,7);assert.equal(k.kindAgainstVampire,'lethal');
  assert.throws(()=>deriveDamage(W('katana-geschliffen'),traits,0,'body'));
 });

@@ -1,4 +1,4 @@
-import {useEffect,useRef,useState} from 'react';
+import {useEffect,useRef,useState,type ReactNode} from 'react';
 import {FastForward,X,Users} from 'lucide-react';
 import {v20OutcomeLabel,type V20Report} from '@/domain/w10';
 import {CpIcon} from '../icons/cp-icons';
@@ -6,7 +6,7 @@ import styles from './stage.module.css';
 export type DicePresentation={id:string;dice:readonly number[];target:number;motionSeed:readonly number[];report?:V20Report};
 type Metrics={duration:number;asleep:boolean;contacts:number;diePairs:number;computeMs:number;endValues:number[];seed:number[];traySides:number};
 type View={ready:Promise<void>;dispose:()=>void;finish:()=>void};
-export function DiceEffect({result,author,title,animate=true,onClose,onCloseShared,pendingCount=0,nextTitle,nextAuthor,onNext}:{result:DicePresentation;author:string;title?:string;animate?:boolean;onClose:()=>void;onCloseShared?:()=>Promise<void>;pendingCount?:number;nextTitle?:string;nextAuthor?:string;onNext:()=>void}){
+export function DiceEffect({result,author,title,animate=true,onClose,onCloseShared,pendingCount=0,nextTitle,nextAuthor,onNext,children}:{children?:ReactNode;result:DicePresentation;author:string;title?:string;animate?:boolean;onClose:()=>void;onCloseShared?:()=>Promise<void>;pendingCount?:number;nextTitle?:string;nextAuthor?:string;onNext:()=>void}){
   const host=useRef<HTMLDivElement>(null),skip=useRef<HTMLButtonElement>(null),close=useRef<HTMLButtonElement>(null),view=useRef<View|null>(null),finishRequested=useRef(!animate);
   const profile=new URLSearchParams(location.search),testStatic=profile.get('testMotion')==='reduce',testCanvasOff=profile.get('testCanvas')==='off';
   const [reduced,setReduced]=useState(()=>matchMedia('(prefers-reduced-motion: reduce)').matches||testStatic),[phase,setPhase]=useState<'preparing'|'rolling'|'settled'|'fallback'>('preparing'),[error,setError]=useState(''),[failureReason,setFailureReason]=useState(''),[metrics,setMetrics]=useState<Metrics|null>(null),[closing,setClosing]=useState(false);
@@ -53,6 +53,7 @@ export function DiceEffect({result,author,title,animate=true,onClose,onCloseShar
         <span>{result.report.netSuccesses} {result.report.netSuccesses === 1 ? 'Erfolg' : 'Erfolge'}</span>
         {result.report.cancelled > 0 && <small>{result.report.cancelled} durch Einsen aufgehoben</small>}
       </p>}
+      {!moving&&children}
       {(reduced||phase==='fallback')&&<small className={styles.diceHelp}>{reduced?'Reduzierte Bewegung.':'Vereinfachte Ansicht.'}</small>}{error&&<p role="alert">{error}</p>}
     </div>
   </section>;

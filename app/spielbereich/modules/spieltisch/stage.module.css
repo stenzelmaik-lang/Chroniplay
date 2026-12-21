@@ -295,3 +295,6 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 @keyframes welcomeIn{from{opacity:0;transform:translate(-50%,-46%)}to{opacity:1;transform:translate(-50%,-50%)}}
 @media (prefers-reduced-motion:reduce){.welcome{animation:none}}
 @media (max-width:640px){.welcome{width:92%;padding:18px 16px}.welcomeText{font-size:16px}}
+/* Ausgespielte Waffen: der nächste Schritt nach einem Treffer steht direkt unter dem Ergebnis. */
+.diceReadout .damageRoll{margin:10px auto 0;padding:8px 18px;border-color:#d9685a;background:#7b231d;color:#fff1e6;font-size:14px;font-weight:600;pointer-events:auto}
+.diceReadout .damageRoll:hover:not(:disabled){background:#97302a}

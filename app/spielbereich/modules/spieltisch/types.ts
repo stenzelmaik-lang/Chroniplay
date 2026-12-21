@@ -3,7 +3,7 @@ export type {Rect};
 export type Viewer=string;
 export type NoteObject=Extract<StoredObject,{kind:'note'}>;
 export type StageObject=StoredObject;
-export type DiceEvent={id:string;sessionId:string;sequence:number;revision:number;kind:'roll';authorId:string;authorName:string;at:string;status:'settled_open'|'closed_shared';roll:{pool:number;target:number;dice:number[]};result:import('@/domain/w10').V20Report;rulesVersion?:string;journalArchived?:boolean;animationSeed:number[];checkRef?:{requestId:string;characterId:string;characterVersion:number;selection:{attributeId:string;abilityId?:string;specialtyId?:string};provenance:unknown[];title:string}};
+export type DiceEvent={id:string;sessionId:string;sequence:number;revision:number;kind:'roll';authorId:string;authorName:string;at:string;status:'settled_open'|'closed_shared';roll:{pool:number;target:number;dice:number[]};result:import('@/domain/w10').V20Report;rulesVersion?:string;journalArchived?:boolean;animationSeed:number[];checkRef?:{requestId:string;characterId:string;characterVersion:number;selection:{attributeId:string;abilityId?:string;specialtyId?:string};provenance:unknown[];title:string};combatRef?:import('@/domain/weapon-rules').CombatRef};
 export type DiceJournal={sessionId:string;epoch:number;revision:number;events:DiceEvent[]};
 export type VitalsSnapshot=Awaited<ReturnType<typeof import('@/server/live-vitals').vitalsSnapshot>>;
 export type TableCharacter=VitalsSnapshot['characters'][number];
@@ -23,3 +23,5 @@ export type RegieMaterial=Awaited<ReturnType<typeof import('@/server/material-st
 /** A pager message prepared in the scene (Command Center); recipientIds empty means the whole round. */
 export type PreparedPager={id:string;title:string;sender:string;text:string;priority:'normal'|'hoch';recipientIds:string[];cue:string};
 export type TestDocument={title:string;content?:string;url?:string;mime?:string;caption?:string;pages?:{title:string}[]};
+/** Titel eines Wurfs: Probe, ausgespielter Gegenstand oder freier Wurf. */
+export const diceTitle=(event?:Pick<DiceEvent,"checkRef"|"combatRef">)=>event?.checkRef?.title||event?.combatRef?.title||undefined;

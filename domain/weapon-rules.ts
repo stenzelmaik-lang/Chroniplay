@@ -116,7 +116,7 @@ export type DamageResult = Readonly<{ pool: number; difficulty: 6; kind: DamageK
 export function deriveDamage(w: WeaponRules, t: Pick<AttackTraits, 'strength' | 'potence'>, netSuccesses: number, zone: AttackChoice['zone'], ammo?: AmmoRules | null): DamageResult {
   if (!Number.isSafeInteger(netSuccesses) || netSuccesses < 1) throw Error('Ohne Treffer gibt es keinen Schadenswurf.');
   const parts: RulePart[] = [], add = (id: string, label: string, amount: number, basis: RuleBasis) => { if (amount) parts.push(Object.freeze({ id, label, amount, basis })); };
-  if (w.damage.base === 'strength') { add('strength', 'Körperkraft', t.strength, 'bogen'); add('potence', 'Disziplin Stärke', t.potence, 'v20'); }
+  if (w.damage.base === 'strength') { add('strength', 'Körperkraft', t.strength, 'bogen'); add('potence', 'Disziplin Potenz', t.potence, 'v20'); }
   if (ammo?.fixedDamage != null) add('weapon', ammo.label, ammo.fixedDamage, 'haus');
   else { add('weapon', 'Waffe', w.damage.dice, w.basis); add('ammo', ammo?.label ?? '', ammo?.damage ?? 0, 'haus'); }
   add('successes', 'Zusätzliche Erfolge', netSuccesses - 1, 'v20');
@@ -149,3 +149,35 @@ const helpfulCategories = new Set(['Werkzeug', 'Medizin', 'Elektronik']);
 export const equipmentBonus = (category: string) => helpfulCategories.has(category) ? 1 : 0;
 /** Verfügbare Schüsse in mitgeführten Packungen; verschossene Patronen zählt der Eintrag selbst mit. */
 export function roundsLeft(quantity: number, ammo: AmmoRules, spent: number) { return Math.max(0, quantity * ammo.rounds - Math.max(0, spent)); }
+
+/** Eigene Waffen ohne Katalogvorlage: liest „4“ oder „Kraft+2“ aus dem Waffenprofil. Unlesbares ergibt keine Regel. */
+export function customWeapon(profile: { damage: string; range?: string; capacity?: string; weaponType?: string; concealmentClass?: 'T' | 'J' | 'M' | 'N' | null } | undefined): WeaponRules | null {
+  if (!profile) return null;
+  const kind: DamageKind = /schwer/i.test(profile.damage) ? 'aggravated' : /wucht|schlag/i.test(profile.damage) ? 'bashing' : 'lethal';
+  const strength = /^\s*(?:Kraft|Körperkraft)\s*(?:\+\s*(\d{1,2}))?/i.exec(profile.damage), fixed = /^\s*(\d{1,2})(?!\d)/.exec(profile.damage);
+  if (!strength && !fixed) return null;
+  const dice = Math.min(20, Number(strength ? strength[1] ?? 0 : fixed![1]));
+  if (!strength && dice < 1) return null;
+  const common = { basis: 'haus' as const, damage: { kind, base: strength ? 'strength' as const : 'fixed' as const, dice }, accuracy: 0, minStrength: 1, hands: 1, concealment: profile.concealmentClass ?? 'N' as const };
+  if (strength || profile.weaponType === 'MELEE') return { kind: 'melee', attack: { attribute: 'Geschick', ability: 'Nahkampf' }, ...common };
+  const range = /\d{1,4}/.exec(profile.range ?? ''), capacity = /\d{1,3}/.exec(profile.capacity ?? '');
+  return { kind: 'ranged', attack: { attribute: 'Geschick', ability: 'Schusswaffen' }, ...common, range: range ? Math.max(1, Number(range[0])) : 20, capacity: capacity ? Number(capacity[0]) || null : null, ammoGroup: null, modes: ['single'], builtIn: [] };
+}
+
+/** Was der Spieltisch über einen ausgespielten Gegenstand weiß. `own` nur für die Person, der er gehört. */
+export type CombatAmmoOption = Readonly<{ itemId: string; name: string; label: string; left: number; damage: string }>;
+export type CombatAccessoryOption = Readonly<{ itemId: string; name: string; kind: AccessoryKind; slot: string; note: string }>;
+export type CombatItemAction = Readonly<{ id: string; label: string; attribute: string; ability: string; note: string; pool: number | null; difficulty: number; parts: readonly RulePart[]; blocked: string | null }>;
+export type CombatView = Readonly<{
+  itemId: string; name: string; category: string; weightGrams: number | null; weapon: WeaponRules | null; armor: Readonly<{ value: number; dexterityPenalty: number }> | null;
+  own: null | Readonly<{ characterId: string; characterName: string; blocked: string | null; traits: AttackTraits | null; loaded: number | null; ammo: AmmoRules | null; ammoOptions: readonly CombatAmmoOption[]; accessories: readonly CombatAccessoryOption[]; actions: readonly CombatItemAction[] }>;
+}>;
+export type CombatPhase = 'attack' | 'damage' | 'soak' | 'check';
+/** Steht am Würfelereignis. Die Runde sieht Waffe, Rechnung und Ergebnis; `resolution` bleibt verdeckt, bis die SL offen würfelt. */
+export type CombatRef = Readonly<{
+  phase: CombatPhase; title: string; itemId: string; itemName: string; characterId?: string; parts: readonly RulePart[]; difficultyParts: readonly RulePart[];
+  zone?: AttackChoice['zone']; mode?: FireMode; shots?: number; ammo?: AmmoRules | null; attackId?: string; damageId?: string;
+  damageKind?: DamageKind; kindAgainstVampire?: DamageKind; armorShift?: number;
+  resolution?: CombatResolution;
+}>;
+export type CombatResolution = Readonly<{ victim: Victim; characterId: string | null; name: string; soakId: string | null; kind: DamageKind; levels: number; applied: boolean; open: boolean }>;

@@ -126,7 +126,7 @@ function diceEvent(e:LiveEvent,index:number,runId:string){
  return {
   id:e.id,sessionId:runId,sequence:e.sequence||index+1,revision:e.revision||1,kind:'roll' as const,
   authorId:e.authorId,authorName:e.authorName,at:e.at,status:e.closedShared?'closed_shared' as const:'settled_open' as const,
-  roll:e.roll!,result:reportForStoredV20Roll(e.roll!,e.report),rulesVersion:e.rulesVersion,checkRef:e.checkRef,
+  roll:e.roll!,result:reportForStoredV20Roll(e.roll!,e.report),rulesVersion:e.rulesVersion,checkRef:e.checkRef,...(e.combatRef?{combatRef:e.combatRef}:{}),
   animationSeed:e.animationSeed||[...e.id.replaceAll('-','').matchAll(/.{8}/g)].map(m=>parseInt(m[0],16)),
  };
 }
