@@ -180,6 +180,60 @@
     }
   },
   {
+    "itemId": "item.katana-geschliffen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sword",
+    "distinctUseNote": "Langes Schwert; Bauform und Qualität sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "N",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Langes Schwert, nicht verbergbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.langschwert",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "sword",
+    "distinctUseNote": "Langes Schwert; Bauform und Qualität sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "M",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Schwert, nur unter langem Mantel. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.tomahawk-taktisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "tomahawk-taktisch",
+    "distinctUseNote": "Taktischer Tomahawk: eigenständige Objektart (Klingen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "MELEE",
+      "concealmentClass": "J",
+      "rangeMeters": null,
+      "ratePerTurn": null,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Kurzer Stiel, unter der Jacke tragbar. Nahkampf: Reichweite, Schussfolge, Kapazität und Munition bewusst null.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
     "itemId": "item.teleskopschlagstock",
     "acquisition": "tradable",
     "valuation": "priced",
@@ -551,7 +605,7 @@
       "ratePerTurn": 1,
       "capacity": 1,
       "ammoGroup": "crossbow",
-      "note": "Annahme: ein Bolzen, Spannen kostet Zeit; Fertigkeitszuordnung offen.",
+      "note": "Hausregel: kleine Armbrust, ein Bolzen.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -600,12 +654,12 @@
     "weaponTemplate": {
       "status": "draft",
       "weaponType": "FIREARM",
-      "concealmentClass": "J",
-      "rangeMeters": 25,
-      "ratePerTurn": 3,
+      "concealmentClass": "T",
+      "rangeMeters": 20,
+      "ratePerTurn": 4,
       "capacity": 15,
       "ammoGroup": "handgun",
-      "note": "Annahme: kompakte Halbautomatik, ca. 15 Schuss, wirksam auf Raumdistanz bis ca. 25 m.",
+      "note": "Waffenklasse: leichte Pistole.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -613,17 +667,17 @@
     "itemId": "item.pistole-gross-45",
     "acquisition": "tradable",
     "valuation": "priced",
-    "distinctUseKey": "pistole-gross-45",
-    "distinctUseNote": "Großkalibrige Stahlpistole: eigenständige Objektart (Pistolen), keine bloße Variante eines anderen Eintrags.",
+    "distinctUseKey": "heavy-pistol",
+    "distinctUseNote": "Schwere Pistole; Schiene und Magazin sind Varianten.",
     "weaponTemplate": {
       "status": "draft",
       "weaponType": "FIREARM",
       "concealmentClass": "J",
       "rangeMeters": 25,
-      "ratePerTurn": 2,
+      "ratePerTurn": 3,
       "capacity": 8,
       "ammoGroup": "handgun",
-      "note": "Annahme: einreihiges Magazin mit 8 Schuss, starker Rückstoß senkt die Schussfolge.",
+      "note": "Waffenklasse: schwere Pistole; einreihiges Magazin.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -638,10 +692,10 @@
       "weaponType": "FIREARM",
       "concealmentClass": "T",
       "rangeMeters": 10,
-      "ratePerTurn": 2,
+      "ratePerTurn": 3,
       "capacity": 6,
       "ammoGroup": "handgun",
-      "note": "Annahme: kurze Visierlinie, nur Nahdistanz sinnvoll, 6 Schuss.",
+      "note": "Hausregel: Kleinstwaffe unterhalb der Waffentabelle.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -655,11 +709,11 @@
       "status": "draft",
       "weaponType": "FIREARM",
       "concealmentClass": "J",
-      "rangeMeters": 25,
-      "ratePerTurn": 2,
+      "rangeMeters": 20,
+      "ratePerTurn": 3,
       "capacity": 8,
       "ammoGroup": "handgun",
-      "note": "Annahme: historische Bauart mit 8 Schuss; Zuverlässigkeit erzählerisch.",
+      "note": "Waffenklasse: leichte Pistole, langsamer und mit kleinem Magazin.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -672,12 +726,12 @@
     "weaponTemplate": {
       "status": "draft",
       "weaponType": "FIREARM",
-      "concealmentClass": "J",
-      "rangeMeters": 15,
-      "ratePerTurn": 2,
+      "concealmentClass": "T",
+      "rangeMeters": 12,
+      "ratePerTurn": 3,
       "capacity": 5,
       "ammoGroup": "revolver",
-      "note": "Annahme: Fünfschüsser mit kurzem Lauf, Nahdistanz.",
+      "note": "Waffenklasse: leichter Revolver; Trommel mit fünf Kammern.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -690,12 +744,12 @@
     "weaponTemplate": {
       "status": "draft",
       "weaponType": "FIREARM",
-      "concealmentClass": "M",
-      "rangeMeters": 30,
-      "ratePerTurn": 1,
+      "concealmentClass": "J",
+      "rangeMeters": 35,
+      "ratePerTurn": 2,
       "capacity": 6,
       "ammoGroup": "revolver",
-      "note": "Annahme: langer Lauf, sechs Schuss, Rückstoß begrenzt die Schussfolge.",
+      "note": "Waffenklasse: schwerer Revolver.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -711,9 +765,9 @@
       "concealmentClass": "N",
       "rangeMeters": 200,
       "ratePerTurn": 1,
-      "capacity": 4,
+      "capacity": 5,
       "ammoGroup": "rifle",
-      "note": "Annahme: Kammerverschluss mit kleinem Magazin; Optik für große Distanz.",
+      "note": "Waffenklasse: Gewehr.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -721,17 +775,17 @@
     "itemId": "item.flinte-pump",
     "acquisition": "tradable",
     "valuation": "priced",
-    "distinctUseKey": "flinte-pump",
-    "distinctUseNote": "Vorderschaftrepetierflinte: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "distinctUseKey": "pump-shotgun",
+    "distinctUseNote": "Pumpflinte; Ausstattung und Kürzung sind Varianten.",
     "weaponTemplate": {
       "status": "draft",
       "weaponType": "FIREARM",
-      "concealmentClass": "N",
-      "rangeMeters": 30,
+      "concealmentClass": "M",
+      "rangeMeters": 20,
       "ratePerTurn": 1,
       "capacity": 5,
       "ammoGroup": "shotgun",
-      "note": "Annahme: Röhrenmagazin mit 5 Patronen, wirksam auf kurze bis mittlere Distanz.",
+      "note": "Waffenklasse: Schrotflinte.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -739,17 +793,17 @@
     "itemId": "item.flinte-abgesaegt",
     "acquisition": "tradable",
     "valuation": "priced",
-    "distinctUseKey": "flinte-abgesaegt",
-    "distinctUseNote": "Abgesägte Doppelflinte: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "distinctUseKey": "double-barrel",
+    "distinctUseNote": "Doppelflinte; die Kürzung ist eine Variante.",
     "weaponTemplate": {
       "status": "draft",
       "weaponType": "FIREARM",
-      "concealmentClass": "M",
+      "concealmentClass": "J",
       "rangeMeters": 10,
       "ratePerTurn": 2,
       "capacity": 2,
       "ammoGroup": "shotgun",
-      "note": "Annahme: zwei Läufe, gekürzt, sehr kurze wirksame Distanz.",
+      "note": "Hausregel: gekürzte Doppelflinte, halbe Reichweite.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -766,8 +820,8 @@
       "rangeMeters": 150,
       "ratePerTurn": 3,
       "capacity": 10,
-      "ammoGroup": "rifle",
-      "note": "Annahme: Sportmagazin mit 10 Schuss; Halbautomatik-Regel bleibt offen.",
+      "ammoGroup": "assault",
+      "note": "Waffenklasse: Sturmgewehr ohne Dauerfeuer; Sportmagazin.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -785,7 +839,439 @@
       "ratePerTurn": 1,
       "capacity": 1,
       "ammoGroup": "rifle",
-      "note": "Annahme: Einzellader; ammoGroup rifle ist eine Grobzuordnung, Kaliber legt die SL fest.",
+      "note": "Hausregel: Einzellader für den Schießstand.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-dienst-9mm",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "service-pistol",
+    "distinctUseNote": "Dienstpistole mittlerer Größe; Epoche ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 20,
+      "ratePerTurn": 4,
+      "capacity": 17,
+      "ammoGroup": "handgun",
+      "note": "Waffenklasse: leichte Pistole; große Bauform, daher Jacke statt Tasche.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-taktisch-45",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "heavy-pistol",
+    "distinctUseNote": "Schwere Pistole; Schiene und Magazin sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 25,
+      "ratePerTurn": 3,
+      "capacity": 13,
+      "ammoGroup": "handgun",
+      "note": "Waffenklasse: schwere Pistole mit größerem Magazin.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.pistole-reihenfeuer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pistole-reihenfeuer",
+    "distinctUseNote": "Reihenfeuerpistole: eigenständige Objektart (Pistolen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 20,
+      "ratePerTurn": 3,
+      "capacity": 20,
+      "ammoGroup": "handgun",
+      "note": "Hausregel: leichte Pistole mit Feuerstoß und Dauerfeuer.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.mp-klein",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "mp-klein",
+    "distinctUseNote": "Kleine Maschinenpistole: eigenständige Objektart (Maschinenpistolen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 20,
+      "ratePerTurn": 3,
+      "capacity": 30,
+      "ammoGroup": "handgun",
+      "note": "Waffenklasse: kleine Maschinenpistole.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.mp-gross",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "submachine-gun",
+    "distinctUseNote": "Große Maschinenpistole; der Dämpferlauf ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 50,
+      "ratePerTurn": 3,
+      "capacity": 30,
+      "ammoGroup": "handgun",
+      "note": "Waffenklasse: große Maschinenpistole.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.mp-schallgedaempft",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "submachine-gun",
+    "distinctUseNote": "Große Maschinenpistole; der Dämpferlauf ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 40,
+      "ratePerTurn": 3,
+      "capacity": 30,
+      "ammoGroup": "handgun",
+      "note": "Waffenklasse: große Maschinenpistole; Dämpfer kostet Reichweite (Hausregel).",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.sturmgewehr-modern",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "assault-rifle",
+    "distinctUseNote": "Sturmgewehr; Bauart und Länge sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 150,
+      "ratePerTurn": 3,
+      "capacity": 30,
+      "ammoGroup": "assault",
+      "note": "Waffenklasse: Sturmgewehr.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.sturmgewehr-holzschaft",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "assault-rifle",
+    "distinctUseNote": "Sturmgewehr; Bauart und Länge sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 150,
+      "ratePerTurn": 3,
+      "capacity": 30,
+      "ammoGroup": "assault",
+      "note": "Waffenklasse: Sturmgewehr.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.sturmgewehr-kompakt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "assault-rifle",
+    "distinctUseNote": "Sturmgewehr; Bauart und Länge sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 80,
+      "ratePerTurn": 3,
+      "capacity": 30,
+      "ammoGroup": "assault",
+      "note": "Hausregel: gekürztes Sturmgewehr, geringere Reichweite, unter langem Mantel tragbar.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.scharfschuetzengewehr",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "scharfschuetzengewehr",
+    "distinctUseNote": "Scharfschützengewehr: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 400,
+      "ratePerTurn": 1,
+      "capacity": 5,
+      "ammoGroup": "rifle",
+      "note": "Waffenklasse: Gewehr; doppelte Reichweite durch schweren Lauf (Hausregel).",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.scharfschuetzengewehr-schwer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "scharfschuetzengewehr-schwer",
+    "distinctUseNote": "Schweres Präzisionsgewehr: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 800,
+      "ratePerTurn": 1,
+      "capacity": 5,
+      "ammoGroup": "rifle",
+      "note": "Hausregel: schweres Kaliber jenseits der Waffentabelle.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.praezisionsgewehr-selbstlader",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "praezisionsgewehr-selbstlader",
+    "distinctUseNote": "Selbstlade-Präzisionsgewehr: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 250,
+      "ratePerTurn": 2,
+      "capacity": 10,
+      "ammoGroup": "rifle",
+      "note": "Waffenklasse: Gewehr als Selbstlader (Hausregel).",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.unterhebelrepetierer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "unterhebelrepetierer",
+    "distinctUseNote": "Unterhebelrepetierer: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 100,
+      "ratePerTurn": 2,
+      "capacity": 8,
+      "ammoGroup": "revolver",
+      "note": "Hausregel: Revolverpatronen aus langem Lauf.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.maschinengewehr-leicht",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "maschinengewehr-leicht",
+    "distinctUseNote": "Leichtes Maschinengewehr: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 200,
+      "ratePerTurn": 3,
+      "capacity": 100,
+      "ammoGroup": "assault",
+      "note": "Hausregel: Gurtkasten, nur Feuerstoß und Dauerfeuer.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flinte-pump-abgesaegt",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pump-shotgun",
+    "distinctUseNote": "Pumpflinte; Ausstattung und Kürzung sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "J",
+      "rangeMeters": 10,
+      "ratePerTurn": 1,
+      "capacity": 4,
+      "ammoGroup": "shotgun",
+      "note": "Hausregel: gekürzte Schrotflinte, halbe Reichweite.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flinte-doppellauf",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "double-barrel",
+    "distinctUseNote": "Doppelflinte; die Kürzung ist eine Variante.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "N",
+      "rangeMeters": 20,
+      "ratePerTurn": 2,
+      "capacity": 2,
+      "ammoGroup": "shotgun",
+      "note": "Waffenklasse: Schrotflinte mit zwei Läufen.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flinte-halbautomatisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "flinte-halbautomatisch",
+    "distinctUseNote": "Halbautomatische Flinte: eigenständige Objektart (Langwaffen), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 20,
+      "ratePerTurn": 3,
+      "capacity": 8,
+      "ammoGroup": "shotgun",
+      "note": "Waffenklasse: halbautomatische Schrotflinte.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.flinte-taktisch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "pump-shotgun",
+    "distinctUseNote": "Pumpflinte; Ausstattung und Kürzung sind Varianten.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "FIREARM",
+      "concealmentClass": "M",
+      "rangeMeters": 20,
+      "ratePerTurn": 1,
+      "capacity": 7,
+      "ammoGroup": "shotgun",
+      "note": "Waffenklasse: Schrotflinte mit größerem Röhrenmagazin.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.armbrust-jagd",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "armbrust-jagd",
+    "distinctUseNote": "Jagdarmbrust: eigenständige Objektart (Bögen & Armbrüste), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "M",
+      "rangeMeters": 20,
+      "ratePerTurn": 1,
+      "capacity": 1,
+      "ammoGroup": "crossbow",
+      "note": "Waffenklasse: Armbrust; Spannen dauert fünf Runden.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.compoundbogen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "compoundbogen",
+    "distinctUseNote": "Compoundbogen: eigenständige Objektart (Bögen & Armbrüste), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "N",
+      "rangeMeters": 40,
+      "ratePerTurn": 1,
+      "capacity": 1,
+      "ammoGroup": "arrow",
+      "note": "Hausregel: Jagdbogen.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.granate-splitter",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "granate-splitter",
+    "distinctUseNote": "Splitterhandgranate: eigenständige Objektart (Wurfkörper), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "T",
+      "rangeMeters": 20,
+      "ratePerTurn": 1,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Hausregel: Wurf mit Geschick und Sportlichkeit.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.granate-blend",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "granate-blend",
+    "distinctUseNote": "Blendgranate: eigenständige Objektart (Wurfkörper), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "T",
+      "rangeMeters": 20,
+      "ratePerTurn": 1,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Wirkung auf Sinne legt die SL fest; kein Schadensprofil.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.granate-rauch",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "granate-rauch",
+    "distinctUseNote": "Rauchgranate: eigenständige Objektart (Wurfkörper), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "T",
+      "rangeMeters": 20,
+      "ratePerTurn": 1,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Sichtschutz; kein Schadensprofil.",
+      "sourceStatus": "editorial-unverified"
+    }
+  },
+  {
+    "itemId": "item.brandflasche",
+    "acquisition": "narrative-only",
+    "valuation": "no-market",
+    "distinctUseKey": "brandflasche",
+    "distinctUseNote": "Brandflasche: eigenständige Objektart (Wurfkörper), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": {
+      "status": "draft",
+      "weaponType": "OTHER",
+      "concealmentClass": "J",
+      "rangeMeters": 12,
+      "ratePerTurn": 1,
+      "capacity": null,
+      "ammoGroup": null,
+      "note": "Hausregel: Feuer verursacht schweren Schaden.",
       "sourceStatus": "editorial-unverified"
     }
   },
@@ -830,7 +1316,7 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-handgun",
-    "distinctUseNote": "Munition der Waffengruppe 'handgun'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'handgun'.",
     "weaponTemplate": null
   },
   {
@@ -838,7 +1324,7 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-revolver",
-    "distinctUseNote": "Munition der Waffengruppe 'revolver'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'revolver'.",
     "weaponTemplate": null
   },
   {
@@ -846,7 +1332,7 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-rifle",
-    "distinctUseNote": "Munition der Waffengruppe 'rifle'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'rifle'.",
     "weaponTemplate": null
   },
   {
@@ -854,7 +1340,7 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-shotgun",
-    "distinctUseNote": "Munition der Waffengruppe 'shotgun'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'shotgun'.",
     "weaponTemplate": null
   },
   {
@@ -862,7 +1348,7 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-blank",
-    "distinctUseNote": "Munition der Waffengruppe 'blank'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'blank'.",
     "weaponTemplate": null
   },
   {
@@ -870,7 +1356,7 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-signal",
-    "distinctUseNote": "Munition der Waffengruppe 'signal'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'signal'.",
     "weaponTemplate": null
   },
   {
@@ -878,7 +1364,119 @@
     "acquisition": "tradable",
     "valuation": "priced",
     "distinctUseKey": "ammo-crossbow",
-    "distinctUseNote": "Munition der Waffengruppe 'crossbow'; Kaliberzuordnung legt die SL fest.",
+    "distinctUseNote": "Munition der Waffengruppe 'crossbow'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-gewehr-schachtel",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-assault",
+    "distinctUseNote": "Munition der Waffengruppe 'assault'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-hohlspitz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "munition-hohlspitz",
+    "distinctUseNote": "Munition der Waffengruppe 'handgun'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-panzerbrechend",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "munition-panzerbrechend",
+    "distinctUseNote": "Munition der Waffengruppe 'handgun'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-flintenlauf",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "munition-flintenlauf",
+    "distinctUseNote": "Munition der Waffengruppe 'shotgun'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-gummischrot",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "munition-gummischrot",
+    "distinctUseNote": "Munition der Waffengruppe 'shotgun'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-brandschrot",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "munition-brandschrot",
+    "distinctUseNote": "Munition der Waffengruppe 'shotgun'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-jagdbolzen",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-crossbow",
+    "distinctUseNote": "Munition der Waffengruppe 'crossbow'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.munition-pfeile",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "ammo-arrow",
+    "distinctUseNote": "Munition der Waffengruppe 'arrow'.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.schalldaempfer",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "schalldaempfer",
+    "distinctUseNote": "Schalldämpfer: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zielfernrohr",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zielfernrohr",
+    "distinctUseNote": "Zielfernrohr: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.rotpunktvisier",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "rotpunktvisier",
+    "distinctUseNote": "Rotpunktvisier: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.laserzielgeraet",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "laserzielgeraet",
+    "distinctUseNote": "Laserzielgerät: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.waffenlicht",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "waffenlicht",
+    "distinctUseNote": "Waffenlicht: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.zweibein",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "zweibein",
+    "distinctUseNote": "Zweibein: eigenständige Objektart (Waffenzubehör), keine bloße Variante eines anderen Eintrags.",
     "weaponTemplate": null
   },
   {
@@ -951,6 +1549,14 @@
     "valuation": "priced",
     "distinctUseKey": "schutzweste-ueberzieh",
     "distinctUseNote": "Überziehweste mit Plattentaschen: eigenständige Objektart (Ballistischer Schutz), keine bloße Variante eines anderen Eintrags.",
+    "weaponTemplate": null
+  },
+  {
+    "itemId": "item.vollschutz-einsatz",
+    "acquisition": "tradable",
+    "valuation": "priced",
+    "distinctUseKey": "vollschutz-einsatz",
+    "distinctUseNote": "Vollschutzanzug für Einsatzkräfte: eigenständige Objektart (Ballistischer Schutz), keine bloße Variante eines anderen Eintrags.",
     "weaponTemplate": null
   },
   {

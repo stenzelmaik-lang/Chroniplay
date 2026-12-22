@@ -1,0 +1,1660 @@
+{
+ "version": "waffen-1",
+ "sourceStatus": "am-buch-geprueft",
+ "weapons": {
+  "item.klappmesser-einhand": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.springmesser-alt": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.kampfmesser-feststehend": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.kuechenmesser-chef": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.machete-buschmesser": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "M"
+  },
+  "item.rasiermesser-barbier": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.teppichmesser-cutter": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 0
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.bajonett-antik": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.katana-deko": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": -1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N"
+  },
+  "item.saebel-kavallerie": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "N"
+  },
+  "item.katana-geschliffen": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 3
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N"
+  },
+  "item.langschwert": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "M"
+  },
+  "item.tomahawk-taktisch": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.teleskopschlagstock": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.baseballschlaeger-alu": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "N"
+  },
+  "item.baseballschlaeger-holz": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "N"
+  },
+  "item.totschlaeger-leder": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.spazierstock-knauf": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "N"
+  },
+  "item.stockdegen": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "N"
+  },
+  "item.schlagring-messing": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Handgemenge"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.handschuhe-quarzsand": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Handgemenge"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.brecheisen-kurz": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "M"
+  },
+  "item.radmutternschluessel": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": -1,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "N"
+  },
+  "item.billardqueue": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 2,
+   "concealment": "N"
+  },
+  "item.flaschenhals": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 0
+   },
+   "accuracy": -1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.kettenschloss-fahrrad": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 2
+   },
+   "accuracy": -1,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "M"
+  },
+  "item.eispickel-bar": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 0
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.holzpflock-esche": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.silberdolch-zeremoniell": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 1
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J"
+  },
+  "item.handarmbrust-pistolengriff": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "M",
+   "range": 15,
+   "rate": 1,
+   "capacity": 1,
+   "ammoGroup": "crossbow",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.feuerwehraxt": {
+   "kind": "melee",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Nahkampf"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "strength",
+    "dice": 3
+   },
+   "accuracy": -1,
+   "minStrength": 3,
+   "hands": 2,
+   "concealment": "N"
+  },
+  "item.kubotan": {
+   "kind": "melee",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Handgemenge"
+   },
+   "damage": {
+    "kind": "bashing",
+    "base": "strength",
+    "dice": 0
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T"
+  },
+  "item.pistole-kompakt-9mm": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T",
+   "range": 20,
+   "rate": 4,
+   "capacity": 15,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.pistole-gross-45": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 5
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "J",
+   "range": 25,
+   "rate": 3,
+   "capacity": 8,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.pistole-taschen-380": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 3
+   },
+   "accuracy": -1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T",
+   "range": 10,
+   "rate": 3,
+   "capacity": 6,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.pistole-wehrmacht-alt": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J",
+   "range": 20,
+   "rate": 3,
+   "capacity": 8,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.revolver-kurzlauf": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T",
+   "range": 12,
+   "rate": 3,
+   "capacity": 5,
+   "ammoGroup": "revolver",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.revolver-magnum": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 6
+   },
+   "accuracy": 0,
+   "minStrength": 3,
+   "hands": 1,
+   "concealment": "J",
+   "range": 35,
+   "rate": 2,
+   "capacity": 6,
+   "ammoGroup": "revolver",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.jagdgewehr-repetier": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 200,
+   "rate": 1,
+   "capacity": 5,
+   "ammoGroup": "rifle",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "scope"
+   ]
+  },
+  "item.flinte-pump": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "M",
+   "range": 20,
+   "rate": 1,
+   "capacity": 5,
+   "ammoGroup": "shotgun",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.flinte-abgesaegt": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": -1,
+   "minStrength": 3,
+   "hands": 1,
+   "concealment": "J",
+   "range": 10,
+   "rate": 2,
+   "capacity": 2,
+   "ammoGroup": "shotgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.karabiner-halbautomat": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 7
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 150,
+   "rate": 3,
+   "capacity": 10,
+   "ammoGroup": "assault",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.kleinkaliber-gewehr": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 3
+   },
+   "accuracy": 1,
+   "minStrength": 1,
+   "hands": 2,
+   "concealment": "N",
+   "range": 50,
+   "rate": 1,
+   "capacity": 1,
+   "ammoGroup": "rifle",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.pistole-dienst-9mm": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 1,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J",
+   "range": 20,
+   "rate": 4,
+   "capacity": 17,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.pistole-taktisch-45": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 5
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "J",
+   "range": 25,
+   "rate": 3,
+   "capacity": 13,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "light"
+   ]
+  },
+  "item.pistole-reihenfeuer": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "J",
+   "range": 20,
+   "rate": 3,
+   "capacity": 20,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": []
+  },
+  "item.mp-klein": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": -1,
+   "minStrength": 2,
+   "hands": 1,
+   "concealment": "J",
+   "range": 20,
+   "rate": 3,
+   "capacity": 30,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": []
+  },
+  "item.mp-gross": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "M",
+   "range": 50,
+   "rate": 3,
+   "capacity": 30,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": []
+  },
+  "item.mp-schallgedaempft": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "M",
+   "range": 40,
+   "rate": 3,
+   "capacity": 30,
+   "ammoGroup": "handgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": [
+    "suppressor"
+   ]
+  },
+  "item.sturmgewehr-modern": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 7
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 150,
+   "rate": 3,
+   "capacity": 30,
+   "ammoGroup": "assault",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": []
+  },
+  "item.sturmgewehr-holzschaft": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 7
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 150,
+   "rate": 3,
+   "capacity": 30,
+   "ammoGroup": "assault",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": []
+  },
+  "item.sturmgewehr-kompakt": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 6
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "M",
+   "range": 80,
+   "rate": 3,
+   "capacity": 30,
+   "ammoGroup": "assault",
+   "reloadTurns": 1,
+   "modes": [
+    "single",
+    "burst",
+    "auto"
+   ],
+   "builtIn": []
+  },
+  "item.scharfschuetzengewehr": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 400,
+   "rate": 1,
+   "capacity": 5,
+   "ammoGroup": "rifle",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "scope",
+    "bipod"
+   ]
+  },
+  "item.scharfschuetzengewehr-schwer": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 10
+   },
+   "accuracy": 0,
+   "minStrength": 4,
+   "hands": 2,
+   "concealment": "N",
+   "range": 800,
+   "rate": 1,
+   "capacity": 5,
+   "ammoGroup": "rifle",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "scope",
+    "bipod"
+   ]
+  },
+  "item.praezisionsgewehr-selbstlader": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 250,
+   "rate": 2,
+   "capacity": 10,
+   "ammoGroup": "rifle",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "scope"
+   ]
+  },
+  "item.unterhebelrepetierer": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 7
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 100,
+   "rate": 2,
+   "capacity": 8,
+   "ammoGroup": "revolver",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.maschinengewehr-leicht": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 7
+   },
+   "accuracy": 0,
+   "minStrength": 4,
+   "hands": 2,
+   "concealment": "N",
+   "range": 200,
+   "rate": 3,
+   "capacity": 100,
+   "ammoGroup": "assault",
+   "reloadTurns": 3,
+   "modes": [
+    "burst",
+    "auto"
+   ],
+   "builtIn": [
+    "bipod"
+   ]
+  },
+  "item.flinte-pump-abgesaegt": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": -1,
+   "minStrength": 3,
+   "hands": 2,
+   "concealment": "J",
+   "range": 10,
+   "rate": 1,
+   "capacity": 4,
+   "ammoGroup": "shotgun",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.flinte-doppellauf": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 20,
+   "rate": 2,
+   "capacity": 2,
+   "ammoGroup": "shotgun",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.flinte-halbautomatisch": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 0,
+   "minStrength": 3,
+   "hands": 2,
+   "concealment": "M",
+   "range": 20,
+   "rate": 3,
+   "capacity": 8,
+   "ammoGroup": "shotgun",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.flinte-taktisch": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 1,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "M",
+   "range": 20,
+   "rate": 1,
+   "capacity": 7,
+   "ammoGroup": "shotgun",
+   "reloadTurns": 2,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "light"
+   ]
+  },
+  "item.armbrust-jagd": {
+   "kind": "ranged",
+   "basis": "v20",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 5
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "M",
+   "range": 20,
+   "rate": 1,
+   "capacity": 1,
+   "ammoGroup": "crossbow",
+   "reloadTurns": 5,
+   "modes": [
+    "single"
+   ],
+   "builtIn": [
+    "scope"
+   ]
+  },
+  "item.compoundbogen": {
+   "kind": "ranged",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Schusswaffen"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 4
+   },
+   "accuracy": 0,
+   "minStrength": 2,
+   "hands": 2,
+   "concealment": "N",
+   "range": 40,
+   "rate": 1,
+   "capacity": 1,
+   "ammoGroup": "arrow",
+   "reloadTurns": 1,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.granate-splitter": {
+   "kind": "thrown",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Sportlichkeit"
+   },
+   "damage": {
+    "kind": "lethal",
+    "base": "fixed",
+    "dice": 8
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "T",
+   "range": 20,
+   "rate": 1,
+   "capacity": null,
+   "ammoGroup": null,
+   "reloadTurns": null,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  },
+  "item.brandflasche": {
+   "kind": "thrown",
+   "basis": "haus",
+   "attack": {
+    "attribute": "Geschick",
+    "ability": "Sportlichkeit"
+   },
+   "damage": {
+    "kind": "aggravated",
+    "base": "fixed",
+    "dice": 2
+   },
+   "accuracy": 0,
+   "minStrength": 1,
+   "hands": 1,
+   "concealment": "J",
+   "range": 12,
+   "rate": 1,
+   "capacity": null,
+   "ammoGroup": null,
+   "reloadTurns": null,
+   "modes": [
+    "single"
+   ],
+   "builtIn": []
+  }
+ },
+ "ammo": {
+  "item.munition-pistole-schachtel": {
+   "group": "handgun",
+   "rounds": 50,
+   "label": "Vollmantel",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.ersatzmagazin": {
+   "group": "handgun",
+   "rounds": 15,
+   "label": "Vollmantel (Ersatzmagazin)",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-hohlspitz": {
+   "group": "handgun",
+   "rounds": 50,
+   "label": "Hohlspitz",
+   "damage": 1,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 2,
+   "rangeFactor": 1
+  },
+  "item.munition-panzerbrechend": {
+   "group": "handgun",
+   "rounds": 50,
+   "label": "Panzerbrechend",
+   "damage": -1,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": -3,
+   "rangeFactor": 1
+  },
+  "item.munition-revolver-schachtel": {
+   "group": "revolver",
+   "rounds": 50,
+   "label": "Bleirundkopf",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-buechse-schachtel": {
+   "group": "rifle",
+   "rounds": 20,
+   "label": "Büchsenpatrone",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-gewehr-schachtel": {
+   "group": "assault",
+   "rounds": 30,
+   "label": "Gewehrpatrone",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-schrot-schachtel": {
+   "group": "shotgun",
+   "rounds": 25,
+   "label": "Schrot",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-flintenlauf": {
+   "group": "shotgun",
+   "rounds": 10,
+   "label": "Flintenlaufgeschoss",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": -1,
+   "rangeFactor": 2
+  },
+  "item.munition-gummischrot": {
+   "group": "shotgun",
+   "rounds": 10,
+   "label": "Gummigeschoss",
+   "damage": -2,
+   "kind": "bashing",
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-brandschrot": {
+   "group": "shotgun",
+   "rounds": 5,
+   "label": "Brandpatrone",
+   "damage": 0,
+   "kind": "aggravated",
+   "fixedDamage": 2,
+   "armor": 0,
+   "rangeFactor": 0.5
+  },
+  "item.munition-armbrustbolzen-holz": {
+   "group": "crossbow",
+   "rounds": 12,
+   "label": "Holzbolzen",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-jagdbolzen": {
+   "group": "crossbow",
+   "rounds": 6,
+   "label": "Jagdbolzen",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  },
+  "item.munition-pfeile": {
+   "group": "arrow",
+   "rounds": 6,
+   "label": "Jagdpfeil",
+   "damage": 0,
+   "kind": null,
+   "fixedDamage": null,
+   "armor": 0,
+   "rangeFactor": 1
+  }
+ },
+ "accessories": {
+  "item.zielfernrohr": {
+   "kind": "scope",
+   "slot": "sight",
+   "groups": [
+    "rifle",
+    "assault",
+    "revolver",
+    "crossbow"
+   ],
+   "note": "V20: +2 Würfel, sobald gezielt wird."
+  },
+  "item.rotpunktvisier": {
+   "kind": "reddot",
+   "slot": "sight",
+   "groups": [
+    "handgun",
+    "revolver",
+    "rifle",
+    "assault",
+    "shotgun",
+    "crossbow"
+   ],
+   "note": "Hausregel: +1 Würfel bis zur normalen Reichweite."
+  },
+  "item.laserzielgeraet": {
+   "kind": "laser",
+   "slot": "rail",
+   "groups": [
+    "handgun",
+    "revolver",
+    "assault",
+    "shotgun"
+   ],
+   "note": "Hausregel: +1 Würfel auf kürzeste Distanz."
+  },
+  "item.waffenlicht": {
+   "kind": "light",
+   "slot": "rail",
+   "groups": [
+    "handgun",
+    "assault",
+    "shotgun"
+   ],
+   "note": "Hausregel: hebt den Zuschlag für Dunkelheit auf."
+  },
+  "item.schalldaempfer": {
+   "kind": "suppressor",
+   "slot": "muzzle",
+   "groups": [
+    "handgun",
+    "rifle",
+    "assault"
+   ],
+   "note": "Leiser Schuss; wer ihn hört, entscheidet die SL."
+  },
+  "item.zweibein": {
+   "kind": "bipod",
+   "slot": "support",
+   "groups": [
+    "rifle",
+    "assault"
+   ],
+   "note": "Hausregel: Rückstoß bei Feuerstoß und Dauerfeuer um 1 geringer."
+  }
+ }
+}

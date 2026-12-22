@@ -51,7 +51,9 @@ export function CommerceManager(){
   function newStock(){setStockRevision(0);setStockId('');setCatalogId('');setPrice('');setQuantity(1);setStockStatus('draft');}
   function chooseMerchant(m:Merchant|undefined){setDraft(m?{name:m.name,role:m.role,description:m.description,gmNotes:m.gm_notes,status:m.status,buybackBasisPoints:m.buyback_basis_points}:emptyMerchant);setMerchantRevision(m?.version??0);}
   function chooseStock(row:Stock){setStockId(row.id);setStockRevision(row.version);setCatalogId(row.catalog_item_id);setPrice(row.unit_price_minor===null?'':String(row.unit_price_minor/100));setQuantity(row.quantity);setStockStatus(row.status);}
+  const lastSaved=useRef('');
   function complete(intent:PendingManagement,receipt:Receipt){
+    lastSaved.current=intent.label;
     persist(intent.scope,null);request.current=null;setPending(null);setMessage(intent.label+' gespeichert.');
     if(intent.request.action==='merchant'&&receipt.merchantId){const original=intent.request;setDraft({name:original.name,role:original.role,description:original.description,gmNotes:original.gmNotes,status:original.status,buybackBasisPoints:original.buybackBasisPoints});setMerchantId(receipt.merchantId);setMerchantRevision(receipt.revision??intent.request.expectedRevision+1);}
     if(intent.request.action==='stock'&&receipt.stockId){setMerchantId(intent.request.merchantId);setCatalogId(intent.request.catalogItemId);setPrice(intent.request.unitPriceMinor===null?'':String(intent.request.unitPriceMinor/100));setQuantity(intent.request.quantity);setStockStatus(intent.request.status);setStockId(receipt.stockId);setStockRevision(receipt.revision??intent.request.expectedRevision+1);}
@@ -165,7 +167,7 @@ export function CommerceManager(){
     </div></>}
     {tab==='waren'&&<section className={k.card} aria-label="Händler wählen"><div className={k.cardHead}><h3>Wessen Regal?</h3><small>Waren gehören immer zu einem Händler</small></div><div className={k.chips}>{(view?.merchants??[]).filter(m=>m.status!=='archived').map(m=><button key={m.id} type="button" className={k.chip} aria-pressed={m.id===merchantId} onClick={()=>{chooseMerchant(m);if(m.id!==merchantId)newStock();setMerchantId(m.id);}}><MerchantPortrait name={m.name}/>{m.name}{m.status==='draft'&&<span className={k.pill} data-tone="muted">zurück</span>}</button>)}</div>{!merchantId&&<p className={k.calm} style={{marginTop:12}}>Wähle einen Händler. Darunter erscheinen sein Regal und das Formular „Eigene Ware anlegen“ mit Bild, Text und Preis.</p>}</section>}
     {tab==='waren'&&view?.selectedMerchant&&<section className={styles.storagePanel}><h2>Regal · {view.selectedMerchant.name}</h2><CommerceShelf merchantId={view.selectedMerchant.id} merchantName={view.selectedMerchant.name} stock={view.stock} wares={view.customWares??[]} locked={locked}
-      run={async(payload,label)=>{await save(payload,label);return !(request.current||(scope&&remembered(scope)));}}
+      run={async(payload,label)=>{lastSaved.current='';await save(payload,label);return lastSaved.current===label&&!(request.current||(scope&&remembered(scope)));}}
       onEdit={row=>{chooseStock(row);document.getElementById('stock-editor')?.scrollIntoView({block:'center',behavior:'smooth'});}}
       onChanged={text=>{newStock();setMessage(text);setRevision(n=>n+1);}}/></section>}
     {tab==='konten'&&<>{kontor&&<KontorAccounts d={kontor}/>}<section className={styles.storagePanel}><h2>Gehalt aus Ressourcen</h2><SalaryPanel key={revision}/></section></>}

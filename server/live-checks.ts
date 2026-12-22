@@ -27,9 +27,9 @@ const rollSchema=z.object({...common,action:z.literal('rollCheck'),requestId:uui
 const roomKey=liveRoomKey;
 const eventKey=(eventId:string)=>`live-event:${eventId}`;
 type Row={body:string};
-async function prior(a:Actor,eventId:string){return database().prepare('SELECT body FROM records WHERE id=? AND campaign_id=?').bind(eventKey(eventId),a.campaignId).first<Row>();}
-function replay(row:Row|undefined|null,a:Actor,request:string){if(!row)return false;const old=JSON.parse(row.body);if(old.authorId!==a.id||old.request!==request)throw new HttpError(409,'Ereigniskennung bereits anders verwendet.');return true;}
-async function rateLimit(a:Actor){const r=await database().prepare("SELECT count(*) n FROM (SELECT id FROM records WHERE campaign_id=? AND owner_id=? AND kind='notizen' AND json_valid(body) AND json_extract(body,'$.context')='live-table-event' AND created_at>? LIMIT 31)").bind(a.campaignId,a.id,new Date(Date.now()-60000).toISOString()).first<{n:number}>();if((r?.n||0)>=30)throw new HttpError(429,'Zu viele Live-Aktionen. Bitte kurz warten.');}
+export async function prior(a:Actor,eventId:string){return database().prepare('SELECT body FROM records WHERE id=? AND campaign_id=?').bind(eventKey(eventId),a.campaignId).first<Row>();}
+export function replay(row:Row|undefined|null,a:Actor,request:string){if(!row)return false;const old=JSON.parse(row.body);if(old.authorId!==a.id||old.request!==request)throw new HttpError(409,'Ereigniskennung bereits anders verwendet.');return true;}
+export async function rateLimit(a:Actor){const r=await database().prepare("SELECT count(*) n FROM (SELECT id FROM records WHERE campaign_id=? AND owner_id=? AND kind='notizen' AND json_valid(body) AND json_extract(body,'$.context')='live-table-event' AND created_at>? LIMIT 31)").bind(a.campaignId,a.id,new Date(Date.now()-60000).toISOString()).first<{n:number}>();if((r?.n||0)>=30)throw new HttpError(429,'Zu viele Live-Aktionen. Bitte kurz warten.');}
 
 const previewSchema=z.object({action:z.literal('previewCheck'),sessionId:z.string().min(1).max(160),runId:uuid,requestId:uuid,characterId:z.string().min(1).max(100),selection:z.object({attributeId:z.string().min(1).max(40),abilityId:z.string().min(1).max(80).optional(),specialtyId:z.string().regex(/^spec_[A-Za-z0-9-]{8,64}$/).optional()}).strict()}).strict();
 /** An issued check this player may roll right now, or 404/400; shared by the pool preview and the roll. */

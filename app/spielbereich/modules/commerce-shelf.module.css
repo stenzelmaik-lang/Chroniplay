@@ -9,7 +9,7 @@
 .releaseAll:disabled { opacity: .5; cursor: default; box-shadow: none; }
 .hint { margin: 0; color: var(--muted); font-size: 12.5px; line-height: 1.55; }
 .empty { margin: 0; padding: 26px; border: 1px dashed var(--line); border-radius: 4px; color: var(--muted); font-size: 13px; text-align: center; }
-.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; max-height: 560px; overflow: auto; padding-right: 4px; }
+.grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(176px, 1fr)); gap: 10px; margin: 0; padding: 0; list-style: none; max-height: 560px; overflow: auto; padding-right: 4px; }
 .card { display: grid; gap: 4px; align-content: start; padding: 8px; border: 1px solid #ffffff1a; border-bottom: 3px solid #5d6b78; border-radius: 3px; background: linear-gradient(180deg, #1a2333, #0c131e); }
 .card[data-status="active"] { border-bottom-color: #6fbf86; }
 .card[data-status="draft"] { border-bottom-color: var(--brass); }
@@ -20,7 +20,7 @@
 .badge { position: absolute; right: 4px; top: 4px; padding: 1px 6px; border-radius: 2px; background: #070d18d9; font: 600 9.5px system-ui, sans-serif; letter-spacing: .06em; text-transform: uppercase; }
 .card[data-status="active"] .badge { color: #9fe0b2; }
 .card[data-status="draft"] .badge { color: var(--brass); }
-.ownTag { position: absolute; left: 4px; top: 4px; padding: 1px 6px; border-radius: 2px; background: #7c1f1bd9; color: #fbe3dc; font: 600 9.5px system-ui, sans-serif; font-style: normal; }
+.ownTag { position: absolute; left: 4px; bottom: 4px; padding: 1px 6px; border-radius: 2px; background: #7c1f1bd9; color: #fbe3dc; font: 600 9.5px system-ui, sans-serif; font-style: normal; }
 .card strong { font: 400 13px/1.25 Georgia, serif; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .meta { color: var(--muted); font-size: 11.5px; }
 .actions { display: flex; gap: 4px; margin-top: 2px; }
@@ -70,3 +70,24 @@
 .salaryList [data-outcome="paid"] { color: #9fd6a8; }
 .salaryList [data-outcome="absent"] { color: #f0a59c; }
 @media (max-width: 700px) { .salaryList li { grid-template-columns: auto 1fr; } .salaryTable { font-size: 11.5px; } }
+
+/* Schnellsteuerung: suchen, auswählen, gemeinsam ändern, Preis und Bestand direkt auf der Karte. */
+.tools { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; }
+.search { display: flex; align-items: center; gap: 8px; flex: 1 1 220px; padding: 0 11px; border: 1px solid var(--line); border-radius: 3px; background: #070d18; color: var(--muted); }
+.search:focus-within { border-color: var(--brass); }
+.search input { flex: 1; min-width: 0; min-height: 40px; border: 0; outline: 0; background: none; color: var(--paper); }
+.pick { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: 13px; }
+.pick select { min-height: 40px; padding: 6px 10px; border: 1px solid var(--line); border-radius: 3px; background: #070d18; color: var(--paper); }
+.plain, .bulk button { min-height: 38px; padding: 6px 12px; border: 1px solid #d7b57766; border-radius: 3px; background: #ffffff08; color: var(--paper); font-size: 13px; cursor: pointer; }
+.plain:hover, .bulk button:hover:not(:disabled) { border-color: var(--brass); background: #d7b5771f; }
+.plain:disabled, .bulk button:disabled { opacity: .4; cursor: default; }
+.bulk { position: sticky; top: 8px; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: 10px 18px; padding: 10px 14px; border: 1px solid var(--brass); border-radius: 4px; background: #1b2436; box-shadow: 0 10px 24px #0008; font-size: 13px; }
+.bulk > strong { font: 400 16px Georgia, serif; }
+.bulkGroup { display: flex; align-items: center; gap: 6px; }
+.bulk input { width: 56px; min-height: 38px; padding: 4px 6px; border: 1px solid #ffffff2b; border-radius: 3px; background: #070d18; color: var(--paper); text-align: center; }
+.tick { position: absolute; left: 6px; top: 6px; z-index: 1; width: 20px; height: 20px; accent-color: #d6a94f; cursor: pointer; }
+.rules { color: #f0d79c; font-size: 12px; line-height: 1.35; }
+.quick { display: grid; grid-template-columns: 1.3fr 1fr; gap: 6px; margin: 2px 0; }
+.quick label { display: grid; gap: 2px; min-width: 0; color: var(--muted); font-size: 11px; }
+.quick input { width: 100%; min-width: 0; min-height: 34px; padding: 4px 7px; border: 1px solid #ffffff24; border-radius: 3px; background: #070d18; color: var(--paper); font-size: 14px; font-variant-numeric: tabular-nums; }
+.quick input:focus { border-color: var(--brass); outline: none; }

@@ -63,7 +63,7 @@
       "item.sicherheitskoffer-kette"
     ]
   },
-  "count": 570,
+  "count": 612,
   "ids": [
     {
       "id": "item.klappmesser-einhand",
@@ -4054,6 +4054,300 @@
       "name": "Laminierte Fluchtliste",
       "category": "Sonstiges",
       "subcategory": "Haushalt & Unterschlupf"
+    },
+    {
+      "id": "item.katana-geschliffen",
+      "assetId": "item.katana-geschliffen",
+      "name": "Geschliffenes Katana",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.langschwert",
+      "assetId": "item.langschwert",
+      "name": "Langschwert",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.tomahawk-taktisch",
+      "assetId": "item.tomahawk-taktisch",
+      "name": "Taktischer Tomahawk",
+      "category": "Waffe",
+      "subcategory": "Klingen"
+    },
+    {
+      "id": "item.pistole-dienst-9mm",
+      "assetId": "item.pistole-dienst-9mm",
+      "name": "Große Dienstpistole",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.pistole-taktisch-45",
+      "assetId": "item.pistole-taktisch-45",
+      "name": "Taktische Pistole",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.pistole-reihenfeuer",
+      "assetId": "item.pistole-reihenfeuer",
+      "name": "Reihenfeuerpistole",
+      "category": "Waffe",
+      "subcategory": "Pistolen"
+    },
+    {
+      "id": "item.mp-klein",
+      "assetId": "item.mp-klein",
+      "name": "Kleine Maschinenpistole",
+      "category": "Waffe",
+      "subcategory": "Maschinenpistolen"
+    },
+    {
+      "id": "item.mp-gross",
+      "assetId": "item.mp-gross",
+      "name": "Große Maschinenpistole",
+      "category": "Waffe",
+      "subcategory": "Maschinenpistolen"
+    },
+    {
+      "id": "item.mp-schallgedaempft",
+      "assetId": "item.mp-schallgedaempft",
+      "name": "Schallgedämpfte Maschinenpistole",
+      "category": "Waffe",
+      "subcategory": "Maschinenpistolen"
+    },
+    {
+      "id": "item.sturmgewehr-modern",
+      "assetId": "item.sturmgewehr-modern",
+      "name": "Modernes Sturmgewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.sturmgewehr-holzschaft",
+      "assetId": "item.sturmgewehr-holzschaft",
+      "name": "Altes Sturmgewehr mit Holzschaft",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.sturmgewehr-kompakt",
+      "assetId": "item.sturmgewehr-kompakt",
+      "name": "Kompaktes Sturmgewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.scharfschuetzengewehr",
+      "assetId": "item.scharfschuetzengewehr",
+      "name": "Scharfschützengewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.scharfschuetzengewehr-schwer",
+      "assetId": "item.scharfschuetzengewehr-schwer",
+      "name": "Schweres Präzisionsgewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.praezisionsgewehr-selbstlader",
+      "assetId": "item.praezisionsgewehr-selbstlader",
+      "name": "Selbstlade-Präzisionsgewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.unterhebelrepetierer",
+      "assetId": "item.unterhebelrepetierer",
+      "name": "Unterhebelrepetierer",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.maschinengewehr-leicht",
+      "assetId": "item.maschinengewehr-leicht",
+      "name": "Leichtes Maschinengewehr",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.flinte-pump-abgesaegt",
+      "assetId": "item.flinte-pump-abgesaegt",
+      "name": "Abgesägte Pumpflinte",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.flinte-doppellauf",
+      "assetId": "item.flinte-doppellauf",
+      "name": "Doppelflinte",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.flinte-halbautomatisch",
+      "assetId": "item.flinte-halbautomatisch",
+      "name": "Halbautomatische Flinte",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.flinte-taktisch",
+      "assetId": "item.flinte-taktisch",
+      "name": "Taktische Flinte",
+      "category": "Waffe",
+      "subcategory": "Langwaffen"
+    },
+    {
+      "id": "item.armbrust-jagd",
+      "assetId": "item.armbrust-jagd",
+      "name": "Jagdarmbrust",
+      "category": "Waffe",
+      "subcategory": "Bögen & Armbrüste"
+    },
+    {
+      "id": "item.compoundbogen",
+      "assetId": "item.compoundbogen",
+      "name": "Compoundbogen",
+      "category": "Waffe",
+      "subcategory": "Bögen & Armbrüste"
+    },
+    {
+      "id": "item.granate-splitter",
+      "assetId": "item.granate-splitter",
+      "name": "Splitterhandgranate",
+      "category": "Waffe",
+      "subcategory": "Wurfkörper"
+    },
+    {
+      "id": "item.granate-blend",
+      "assetId": "item.granate-blend",
+      "name": "Blendgranate",
+      "category": "Waffe",
+      "subcategory": "Wurfkörper"
+    },
+    {
+      "id": "item.granate-rauch",
+      "assetId": "item.granate-rauch",
+      "name": "Rauchgranate",
+      "category": "Waffe",
+      "subcategory": "Wurfkörper"
+    },
+    {
+      "id": "item.brandflasche",
+      "assetId": "item.brandflasche",
+      "name": "Brandflasche",
+      "category": "Waffe",
+      "subcategory": "Wurfkörper"
+    },
+    {
+      "id": "item.munition-gewehr-schachtel",
+      "assetId": "item.munition-gewehr-schachtel",
+      "name": "Schachtel Sturmgewehrpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-hohlspitz",
+      "assetId": "item.munition-hohlspitz",
+      "name": "Hohlspitzpatronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-panzerbrechend",
+      "assetId": "item.munition-panzerbrechend",
+      "name": "Panzerbrechende Patronen",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-flintenlauf",
+      "assetId": "item.munition-flintenlauf",
+      "name": "Flintenlaufgeschosse",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-gummischrot",
+      "assetId": "item.munition-gummischrot",
+      "name": "Gummigeschosse für Flinten",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-brandschrot",
+      "assetId": "item.munition-brandschrot",
+      "name": "Brandpatronen für Flinten",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-jagdbolzen",
+      "assetId": "item.munition-jagdbolzen",
+      "name": "Jagdbolzen aus Carbon",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.munition-pfeile",
+      "assetId": "item.munition-pfeile",
+      "name": "Satz Jagdpfeile",
+      "category": "Waffe",
+      "subcategory": "Munition"
+    },
+    {
+      "id": "item.schalldaempfer",
+      "assetId": "item.schalldaempfer",
+      "name": "Schalldämpfer",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.zielfernrohr",
+      "assetId": "item.zielfernrohr",
+      "name": "Zielfernrohr",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.rotpunktvisier",
+      "assetId": "item.rotpunktvisier",
+      "name": "Rotpunktvisier",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.laserzielgeraet",
+      "assetId": "item.laserzielgeraet",
+      "name": "Laserzielgerät",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.waffenlicht",
+      "assetId": "item.waffenlicht",
+      "name": "Waffenlicht",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.zweibein",
+      "assetId": "item.zweibein",
+      "name": "Zweibein",
+      "category": "Waffe",
+      "subcategory": "Waffenzubehör"
+    },
+    {
+      "id": "item.vollschutz-einsatz",
+      "assetId": "item.vollschutz-einsatz",
+      "name": "Vollschutzanzug für Einsatzkräfte",
+      "category": "Schutz / Rüstung",
+      "subcategory": "Ballistischer Schutz"
     }
   ]
 }

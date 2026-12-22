@@ -2,7 +2,7 @@ import { BarChart3, ChevronRight, List, RotateCcw } from 'lucide-react';
 import { useMemo, useState } from 'react';
 import { groupDiceRolls, summarizeDiceRolls } from './dice-journal-data';
 import { rollOutcome } from './live-check-panel';
-import type { DiceEvent } from './types';
+import { diceTitle, type DiceEvent } from './types';
 import styles from './dice-journal.module.css';
 
 const time = new Intl.DateTimeFormat('de-DE', { timeZone: 'Europe/Berlin', hour: '2-digit', minute: '2-digit' });
@@ -50,7 +50,7 @@ export function DiceJournal({ events, epoch, statisticsExcludedIds, onShow, onCl
           {group.rolls.map(event => <li key={event.id}>
             <button type="button" className={styles.roll} onClick={() => onShow(event.id)}>
               <span className={styles.rollIdentity}>
-                <strong>{event.checkRef?.title || 'Freier Wurf'}</strong>
+                <strong>{diceTitle(event) || 'Freier Wurf'}</strong>
                 <small>{event.roll.pool} W10 · SG {event.roll.target}{Number.isFinite(Date.parse(event.at)) && <> · <time dateTime={event.at}>{time.format(Date.parse(event.at))}</time></>}</small>
               </span>
               <span className={styles.outcome} data-outcome={event.result.outcome}>{rollOutcome(event)}</span>

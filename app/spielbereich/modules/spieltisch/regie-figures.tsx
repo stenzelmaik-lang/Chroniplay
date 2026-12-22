@@ -3,6 +3,8 @@
 import {useCallback,useEffect,useRef,useState,type ReactNode} from 'react';
 import {api} from '../api-client';
 import type {DiceEvent} from './types';
+import type {CombatRun} from './combat-client';
+import {FigureWeapon,useArsenal} from './figure-weapon';
 import type {Audience} from './stage-client';
 import {CATEGORIES,FIGURE_TYPES,TIERS,damageText,effectivePool,healthOf,resolveFigure,threatDots,tierById,typeById,woundPenalty,type FigureStatePatch,type LiveFigure,type PreparedFigure} from '@/domain/standard-figures';
 import {FigurePreview,actionSource,figureOptionLabel,groupOptionLabel,soakText} from '../figure-preview';
@@ -16,10 +18,10 @@ import {FIGURE_IMAGE_ROLES,figureImages} from '@/domain/standard-figure-images';
 type Asset={id:string;typeId:string;tierId:string|null;fileId:string;label:string;role:string};
 type GalleryFile={id:string;name:string;mime:string};
 type Listing={figures:LiveFigure[];assets:Asset[]};
-type Props={sessionId:string;prepared:PreparedFigure[];busy:boolean;dice:DiceEvent[];actorId:string;run:(body:Record<string,unknown>,recipients:Audience,done:string)=>Promise<boolean>;table?:(f:LiveFigure)=>ReactNode};
+type Props={sessionId:string;prepared:PreparedFigure[];busy:boolean;dice:DiceEvent[];actorId:string;run:(body:Record<string,unknown>,recipients:Audience,done:string)=>Promise<boolean>;table?:(f:LiveFigure)=>ReactNode;combat:CombatRun};
 
 /** SL tool below the material column: prepared figures of the scene, ad-hoc insertion, live state, quick-action dice pools. */
-export function RegieFigures({sessionId,prepared,busy,dice,actorId,run,table}:Props){
+export function RegieFigures({sessionId,prepared,busy,dice,actorId,run,table,combat}:Props){
  const [data,setData]=useState<Listing>({figures:[],assets:[]}),[error,setError]=useState(''),[working,setWorking]=useState(false);
  const [files,setFiles]=useState<GalleryFile[]>([]),[rolls,setRolls]=useState<Record<string,string>>({});
  const [cat,setCat]=useState<string>(CATEGORIES[0].id),[typeId,setTypeId]=useState<string>(FIGURE_TYPES[0].id),[tierId,setTierId]=useState<TierId>('standard'),[count,setCount]=useState(1);
@@ -43,7 +45,10 @@ export function RegieFigures({sessionId,prepared,busy,dice,actorId,run,table}:Pr
   const ok=await run({action:'roll',eventId,pool,target},shared?null:[actorId],`${f.label}: ${action.label} gewürfelt (${shared?'für alle':'nur SL'}).`);
   if(ok)setRolls(old=>({...old,[f.id]:eventId}));
  };
- const lock=busy||working;
+ const lock=busy||working,arsenal=useArsenal(data.figures.length>0);
+ // Ein eingetragener Treffer ändert die Leiste der Figur: sofort nachlesen statt auf den nächsten Takt zu warten.
+ const applied=dice.filter(e=>e.combatRef?.resolution?.applied).length;
+ useEffect(()=>{if(applied)queueMicrotask(()=>void load());},[applied,load]);
  return <div className={styles.wrap}>
   <p className={styles.draft}>Werte nach dem V20-Grundregelwerk geprüft, Grundlage steht bei jeder Figur. Gewürfelt wird mit den bestehenden gemeinsamen Würfeln. Nichts erscheint automatisch am Tisch.</p>
   {!!prepared.length&&<ul className={styles.list} aria-label="Vorbereitete Figuren dieser Szene">{prepared.map(p=>{const t=typeById(p.typeId),tier=tierById(p.tierId);return <li key={p.id} className={styles.prepared}><span>{p.templateId?(templates.find(item=>item.id===p.templateId)?.name||"Eigene Vorlage"):t?.name||p.typeId} · {tier?.label||p.tierId} · ×{p.count}</span><button type="button" className={`${styles.btn} ${styles.primary}`} disabled={lock||!t} onClick={()=>void spawn(p.typeId,p.tierId,p.count,p.imageFileId,p.templateId)}>Einsetzen</button></li>;})}</ul>}
@@ -59,11 +64,11 @@ export function RegieFigures({sessionId,prepared,busy,dice,actorId,run,table}:Pr
    {(()=>{const t=typeById(typeId),st=resolveFigure(typeId,tierId),pic=figureImages(data.assets,typeId,tierId);return t&&st?<FigurePreview type={t} stats={st} portraitId={pic.portrait} tableImage={!!pic.fullbody}/>:null;})()}
   </details>
   {error&&<p className={styles.warn} role="alert">{error}</p>}
-  {!data.figures.length?<p className={styles.empty}>Noch keine Figur eingesetzt. Eingesetzte Figuren sind nur für dich sichtbar.</p>:<ul className={styles.list} aria-label="Eingesetzte Standardfiguren">{data.figures.map(f=><FigureCard key={f.id} table={table?.(f)} f={f} assets={data.assets} files={files} rollEvent={dice.find(e=>e.id===rolls[f.id])} lock={lock} onPatch={p=>void patch(f.id,p)} onRetire={()=>void post({action:'retire',id:f.id})} onRoll={(a,pool,target,shared)=>void roll(f,a,pool,target,shared)} onLink={(fileId,label)=>void post({action:'linkAsset',typeId:f.typeId,tierId:null,fileId,label,role:'fullbody'})}/>)}</ul>}
+  {!data.figures.length?<p className={styles.empty}>Noch keine Figur eingesetzt. Eingesetzte Figuren sind nur für dich sichtbar.</p>:<ul className={styles.list} aria-label="Eingesetzte Standardfiguren">{data.figures.map(f=><FigureCard key={f.id} table={table?.(f)} weapon={<FigureWeapon f={f} arsenal={arsenal} events={dice} actorId={actorId} busy={lock} run={combat} onChanged={()=>void load()}/>} f={f} assets={data.assets} files={files} rollEvent={dice.find(e=>e.id===rolls[f.id])} lock={lock} onPatch={p=>void patch(f.id,p)} onRetire={()=>void post({action:'retire',id:f.id})} onRoll={(a,pool,target,shared)=>void roll(f,a,pool,target,shared)} onLink={(fileId,label)=>void post({action:'linkAsset',typeId:f.typeId,tierId:null,fileId,label,role:'fullbody'})}/>)}</ul>}
  </div>;
 }
 
-function FigureCard({f,table,assets,files,rollEvent,lock,onPatch,onRetire,onRoll,onLink}:{f:LiveFigure;table?:ReactNode;assets:Asset[];files:GalleryFile[];rollEvent?:DiceEvent;lock:boolean;onPatch:(p:FigureStatePatch)=>void;onRetire:()=>void;onRoll:(a:{id:string;label:string},pool:number,target:number,shared:boolean)=>void;onLink:(fileId:string,label:string)=>void}){
+function FigureCard({f,table,weapon,assets,files,rollEvent,lock,onPatch,onRetire,onRoll,onLink}:{f:LiveFigure;table?:ReactNode;weapon?:ReactNode;assets:Asset[];files:GalleryFile[];rollEvent?:DiceEvent;lock:boolean;onPatch:(p:FigureStatePatch)=>void;onRetire:()=>void;onRoll:(a:{id:string;label:string},pool:number,target:number,shared:boolean)=>void;onLink:(fileId:string,label:string)=>void}){
  const [target,setTarget]=useState(6),[note,setNote]=useState(f.note),[label,setLabel]=useState(f.label);
  const tier=tierById(f.tierId),track=healthOf(f.stats),penalty=woundPenalty(f.hurt,track),level=f.hurt>0?track[Math.min(f.hurt,track.length)-1].label:'Unverletzt';
  const type=typeById(f.typeId),swarm=type?.species==='schwarm',disciplines=Object.entries(f.stats.disciplines||{});
@@ -81,6 +86,7 @@ function FigureCard({f,table,assets,files,rollEvent,lock,onPatch,onRetire,onRoll
    {!swarm&&<><span className={styles.note}>Willenskraft</span><button type="button" className={styles.btn} disabled={lock||f.willpower<=0} onClick={()=>onPatch({willpower:f.willpower-1})} aria-label="Willenskraft senken">−</button><strong>{f.willpower}/{f.stats.willpower}</strong><button type="button" className={styles.btn} disabled={lock||f.willpower>=f.stats.willpower} onClick={()=>onPatch({willpower:f.willpower+1})} aria-label="Willenskraft erhöhen">+</button></>}
    {f.blood!==null&&f.stats.bloodMax!==null&&<><span className={styles.note}>{f.stats.resource||'Blut'}</span><button type="button" className={styles.btn} disabled={lock||f.blood<=0} onClick={()=>onPatch({blood:f.blood!-1})} aria-label={`${f.stats.resource||'Blut'} senken`}>−</button><strong>{f.blood}/{f.stats.bloodMax}</strong><button type="button" className={styles.btn} disabled={lock||f.blood>=f.stats.bloodMax} onClick={()=>onPatch({blood:f.blood!+1})} aria-label={`${f.stats.resource||'Blut'} erhöhen`}>+</button></>}
   </div>
+  {weapon}
   <div className={styles.tools}><label className={styles.note}>Schwierigkeit <select value={target} onChange={e=>setTarget(Number(e.target.value))} aria-label="Schwierigkeit der Probe">{[2,3,4,5,6,7,8,9,10].map(n=><option key={n} value={n}>{n}</option>)}</select></label></div>
   <ul className={styles.actions} aria-label={`Schnellaktionen ${f.label}`}>{f.stats.actions.map(a=>{const pool=effectivePool(a.pool,f.hurt,track),dmg=damageText(a,f.stats.disciplines);return <li key={a.id} className={styles.action}><span>{a.label} <small className={styles.note}>({actionSource(a)}){dmg?` · ${dmg}`:''}</small></span><span className={styles.pool}>{pool} Würfel{pool!==a.pool?` (statt ${a.pool})`:''}</span>
    <button type="button" className={styles.btn} disabled={lock||pool<1} onClick={()=>onRoll(a,pool,target,false)}>Würfeln (nur SL)</button><button type="button" className={styles.btn} disabled={lock||pool<1} onClick={()=>onRoll(a,pool,target,true)}>Für alle</button></li>;})}</ul>

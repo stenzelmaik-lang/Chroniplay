@@ -6,5 +6,5 @@ export const medicalConsumables=new Set([
 ]);
 const reusableConsumableCategory=new Set(['item.thermoskanne-kaffee','item.flachmann-gefuellt','item.e-zigarette','item.sturmfeuerzeug','item.putztuecher-mikrofaser']);
 export function catalogConsumable(item:{id:string;category:string;subcategory:string;container:unknown}|undefined):boolean{
- return !!item&&!item.container&&(medicalConsumables.has(item.id)||item.subcategory==='Munition'||(item.category==='Verbrauchsgegenstand'&&!reusableConsumableCategory.has(item.id)));
+ return !!item&&!item.container&&(medicalConsumables.has(item.id)||item.subcategory==='Munition'||item.subcategory==='Wurfkörper'||(item.category==='Verbrauchsgegenstand'&&!reusableConsumableCategory.has(item.id)));
 }

@@ -585,9 +585,9 @@
       "damage": {
         "kind": "lethal",
         "base": "strength",
-        "dice": 3
+        "dice": 2
       },
-      "note": "Entwurf nach V20-Muster Schwert: Kraft+3 tödlich."
+      "note": "V20 Schwert: Kraft+2 tödlich."
     },
     "actions": [
       {
@@ -614,6 +614,189 @@
       "schwert",
       "nachlass",
       "unikat"
+    ]
+  },
+  {
+    "id": "item.katana-geschliffen",
+    "name": "Geschliffenes Katana",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Von Hand geschmiedetes Schwert mit scharfer Schneide und fester Griffwicklung. Kein Wandschmuck, sondern ein Werkzeug mit Geschichte. Verlangt Übung und verzeiht keine Nachlässigkeit.",
+    "unitWeightGrams": 1200,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 380000,
+      "status": "draft",
+      "basis": "Schmiedearbeit, Einzelstück"
+    },
+    "availability": "unique",
+    "assetId": "item.katana-geschliffen",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 3
+      },
+      "note": "Hausregel: meisterlich geschmiedet, Kraft+3 tödlich (V20 Schwert Kraft+2)."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "katana",
+      "schwert",
+      "geschmiedet",
+      "scharf"
+    ]
+  },
+  {
+    "id": "item.langschwert",
+    "name": "Langschwert",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Gerades zweischneidiges Schwert mit Parierstange, scharf geschliffen. Für viele Ahnen kein Museumsstück, sondern Gewohnheit. Unter einem langen Mantel nur für Leute zu verbergen, die nie sitzen müssen.",
+    "unitWeightGrams": 1500,
+    "stackLimit": 1,
+    "slotCost": 4,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 145000,
+      "status": "draft",
+      "basis": "Schmied für historische Klingen"
+    },
+    "availability": "specialist",
+    "assetId": "item.langschwert",
+    "equipmentSlots": [
+      "BACK_EXTERNAL",
+      "HAND_RIGHT",
+      "HAND_LEFT"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "V20 Schwert: Kraft+2 tödlich."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "langschwert",
+      "schwert",
+      "mittelalter",
+      "ahnen"
+    ]
+  },
+  {
+    "id": "item.tomahawk-taktisch",
+    "name": "Taktischer Tomahawk",
+    "category": "Waffe",
+    "subcategory": "Klingen",
+    "description": "Leichte Einsatzaxt aus einem Stück Stahl mit Dorn auf der Rückseite. Öffnet Türen, Fenster und Meinungsverschiedenheiten. Kurz genug für den Gürtel unter einem Mantel.",
+    "unitWeightGrams": 620,
+    "stackLimit": 1,
+    "slotCost": 2,
+    "price": {
+      "currency": "EUR",
+      "minorUnits": 16500,
+      "status": "draft",
+      "basis": "Einsatzbedarf"
+    },
+    "availability": "specialist",
+    "assetId": "item.tomahawk-taktisch",
+    "equipmentSlots": [
+      "BELT_HOLSTER",
+      "BACK_EXTERNAL",
+      "COAT_INNER"
+    ],
+    "combat": {
+      "applicability": "draft",
+      "attack": {
+        "attribute": "Geschick",
+        "ability": "Nahkampf"
+      },
+      "damage": {
+        "kind": "lethal",
+        "base": "strength",
+        "dice": 2
+      },
+      "note": "Hausregel: leichte Axt, Kraft+2 tödlich (V20 Axt Kraft+3)."
+    },
+    "actions": [
+      {
+        "id": "angriff",
+        "label": "Nahkampfangriff (Entwurf)",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Nahkampf",
+        "note": "Kampfwerte sind Entwurf und nicht automatisch aktiv; SL bestätigt vor Nutzung."
+      },
+      {
+        "id": "verbergen",
+        "label": "Am Körper verbergen",
+        "kind": "check-draft",
+        "attribute": "Geschick",
+        "ability": "Heimlichkeit",
+        "note": "Nur sinnvoll in passender Kleidung; Durchsuchungen bleiben möglich."
+      }
+    ],
+    "container": null,
+    "tags": [
+      "tomahawk",
+      "axt",
+      "taktisch",
+      "dorn"
     ]
   },
   {
@@ -1696,9 +1879,9 @@
       "damage": {
         "kind": "lethal",
         "base": "strength",
-        "dice": 0
+        "dice": 1
       },
-      "note": "Entwurf: Kraft tödlich; Pfählung braucht eigene SL-Regel."
+      "note": "V20 Pflock: Kraft+1 tödlich; Pfählung entscheidet die SL."
     },
     "actions": [
       {

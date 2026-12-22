@@ -20,8 +20,8 @@ const KEYS = ["itemId", "acquisition", "valuation", "distinctUseKey", "distinctU
 const WT_KEYS = ["status", "weaponType", "concealmentClass", "rangeMeters", "ratePerTurn", "capacity", "ammoGroup", "note", "sourceStatus"].sort().join();
 const ACQ = new Set(["tradable", "narrative-only", "currency"]);
 const VAL = new Set(["priced", "unpriced", "no-market"]);
-const FIREARM_AMMO = new Set(["handgun", "revolver", "rifle", "shotgun"]);
-const OTHER_AMMO = new Set(["blank", "signal", "crossbow"]);
+const FIREARM_AMMO = new Set(["handgun", "revolver", "rifle", "shotgun", "assault"]);
+const OTHER_AMMO = new Set(["blank", "signal", "crossbow", "arrow"]);
 
 if (!Array.isArray(enrichment)) { console.error("catalog-enrichment.json: kein Array"); process.exit(1); }
 const seen = new Map();
@@ -56,14 +56,14 @@ for (const e of enrichment) {
   } else if (w.weaponType === "FIREARM") {
     if (!attack) err(`${at}: FIREARM-Template ohne Angriffsentwurf`);
     if (!isInt(w.rangeMeters, 1, 1000) || !isInt(w.ratePerTurn, 1, 10) || !isInt(w.capacity, 1, 100)) err(`${at}: Schusswaffe braucht ganzzahlige Reichweite 1–1000, Schussfolge 1–10, Kapazität 1–100`);
-    if (!FIREARM_AMMO.has(w.ammoGroup)) err(`${at}: Schusswaffe braucht ammoGroup handgun/revolver/rifle/shotgun`);
+    if (!FIREARM_AMMO.has(w.ammoGroup)) err(`${at}: Schusswaffe braucht ammoGroup handgun/revolver/rifle/shotgun/assault`);
   } else if (w.weaponType === "OTHER") {
     if (!(nul(w.rangeMeters) || isInt(w.rangeMeters, 0, 1000))) err(`${at}: rangeMeters ungültig`);
     if (!(nul(w.ratePerTurn) || isInt(w.ratePerTurn, 1, 10))) err(`${at}: ratePerTurn ungültig`);
     if (!(nul(w.capacity) || isInt(w.capacity, 1, 100))) err(`${at}: capacity ungültig`);
     if (!(nul(w.ammoGroup) || OTHER_AMMO.has(w.ammoGroup))) err(`${at}: ammoGroup für OTHER ungültig`);
     if (!nul(w.capacity) && nul(w.ammoGroup)) err(`${at}: Kapazität ohne Munitionsgruppe`);
-    if (!attack && !["Abwehrmittel", "Signal- & Schreckschusswaffen"].includes(it.subcategory)) warn(`${at}: OTHER-Template ohne Angriff außerhalb Abwehr/Signal`);
+    if (!attack && !["Abwehrmittel", "Signal- & Schreckschusswaffen", "Wurfkörper"].includes(it.subcategory)) warn(`${at}: OTHER-Template ohne Angriff außerhalb Abwehr/Signal`);
   } else err(`${at}: weaponType ungültig`);
 }
 for (const id of byId.keys()) if (!seen.has(id)) err(`enrichment: ${id} fehlt`);

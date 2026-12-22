@@ -1,3 +1,4 @@
+import {itemFacts} from './item-facts';
 import type { D1Database } from '@cloudflare/workers-types';
 import type { Actor } from '@/domain/types';
 import { catalogDraftInventory } from '@/domain/item-catalog';
@@ -35,7 +36,7 @@ export async function commerceView(db:D1Database,a:Actor,characterId:string|null
   const chosen=merchants.find(m=>m.id===merchantId);
   const resolve=chosen?await wareResolver(db,a.campaignId):null;
   const stock=chosen&&resolve?(await db.prepare("SELECT id,catalog_item_id,unit_price_minor,quantity,version FROM commerce_stock WHERE campaign_id=? AND merchant_id=? AND status='active' AND unit_price_minor>0 ORDER BY catalog_item_id LIMIT 1000").bind(a.campaignId,chosen.id).all<{id:string;catalog_item_id:string;unit_price_minor:number;quantity:number;version:number}>()).results.flatMap(row=>{
-    const item=resolve(row.catalog_item_id);return item?[{id:row.id,catalogItemId:item.id,name:item.name,category:item.category,description:item.description,unitWeightGrams:item.unitWeightGrams,stackLimit:item.stackLimit,unitPriceMinor:row.unit_price_minor,quantity:row.quantity,revision:row.version,asset:item.asset}]:[];
+    const item=resolve(row.catalog_item_id);return item?[{id:row.id,catalogItemId:item.id,name:item.name,category:item.category,description:item.description,unitWeightGrams:item.unitWeightGrams,stackLimit:item.stackLimit,unitPriceMinor:row.unit_price_minor,quantity:row.quantity,revision:row.version,asset:item.asset,rules:itemFacts(item.id)}]:[];
   }):[];
   const wallet=selection.selected?await db.prepare("SELECT id,balance_minor,currency,version FROM commerce_accounts WHERE campaign_id=? AND character_id=? AND owner_id=?").bind(a.campaignId,selection.selected.id,a.id).first<{id:string;balance_minor:number;currency:string;version:number}>():null;
   const receipts=selection.selected?(await db.prepare("SELECT id,kind,body,created_at FROM commerce_receipts WHERE campaign_id=? AND kind IN ('purchase','sale','trade','adjustment') AND json_extract(body,'$.characterId')=? AND (actor_id=? OR (?=1 AND kind='adjustment')) ORDER BY created_at DESC,id DESC LIMIT 100").bind(a.campaignId,selection.selected.id,a.id,wallet?1:0).all<{id:string;kind:string;body:string;created_at:string}>()).results.map(row=>({id:row.id,kind:row.kind,body:JSON.parse(row.body),createdAt:row.created_at})):[];

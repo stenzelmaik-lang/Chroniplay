@@ -1,18 +1,20 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Small local ware pictures, no remote images. */
 import { useState } from 'react';
-import { CheckCircle2, Eye, EyeOff, ImagePlus, PackagePlus, Pencil, Sparkles } from 'lucide-react';
+import { CheckCircle2, Eye, EyeOff, ImagePlus, PackagePlus, Pencil, Search, Sparkles } from 'lucide-react';
 import { api } from './api-client';
 import { inventoryCategories } from '@/domain/inventory';
+import type { ItemFacts } from '@/server/item-facts';
 import type { ManagementPayload } from '@/domain/commerce-management-intent';
 import ui from './commerce-shelf.module.css';
 
 type Status = 'draft' | 'active' | 'archived';
-export type ShelfStock = { id: string; catalog_item_id: string; name: string; category?: string; custom?: boolean; unit_price_minor: number | null; quantity: number; status: Status; version: number; asset?: { thumbnailPath: string } };
+export type ShelfStock = { id: string; catalog_item_id: string; name: string; category?: string; custom?: boolean; unit_price_minor: number | null; quantity: number; status: Status; version: number; asset?: { thumbnailPath: string }; rules?: ItemFacts };
 export type CustomWare = { id: string; name: string; category: string; description: string; unitWeightGrams: number; slotCost: number; stackLimit: number; suggestedPriceMinor: number | null; hasImage: boolean; status: string; version: number };
 type Run = (payload: ManagementPayload, label: string) => Promise<boolean>;
 
 const euro = (minor: number | null) => minor === null ? 'ohne Preis' : (minor / 100).toLocaleString('de-DE', { style: 'currency', currency: 'EUR' });
+const priceText = (minor: number | null) => minor ? (minor / 100).toLocaleString('de-DE', { minimumFractionDigits: minor % 100 ? 2 : 0, useGrouping: false }) : '';
 const statusLabel: Record<Status, string> = { draft: 'Entwurf', active: 'Im Laden', archived: 'Archiviert' };
 const emptyWare = { id: '', expectedRevision: 0, name: '', category: 'Sonstiges', description: '', suggestedPrice: '', unitWeightGrams: '', slotCost: '1', stackLimit: '10', quantity: '3', release: true };
 
@@ -24,22 +26,48 @@ export function CommerceShelf({ merchantId, merchantName, stock, wares, locked, 
   const [progress, setProgress] = useState<{ done: number; total: number } | null>(null);
   const [ware, setWare] = useState(emptyWare), [image, setImage] = useState<File | null>(null), [preview, setPreview] = useState('');
   const [busy, setBusy] = useState(false), [error, setError] = useState('');
-  const visible = stock.filter(row => filter === 'all' ? row.status !== 'archived' : row.status === filter);
+  const [query, setQuery] = useState(''), [category, setCategory] = useState(''), [chosen, setChosen] = useState<string[]>([]);
+  const [percent, setPercent] = useState('10'), [refill, setRefill] = useState('5');
+  const categories = [...new Set(stock.map(row => row.category || '').filter(Boolean))].sort((x, y) => x.localeCompare(y, 'de-DE'));
+  const visible = stock.filter(row => (filter === 'all' ? row.status !== 'archived' : row.status === filter) && (!category || row.category === category)
+    && row.name.toLocaleLowerCase('de-DE').includes(query.trim().toLocaleLowerCase('de-DE')));
+  const picked = visible.filter(row => chosen.includes(row.id) && row.status !== 'archived');
   const releasable = stock.filter(row => row.status === 'draft' && row.unit_price_minor && row.quantity > 0);
   const unpriced = stock.filter(row => row.status === 'draft' && !row.unit_price_minor).length;
   const offered = new Set(stock.map(row => row.catalog_item_id));
   const counts = { all: stock.filter(r => r.status !== 'archived').length, active: stock.filter(r => r.status === 'active').length, draft: stock.filter(r => r.status === 'draft').length, archived: stock.filter(r => r.status === 'archived').length };
 
   const payload = (row: ShelfStock, status: Status): ManagementPayload => ({ action: 'stock', id: row.id, merchantId, catalogItemId: row.catalog_item_id, expectedRevision: row.version, unitPriceMinor: row.unit_price_minor, quantity: row.quantity, status });
-  async function releaseAll() {
-    if (locked || !releasable.length) return;
-    const list = [...releasable]; setProgress({ done: 0, total: list.length });
+  /** Mehrere Angebote nacheinander speichern. Jeder Schritt ist ein eigener Auftrag mit Beleg; beim ersten Fehler ist Schluss. */
+  async function sweep(list: ShelfStock[], change: (row: ShelfStock) => Partial<Pick<ShelfStock, 'unit_price_minor' | 'quantity' | 'status'>>, label: string, done: string) {
+    if (locked || !list.length) return;
+    setProgress({ done: 0, total: list.length });
     for (const [index, row] of list.entries()) {
-      if (!await run(payload(row, 'active'), 'Freigabe ' + row.name)) { setProgress(null); return; }
+      const next = { ...row, ...change(row) };
+      if (!await run(payload(next, next.status), label + ' ' + row.name)) { setProgress(null); return; }
       setProgress({ done: index + 1, total: list.length });
     }
-    setProgress(null); onChanged(`${list.length} Angebote sind jetzt im Laden von ${merchantName}.`);
+    setProgress(null); setChosen([]); onChanged(done);
   }
+  const releaseAll = () => sweep([...releasable], () => ({ status: 'active' }), 'Freigabe', `${releasable.length} Angebote sind jetzt im Laden von ${merchantName}.`);
+  const factor = Number(percent.replace(',', '.')), amount = Number(refill);
+  const priceable = picked.filter(row => row.unit_price_minor);
+  const reprice = (sign: 1 | -1) => sweep(priceable, row => ({ unit_price_minor: Math.max(1, Math.round(row.unit_price_minor! * (1 + sign * factor / 100))) }), 'Preis', `${priceable.length} Preise um ${percent} % ${sign > 0 ? 'erhöht' : 'gesenkt'}.`);
+  /** Preis oder Bestand direkt auf der Karte ändern: Enter oder Verlassen des Feldes speichert, Escape verwirft. */
+  async function quick(row: ShelfStock, field: 'price' | 'quantity', input: HTMLInputElement) {
+    const before = field === 'price' ? priceText(row.unit_price_minor) : String(row.quantity), text = input.value.trim();
+    if (text === before) return;
+    const value = field === 'price' ? (/^\d+(?:[.,]\d{1,2})?$/.test(text) ? Math.round(Number(text.replace(',', '.')) * 100) : NaN) : /^\d+$/.test(text) ? Number(text) : NaN;
+    if (!Number.isSafeInteger(value) || value > (field === 'price' ? 100_000_000 : 1_000_000) || field === 'price' && value < 1) { input.value = before; setError(field === 'price' ? 'Bitte einen Preis über 0 angeben, zum Beispiel 120 oder 12,50.' : 'Bitte einen ganzen Bestand ab 0 angeben.'); return; }
+    setError('');
+    const next = field === 'price' ? { ...row, unit_price_minor: value } : { ...row, quantity: value };
+    if (await run(payload(next, row.status), (field === 'price' ? 'Preis ' : 'Bestand ') + row.name)) onChanged(field === 'price' ? `${row.name} kostet jetzt ${euro(value)}.` : `${row.name}: Bestand ist jetzt ${value}.`);
+    else input.value = before;
+  }
+  const keys = (row: ShelfStock, field: 'price' | 'quantity') => (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === 'Enter') { e.preventDefault(); e.currentTarget.blur(); }
+    if (e.key === 'Escape') { e.stopPropagation(); e.currentTarget.value = field === 'price' ? priceText(row.unit_price_minor) : String(row.quantity); e.currentTarget.blur(); }
+  };
   async function toggle(row: ShelfStock) {
     if (row.status === 'draft' && !row.unit_price_minor) { onEdit(row); return; }
     if (await run(payload(row, row.status === 'active' ? 'draft' : 'active'), row.status === 'active' ? 'Zurückziehen ' + row.name : 'Freigabe ' + row.name))
@@ -84,12 +112,33 @@ export function CommerceShelf({ merchantId, merchantName, stock, wares, locked, 
       </button>
     </header>
     {unpriced > 0 && <p className={ui.hint}>{unpriced} Entwürfe haben noch keinen Preis. Die bleiben beim Freigeben liegen, bis du einen Preis setzt.</p>}
-    {!visible.length ? <p className={ui.empty}>Hier liegt noch nichts. Übernimm die Vorlage, such im Katalog oder leg unten eine eigene Ware an.</p> :
+    {stock.length > 0 && <div className={ui.tools}>
+      <label className={ui.search}><Search size={15} aria-hidden="true" /><input value={query} aria-label="Regal durchsuchen" placeholder="Regal durchsuchen …" onChange={e => setQuery(e.target.value)} /></label>
+      <label className={ui.pick}><span>Kategorie</span><select value={category} onChange={e => setCategory(e.target.value)}><option value="">Alle</option>{categories.map(c => <option key={c}>{c}</option>)}</select></label>
+      <button type="button" className={ui.plain} disabled={!visible.length} onClick={() => setChosen(picked.length === visible.length ? [] : visible.map(row => row.id))}>{picked.length && picked.length === visible.length ? 'Auswahl aufheben' : `Alle ${visible.length} auswählen`}</button>
+    </div>}
+    {picked.length > 0 && <div className={ui.bulk} role="group" aria-label="Ausgewählte Angebote ändern">
+      <strong>{progress ? `${progress.done} von ${progress.total} gespeichert …` : `${picked.length} ausgewählt`}</strong>
+      <span className={ui.bulkGroup}><label>Preis <input inputMode="decimal" value={percent} onChange={e => setPercent(e.target.value)} aria-label="Preisänderung in Prozent" /> %</label>
+        <button type="button" disabled={locked || !(factor > 0 && factor <= 500) || !priceable.length} onClick={() => void reprice(1)}>Teurer</button>
+        <button type="button" disabled={locked || !(factor > 0 && factor < 100) || !priceable.length} onClick={() => void reprice(-1)}>Günstiger</button></span>
+      <span className={ui.bulkGroup}><label>Bestand auf <input inputMode="numeric" value={refill} onChange={e => setRefill(e.target.value)} aria-label="Neuer Bestand" /></label>
+        <button type="button" disabled={locked || !/^\d+$/.test(refill) || amount > 1_000_000} onClick={() => void sweep(picked, () => ({ quantity: amount }), 'Bestand', `Bestand von ${picked.length} Angeboten auf ${amount} gesetzt.`)}>Setzen</button></span>
+      <span className={ui.bulkGroup}><button type="button" disabled={locked || !picked.some(row => row.status === 'draft' && row.unit_price_minor)} onClick={() => { const list = picked.filter(row => row.status === 'draft' && row.unit_price_minor); void sweep(list, () => ({ status: 'active' }), 'Freigabe', `${list.length} Angebote sind jetzt im Laden.`); }}>Freigeben</button>
+        <button type="button" disabled={locked || !picked.some(row => row.status === 'active')} onClick={() => { const list = picked.filter(row => row.status === 'active'); void sweep(list, () => ({ status: 'draft' }), 'Zurückziehen', `${list.length} Angebote sind zurückgezogen.`); }}>Zurückziehen</button></span>
+    </div>}
+    {error && <p role="alert" className={ui.error}>{error}</p>}
+    {!visible.length ? <p className={ui.empty}>{stock.length ? 'Hier passt nichts zu Suche und Filter.' : 'Hier liegt noch nichts. Übernimm die Vorlage, such im Katalog oder leg unten eine eigene Ware an.'}</p> :
     <ul className={ui.grid}>{visible.map(row => <li key={row.id} className={ui.card} data-status={row.status}>
       <div className={ui.thumb}>{row.asset?.thumbnailPath ? <img src={row.asset.thumbnailPath} alt="" loading="lazy" /> : <span aria-hidden="true">{row.name.slice(0, 1)}</span>}
+        {row.status !== 'archived' && <input type="checkbox" className={ui.tick} aria-label={row.name + ' auswählen'} checked={chosen.includes(row.id)} onChange={e => setChosen(old => e.target.checked ? [...old, row.id] : old.filter(id => id !== row.id))} />}
         {row.custom && <em className={ui.ownTag}>Eigene</em>}<b className={ui.badge}>{statusLabel[row.status]}</b></div>
       <strong title={row.name}>{row.name}</strong>
-      <span className={ui.meta}>{euro(row.unit_price_minor)} · {row.quantity} Stück</span>
+      {!!row.rules?.facts.length && <span className={ui.rules}>{row.rules.facts.slice(0, 2).map(f => f.label + ' ' + f.value).join(' · ')}</span>}
+      <span className={ui.quick} key={row.version}>
+        <label><span>Preis €</span><input inputMode="decimal" disabled={locked || row.status === 'archived'} defaultValue={priceText(row.unit_price_minor)} placeholder="–" aria-label={'Preis von ' + row.name} onKeyDown={keys(row, 'price')} onBlur={e => void quick(row, 'price', e.currentTarget)} /></label>
+        <label><span>Bestand</span><input inputMode="numeric" disabled={locked || row.status === 'archived'} defaultValue={String(row.quantity)} aria-label={'Bestand von ' + row.name} onKeyDown={keys(row, 'quantity')} onBlur={e => void quick(row, 'quantity', e.currentTarget)} /></label>
+      </span>
       <div className={ui.actions}>
         <button type="button" disabled={locked || row.status === 'archived'} onClick={() => void toggle(row)} data-on={row.status === 'active' || undefined}
           title={row.status === 'draft' && !row.unit_price_minor ? 'Erst einen Preis setzen' : undefined}>
@@ -102,7 +151,6 @@ export function CommerceShelf({ merchantId, merchantName, stock, wares, locked, 
     <section id="custom-ware-form" className={ui.custom} aria-labelledby="custom-ware-title">
       <h3 id="custom-ware-title"><PackagePlus size={18} aria-hidden="true" /> {ware.id ? 'Eigene Ware bearbeiten' : 'Eigene Ware anlegen'}</h3>
       <p className={ui.hint}>Für alles, was nicht im Katalog steht: ein Unikat, eine Spezialität, ein Fundstück. Spieler sehen Bild, Name und Text im Laden.</p>
-      {error && <p role="alert" className={ui.error}>{error}</p>}
       <form className={ui.wareForm} onSubmit={e => void submitWare(e)}>
         <label className={ui.drop} data-has={preview ? '' : undefined}>
           {preview ? <img src={preview} alt="Vorschau" /> : <><ImagePlus size={26} aria-hidden="true" /><span>Bild wählen<br /><small>PNG, JPG oder WebP bis 5 MB</small></span></>}

@@ -1466,6 +1466,73 @@
       "detailPath": "/images/items/item.arbeitsleuchte-akku-detail.webp"
     },
     {
+      "assetId": "item.armbrust-jagd",
+      "itemId": "item.armbrust-jagd",
+      "subject": "Moderne schwarze Jagdarmbrust mit Umlenkrollen, Zieloptik und eingelegtem Bolzen, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.armbrust-jagd.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "ee186cba5fc24b5387044580d55371825f676dd3f2d8ea9d0862edd5588c1c79",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.armbrust-jagd.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 23676,
+          "sha256": "48f1aa433ecde6af00c9e933fcc580706efddd9ed61580406e789da570a660c0",
+          "sourceFile": "items/item.armbrust-jagd.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.armbrust-jagd-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9420,
+          "sha256": "70c7558c6331f67106ff00258086de9025abc724abac4e4b9f0e56753d55ff5f",
+          "sourceFile": "items/item.armbrust-jagd-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.armbrust-jagd-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 55172,
+          "sha256": "f5c317012dc396fef9d290a31ef093d4801fd47962d4516469c39611e11f65a7",
+          "sourceFile": "items/item.armbrust-jagd-detail.webp"
+        }
+      ],
+      "distinctUseKey": "armbrust-jagd",
+      "path": "/images/items/item.armbrust-jagd.webp",
+      "thumbnailPath": "/images/items/item.armbrust-jagd-thumbnail.webp",
+      "detailPath": "/images/items/item.armbrust-jagd-detail.webp"
+    },
+    {
       "assetId": "item.arztkoffer-alt",
       "itemId": "item.arztkoffer-alt",
       "subject": "Brauner Leder-Bügelkoffer leicht geöffnet, Glasspritzen und Messinginstrumente sichtbar",
@@ -4698,6 +4765,73 @@
       "detailPath": "/images/items/item.bootsschluessel-schwimmer-detail.webp"
     },
     {
+      "assetId": "item.brandflasche",
+      "itemId": "item.brandflasche",
+      "subject": "Einzelne grüne Glasflasche mit hellem Stofflappen im Hals, nicht brennend",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.brandflasche.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "3300fdde8b692e22fe29a6270436274edbd9266c648a04b5b10c9983588eb2a8",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.brandflasche.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 13698,
+          "sha256": "c40a999d606697756c7d334bc1225a5d0b000e51a3a9ae20e01ce612683bf5b8",
+          "sourceFile": "items/item.brandflasche.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.brandflasche-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5842,
+          "sha256": "76c872722279a99c7ec824ea4df6e1569cb3be492d1588cb15c47e8d4135a3ca",
+          "sourceFile": "items/item.brandflasche-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.brandflasche-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 33158,
+          "sha256": "0478e74ce9c11bc393a61b895f93502d7fb64ebccf24271d9ec22e4dacabce87",
+          "sourceFile": "items/item.brandflasche-detail.webp"
+        }
+      ],
+      "distinctUseKey": "brandflasche",
+      "path": "/images/items/item.brandflasche.webp",
+      "thumbnailPath": "/images/items/item.brandflasche-thumbnail.webp",
+      "detailPath": "/images/items/item.brandflasche-detail.webp"
+    },
+    {
       "assetId": "item.brecheisen-kurz",
       "itemId": "item.brecheisen-kurz",
       "subject": "Rot lackiertes kurzes Brecheisen mit gespaltener Spitze",
@@ -5849,6 +5983,73 @@
       ],
       "distinctUseKey": "cocktailkleid-schwarz",
       "detailPath": "/images/items/item.cocktailkleid-schwarz-detail.webp"
+    },
+    {
+      "assetId": "item.compoundbogen",
+      "itemId": "item.compoundbogen",
+      "subject": "Schwarzer Compoundbogen mit Umlenkrollen, Visier und seitlichem Pfeilköcher, aufrecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.compoundbogen.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "d713c7211876e23d467d4f370840932e4dfd95fe254d9ecd0453f8931b0c2231",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.compoundbogen.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 26266,
+          "sha256": "4b4e83ed6fcc321dfafd182e62a84a9d89ebc687795ab5d70431badff6ada6a8",
+          "sourceFile": "items/item.compoundbogen.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.compoundbogen-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 10274,
+          "sha256": "5fdc57af0f8dceeb5b8e523e5e96b20044fd7b10d2df9fc60b2da6ddb2ceca23",
+          "sourceFile": "items/item.compoundbogen-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.compoundbogen-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 65354,
+          "sha256": "4d192ae92d6b52471138655c996036f227d17e7d3901211ef30ac4b9048a143c",
+          "sourceFile": "items/item.compoundbogen-detail.webp"
+        }
+      ],
+      "distinctUseKey": "compoundbogen",
+      "path": "/images/items/item.compoundbogen.webp",
+      "thumbnailPath": "/images/items/item.compoundbogen-thumbnail.webp",
+      "detailPath": "/images/items/item.compoundbogen-detail.webp"
     },
     {
       "assetId": "item.daunenweste",
@@ -8077,6 +8278,140 @@
       "detailPath": "/images/items/item.eiskratzer-handschuh-detail.webp"
     },
     {
+      "assetId": "item.eispickel-bar",
+      "itemId": "item.eispickel-bar",
+      "subject": "Eispickel mit dunklem Holzgriff und Edelstahldorn",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.eispickel-bar.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "5e86e51fc92756cff0f3d8d102d351813769d6f71b2728ac346c63e718980144",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.eispickel-bar.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12046,
+          "sha256": "53f186679ff33824d53f7007fbcbf88ce443529081722adc35a90ec49be07726",
+          "sourceFile": "items/item.eispickel-bar.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.eispickel-bar-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5412,
+          "sha256": "8e97399bc45a2beabfd26509ad388ca3683da56260ab24090e5826af6f88b612",
+          "sourceFile": "items/item.eispickel-bar-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.eispickel-bar-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 28096,
+          "sha256": "9e45d0327811ab85c7cd8a37d762917c4a482521f26ae61ba2d0622efd33a0ce",
+          "sourceFile": "items/item.eispickel-bar-detail.webp"
+        }
+      ],
+      "distinctUseKey": "eispickel-bar",
+      "path": "/images/items/item.eispickel-bar.webp",
+      "thumbnailPath": "/images/items/item.eispickel-bar-thumbnail.webp",
+      "detailPath": "/images/items/item.eispickel-bar-detail.webp"
+    },
+    {
+      "assetId": "item.elektroschocker-taschen",
+      "itemId": "item.elektroschocker-taschen",
+      "subject": "Kompakter schwarzer Elektroschocker mit zwei Metallkontakten oben",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.elektroschocker-taschen.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "f989fe7237978dbd02083bcde8dd24ca79cc844384d9eeae9868d5f1c5735a81",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.elektroschocker-taschen.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12216,
+          "sha256": "0ccc9e40957609e5fbb6aff87d107635973ba533574314f0d421e1e2a6a63ac8",
+          "sourceFile": "items/item.elektroschocker-taschen.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.elektroschocker-taschen-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4910,
+          "sha256": "fcf888e562900426d9ab2638b9249cad120b26e4fe32a79867680b5bbaa1c2c4",
+          "sourceFile": "items/item.elektroschocker-taschen-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.elektroschocker-taschen-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 32620,
+          "sha256": "6e942be604cb510c8da363d0ee1b98c525038cda6bcbfc80813a35264ed21f4d",
+          "sourceFile": "items/item.elektroschocker-taschen-detail.webp"
+        }
+      ],
+      "distinctUseKey": "elektroschocker-taschen",
+      "path": "/images/items/item.elektroschocker-taschen.webp",
+      "thumbnailPath": "/images/items/item.elektroschocker-taschen-thumbnail.webp",
+      "detailPath": "/images/items/item.elektroschocker-taschen-detail.webp"
+    },
+    {
       "assetId": "item.energieriegel",
       "itemId": "item.energieriegel",
       "subject": "Länglicher Riegel in mattgrauer Folie, Ende aufgerissen",
@@ -9997,6 +10332,408 @@
       ],
       "distinctUseKey": "flaschenhals",
       "detailPath": "/images/items/item.flaschenhals-detail.webp"
+    },
+    {
+      "assetId": "item.flinte-abgesaegt",
+      "itemId": "item.flinte-abgesaegt",
+      "subject": "Gekürzte Doppelflinte mit dunklem Holzgriff, Läufe nebeneinander",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.flinte-abgesaegt.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "f0e1faf4b6a57f7e5b124c4bb6ea9f5dd5e06e1de9eb49fbb6a4eddbd6a64d6e",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.flinte-abgesaegt.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11336,
+          "sha256": "ac2207148355f8ef6449bbbf3e5526747a33fa055a14d32a9e3a0800263ed44f",
+          "sourceFile": "items/item.flinte-abgesaegt.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.flinte-abgesaegt-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4674,
+          "sha256": "6af5987b01cb0a3e3d74747b9c3b05823eef5e32031f7fc31a6a6b597c105b25",
+          "sourceFile": "items/item.flinte-abgesaegt-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.flinte-abgesaegt-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 29152,
+          "sha256": "35123df6b24b31f5e3ec6121a59892e742ca2e2fdd3ea4ea9ae7308321948cb9",
+          "sourceFile": "items/item.flinte-abgesaegt-detail.webp"
+        }
+      ],
+      "distinctUseKey": "double-barrel",
+      "path": "/images/items/item.flinte-abgesaegt.webp",
+      "thumbnailPath": "/images/items/item.flinte-abgesaegt-thumbnail.webp",
+      "detailPath": "/images/items/item.flinte-abgesaegt-detail.webp"
+    },
+    {
+      "assetId": "item.flinte-doppellauf",
+      "itemId": "item.flinte-doppellauf",
+      "subject": "Klassische Doppelflinte mit langen Läufen und Nussholzschaft, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.flinte-doppellauf.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "beba590c843570040c51bccd765f5ab4beddb3404284a69ca4fda86ffb2eea4b",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.flinte-doppellauf.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7476,
+          "sha256": "415f4c104643e7f219ab96edf88e500da00a5392c9a65501632871e53a095a77",
+          "sourceFile": "items/item.flinte-doppellauf.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.flinte-doppellauf-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 3140,
+          "sha256": "b47652ab96b498b18eae74203af67133dc0f4043b693f9bce42bd3d47e1aec5e",
+          "sourceFile": "items/item.flinte-doppellauf-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.flinte-doppellauf-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 17274,
+          "sha256": "afe215718dc13e7fc377f987d2e479878a9d5ab9899faed99ad627b517e6e0f3",
+          "sourceFile": "items/item.flinte-doppellauf-detail.webp"
+        }
+      ],
+      "distinctUseKey": "double-barrel",
+      "path": "/images/items/item.flinte-doppellauf.webp",
+      "thumbnailPath": "/images/items/item.flinte-doppellauf-thumbnail.webp",
+      "detailPath": "/images/items/item.flinte-doppellauf-detail.webp"
+    },
+    {
+      "assetId": "item.flinte-halbautomatisch",
+      "itemId": "item.flinte-halbautomatisch",
+      "subject": "Schwarze halbautomatische Flinte mit langem Röhrenmagazin und Pistolengriffschaft, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.flinte-halbautomatisch.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "c122325749b34c84af00247b477e2e185a7202cf4c32134440ae54856fbd43f5",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.flinte-halbautomatisch.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7906,
+          "sha256": "b2a40aca20fc4e0a8468e72f110f5d44fd333f2a630d86b1c8dad62fe504e315",
+          "sourceFile": "items/item.flinte-halbautomatisch.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.flinte-halbautomatisch-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 3496,
+          "sha256": "ed00265c0d76927f1e6845388763d01ed7c480ad31b4d7619ebedd893165a3fb",
+          "sourceFile": "items/item.flinte-halbautomatisch-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.flinte-halbautomatisch-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20094,
+          "sha256": "e478d46d9e6396ea67c4cc90592601b76fcbf016c3cc6a371951d5ea0af0774b",
+          "sourceFile": "items/item.flinte-halbautomatisch-detail.webp"
+        }
+      ],
+      "distinctUseKey": "flinte-halbautomatisch",
+      "path": "/images/items/item.flinte-halbautomatisch.webp",
+      "thumbnailPath": "/images/items/item.flinte-halbautomatisch-thumbnail.webp",
+      "detailPath": "/images/items/item.flinte-halbautomatisch-detail.webp"
+    },
+    {
+      "assetId": "item.flinte-pump",
+      "itemId": "item.flinte-pump",
+      "subject": "Schwarze Vorderschaftrepetierflinte mit Kunststoffschaft, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.flinte-pump.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "fb495217a0daf789e94280ada6396fce284546948a8f0e7e855c54a6ce18f1aa",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.flinte-pump.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6968,
+          "sha256": "e23d98b9ff6fd31518554a747762faa8422b2a0bf51dc2af6a80c5f9d3efc5bf",
+          "sourceFile": "items/item.flinte-pump.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.flinte-pump-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 3074,
+          "sha256": "6d7460b2575b7596ae813a2505b07ca304ad0ba5c1f59345c5019c2f3ddfe96f",
+          "sourceFile": "items/item.flinte-pump-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.flinte-pump-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 17052,
+          "sha256": "beffad998ab7cff0ed6665566e32e55980f8e35da03eff002891081ae2e86f1a",
+          "sourceFile": "items/item.flinte-pump-detail.webp"
+        }
+      ],
+      "distinctUseKey": "pump-shotgun",
+      "path": "/images/items/item.flinte-pump.webp",
+      "thumbnailPath": "/images/items/item.flinte-pump-thumbnail.webp",
+      "detailPath": "/images/items/item.flinte-pump-detail.webp"
+    },
+    {
+      "assetId": "item.flinte-pump-abgesaegt",
+      "itemId": "item.flinte-pump-abgesaegt",
+      "subject": "Kurze Pumpflinte mit abgesägtem Lauf und Pistolengriff, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.flinte-pump-abgesaegt.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "ddb44d6338d664559a5f963387ff3989b3b5070c8ea5fd55a7a2f94ef51a6a94",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.flinte-pump-abgesaegt.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 10754,
+          "sha256": "61acbc9ceb99c41a615f98b49e2afa9371bd6ec0cddf5e0ec9837b9649231405",
+          "sourceFile": "items/item.flinte-pump-abgesaegt.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.flinte-pump-abgesaegt-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4330,
+          "sha256": "0b084b52e2d3201f350a14f3875c0dc91a31d5e4751b873043d0c002452f9956",
+          "sourceFile": "items/item.flinte-pump-abgesaegt-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.flinte-pump-abgesaegt-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 26284,
+          "sha256": "50555bab330db7356c268a0f8080242306248af7d1e64205ada1f1ba4d02adff",
+          "sourceFile": "items/item.flinte-pump-abgesaegt-detail.webp"
+        }
+      ],
+      "distinctUseKey": "pump-shotgun",
+      "path": "/images/items/item.flinte-pump-abgesaegt.webp",
+      "thumbnailPath": "/images/items/item.flinte-pump-abgesaegt-thumbnail.webp",
+      "detailPath": "/images/items/item.flinte-pump-abgesaegt-detail.webp"
+    },
+    {
+      "assetId": "item.flinte-taktisch",
+      "itemId": "item.flinte-taktisch",
+      "subject": "Taktische Pumpflinte mit Teleskopschaft, Waffenlicht und seitlichem Patronenhalter, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.flinte-taktisch.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "c88a9089e5d5f56fc9371dc1d2776bea796e0730b6f096d8b79acbe961b51678",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.flinte-taktisch.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9292,
+          "sha256": "9bf154bc54c00a846b2975916ddf83b351cb6ccb171f5a226431e917e539b79b",
+          "sourceFile": "items/item.flinte-taktisch.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.flinte-taktisch-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4042,
+          "sha256": "1b8cd8e218925472fe94ca68cfa7d5a080f945cc9cfb7275d92198f607fd7552",
+          "sourceFile": "items/item.flinte-taktisch-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.flinte-taktisch-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 21406,
+          "sha256": "50cd3862b74d8c1bd91193d37c5c02239431b78235dce1dc73109041a811b693",
+          "sourceFile": "items/item.flinte-taktisch-detail.webp"
+        }
+      ],
+      "distinctUseKey": "pump-shotgun",
+      "path": "/images/items/item.flinte-taktisch.webp",
+      "thumbnailPath": "/images/items/item.flinte-taktisch-thumbnail.webp",
+      "detailPath": "/images/items/item.flinte-taktisch-detail.webp"
     },
     {
       "assetId": "item.fluchtliste-laminiert",
@@ -12073,6 +12810,207 @@
       "detailPath": "/images/items/item.grablichter-detail.webp"
     },
     {
+      "assetId": "item.granate-blend",
+      "itemId": "item.granate-blend",
+      "subject": "Schwarze Blendgranate, gelochter Metallzylinder mit Sicherungsbügel und Ring",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.granate-blend.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "adc7cf8df4db75b9a342cd9cd1d890ad2868bb2988b8e8a9363c5eef112bbaa3",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.granate-blend.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 18182,
+          "sha256": "6829fc418776d05cb27a197a1c4a045971df3e0b9b972aa08639b2644c8a94c1",
+          "sourceFile": "items/item.granate-blend.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.granate-blend-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7552,
+          "sha256": "4481937cc8a43d988af872e816f2a0d5ef8f23a834a6acd539ccf2f99d630722",
+          "sourceFile": "items/item.granate-blend-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.granate-blend-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 42940,
+          "sha256": "bb81aa6665dc16da2bc1a760707a607d69b884178b3bf50ee6a8b2031ba5ab32",
+          "sourceFile": "items/item.granate-blend-detail.webp"
+        }
+      ],
+      "distinctUseKey": "granate-blend",
+      "path": "/images/items/item.granate-blend.webp",
+      "thumbnailPath": "/images/items/item.granate-blend-thumbnail.webp",
+      "detailPath": "/images/items/item.granate-blend-detail.webp"
+    },
+    {
+      "assetId": "item.granate-rauch",
+      "itemId": "item.granate-rauch",
+      "subject": "Graue zylindrische Rauchgranate mit Zündkopf, Bügel und Ring",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.granate-rauch.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "6d7ad26cc5146ef4cdc8b0c60f18b30890a651040c48b6beaec1f9d7d2cdd7eb",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.granate-rauch.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14002,
+          "sha256": "d7ade1477833d03f67ee6e57fdd9cffc32f796dc8cdda85a1e8219d5ac591b59",
+          "sourceFile": "items/item.granate-rauch.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.granate-rauch-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6238,
+          "sha256": "7de23955c1db764e06ced3e63199a417ae5ff3762909cc7c04981444a6ae758c",
+          "sourceFile": "items/item.granate-rauch-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.granate-rauch-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 33396,
+          "sha256": "8f5d0624d19e51b4e8e7761047c829a18afad14151bdd32b1a480e80d69e97cf",
+          "sourceFile": "items/item.granate-rauch-detail.webp"
+        }
+      ],
+      "distinctUseKey": "granate-rauch",
+      "path": "/images/items/item.granate-rauch.webp",
+      "thumbnailPath": "/images/items/item.granate-rauch-thumbnail.webp",
+      "detailPath": "/images/items/item.granate-rauch-detail.webp"
+    },
+    {
+      "assetId": "item.granate-splitter",
+      "itemId": "item.granate-splitter",
+      "subject": "Olivgrüne Splitterhandgranate mit Sicherungsbügel und Ring",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.granate-splitter.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "75badc40212c3db551a2628539e12d7ab117dbbc39396cb5573233a295223a1a",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.granate-splitter.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 23610,
+          "sha256": "fadd9d9e6d7f73430ef74bd95f7e9e42373e318056f61393d6c4241f54ac469c",
+          "sourceFile": "items/item.granate-splitter.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.granate-splitter-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9062,
+          "sha256": "1ccd978bb2a41c8388f70b8c4c15077a0fffc0fb01c7de7a4c4d5fa4eb0753a1",
+          "sourceFile": "items/item.granate-splitter-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.granate-splitter-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 57954,
+          "sha256": "2a9a4b402787c7165bf6d5f1748e79d89de72ab64adb5b6b4571607903a65599",
+          "sourceFile": "items/item.granate-splitter-detail.webp"
+        }
+      ],
+      "distinctUseKey": "granate-splitter",
+      "path": "/images/items/item.granate-splitter.webp",
+      "thumbnailPath": "/images/items/item.granate-splitter-thumbnail.webp",
+      "detailPath": "/images/items/item.granate-splitter-detail.webp"
+    },
+    {
       "assetId": "item.grillanzuender",
       "itemId": "item.grillanzuender",
       "subject": "Weiße Paraffinwürfel in perforiertem Block",
@@ -13074,6 +14012,73 @@
       ],
       "distinctUseKey": "hammer-schlosser",
       "detailPath": "/images/items/item.hammer-schlosser-detail.webp"
+    },
+    {
+      "assetId": "item.handarmbrust-pistolengriff",
+      "itemId": "item.handarmbrust-pistolengriff",
+      "subject": "Schwarze Pistolenarmbrust mit eingelegtem Bolzen, gespannt",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.handarmbrust-pistolengriff.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "fdba45a4d3ef030b1a294c5aed378baba5f248bc9e99dd1d537d2b4cdd3fc374",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.handarmbrust-pistolengriff.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 18498,
+          "sha256": "87997d026259169a1a5587d67ddd6ab267e5d34dc96c932d852d69cfdf1ca588",
+          "sourceFile": "items/item.handarmbrust-pistolengriff.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.handarmbrust-pistolengriff-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7556,
+          "sha256": "1fdb474b764156874b7aacbe50ab4d157b7f9d02df268c47e53472324864847b",
+          "sourceFile": "items/item.handarmbrust-pistolengriff-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.handarmbrust-pistolengriff-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 30940,
+          "sha256": "b235e8adf8ba665d25da379bc0c3428e096fb985fd4d0c8de6c84b6d6f64f61d",
+          "sourceFile": "items/item.handarmbrust-pistolengriff-detail.webp"
+        }
+      ],
+      "distinctUseKey": "handarmbrust-pistolengriff",
+      "path": "/images/items/item.handarmbrust-pistolengriff.webp",
+      "thumbnailPath": "/images/items/item.handarmbrust-pistolengriff-thumbnail.webp",
+      "detailPath": "/images/items/item.handarmbrust-pistolengriff-detail.webp"
     },
     {
       "assetId": "item.handsaege-japan",
@@ -15309,6 +16314,73 @@
       "detailPath": "/images/items/item.kaffeepulver-detail.webp"
     },
     {
+      "assetId": "item.kampfmesser-feststehend",
+      "itemId": "item.kampfmesser-feststehend",
+      "subject": "Feststehendes Messer mit dunkler Klinge in schwarzer Kydex-Scheide, daneben gezogen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.kampfmesser-feststehend.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "0a423846a0e9a259b9fa567fe529e05c9f380945bef071b553e8a8245afdef73",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.kampfmesser-feststehend.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20442,
+          "sha256": "0db394caa6fd75832f21868693d99e8128db402dae3eb41896cdd618a258cbe3",
+          "sourceFile": "items/item.kampfmesser-feststehend.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.kampfmesser-feststehend-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8394,
+          "sha256": "e43eb4ec2111cb178575ef481a44b4a280994e547a494cf9c6d2d4bacd0622fa",
+          "sourceFile": "items/item.kampfmesser-feststehend-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.kampfmesser-feststehend-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 58400,
+          "sha256": "6aecc18852347da2ec8403e19859c61e0efc6d103b4bb9aec3c85b765d1421ab",
+          "sourceFile": "items/item.kampfmesser-feststehend-detail.webp"
+        }
+      ],
+      "distinctUseKey": "fixed-blade-knife",
+      "path": "/images/items/item.kampfmesser-feststehend.webp",
+      "thumbnailPath": "/images/items/item.kampfmesser-feststehend-thumbnail.webp",
+      "detailPath": "/images/items/item.kampfmesser-feststehend-detail.webp"
+    },
+    {
       "assetId": "item.kampfstiefel",
       "itemId": "item.kampfstiefel",
       "subject": "Hohe schwarze Schnürstiefel mit dicker Profilsohle",
@@ -15537,6 +16609,73 @@
       ],
       "distinctUseKey": "kanister-wasser",
       "detailPath": "/images/items/item.kanister-wasser-detail.webp"
+    },
+    {
+      "assetId": "item.karabiner-halbautomat",
+      "itemId": "item.karabiner-halbautomat",
+      "subject": "Mattschwarzer Selbstladekarabiner mit Klappschaft, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.karabiner-halbautomat.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "cb9120e770c5d3a70f8be91d68f7cce85ee39b8b0ee92d749f2f3682924d7af8",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.karabiner-halbautomat.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9994,
+          "sha256": "2198b8f76cc0085b59f1971ad25caa56a1f2db48696230f6f0e52baff90fb91e",
+          "sourceFile": "items/item.karabiner-halbautomat.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.karabiner-halbautomat-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4028,
+          "sha256": "52b014cf5627a4765c4bbacab6d6de7b290afc6e2bcc1c78380ff83da5c53c4d",
+          "sourceFile": "items/item.karabiner-halbautomat-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.karabiner-halbautomat-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 22616,
+          "sha256": "e49fa5e851c6137ccd987f148da05b42f5477b661e07022f7ecafdf01dd79a44",
+          "sourceFile": "items/item.karabiner-halbautomat-detail.webp"
+        }
+      ],
+      "distinctUseKey": "karabiner-halbautomat",
+      "path": "/images/items/item.karabiner-halbautomat.webp",
+      "thumbnailPath": "/images/items/item.karabiner-halbautomat-thumbnail.webp",
+      "detailPath": "/images/items/item.karabiner-halbautomat-detail.webp"
     },
     {
       "assetId": "item.kartenetui-rfid",
@@ -15997,6 +17136,140 @@
       ],
       "distinctUseKey": "kassettenrekorder",
       "detailPath": "/images/items/item.kassettenrekorder-detail.webp"
+    },
+    {
+      "assetId": "item.katana-deko",
+      "itemId": "item.katana-deko",
+      "subject": "Schwarzes Katana mit roter Griffwicklung auf Holzständer",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.katana-deko.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "9c736074b181abc2e6903aff0522685442c7dceb3b2bfd787146c67889806a91",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.katana-deko.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 15332,
+          "sha256": "c5a9eaabb326784aaddbfb3b5775b16999d5dfc4645a449d8488dd651a2ea313",
+          "sourceFile": "items/item.katana-deko.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.katana-deko-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6752,
+          "sha256": "915844b7dc22eaffecff7001061dadbf6d924998855c3948932ac60a6313403b",
+          "sourceFile": "items/item.katana-deko-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.katana-deko-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 35352,
+          "sha256": "b4f2c378f792ad7608ffd51e139f7b887e7f84734611ca1cbccb6e32a6a6fb4f",
+          "sourceFile": "items/item.katana-deko-detail.webp"
+        }
+      ],
+      "distinctUseKey": "sword",
+      "path": "/images/items/item.katana-deko.webp",
+      "thumbnailPath": "/images/items/item.katana-deko-thumbnail.webp",
+      "detailPath": "/images/items/item.katana-deko-detail.webp"
+    },
+    {
+      "assetId": "item.katana-geschliffen",
+      "itemId": "item.katana-geschliffen",
+      "subject": "Geschliffenes Katana mit schwarzer Griffwicklung, blanke Klinge neben schwarzer Scheide",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.katana-geschliffen.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "74e926a263b1fb2dad4e434aa950eb4de1ccfa97924e991ac126a5673848663e",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.katana-geschliffen.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 18586,
+          "sha256": "d010c4c280f22890556bf634915c0f6f73931316e587f958f20ee9f716d087da",
+          "sourceFile": "items/item.katana-geschliffen.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.katana-geschliffen-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8246,
+          "sha256": "a86856c0760aae63e7c6d7adb2cc52877348878da4bf7bbcfeeb4c5e42ac4022",
+          "sourceFile": "items/item.katana-geschliffen-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.katana-geschliffen-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 41210,
+          "sha256": "a6b8c7bdbb92c9373077d3112a3223bdc68c682a1e639c1eae3dce6deb0c598f",
+          "sourceFile": "items/item.katana-geschliffen-detail.webp"
+        }
+      ],
+      "distinctUseKey": "sword",
+      "path": "/images/items/item.katana-geschliffen.webp",
+      "thumbnailPath": "/images/items/item.katana-geschliffen-thumbnail.webp",
+      "detailPath": "/images/items/item.katana-geschliffen-detail.webp"
     },
     {
       "assetId": "item.katzenstreu",
@@ -16997,6 +18270,73 @@
       ],
       "distinctUseKey": "klebeetiketten-blanko",
       "detailPath": "/images/items/item.klebeetiketten-blanko-detail.webp"
+    },
+    {
+      "assetId": "item.kleinkaliber-gewehr",
+      "itemId": "item.kleinkaliber-gewehr",
+      "subject": "Schlankes Kleinkalibergewehr mit hellem Buchenschaft, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.kleinkaliber-gewehr.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "f18f8bd272b0389b6d5d8463d651c66a2a3cf00f55dd4b900d8aa1ad72a27cb5",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.kleinkaliber-gewehr.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9464,
+          "sha256": "d0d4dd4273f0bf8108f3af7ab853a08aa90f6e3856c6654ab8ff010ce4d682f9",
+          "sourceFile": "items/item.kleinkaliber-gewehr.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.kleinkaliber-gewehr-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4168,
+          "sha256": "8cc38c5d9b27e87640a8fbcf860927f34003091f8c901baa4dd8340353ba4f73",
+          "sourceFile": "items/item.kleinkaliber-gewehr-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.kleinkaliber-gewehr-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 21844,
+          "sha256": "8963f90f2f8c1dcd96b452c66833e91bab17657a03f7aa5836b3883c56f47aaa",
+          "sourceFile": "items/item.kleinkaliber-gewehr-detail.webp"
+        }
+      ],
+      "distinctUseKey": "kleinkaliber-gewehr",
+      "path": "/images/items/item.kleinkaliber-gewehr.webp",
+      "thumbnailPath": "/images/items/item.kleinkaliber-gewehr-thumbnail.webp",
+      "detailPath": "/images/items/item.kleinkaliber-gewehr-detail.webp"
     },
     {
       "assetId": "item.kletterseil-statik",
@@ -18769,6 +20109,73 @@
       "detailPath": "/images/items/item.kryptowallet-hardware-detail.webp"
     },
     {
+      "assetId": "item.kubotan",
+      "itemId": "item.kubotan",
+      "subject": "Schwarzer gerillter Aluminiumstab mit Schlüsselring",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.kubotan.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "18a9b38b2a4cd0d10f6b7c6d45534c19b3e14eb1ef56ff38c8a04624a0fbe044",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.kubotan.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11040,
+          "sha256": "148fccc1c94b20bbb1347b3fd9db0210e7af5c1317ff75cbb88559ec37a7b4e1",
+          "sourceFile": "items/item.kubotan.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.kubotan-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4686,
+          "sha256": "9a99df69457b2359fed627c2fbec3a586268f12a9def6907764cc522377ff7a3",
+          "sourceFile": "items/item.kubotan-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.kubotan-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 26112,
+          "sha256": "2b263d61ab0cbad38d3d393df4e30981dbdac31e58b022f7256bf5c2cbf50501",
+          "sourceFile": "items/item.kubotan-detail.webp"
+        }
+      ],
+      "distinctUseKey": "kubotan",
+      "path": "/images/items/item.kubotan.webp",
+      "thumbnailPath": "/images/items/item.kubotan-thumbnail.webp",
+      "detailPath": "/images/items/item.kubotan-detail.webp"
+    },
+    {
       "assetId": "item.kuechenmesser-chef",
       "itemId": "item.kuechenmesser-chef",
       "subject": "Breites Kochmesser mit schwarzem Kunststoffgriff, Klinge seitlich",
@@ -19462,6 +20869,73 @@
       "detailPath": "/images/items/item.lampenoel-detail.webp"
     },
     {
+      "assetId": "item.langschwert",
+      "itemId": "item.langschwert",
+      "subject": "Gerades Langschwert mit Parierstange und lederumwickeltem Griff",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.langschwert.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "dcc704eb5a521913788408248ecb0a084644a9324f6ce4e147ff61c1d5f9b071",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.langschwert.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11816,
+          "sha256": "0503c5aea0bdaed33d95e4657e75c3ea1c559331178f76aeb45e4682ec7df962",
+          "sourceFile": "items/item.langschwert.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.langschwert-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5350,
+          "sha256": "34bc5ffbcda843c50cbeb6e044f333c7a1f150de3b8665a755e3933f9eaa5421",
+          "sourceFile": "items/item.langschwert-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.langschwert-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 25756,
+          "sha256": "bcd59c2f91178766ce915bded2a7d3611e19292ce73f09dd108063e54b0b06cf",
+          "sourceFile": "items/item.langschwert-detail.webp"
+        }
+      ],
+      "distinctUseKey": "sword",
+      "path": "/images/items/item.langschwert.webp",
+      "thumbnailPath": "/images/items/item.langschwert-thumbnail.webp",
+      "detailPath": "/images/items/item.langschwert-detail.webp"
+    },
+    {
       "assetId": "item.laptop-business",
       "itemId": "item.laptop-business",
       "subject": "Aufgeklapptes dunkelgraues Notebook mit schwarzem Bildschirm",
@@ -19767,6 +21241,73 @@
       ],
       "distinctUseKey": "laserpointer-gruen",
       "detailPath": "/images/items/item.laserpointer-gruen-detail.webp"
+    },
+    {
+      "assetId": "item.laserzielgeraet",
+      "itemId": "item.laserzielgeraet",
+      "subject": "Kleines schwarzes Lasermodul mit Schienenklemme und roter Linse",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.laserzielgeraet.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "05e65db7680a29e039c424e6bf61933d3de62144a206346538411784c14b9f68",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.laserzielgeraet.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20372,
+          "sha256": "56b5a00f3ba48dcfc84db3d9b6e45da9158c6c1a129d2ab18e987faa18ab307d",
+          "sourceFile": "items/item.laserzielgeraet.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.laserzielgeraet-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7904,
+          "sha256": "192a09768bd679c027444cf880077b2813f3fe1188e7298d6e60541cdabd8bf5",
+          "sourceFile": "items/item.laserzielgeraet-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.laserzielgeraet-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 46642,
+          "sha256": "a24ab90262615bc8cb096c9c01861c9d89ffedb40e8530dd89cb0655dd1d6060",
+          "sourceFile": "items/item.laserzielgeraet-detail.webp"
+        }
+      ],
+      "distinctUseKey": "laserzielgeraet",
+      "path": "/images/items/item.laserzielgeraet.webp",
+      "thumbnailPath": "/images/items/item.laserzielgeraet-thumbnail.webp",
+      "detailPath": "/images/items/item.laserzielgeraet-detail.webp"
     },
     {
       "assetId": "item.laufschuhe",
@@ -20998,6 +22539,73 @@
       "detailPath": "/images/items/item.lupe-juwelier-detail.webp"
     },
     {
+      "assetId": "item.machete-buschmesser",
+      "itemId": "item.machete-buschmesser",
+      "subject": "Lange Machete mit orangem Kunststoffgriff, leicht gebogene Klinge",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.machete-buschmesser.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "87d6836a77a1b2c8cea94ff9a6bc64d2ea68613400dc21f444b2c7ece130f5ec",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.machete-buschmesser.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12790,
+          "sha256": "dfcb190727a29a84cd61c0a5936eea587acad4e440176e9f2667007f273ac111",
+          "sourceFile": "items/item.machete-buschmesser.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.machete-buschmesser-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5584,
+          "sha256": "849c9a50571a83a9a17b0972d180b00ef4faeafec81fba44b39397fe0b893892",
+          "sourceFile": "items/item.machete-buschmesser-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.machete-buschmesser-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 28348,
+          "sha256": "71c866e75e613e6c110e3e9ef7beb28acfc8250c33ecd350bc8a894cd5f41cae",
+          "sourceFile": "items/item.machete-buschmesser-detail.webp"
+        }
+      ],
+      "distinctUseKey": "machete-buschmesser",
+      "path": "/images/items/item.machete-buschmesser.webp",
+      "thumbnailPath": "/images/items/item.machete-buschmesser-thumbnail.webp",
+      "detailPath": "/images/items/item.machete-buschmesser-detail.webp"
+    },
+    {
       "assetId": "item.make-up-abdeckend",
       "itemId": "item.make-up-abdeckend",
       "subject": "Flacher runder Tiegel mit hautfarbener Creme, Deckel daneben",
@@ -21229,6 +22837,73 @@
       ],
       "distinctUseKey": "manuskript-latein",
       "detailPath": "/images/items/item.manuskript-latein-detail.webp"
+    },
+    {
+      "assetId": "item.maschinengewehr-leicht",
+      "itemId": "item.maschinengewehr-leicht",
+      "subject": "Leichtes Maschinengewehr mit Zweibein, Tragegriff und Trommelkasten, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.maschinengewehr-leicht.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "d0ad3274e5f9b543776958a789203c642de0607fec03c6fe8ccfa9ecda979fa0",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.maschinengewehr-leicht.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14692,
+          "sha256": "798bdb3314c8d9d27341fe6712acfcd076d193aef68bc41a29bbeefb6cc69de2",
+          "sourceFile": "items/item.maschinengewehr-leicht.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.maschinengewehr-leicht-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6344,
+          "sha256": "d2bc7cd38681c056a93a4c6653e9f51e56e21668d839f3049ea9ca4974daec1c",
+          "sourceFile": "items/item.maschinengewehr-leicht-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.maschinengewehr-leicht-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 33522,
+          "sha256": "b208bc621c1f551c6b6993e08cb6f936e036ba74324463719caf99c71f5e8198",
+          "sourceFile": "items/item.maschinengewehr-leicht-detail.webp"
+        }
+      ],
+      "distinctUseKey": "maschinengewehr-leicht",
+      "path": "/images/items/item.maschinengewehr-leicht.webp",
+      "thumbnailPath": "/images/items/item.maschinengewehr-leicht-thumbnail.webp",
+      "detailPath": "/images/items/item.maschinengewehr-leicht-detail.webp"
     },
     {
       "assetId": "item.massband-laser",
@@ -22308,6 +23983,207 @@
       "detailPath": "/images/items/item.motorroller-50-detail.webp"
     },
     {
+      "assetId": "item.mp-gross",
+      "itemId": "item.mp-gross",
+      "subject": "Schwarze Maschinenpistole mit gebogenem Magazin und fester Schulterstütze, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.mp-gross.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "27dac9b069a40946c31ea6a54f1f392a0a144301222803983531d96375161aef",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.mp-gross.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12324,
+          "sha256": "0538f0d33291f762a433efb4d7e97f29306248b19d3c714cd4a4e50495864138",
+          "sourceFile": "items/item.mp-gross.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.mp-gross-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5134,
+          "sha256": "8a5d47b8d5a917a208f522cdfc56e3f2138c98eca6c8db8c86533ff38001b8a7",
+          "sourceFile": "items/item.mp-gross-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.mp-gross-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 28698,
+          "sha256": "6df5d6a59e43f8dac7d41983ff31d07abe48144eb76dec5939ac1f11db961585",
+          "sourceFile": "items/item.mp-gross-detail.webp"
+        }
+      ],
+      "distinctUseKey": "submachine-gun",
+      "path": "/images/items/item.mp-gross.webp",
+      "thumbnailPath": "/images/items/item.mp-gross-thumbnail.webp",
+      "detailPath": "/images/items/item.mp-gross-detail.webp"
+    },
+    {
+      "assetId": "item.mp-klein",
+      "itemId": "item.mp-klein",
+      "subject": "Kompakte kastenförmige Maschinenpistole mit Magazin im Griff, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.mp-klein.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "d4bf31d6e7a6089182d1677fc408f6b69e0e9fd1d51f231541611a3b1a4a9a68",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.mp-klein.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 13088,
+          "sha256": "b924e61059698c81f7317b333b55f773a45826e08285d9257bc9140316e1ede8",
+          "sourceFile": "items/item.mp-klein.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.mp-klein-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5702,
+          "sha256": "c7ad82041c85f1c447dae1a4236c42a5bfbf47e52375b29d3c6848e0c56c8b15",
+          "sourceFile": "items/item.mp-klein-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.mp-klein-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 31490,
+          "sha256": "982babfe01b6b55cd9617021dbc3f6ead0c5151773615e6b290c640547a25907",
+          "sourceFile": "items/item.mp-klein-detail.webp"
+        }
+      ],
+      "distinctUseKey": "mp-klein",
+      "path": "/images/items/item.mp-klein.webp",
+      "thumbnailPath": "/images/items/item.mp-klein-thumbnail.webp",
+      "detailPath": "/images/items/item.mp-klein-detail.webp"
+    },
+    {
+      "assetId": "item.mp-schallgedaempft",
+      "itemId": "item.mp-schallgedaempft",
+      "subject": "Schwarze Maschinenpistole mit dickem integriertem Schalldämpferlauf und gebogenem Magazin, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.mp-schallgedaempft.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "8b728833a8b5ff89c653f6c144aaa365f2c552679b364a1aab7f04523d998ebe",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.mp-schallgedaempft.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11762,
+          "sha256": "f25aaa5676ac7d3f0eb9b5c09d652fe2c0812c5321cba573358d2f444029c5ca",
+          "sourceFile": "items/item.mp-schallgedaempft.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.mp-schallgedaempft-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5048,
+          "sha256": "7c4ce3cc00ec4d28017fad2d526c1055603da05c4aa570016895d398b824b848",
+          "sourceFile": "items/item.mp-schallgedaempft-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.mp-schallgedaempft-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 26704,
+          "sha256": "ddd8718af2d7832ba83ffb14a34aade4932998ec569fa8daed3b39016b7e9e33",
+          "sourceFile": "items/item.mp-schallgedaempft-detail.webp"
+        }
+      ],
+      "distinctUseKey": "submachine-gun",
+      "path": "/images/items/item.mp-schallgedaempft.webp",
+      "thumbnailPath": "/images/items/item.mp-schallgedaempft-thumbnail.webp",
+      "detailPath": "/images/items/item.mp-schallgedaempft-detail.webp"
+    },
+    {
       "assetId": "item.muellsaecke-schwer",
       "itemId": "item.muellsaecke-schwer",
       "subject": "Rolle schwarzer Müllsäcke, ein Sack halb abgerissen",
@@ -22770,6 +24646,73 @@
       "detailPath": "/images/items/item.munition-armbrustbolzen-holz-detail.webp"
     },
     {
+      "assetId": "item.munition-brandschrot",
+      "itemId": "item.munition-brandschrot",
+      "subject": "Fünf orangefarbene Flintenpatronen nebeneinander",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-brandschrot.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "6d40c1786df576a6d8179dc89f7ab37b97949df4f9aa67b466bff6d25cf02845",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-brandschrot.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 15560,
+          "sha256": "daa611d75d77f5725f82d77589884c2334185e5cee783815bbf022b2cb9ce097",
+          "sourceFile": "items/item.munition-brandschrot.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-brandschrot-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6940,
+          "sha256": "2bf46ba846e0018798a1f5513ef7f2dc42ec6c1b8844f45051ef1d0622b60002",
+          "sourceFile": "items/item.munition-brandschrot-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-brandschrot-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 34552,
+          "sha256": "055adfc516f18505f3763a7d9fb5e80eea6551d6d4dafe5b67c5280fd073863e",
+          "sourceFile": "items/item.munition-brandschrot-detail.webp"
+        }
+      ],
+      "distinctUseKey": "munition-brandschrot",
+      "path": "/images/items/item.munition-brandschrot.webp",
+      "thumbnailPath": "/images/items/item.munition-brandschrot-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-brandschrot-detail.webp"
+    },
+    {
       "assetId": "item.munition-buechse-schachtel",
       "itemId": "item.munition-buechse-schachtel",
       "subject": "Flache Schachtel mit zwanzig langen Gewehrpatronen in Reihe",
@@ -22845,6 +24788,341 @@
       ],
       "distinctUseKey": "ammo-rifle",
       "detailPath": "/images/items/item.munition-buechse-schachtel-detail.webp"
+    },
+    {
+      "assetId": "item.munition-flintenlauf",
+      "itemId": "item.munition-flintenlauf",
+      "subject": "Schachtel mit grünen Flintenpatronen, daneben ein geriffeltes Bleigeschoss",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-flintenlauf.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "2ae692692fac39be51c034af20079c98e65034cb74e6a77fb8d9fed2461a312f",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-flintenlauf.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 23180,
+          "sha256": "38c64a31b82dda909af2697b27eb8ed3d63a925df4e70762c27f3da34d380d1e",
+          "sourceFile": "items/item.munition-flintenlauf.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-flintenlauf-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8872,
+          "sha256": "03379327efa446871b5f412cd2f8370be4962f229e86b47429c4dc20d653925d",
+          "sourceFile": "items/item.munition-flintenlauf-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-flintenlauf-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 56494,
+          "sha256": "beb291d7c4b5dc794b4f8164ed603ecda059885b8d526cb01b2c2635988285be",
+          "sourceFile": "items/item.munition-flintenlauf-detail.webp"
+        }
+      ],
+      "distinctUseKey": "munition-flintenlauf",
+      "path": "/images/items/item.munition-flintenlauf.webp",
+      "thumbnailPath": "/images/items/item.munition-flintenlauf-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-flintenlauf-detail.webp"
+    },
+    {
+      "assetId": "item.munition-gewehr-schachtel",
+      "itemId": "item.munition-gewehr-schachtel",
+      "subject": "Olivfarbene Kartonschachtel mit schlanken spitzen Gewehrpatronen in Reihe",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-gewehr-schachtel.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "9cbde7c05b5c548f499598e8fc5d3054516207c23bdaef88a74f3ffb282f2b68",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-gewehr-schachtel.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20656,
+          "sha256": "99af157cc1e2c668004d1a729f1006d8620c88e3b10e4e0c5cf90feb0f1c2219",
+          "sourceFile": "items/item.munition-gewehr-schachtel.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-gewehr-schachtel-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9106,
+          "sha256": "66a70b212b1896b053bc8fdc7a8e8f738529789976e233e9c0a0a68c4f234d91",
+          "sourceFile": "items/item.munition-gewehr-schachtel-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-gewehr-schachtel-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 45968,
+          "sha256": "e6e4704aab5e7e5b14cd4407839fb7788df8721dcc07aea804dc9f56a01dc338",
+          "sourceFile": "items/item.munition-gewehr-schachtel-detail.webp"
+        }
+      ],
+      "distinctUseKey": "ammo-assault",
+      "path": "/images/items/item.munition-gewehr-schachtel.webp",
+      "thumbnailPath": "/images/items/item.munition-gewehr-schachtel-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-gewehr-schachtel-detail.webp"
+    },
+    {
+      "assetId": "item.munition-gummischrot",
+      "itemId": "item.munition-gummischrot",
+      "subject": "Schachtel mit weißen Flintenpatronen, daneben schwarze Gummikugeln",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-gummischrot.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "ebc3846d95558c39306731c73182431b9815fe9e84fe9bd89a68f75ee793472d",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-gummischrot.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 18588,
+          "sha256": "fd3f3b5b99648a16f50f631668f167b92da4f91380a26b5da91fb7a50f1ed5aa",
+          "sourceFile": "items/item.munition-gummischrot.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-gummischrot-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8296,
+          "sha256": "264405c8fac819f30a045a7519160fb03dce4555725537bb3d1fbd7aea35e06e",
+          "sourceFile": "items/item.munition-gummischrot-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-gummischrot-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 40054,
+          "sha256": "fd55ffd26b89eb12fd8cb33340c70de6bf032ce77f1b27b9868c3f136fe3b80e",
+          "sourceFile": "items/item.munition-gummischrot-detail.webp"
+        }
+      ],
+      "distinctUseKey": "munition-gummischrot",
+      "path": "/images/items/item.munition-gummischrot.webp",
+      "thumbnailPath": "/images/items/item.munition-gummischrot-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-gummischrot-detail.webp"
+    },
+    {
+      "assetId": "item.munition-hohlspitz",
+      "itemId": "item.munition-hohlspitz",
+      "subject": "Schachtel mit Pistolenpatronen mit deutlich sichtbarer Hohlspitze",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-hohlspitz.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "5c68c5bc95a44dac1d6f241f0ba07f1dc625292855a0f70ae56c8ce61f1d9b68",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-hohlspitz.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 17620,
+          "sha256": "242094143d1cf7b5dd6e0751fd7bf7e14c2a3cfd6f6b8e5d58aa2db19dd2a8fa",
+          "sourceFile": "items/item.munition-hohlspitz.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-hohlspitz-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7382,
+          "sha256": "7a5e8e256ac1d20b360731b1939eb9bfc3d2ad4ff91de6ca0f7fa87fd052c61a",
+          "sourceFile": "items/item.munition-hohlspitz-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-hohlspitz-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 38402,
+          "sha256": "9480d85f2090d3d10941dcdc276b210aec3508857eee62aa64af8416c5b5c009",
+          "sourceFile": "items/item.munition-hohlspitz-detail.webp"
+        }
+      ],
+      "distinctUseKey": "munition-hohlspitz",
+      "path": "/images/items/item.munition-hohlspitz.webp",
+      "thumbnailPath": "/images/items/item.munition-hohlspitz-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-hohlspitz-detail.webp"
+    },
+    {
+      "assetId": "item.munition-jagdbolzen",
+      "itemId": "item.munition-jagdbolzen",
+      "subject": "Sechs schwarze Carbonbolzen mit Stahlspitzen, gefächert",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-jagdbolzen.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "a45189267c39f0a073e080c3948138ba76ce41b512284d5969b000da7044d9c8",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-jagdbolzen.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 28566,
+          "sha256": "7cebee9047decb4ec4d2a6b00135fe4e648b9f2469373bbd6d6ec438529a1d91",
+          "sourceFile": "items/item.munition-jagdbolzen.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-jagdbolzen-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11498,
+          "sha256": "858a3fa8406e6d0980da81fc8e31dd4a48d9f94722e85f3fba3f3cddbb7ba54c",
+          "sourceFile": "items/item.munition-jagdbolzen-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-jagdbolzen-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 64808,
+          "sha256": "2759c77981211bc8d288d2847a503d47b53a7cc108a5a076d4bcf2622b170853",
+          "sourceFile": "items/item.munition-jagdbolzen-detail.webp"
+        }
+      ],
+      "distinctUseKey": "ammo-crossbow",
+      "path": "/images/items/item.munition-jagdbolzen.webp",
+      "thumbnailPath": "/images/items/item.munition-jagdbolzen-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-jagdbolzen-detail.webp"
     },
     {
       "assetId": "item.munition-knall-schachtel",
@@ -23003,6 +25281,140 @@
       "detailPath": "/images/items/item.munition-leuchtkugeln-detail.webp"
     },
     {
+      "assetId": "item.munition-panzerbrechend",
+      "itemId": "item.munition-panzerbrechend",
+      "subject": "Schachtel mit Pistolenpatronen mit dunklen gehärteten Spitzen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-panzerbrechend.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "95d79b475e321defbe5f74e1994f3695dace9647663b3b36a66df250720eaa4c",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-panzerbrechend.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 28836,
+          "sha256": "b4996d0039282ea200d486396f47d521b2b989ab933c7954899ee965d68e9ef3",
+          "sourceFile": "items/item.munition-panzerbrechend.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-panzerbrechend-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11048,
+          "sha256": "3713c8971ed50ef9fa6232da75fb52a29c69778cc262db32f2f0e402f6eac0ae",
+          "sourceFile": "items/item.munition-panzerbrechend-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-panzerbrechend-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 68446,
+          "sha256": "2150ddee55d7a32ac3111c2219ccd682642475b9208916a982c35b9e83582a74",
+          "sourceFile": "items/item.munition-panzerbrechend-detail.webp"
+        }
+      ],
+      "distinctUseKey": "munition-panzerbrechend",
+      "path": "/images/items/item.munition-panzerbrechend.webp",
+      "thumbnailPath": "/images/items/item.munition-panzerbrechend-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-panzerbrechend-detail.webp"
+    },
+    {
+      "assetId": "item.munition-pfeile",
+      "itemId": "item.munition-pfeile",
+      "subject": "Bündel aus sechs Karbonpfeilen mit Lederriemen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-pfeile.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "387ae3824fea5059990ee5621e2e36d2077046b669b731b9f3a73cb4329afa20",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-pfeile.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 21320,
+          "sha256": "53092a931cd849fe574842dd55d6206b62a56c7e0c358488b66ff23f3252a197",
+          "sourceFile": "items/item.munition-pfeile.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-pfeile-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8730,
+          "sha256": "dddb220ac24a3d4ac7e4054f0d465b52dcefcd0bd7b4304d1bf6cf1b8ea7923b",
+          "sourceFile": "items/item.munition-pfeile-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-pfeile-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 53324,
+          "sha256": "6055e41d63b92bd407447a403e76287d126e32e4dff419307e1e627f25ec9d7f",
+          "sourceFile": "items/item.munition-pfeile-detail.webp"
+        }
+      ],
+      "distinctUseKey": "ammo-arrow",
+      "path": "/images/items/item.munition-pfeile.webp",
+      "thumbnailPath": "/images/items/item.munition-pfeile-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-pfeile-detail.webp"
+    },
+    {
       "assetId": "item.munition-pistole-schachtel",
       "itemId": "item.munition-pistole-schachtel",
       "subject": "Neutrale graue Kartonschachtel halb offen, Messingpatronen in Reihe",
@@ -23078,6 +25490,73 @@
       ],
       "distinctUseKey": "ammo-handgun",
       "detailPath": "/images/items/item.munition-pistole-schachtel-detail.webp"
+    },
+    {
+      "assetId": "item.munition-revolver-schachtel",
+      "itemId": "item.munition-revolver-schachtel",
+      "subject": "Kleine Kartonschachtel mit Styroporeinsatz und stehenden Randpatronen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.munition-revolver-schachtel.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "aab2901ec1506bd7c7d08849260c460c5e6ac02f15b7e9700a9d1a990482a13c",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.munition-revolver-schachtel.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 35640,
+          "sha256": "b028e563b90d4236e3a01abe649aa35f9376f761532a450bf6dde3b170d6f23e",
+          "sourceFile": "items/item.munition-revolver-schachtel.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.munition-revolver-schachtel-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14280,
+          "sha256": "538cd1de5a0b901ccf36e72d84936462cf11c4296b78ec0f1964ea7d827fecad",
+          "sourceFile": "items/item.munition-revolver-schachtel-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.munition-revolver-schachtel-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 81078,
+          "sha256": "a3cd71503bda313ab7442d27b7bd3cc247b7135123bce19cd07400d088d72b53",
+          "sourceFile": "items/item.munition-revolver-schachtel-detail.webp"
+        }
+      ],
+      "distinctUseKey": "ammo-revolver",
+      "path": "/images/items/item.munition-revolver-schachtel.webp",
+      "thumbnailPath": "/images/items/item.munition-revolver-schachtel-thumbnail.webp",
+      "detailPath": "/images/items/item.munition-revolver-schachtel-detail.webp"
     },
     {
       "assetId": "item.munition-schrot-schachtel",
@@ -25464,6 +27943,140 @@
       "detailPath": "/images/items/item.pilotenkoffer-detail.webp"
     },
     {
+      "assetId": "item.pistole-dienst-9mm",
+      "itemId": "item.pistole-dienst-9mm",
+      "subject": "Schlichte schwarze Dienstpistole im Seitenprofil, Mündung links",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.pistole-dienst-9mm.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "1c79d89504a5afa9c8bdfcb668ae879faca6dd383899c18af18c672fcc439f59",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.pistole-dienst-9mm.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14140,
+          "sha256": "d81f1dfb7e0fd813a8f3ee7bee94b1fddc56ca064fec00914bc72e9352d1701e",
+          "sourceFile": "items/item.pistole-dienst-9mm.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.pistole-dienst-9mm-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5954,
+          "sha256": "1dc0e199c601a3fd788dfe35e42f912dc93cadf36c03fa5398c25ff3466a402a",
+          "sourceFile": "items/item.pistole-dienst-9mm-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.pistole-dienst-9mm-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 35894,
+          "sha256": "ac8c2a4daaec2fa30164b97093a9ab1b8b856d5db72f75768a74d1d72cca14b4",
+          "sourceFile": "items/item.pistole-dienst-9mm-detail.webp"
+        }
+      ],
+      "distinctUseKey": "service-pistol",
+      "path": "/images/items/item.pistole-dienst-9mm.webp",
+      "thumbnailPath": "/images/items/item.pistole-dienst-9mm-thumbnail.webp",
+      "detailPath": "/images/items/item.pistole-dienst-9mm-detail.webp"
+    },
+    {
+      "assetId": "item.pistole-gross-45",
+      "itemId": "item.pistole-gross-45",
+      "subject": "Brünierte Ganzstahlpistole mit Holzgriffschalen, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.pistole-gross-45.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "8a21bc7f63c9723a125d54b9047bcf1b18eff8f1913c9f1787ba9fc6587a81aa",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.pistole-gross-45.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 18562,
+          "sha256": "4e90a2875c34bc22584adda5de9e08e82f6e7163c35b82e555ed1ce7fc6d378b",
+          "sourceFile": "items/item.pistole-gross-45.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.pistole-gross-45-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7376,
+          "sha256": "bcee73f941a162c597322d5603fe3fed984a89d69567a6211fa09c13b0e541a7",
+          "sourceFile": "items/item.pistole-gross-45-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.pistole-gross-45-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 45668,
+          "sha256": "e39bae320c32ae00e4dec6d4a2c7cc06fdaac316e78ff91c3d473598c369c9e7",
+          "sourceFile": "items/item.pistole-gross-45-detail.webp"
+        }
+      ],
+      "distinctUseKey": "heavy-pistol",
+      "path": "/images/items/item.pistole-gross-45.webp",
+      "thumbnailPath": "/images/items/item.pistole-gross-45-thumbnail.webp",
+      "detailPath": "/images/items/item.pistole-gross-45-detail.webp"
+    },
+    {
       "assetId": "item.pistole-kompakt-9mm",
       "itemId": "item.pistole-kompakt-9mm",
       "subject": "Schwarze kompakte Polymerpistole, Seitenansicht, ohne Gravuren",
@@ -25538,6 +28151,140 @@
       ],
       "distinctUseKey": "service-pistol",
       "detailPath": "/images/items/item.pistole-kompakt-9mm-detail.webp"
+    },
+    {
+      "assetId": "item.pistole-reihenfeuer",
+      "itemId": "item.pistole-reihenfeuer",
+      "subject": "Schwarze Pistole mit verlängertem Magazin und kurzem Anschlagschaft, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.pistole-reihenfeuer.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "675372fa3178351bcbdb0289ac5fc11c5758a76756c9c3198eb3b5063a13f1dc",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.pistole-reihenfeuer.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14930,
+          "sha256": "ed9d506abe49fc404a251c45780dcc598230f42887d89005f850c451ce0c0bc2",
+          "sourceFile": "items/item.pistole-reihenfeuer.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.pistole-reihenfeuer-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6600,
+          "sha256": "f6db8960a7158c7a420b294ef2324da029a4167a75da7b34330527c7df108b42",
+          "sourceFile": "items/item.pistole-reihenfeuer-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.pistole-reihenfeuer-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 37832,
+          "sha256": "27eeb011b478c32b4bea9e051ded0ca21a79102aed9801ff41841c21afa06706",
+          "sourceFile": "items/item.pistole-reihenfeuer-detail.webp"
+        }
+      ],
+      "distinctUseKey": "pistole-reihenfeuer",
+      "path": "/images/items/item.pistole-reihenfeuer.webp",
+      "thumbnailPath": "/images/items/item.pistole-reihenfeuer-thumbnail.webp",
+      "detailPath": "/images/items/item.pistole-reihenfeuer-detail.webp"
+    },
+    {
+      "assetId": "item.pistole-taktisch-45",
+      "itemId": "item.pistole-taktisch-45",
+      "subject": "Sandfarbene taktische Pistole mit Montageschiene, Gewindelauf und Waffenlicht, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.pistole-taktisch-45.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "472ceb9ceb2684ffe80eb4b671b5232522bb0d411cd9b86ddc8202b35807681c",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.pistole-taktisch-45.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20594,
+          "sha256": "c55f34e0262e091360b88d6dff37c30201740436588a5588d6cfe3a5a5ebd4b8",
+          "sourceFile": "items/item.pistole-taktisch-45.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.pistole-taktisch-45-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8424,
+          "sha256": "f64bd1f500b489b11b573902218ffc94dc9bbd45811e2fa0e537cb167766ee82",
+          "sourceFile": "items/item.pistole-taktisch-45-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.pistole-taktisch-45-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 52328,
+          "sha256": "913deefdbd5644c1d4b18a77ea26429ffadf5373b932abe83cdc53b79c68d568",
+          "sourceFile": "items/item.pistole-taktisch-45-detail.webp"
+        }
+      ],
+      "distinctUseKey": "heavy-pistol",
+      "path": "/images/items/item.pistole-taktisch-45.webp",
+      "thumbnailPath": "/images/items/item.pistole-taktisch-45-thumbnail.webp",
+      "detailPath": "/images/items/item.pistole-taktisch-45-detail.webp"
     },
     {
       "assetId": "item.pistole-taschen-380",
@@ -26228,6 +28975,73 @@
       ],
       "distinctUseKey": "powerbank-starthilfe",
       "detailPath": "/images/items/item.powerbank-starthilfe-detail.webp"
+    },
+    {
+      "assetId": "item.praezisionsgewehr-selbstlader",
+      "itemId": "item.praezisionsgewehr-selbstlader",
+      "subject": "Schwarzes halbautomatisches Präzisionsgewehr mit langem Lauf, Zielfernrohr und kurzem Magazin, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.praezisionsgewehr-selbstlader.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "7e95c14d9e115af01728faa95da73b17fb304f519c7ca9a2705e0ed5bf3021a1",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.praezisionsgewehr-selbstlader.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 10464,
+          "sha256": "2f6e6e6a49a52d3258f1a93bbf0c938a0b1b7cda15e772c6ea4d7481e771c70f",
+          "sourceFile": "items/item.praezisionsgewehr-selbstlader.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.praezisionsgewehr-selbstlader-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4458,
+          "sha256": "8f42372bfd00272405b57ec5c3c8a70860c691509053bffd530e3d62b89a7ebd",
+          "sourceFile": "items/item.praezisionsgewehr-selbstlader-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.praezisionsgewehr-selbstlader-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 24684,
+          "sha256": "1a84fc2223f6dc1474fa0a629f83881760f9f533ab7a181057641bafec3f21a5",
+          "sourceFile": "items/item.praezisionsgewehr-selbstlader-detail.webp"
+        }
+      ],
+      "distinctUseKey": "praezisionsgewehr-selbstlader",
+      "path": "/images/items/item.praezisionsgewehr-selbstlader.webp",
+      "thumbnailPath": "/images/items/item.praezisionsgewehr-selbstlader-thumbnail.webp",
+      "detailPath": "/images/items/item.praezisionsgewehr-selbstlader-detail.webp"
     },
     {
       "assetId": "item.pralinen-schachtel",
@@ -28077,6 +30891,73 @@
       "detailPath": "/images/items/item.revierkarte-handgezeichnet-detail.webp"
     },
     {
+      "assetId": "item.revolver-kurzlauf",
+      "itemId": "item.revolver-kurzlauf",
+      "subject": "Mattsilberner Kurzlaufrevolver mit Gummigriff, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.revolver-kurzlauf.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "0fcad74467f5f545d74403a2552f3211730d31fc80a2d40326ca02aeb3225111",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.revolver-kurzlauf.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20226,
+          "sha256": "192a8a8ac1324c1993792ba2502feadf3efcfdb5291e53daa3d12dfd609f270b",
+          "sourceFile": "items/item.revolver-kurzlauf.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.revolver-kurzlauf-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8134,
+          "sha256": "89a4c12426c4c4ca14a3624fe07e2540d80cbc8c2cd70f9f27e60aed14e123c2",
+          "sourceFile": "items/item.revolver-kurzlauf-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.revolver-kurzlauf-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 46654,
+          "sha256": "e6c79c80941fc9b23ed2861fdd7da06f2ce080d9250a14d874e2c7fa88d2cf74",
+          "sourceFile": "items/item.revolver-kurzlauf-detail.webp"
+        }
+      ],
+      "distinctUseKey": "revolver-kurzlauf",
+      "path": "/images/items/item.revolver-kurzlauf.webp",
+      "thumbnailPath": "/images/items/item.revolver-kurzlauf-thumbnail.webp",
+      "detailPath": "/images/items/item.revolver-kurzlauf-detail.webp"
+    },
+    {
       "assetId": "item.revolver-magnum",
       "itemId": "item.revolver-magnum",
       "subject": "Großer brünierter Revolver mit Sechs-Zoll-Lauf, Seitenansicht",
@@ -28613,6 +31494,73 @@
       ],
       "distinctUseKey": "rosenkranz-silber",
       "detailPath": "/images/items/item.rosenkranz-silber-detail.webp"
+    },
+    {
+      "assetId": "item.rotpunktvisier",
+      "itemId": "item.rotpunktvisier",
+      "subject": "Kompaktes schwarzes Rotpunktvisier mit Schienenmontage",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.rotpunktvisier.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "dc2a7e3f81f78b750b5d0c274220b353839cf44f1ddd36a93a842175afb2fb40",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.rotpunktvisier.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 23732,
+          "sha256": "8c03687501accad96ab986b6962a45b93f0248389876ca2812e59668b6295f05",
+          "sourceFile": "items/item.rotpunktvisier.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.rotpunktvisier-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9476,
+          "sha256": "84b270209ef71ae72dda6f228f78c9dff94aec6397efe1457237bb7567569002",
+          "sourceFile": "items/item.rotpunktvisier-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.rotpunktvisier-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 53390,
+          "sha256": "2613c2c2f1a0af1a75f51d8e5cefb96afacc3183bfc7327881138621e1c600c1",
+          "sourceFile": "items/item.rotpunktvisier-detail.webp"
+        }
+      ],
+      "distinctUseKey": "rotpunktvisier",
+      "path": "/images/items/item.rotpunktvisier.webp",
+      "thumbnailPath": "/images/items/item.rotpunktvisier-thumbnail.webp",
+      "detailPath": "/images/items/item.rotpunktvisier-detail.webp"
     },
     {
       "assetId": "item.rotwein-guter",
@@ -29766,6 +32714,274 @@
       "detailPath": "/images/items/item.schal-kaschmir-detail.webp"
     },
     {
+      "assetId": "item.schalldaempfer",
+      "itemId": "item.schalldaempfer",
+      "subject": "Mattschwarzer zylindrischer Schalldämpfer mit Gewinde und feinen Rillen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.schalldaempfer.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "a54f7a7cb0cff23c1479bb36254c98d0087ce62e64b799413691535ba6afb7c8",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.schalldaempfer.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 13788,
+          "sha256": "a79459c2c2ea9a6efea337349893edfcde8799ed3911e6140c9b4393db5bc979",
+          "sourceFile": "items/item.schalldaempfer.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.schalldaempfer-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5188,
+          "sha256": "c60015894c828c669fe240031ab615637497edc690251807e521b25ea94235fe",
+          "sourceFile": "items/item.schalldaempfer-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.schalldaempfer-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 32246,
+          "sha256": "dad0f489f02df7148d3b22bbe5fea986a346d003de6059df95724742a6757810",
+          "sourceFile": "items/item.schalldaempfer-detail.webp"
+        }
+      ],
+      "distinctUseKey": "schalldaempfer",
+      "path": "/images/items/item.schalldaempfer.webp",
+      "thumbnailPath": "/images/items/item.schalldaempfer-thumbnail.webp",
+      "detailPath": "/images/items/item.schalldaempfer-detail.webp"
+    },
+    {
+      "assetId": "item.schalldaempfer-attrappe",
+      "itemId": "item.schalldaempfer-attrappe",
+      "subject": "Mattschwarzes zylindrisches Rohr mit Gewindestück, leer",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.schalldaempfer-attrappe.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "87111aeed49ea5fe74618e60f28315ea5490dfdd52e5401fe7827ea2237e1c81",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.schalldaempfer-attrappe.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 16446,
+          "sha256": "f9aca24b5458697116834df77e4e89428072009239f73d4c519cd41176398df8",
+          "sourceFile": "items/item.schalldaempfer-attrappe.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.schalldaempfer-attrappe-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6460,
+          "sha256": "3ca8891ad9b90854cb847315be52274811e5bb27f8891135c743f967ade8acc4",
+          "sourceFile": "items/item.schalldaempfer-attrappe-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.schalldaempfer-attrappe-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 41762,
+          "sha256": "9008ce12a1fae50ceb50f6a3618760e61f1ee119f473e424f811dda7d304a4c1",
+          "sourceFile": "items/item.schalldaempfer-attrappe-detail.webp"
+        }
+      ],
+      "distinctUseKey": "schalldaempfer-attrappe",
+      "path": "/images/items/item.schalldaempfer-attrappe.webp",
+      "thumbnailPath": "/images/items/item.schalldaempfer-attrappe-thumbnail.webp",
+      "detailPath": "/images/items/item.schalldaempfer-attrappe-detail.webp"
+    },
+    {
+      "assetId": "item.scharfschuetzengewehr",
+      "itemId": "item.scharfschuetzengewehr",
+      "subject": "Olivgrünes Scharfschützengewehr mit schwerem Lauf, großem Zielfernrohr und angeklapptem Zweibein, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.scharfschuetzengewehr.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "f912f3eba552f957ab7bc6f8809e989da475d8ba6a06ae124cb91f4be546e199",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.scharfschuetzengewehr.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 10088,
+          "sha256": "83a70b283b70bfe81a05cd2e58569e0efea146fee935b6a65b962b1ad6eb8d00",
+          "sourceFile": "items/item.scharfschuetzengewehr.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.scharfschuetzengewehr-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4436,
+          "sha256": "5673851cf5a8e09664074f65d06a7bd5aad0d21a3550c1e279696d7a7c60b043",
+          "sourceFile": "items/item.scharfschuetzengewehr-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.scharfschuetzengewehr-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 23110,
+          "sha256": "95ef2770455320e50513a1f915a83fb8d1bb2da5b30389fff7126f541b5463a2",
+          "sourceFile": "items/item.scharfschuetzengewehr-detail.webp"
+        }
+      ],
+      "distinctUseKey": "scharfschuetzengewehr",
+      "path": "/images/items/item.scharfschuetzengewehr.webp",
+      "thumbnailPath": "/images/items/item.scharfschuetzengewehr-thumbnail.webp",
+      "detailPath": "/images/items/item.scharfschuetzengewehr-detail.webp"
+    },
+    {
+      "assetId": "item.scharfschuetzengewehr-schwer",
+      "itemId": "item.scharfschuetzengewehr-schwer",
+      "subject": "Sehr langes schweres Präzisionsgewehr mit großer Mündungsbremse, Zielfernrohr und Zweibein, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.scharfschuetzengewehr-schwer.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "d025aefe19401667ff8ccfc9812fb1bf558df9f6ebde3741c16b4f8a6111a21b",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.scharfschuetzengewehr-schwer.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12320,
+          "sha256": "eca41f9b544348333611d5ffde681e16e9ecc24e3db36191bf1034f778674600",
+          "sourceFile": "items/item.scharfschuetzengewehr-schwer.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.scharfschuetzengewehr-schwer-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5340,
+          "sha256": "8a641ada202597b601f04840ff17306837277c9b6c0f25b671a7e58a8a96b309",
+          "sourceFile": "items/item.scharfschuetzengewehr-schwer-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.scharfschuetzengewehr-schwer-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 27654,
+          "sha256": "eefcd42853235d2cb72e8272040b6f1f3bdc31bc80299a717d56f24a615c29b2",
+          "sourceFile": "items/item.scharfschuetzengewehr-schwer-detail.webp"
+        }
+      ],
+      "distinctUseKey": "scharfschuetzengewehr-schwer",
+      "path": "/images/items/item.scharfschuetzengewehr-schwer.webp",
+      "thumbnailPath": "/images/items/item.scharfschuetzengewehr-schwer-thumbnail.webp",
+      "detailPath": "/images/items/item.scharfschuetzengewehr-schwer-detail.webp"
+    },
+    {
       "assetId": "item.schiebermuetze",
       "itemId": "item.schiebermuetze",
       "subject": "Braune Tweed-Schiebermütze, seitlich",
@@ -29995,6 +33211,73 @@
       ],
       "distinctUseKey": "schlafsack-winter",
       "detailPath": "/images/items/item.schlafsack-winter-detail.webp"
+    },
+    {
+      "assetId": "item.schlagring-messing",
+      "itemId": "item.schlagring-messing",
+      "subject": "Glänzender Messing-Schlagring, flach liegend",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.schlagring-messing.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "5f78e40cec31f8ef30951717904a1ea4fc96511dcea31c268bf8c7652352098d",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.schlagring-messing.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 25046,
+          "sha256": "d7b6b71450cddd68ec5c6a17a4a2a526178b3db2e2bd93d67e96b639c1fc6b78",
+          "sourceFile": "items/item.schlagring-messing.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.schlagring-messing-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11862,
+          "sha256": "e51333a45c9a9771b2cb1ac6c183f02300ad0ef23024274768840fa81be857a6",
+          "sourceFile": "items/item.schlagring-messing-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.schlagring-messing-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 58368,
+          "sha256": "2893b6355959096df9b2d5b73f85926abe4ffe1eeabae204717a1fb07d383504",
+          "sourceFile": "items/item.schlagring-messing-detail.webp"
+        }
+      ],
+      "distinctUseKey": "schlagring-messing",
+      "path": "/images/items/item.schlagring-messing.webp",
+      "thumbnailPath": "/images/items/item.schlagring-messing-thumbnail.webp",
+      "detailPath": "/images/items/item.schlagring-messing-detail.webp"
     },
     {
       "assetId": "item.schliessfach-bahnhof",
@@ -34460,6 +37743,73 @@
       "detailPath": "/images/items/item.sporttasche-detail.webp"
     },
     {
+      "assetId": "item.springmesser-alt",
+      "itemId": "item.springmesser-alt",
+      "subject": "Schmales Stilett mit Hirschhorngriff, Klinge ausgefahren, Messingbacken",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.springmesser-alt.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "fe8c1e500292cbddb8d4615ede622f6acadbf9be79f9695b4733c8aa6a74c64d",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.springmesser-alt.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 13508,
+          "sha256": "2d5929ba61305ff2d70b8a958d28dce5191c06c75cef0cabd76efa9881f3dfba",
+          "sourceFile": "items/item.springmesser-alt.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.springmesser-alt-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5844,
+          "sha256": "2ac0d9d5812e120c5bbf04e960e513f4f8151fbc99074b1882f01698fe8a393c",
+          "sourceFile": "items/item.springmesser-alt-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.springmesser-alt-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 30352,
+          "sha256": "e70af9354ee7f78ceb93aa1f9c2f3920f4ae4567746f2cc18ddf73f1393459f5",
+          "sourceFile": "items/item.springmesser-alt-detail.webp"
+        }
+      ],
+      "distinctUseKey": "folding-knife",
+      "path": "/images/items/item.springmesser-alt.webp",
+      "thumbnailPath": "/images/items/item.springmesser-alt-thumbnail.webp",
+      "detailPath": "/images/items/item.springmesser-alt-detail.webp"
+    },
+    {
       "assetId": "item.spurensicherungskoffer",
       "itemId": "item.spurensicherungskoffer",
       "subject": "Geöffneter Alukoffer mit Pinseln, Pulverdosen und Folienbögen",
@@ -35229,6 +38579,73 @@
       "detailPath": "/images/items/item.stirnlampe-detail.webp"
     },
     {
+      "assetId": "item.stockdegen",
+      "itemId": "item.stockdegen",
+      "subject": "Halb aufgezogener Stockdegen, schmale Klinge aus dunklem Schaft",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.stockdegen.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "85a8837e44ad986d1a111eb46ee8216f27d5f95e47d5ea98baa714c032464fac",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.stockdegen.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11162,
+          "sha256": "799fec0a91d3d1ef561d3f520512c6e3423b7e9c8ec59fc8da012b354fad6061",
+          "sourceFile": "items/item.stockdegen.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.stockdegen-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 4698,
+          "sha256": "e9948299cc2649b3b2f9bd0cb0e3a234e7dcd00a91fbedca853faa7c7afae237",
+          "sourceFile": "items/item.stockdegen-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.stockdegen-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 28174,
+          "sha256": "d049b7d02c0d5d487e08c0f040bd8a597d58b3364203f281f182d0a173d34a02",
+          "sourceFile": "items/item.stockdegen-detail.webp"
+        }
+      ],
+      "distinctUseKey": "stockdegen",
+      "path": "/images/items/item.stockdegen.webp",
+      "thumbnailPath": "/images/items/item.stockdegen-thumbnail.webp",
+      "detailPath": "/images/items/item.stockdegen-detail.webp"
+    },
+    {
       "assetId": "item.stoersender-attrappe",
       "itemId": "item.stoersender-attrappe",
       "subject": "Schwarze Rolltop-Tasche aus Gewebe, offen, metallische Innenschicht sichtbar",
@@ -35691,6 +39108,207 @@
       ],
       "distinctUseKey": "lighter",
       "detailPath": "/images/items/item.sturmfeuerzeug-detail.webp"
+    },
+    {
+      "assetId": "item.sturmgewehr-holzschaft",
+      "itemId": "item.sturmgewehr-holzschaft",
+      "subject": "Altes Sturmgewehr mit rötlichem Holzschaft und stark gebogenem Blechmagazin, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.sturmgewehr-holzschaft.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "b26f10490d3746970ae305403b93c87b94bf4611cc2615e3fc5490a15bb0b17f",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.sturmgewehr-holzschaft.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12946,
+          "sha256": "b05e114b9b354e0278adf4757a31d196dc43f6e6aa462cf84d24211cd24a0add",
+          "sourceFile": "items/item.sturmgewehr-holzschaft.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.sturmgewehr-holzschaft-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5330,
+          "sha256": "0061245e0b6b69d4530cce9f77daea88136d512860a6ac488d32d1c0a7bde6d8",
+          "sourceFile": "items/item.sturmgewehr-holzschaft-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.sturmgewehr-holzschaft-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 30516,
+          "sha256": "629d938897f6fb4b88265b7d42a41c25d58f01a16eda36a7940a6a1004c5a00f",
+          "sourceFile": "items/item.sturmgewehr-holzschaft-detail.webp"
+        }
+      ],
+      "distinctUseKey": "assault-rifle",
+      "path": "/images/items/item.sturmgewehr-holzschaft.webp",
+      "thumbnailPath": "/images/items/item.sturmgewehr-holzschaft-thumbnail.webp",
+      "detailPath": "/images/items/item.sturmgewehr-holzschaft-detail.webp"
+    },
+    {
+      "assetId": "item.sturmgewehr-kompakt",
+      "itemId": "item.sturmgewehr-kompakt",
+      "subject": "Sehr kurzes schwarzes Sturmgewehr mit Klappschaft, Vordergriff und gebogenem Magazin, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.sturmgewehr-kompakt.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "ae30a9f0979779098e7312d65ed56953f001c11b923bd9e5f716a3e5d65db24e",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.sturmgewehr-kompakt.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 13292,
+          "sha256": "f1aeb93b01ad2519e2259f723a14e3741f8652254b5bcb411409d8c183c9cbe9",
+          "sourceFile": "items/item.sturmgewehr-kompakt.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.sturmgewehr-kompakt-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5926,
+          "sha256": "874db01f8486164c208f56aa4ef0724c509b6184e4b974ea41635027e7c3345b",
+          "sourceFile": "items/item.sturmgewehr-kompakt-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.sturmgewehr-kompakt-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 31898,
+          "sha256": "9cafdfe3bbe8a41156872d9fa4003c9f26d44c078edab2b8b178ff54303fd722",
+          "sourceFile": "items/item.sturmgewehr-kompakt-detail.webp"
+        }
+      ],
+      "distinctUseKey": "assault-rifle",
+      "path": "/images/items/item.sturmgewehr-kompakt.webp",
+      "thumbnailPath": "/images/items/item.sturmgewehr-kompakt-thumbnail.webp",
+      "detailPath": "/images/items/item.sturmgewehr-kompakt-detail.webp"
+    },
+    {
+      "assetId": "item.sturmgewehr-modern",
+      "itemId": "item.sturmgewehr-modern",
+      "subject": "Mattschwarzes modulares Sturmgewehr mit Schienen, verstellbarem Schaft und gebogenem Magazin, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.sturmgewehr-modern.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "171073a59cfa3587453c25507beee45b042f2eeca96a7ea022d793ebad32cb44",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.sturmgewehr-modern.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 12494,
+          "sha256": "2a7ba3d75afbe5a2c3870af91d70c91e7efc9b5f10d95301548dbf8e517935a1",
+          "sourceFile": "items/item.sturmgewehr-modern.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.sturmgewehr-modern-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 5624,
+          "sha256": "2eea86e0caa78c1ccb33cd6051c6f0522364e086d691458d0d1a4a58f8a2941e",
+          "sourceFile": "items/item.sturmgewehr-modern-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.sturmgewehr-modern-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 30772,
+          "sha256": "c058ea68327a6105b707ea8dddc41357a5b565ad6266e4b849e107d51fe15c19",
+          "sourceFile": "items/item.sturmgewehr-modern-detail.webp"
+        }
+      ],
+      "distinctUseKey": "assault-rifle",
+      "path": "/images/items/item.sturmgewehr-modern.webp",
+      "thumbnailPath": "/images/items/item.sturmgewehr-modern-thumbnail.webp",
+      "detailPath": "/images/items/item.sturmgewehr-modern-detail.webp"
     },
     {
       "assetId": "item.sturmhaube",
@@ -37618,6 +41236,73 @@
       "detailPath": "/images/items/item.tiertransportbox-detail.webp"
     },
     {
+      "assetId": "item.tomahawk-taktisch",
+      "itemId": "item.tomahawk-taktisch",
+      "subject": "Schwarzer taktischer Tomahawk mit Dorn und umwickeltem Griff",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.tomahawk-taktisch.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "2f078f71d6c23bb17064adc45b83af14e1eaeeb991b0df79e53ccc7c65b6d049",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.tomahawk-taktisch.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 14844,
+          "sha256": "5bddf110867130c8cfe5a105a25f5deab93a21f47decfe9dea2c0c13925a934b",
+          "sourceFile": "items/item.tomahawk-taktisch.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.tomahawk-taktisch-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6250,
+          "sha256": "0c53943e9521fbfa0f790881596d88d5ca94a0662124760882ba683fbd99cf8a",
+          "sourceFile": "items/item.tomahawk-taktisch-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.tomahawk-taktisch-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 36138,
+          "sha256": "9f76ff30a94293d0150456a7200696ab7a6f115be95f48fafd563066b12bbf52",
+          "sourceFile": "items/item.tomahawk-taktisch-detail.webp"
+        }
+      ],
+      "distinctUseKey": "tomahawk-taktisch",
+      "path": "/images/items/item.tomahawk-taktisch.webp",
+      "thumbnailPath": "/images/items/item.tomahawk-taktisch-thumbnail.webp",
+      "detailPath": "/images/items/item.tomahawk-taktisch-detail.webp"
+    },
+    {
       "assetId": "item.tonbandkassette-beschriftet",
       "itemId": "item.tonbandkassette-beschriftet",
       "subject": "Audiokassette mit vergilbtem leerem Papieretikett",
@@ -37695,6 +41380,73 @@
       ],
       "distinctUseKey": "tonbandkassette-beschriftet",
       "detailPath": "/images/items/item.tonbandkassette-beschriftet-detail.webp"
+    },
+    {
+      "assetId": "item.totschlaeger-leder",
+      "itemId": "item.totschlaeger-leder",
+      "subject": "Kurzer schwarzer Ledertotschläger mit Handschlaufe",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.totschlaeger-leder.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "7b8c0b7f6e293353e108489ac165f6c8dff82718a9117fc7ba48aa1e78533c7c",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.totschlaeger-leder.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20346,
+          "sha256": "97773c3a90fcc74c8425301a50754838aae18d7725bb2f5875e0dfca8a297a43",
+          "sourceFile": "items/item.totschlaeger-leder.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.totschlaeger-leder-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 7904,
+          "sha256": "4896e2b677b44c6e2048e6b1c844c3e66426c6446ffb034ad0fc4f35fc2fd770",
+          "sourceFile": "items/item.totschlaeger-leder-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.totschlaeger-leder-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 53092,
+          "sha256": "9c8c0653c48fa082eb5f47eaba384fa4ddefb23464d9eab19e80eaa2ad8e40d4",
+          "sourceFile": "items/item.totschlaeger-leder-detail.webp"
+        }
+      ],
+      "distinctUseKey": "totschlaeger-leder",
+      "path": "/images/items/item.totschlaeger-leder.webp",
+      "thumbnailPath": "/images/items/item.totschlaeger-leder-thumbnail.webp",
+      "detailPath": "/images/items/item.totschlaeger-leder-detail.webp"
     },
     {
       "assetId": "item.touchscreen-handschuhe",
@@ -39003,6 +42755,73 @@
       "detailPath": "/images/items/item.umhang-opern-detail.webp"
     },
     {
+      "assetId": "item.unterhebelrepetierer",
+      "itemId": "item.unterhebelrepetierer",
+      "subject": "Unterhebelrepetierer mit Messinggehäuse und dunklem Nussbaumschaft, waagerecht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.unterhebelrepetierer.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "dba3c2147e602dec723fa6a7f353b733a91efaf6d9dcaba2881f07bff50938ee",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.unterhebelrepetierer.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8866,
+          "sha256": "922abacf07d72bf770f0e04476f906a11e8280a15d8052a1f133a342a5634926",
+          "sourceFile": "items/item.unterhebelrepetierer.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.unterhebelrepetierer-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 3806,
+          "sha256": "835475ac922edbecb99389d25a651172dc73138430309d9c3bee542d4f40f2ce",
+          "sourceFile": "items/item.unterhebelrepetierer-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.unterhebelrepetierer-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20434,
+          "sha256": "e7b8031fec214b00148a60a04231449abd9139810f12adae7346c8ee7d587393",
+          "sourceFile": "items/item.unterhebelrepetierer-detail.webp"
+        }
+      ],
+      "distinctUseKey": "unterhebelrepetierer",
+      "path": "/images/items/item.unterhebelrepetierer.webp",
+      "thumbnailPath": "/images/items/item.unterhebelrepetierer-thumbnail.webp",
+      "detailPath": "/images/items/item.unterhebelrepetierer-detail.webp"
+    },
+    {
       "assetId": "item.urne-bronze",
       "itemId": "item.urne-bronze",
       "subject": "Bauchige Bronzeurne mit Deckel und Patina",
@@ -39773,6 +43592,73 @@
       "detailPath": "/images/items/item.vollmaske-gas-detail.webp"
     },
     {
+      "assetId": "item.vollschutz-einsatz",
+      "itemId": "item.vollschutz-einsatz",
+      "subject": "Schwarzer kompletter Einsatz-Schutzanzug mit Plattenweste, Schulter- und Beinpanzern, frontal, ohne Person",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.vollschutz-einsatz.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "3b4b3db4f5fbc1d3c00461f7e08002c96fe13418ab1b555cb8fd3f71126983e0",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.vollschutz-einsatz.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 20956,
+          "sha256": "81ac7675dd4ebd96609a42795821c07c609cd488dc51712afde524099c751814",
+          "sourceFile": "items/item.vollschutz-einsatz.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.vollschutz-einsatz-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 8840,
+          "sha256": "1f112f24499dde3df79ef916b8fd29174be9dc3eb5a0cc4f47aa691ea740f138",
+          "sourceFile": "items/item.vollschutz-einsatz-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.vollschutz-einsatz-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 49642,
+          "sha256": "1faf594f57c0a0716f6e0d478bb156e95d315c94f40f9031b44c6bf5b6ef32b6",
+          "sourceFile": "items/item.vollschutz-einsatz-detail.webp"
+        }
+      ],
+      "distinctUseKey": "vollschutz-einsatz",
+      "path": "/images/items/item.vollschutz-einsatz.webp",
+      "thumbnailPath": "/images/items/item.vollschutz-einsatz-thumbnail.webp",
+      "detailPath": "/images/items/item.vollschutz-einsatz-detail.webp"
+    },
+    {
       "assetId": "item.vorhaengeschloss-schwer",
       "itemId": "item.vorhaengeschloss-schwer",
       "subject": "Rundes Edelstahl-Diskusschloss mit zwei Schlüsseln daneben",
@@ -40233,6 +44119,140 @@
       ],
       "distinctUseKey": "waffenkoffer-abschliessbar",
       "detailPath": "/images/items/item.waffenkoffer-abschliessbar-detail.webp"
+    },
+    {
+      "assetId": "item.waffenlicht",
+      "itemId": "item.waffenlicht",
+      "subject": "Kompakte schwarze Waffenlampe mit Schienenklemme",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.waffenlicht.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "358071af3d2080d53dd52b959a2fb0c6c9c868d997f4b277177d5fab96dcfada",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.waffenlicht.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 16388,
+          "sha256": "e1d2a5485643069902c4794d78d405b974153c0579abe84a8f58939be42c96fa",
+          "sourceFile": "items/item.waffenlicht.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.waffenlicht-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6734,
+          "sha256": "aa3eab08afaa4a8b72383e88bf7d4f020489cf36437dbfb257dd13503c5ff5c0",
+          "sourceFile": "items/item.waffenlicht-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.waffenlicht-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 38274,
+          "sha256": "dc5d186e66f3e323838d6c0294df4eb3df225f44387366043d6753769cafae2d",
+          "sourceFile": "items/item.waffenlicht-detail.webp"
+        }
+      ],
+      "distinctUseKey": "waffenlicht",
+      "path": "/images/items/item.waffenlicht.webp",
+      "thumbnailPath": "/images/items/item.waffenlicht-thumbnail.webp",
+      "detailPath": "/images/items/item.waffenlicht-detail.webp"
+    },
+    {
+      "assetId": "item.waffenreinigungsset",
+      "itemId": "item.waffenreinigungsset",
+      "subject": "Offener Kunststoffkoffer mit Putzstock, Bürsten und Ölfläschchen",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.waffenreinigungsset.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "bd7055eb47c4409bdcb21fa994980f6bd6446c13dc13ff33f986a56f1d3c5162",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.waffenreinigungsset.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 29186,
+          "sha256": "43cc42cc5a08095dd3ef5a28c468f28922e13172cff2807c89e6199fc9b68581",
+          "sourceFile": "items/item.waffenreinigungsset.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.waffenreinigungsset-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 11806,
+          "sha256": "c8044fab7c8c4e58ad6e71485e9f48de8e5dacad121c78954a22b96469f5a76c",
+          "sourceFile": "items/item.waffenreinigungsset-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.waffenreinigungsset-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 69694,
+          "sha256": "3e349edf7e7d28d7ea8a3cf57148ff5ead916745b0d7978361d343cfc4bb080a",
+          "sourceFile": "items/item.waffenreinigungsset-detail.webp"
+        }
+      ],
+      "distinctUseKey": "waffenreinigungsset",
+      "path": "/images/items/item.waffenreinigungsset.webp",
+      "thumbnailPath": "/images/items/item.waffenreinigungsset-thumbnail.webp",
+      "detailPath": "/images/items/item.waffenreinigungsset-detail.webp"
     },
     {
       "assetId": "item.waffenschrank-schluessel",
@@ -41925,6 +45945,73 @@
       "detailPath": "/images/items/item.zeltheringe-holz-detail.webp"
     },
     {
+      "assetId": "item.zielfernrohr",
+      "itemId": "item.zielfernrohr",
+      "subject": "Schwarzes Zielfernrohr mit Montageringen und Verstelltürmen, Seitenansicht",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.zielfernrohr.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "512c12c57d4906464d2911a218d7163fe28c4f5e82421bec555246da18e0fcb1",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.zielfernrohr.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 15916,
+          "sha256": "8d14fdf39df71326b1de9ea6045a8f2c162dc7d964af095f4ac769f1b9aaaa36",
+          "sourceFile": "items/item.zielfernrohr.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.zielfernrohr-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 6696,
+          "sha256": "8c0bd19c4542c2c10b5912d536ce012298cb2094a59b0731040e7929ea321e8b",
+          "sourceFile": "items/item.zielfernrohr-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.zielfernrohr-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 37152,
+          "sha256": "6655290bef2e65a3063b0edf65c50d6c320d70702e7ad7449c0ed9ef551f1db3",
+          "sourceFile": "items/item.zielfernrohr-detail.webp"
+        }
+      ],
+      "distinctUseKey": "zielfernrohr",
+      "path": "/images/items/item.zielfernrohr.webp",
+      "thumbnailPath": "/images/items/item.zielfernrohr-thumbnail.webp",
+      "detailPath": "/images/items/item.zielfernrohr-detail.webp"
+    },
+    {
       "assetId": "item.zigaretten",
       "itemId": "item.zigaretten",
       "subject": "Neutrale weiße Schachtel ohne Aufdruck, Deckel offen mit Filtern",
@@ -42307,9 +46394,76 @@
       ],
       "distinctUseKey": "access-card",
       "detailPath": "/images/items/item.zugangskarte-buero-detail.webp"
+    },
+    {
+      "assetId": "item.zweibein",
+      "itemId": "item.zweibein",
+      "subject": "Schwarzes klappbares Zweibein mit ausgezogenen Beinen und Schienenklemme",
+      "artStyle": "urban-noir-plastic-single-v1",
+      "status": "ready",
+      "normalization": {
+        "chromaKey": "#00FF00",
+        "outputTransparentMarginRatio": 0.09
+      },
+      "provenance": {
+        "type": "ai-generated",
+        "tool": "gemini-3.1-flash-lite-image",
+        "generatedOn": "2026-12-21",
+        "promptFile": "data/item-assets/prompts/item.zweibein.txt",
+        "generationIntent": "generate",
+        "licenseSpdx": null,
+        "rightsEvidence": "Generated with the Gemini API for the user-requested ChroniPlay inventory project. No third-party asset license is asserted.",
+        "promptSha256": "45730c977629fe430b68c2a7ef263ecda0878da7d81a67b83f0602f968c797a6",
+        "sourceManifestCommit": "71ca985e426fc801701ec9fc7bbdf53755d2efb1"
+      },
+      "visualReview": {
+        "reviewedOn": "2026-12-21",
+        "reviewer": "Claude visual inspection",
+        "status": "accepted",
+        "notes": "Freigestellt auf dunklem Grund angesehen: ein vollständiges Motiv ohne Schrift, Logo oder Person."
+      },
+      "variants": [
+        {
+          "role": "catalog",
+          "file": "/images/items/item.zweibein.webp",
+          "width": 512,
+          "height": 512,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 22214,
+          "sha256": "e1bf8f4478ce91af2320f65b79c74f98b8b30024c45b12026cfc98accee7d554",
+          "sourceFile": "items/item.zweibein.webp"
+        },
+        {
+          "role": "thumbnail",
+          "file": "/images/items/item.zweibein-thumbnail.webp",
+          "width": 256,
+          "height": 256,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 9126,
+          "sha256": "c4698baaa932cac9531a51394fe256de22dd705f31e77d88a416b6b23aca9109",
+          "sourceFile": "items/item.zweibein-thumbnail.webp"
+        },
+        {
+          "role": "detail",
+          "file": "/images/items/item.zweibein-detail.webp",
+          "width": 960,
+          "height": 960,
+          "format": "webp",
+          "hasAlpha": true,
+          "bytes": 51526,
+          "sha256": "e896e913ec9e095f15b20916f86af3448bee3c2c84ca9579f7065d94fba8b14b",
+          "sourceFile": "items/item.zweibein-detail.webp"
+        }
+      ],
+      "distinctUseKey": "zweibein",
+      "path": "/images/items/item.zweibein.webp",
+      "thumbnailPath": "/images/items/item.zweibein-thumbnail.webp",
+      "detailPath": "/images/items/item.zweibein-detail.webp"
     }
   ],
-  "distinctReadyItemMotifs": 550,
-  "distinctReadyObjectKinds": 510,
-  "catalogEnrichmentSha256": "3cd70b2acdd29b9a90434ac07ae68ad8375a065623a2bbc1ab459b22c4f71bb6"
+  "distinctReadyItemMotifs": 612,
+  "distinctReadyObjectKinds": 558,
+  "catalogEnrichmentSha256": "95a93f6311a3ed2d426e1de995381e4f37cb72766b7df9cedcedfa7250fdb837"
 }

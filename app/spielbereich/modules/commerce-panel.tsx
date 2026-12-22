@@ -10,8 +10,11 @@ import ui from './commerce.module.css';
 import {MerchantPortrait,merchantGreeting} from './merchant-portrait';
 import {ArrowLeft,BriefcaseMedical,Coins,Cookie,Cpu,FileText,HandCoins,KeyRound,LayoutGrid,Minus,Package,Plus,Search,Shield,Shirt,ShoppingBag,Store,Sword,Wallet,Wrench,type LucideIcon} from 'lucide-react';
 import {MerchantSell} from './commerce-sell';
+import type {ItemFacts} from '@/server/item-facts';
 import {EstateOffice} from './estate-office';
-type Stock={id:string;catalogItemId:string;name:string;category:string;description:string;unitWeightGrams:number;stackLimit:number;unitPriceMinor:number;quantity:number;revision:number;asset?:{thumbnailPath:string;detailPath:string}};
+type Stock={id:string;catalogItemId:string;name:string;category:string;description:string;unitWeightGrams:number;stackLimit:number;unitPriceMinor:number;quantity:number;revision:number;asset?:{thumbnailPath:string;detailPath:string};rules?:ItemFacts};
+type Sort='name'|'cheap'|'dear';
+const sorters:Record<Sort,(x:Stock,y:Stock)=>number>={name:(x,y)=>x.name.localeCompare(y.name,'de-DE'),cheap:(x,y)=>x.unitPriceMinor-y.unitPriceMinor,dear:(x,y)=>y.unitPriceMinor-x.unitPriceMinor};
 type PurchaseReceipt={id:string;itemId:string;itemName?:string;quantity:number;totalMinor:number};
 type Salary={resources:number;monthlyMinor:number;startMinor:number;nextPayday:string;nextLabel:string;last:{label:string;outcome:string;amountMinor:number}|null};
 type View={estateListings?:number;salary?:Salary|null;scope:string;characters:{id:string;name:string}[];selectedCharacter:{id:string;name:string}|null;wallet:{balanceMinor:number;currency:string;revision:number}|null;merchants:{id:string;name:string;role:string;description:string}[];selectedMerchant:{id:string;name:string;description:string}|null;stock:Stock[];receipts:{id:string;kind:string;createdAt:string;body:{priceMinor?:number;direction?:string;items?:{name:string;quantity:number}[];totalMinor?:number;deltaMinor?:number;reason?:string;itemName?:string;quantity?:number;catalogItemId?:string;balanceAfterMinor?:number}}[]};
@@ -31,6 +34,7 @@ const receiptText=(receipt:PurchaseReceipt,name:string)=>`${receipt.quantity} ×
 export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mode:'merchant'|'account';characterId:string|null;onCharacterChange:(id:string|null)=>void;onRefresh:()=>void}){
   const [estateOpen,setEstateOpen]=useState(false),[view,setView]=useState<View|null>(null),[merchantId,setMerchantId]=useState(''),[selectedId,setSelectedId]=useState(''),[quantity,setQuantity]=useState(1),[query,setQuery]=useState('');
   const [category,setCategory]=useState(''),[shopTab,setShopTab]=useState<'buy'|'sell'>('buy'),[revision,setRevision]=useState(0),[loading,setLoading]=useState(true),[saving,setSaving]=useState(false),[error,setError]=useState(''),[message,setMessage]=useState(''),[pending,setPending]=useState<PendingPurchase|null>(null);
+  const [kind,setKind]=useState(''),[sort,setSort]=useState<Sort>('name'),[affordableOnly,setAffordableOnly]=useState(false);
   const request=useRef<PendingPurchase|null>(null);
   useEffect(()=>{
     let current=true;
@@ -52,7 +56,11 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
   },[characterId,merchantId,revision]);
   const selected=view?.stock.find(s=>s.id===selectedId);
   const categories=[...new Set(view?.stock.map(s=>s.category)||[])].sort((a,b)=>a.localeCompare(b,'de-DE'));
-  const visible=view?.stock.filter(s=>(!category||s.category===category)&&[s.name,s.category,s.description].join(' ').toLocaleLowerCase('de-DE').includes(query.toLocaleLowerCase('de-DE')))||[];
+  const kinds=category?[...new Set(view?.stock.filter(s=>s.category===category).map(s=>s.rules?.kind||'').filter(Boolean)||[])].sort((a,b)=>a.localeCompare(b,'de-DE')):[];
+  const visible=view?.stock.filter(s=>(!category||s.category===category)&&(!kind||s.rules?.kind===kind)&&(!affordableOnly||s.quantity>0&&s.unitPriceMinor<=(view.wallet?.balanceMinor??0))&&[s.name,s.category,s.description].join(' ').toLocaleLowerCase('de-DE').includes(query.toLocaleLowerCase('de-DE'))).sort(sorters[sort])||[];
+  const fitting=selected?.rules?.role==='weapon'&&selected.rules.group?view!.stock.filter(s=>s.rules?.role==='ammo'&&s.rules.group===selected.rules!.group&&s.quantity>0):[];
+  const pickCategory=(next:string)=>{setCategory(next);setKind('');};
+  const showWare=(s:Stock)=>{setSelectedId(s.id);setQuantity(1);};
   function completed(intent:PendingPurchase,receipt:PurchaseReceipt){persistIntent(null,intent.scope);request.current=null;setPending(null);setMessage(receiptText(receipt,intent.itemName));setRevision(n=>n+1);onRefresh();}
   const accountScope=view?.scope;
   useEffect(()=>{
@@ -93,12 +101,12 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
   }
   const max=selected?Math.min(selected.quantity,selected.stackLimit):0,total=selected?quantity*selected.unitPriceMinor:0,balance=view?.wallet?.balanceMinor??0;
   const valid=!!selected&&Number.isInteger(quantity)&&quantity>=1&&quantity<=max,affordable=total<=balance;
-  const openMerchant=(id:string)=>{setMerchantId(id);setShopTab('buy');setSelectedId('');setQuery('');setCategory('');setQuantity(1);};
+  const openMerchant=(id:string)=>{setMerchantId(id);setShopTab('buy');setSelectedId('');setQuery('');setCategory('');setKind('');setAffordableOnly(false);setQuantity(1);};
   const merchantCard=view?.merchants.find(m=>m.id===merchantId);
   const rootRef=useRef<HTMLDivElement>(null),inputMode=useGameInput();
   const atCounter=mode==='merchant'&&!!view?.selectedMerchant;
   useSpatialNav(rootRef,!loading);
-  const cycleCategory=(step:number)=>{if(categories.length<2)return;const all=['',...categories],i=all.indexOf(category);setCategory(all[(i+step+all.length)%all.length]);};
+  const cycleCategory=(step:number)=>{if(categories.length<2)return;const all=['',...categories],i=all.indexOf(category);setCategory(all[(i+step+all.length)%all.length]);setKind('');};
   useHotkeys(atCounter?{
     Escape:()=>{if(selectedId){const id=selectedId;setSelectedId('');requestAnimationFrame(()=>document.querySelector<HTMLElement>(`[data-stock-id="${id}"]`)?.focus());}else if(!saving&&!pending)openMerchant('');},
     q:()=>cycleCategory(-1),e:()=>cycleCategory(1),
@@ -108,7 +116,7 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
   }:{},!loading);
   const receiptAmount=(r:View['receipts'][number])=>r.body.deltaMinor!==undefined?r.body.deltaMinor:r.kind==='purchase'&&r.body.totalMinor!==undefined?-r.body.totalMinor:r.kind==='sale'&&r.body.totalMinor!==undefined?r.body.totalMinor:r.body.priceMinor!==undefined&&r.body.priceMinor>0?(r.body.direction==='outgoing'?r.body.priceMinor:r.body.direction==='incoming'?-r.body.priceMinor:null):null;
   return <div ref={rootRef} className={`${styles.root} ${ui.page}`} data-game-ui aria-busy={loading||saving}>
-    <header className={ui.banner} data-room-banner data-room-scene style={{backgroundImage:`url(/graphics/haven/wirtschaft.webp)`,'--scene':`url(/graphics/game-ui/${mode==='merchant'?'szene-theke':'szene-konto'}.webp)`} as CSSProperties}>
+    <header className={ui.banner} data-slim={mode==='merchant'||undefined} data-room-banner data-room-scene style={{backgroundImage:`url(/graphics/haven/wirtschaft.webp)`,'--scene':`url(/graphics/game-ui/${mode==='merchant'?'szene-theke':'szene-konto'}.webp)`} as CSSProperties}>
       <div className={ui.bannerText} data-room-hide><p className={ui.eyebrow}>{mode==='merchant'?'Die Welt · Händler':'Mein Charakter · Konto'}</p><h1>{mode==='merchant'?'Kontakte für die Nacht':'Dein Konto'}</h1><span>{view?.selectedCharacter?.name||'Wähle deinen Charakter.'}</span></div>
       <div className={ui.bannerSide}>
         {view?.selectedCharacter&&<div className={ui.balance}><Wallet size={16} aria-hidden="true"/><span>Guthaben</span><strong>{view.wallet?euros(view.wallet.balanceMinor):'kein Konto'}</strong></div>}
@@ -148,14 +156,20 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
       {shopTab==='sell'&&view.selectedCharacter?<MerchantSell characterId={view.selectedCharacter.id} scope={view.scope} merchantName={view.selectedMerchant.name} onSold={msg=>{setMessage(msg);setRevision(n=>n+1);onRefresh();}}/>:
       <div className={ui.shopBody}>
         <section className={ui.wares} data-room-panel aria-label="Sortiment">
-          {categories.length>1&&<nav className={ui.catTabs} role="group" aria-label="Kategorie">{['',...categories].map(c=>{const Icon=CATEGORY_ICONS[c]??Package;return <button type="button" key={c||'alle'} aria-pressed={category===c} title={c||'Alles'} onClick={()=>setCategory(c)}><Icon size={16} aria-hidden="true"/><span>{c||'Alles'}</span></button>;})}</nav>}
-          <label className={ui.search}><Search size={16} aria-hidden="true"/><input aria-label="Händlerangebote durchsuchen" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Sortiment durchsuchen …"/></label>
+          {categories.length>1&&<nav className={ui.catTabs} role="group" aria-label="Kategorie">{['',...categories].map(c=>{const Icon=CATEGORY_ICONS[c]??Package;return <button type="button" key={c||'alle'} aria-pressed={category===c} title={c||'Alles'} onClick={()=>pickCategory(c)}><Icon size={16} aria-hidden="true"/><span>{c||'Alles'}</span></button>;})}</nav>}
+          {kinds.length>1&&<div className={ui.kinds} role="group" aria-label={'Art: '+category}>{['',...kinds].map(k=><button type="button" key={k||'alle'} aria-pressed={kind===k} onClick={()=>setKind(k)}>{k||'Alle Arten'}</button>)}</div>}
+          <div className={ui.tools}>
+            <label className={ui.search}><Search size={16} aria-hidden="true"/><input aria-label="Händlerangebote durchsuchen" value={query} onChange={e=>setQuery(e.target.value)} placeholder="Sortiment durchsuchen …"/></label>
+            <label className={ui.sort}><span>Sortieren</span><select value={sort} onChange={e=>setSort(e.target.value as Sort)}><option value="name">Name</option><option value="cheap">Günstigste zuerst</option><option value="dear">Teuerste zuerst</option></select></label>
+            {view.wallet&&<label className={ui.onlyMine}><input type="checkbox" checked={affordableOnly} onChange={e=>setAffordableOnly(e.target.checked)}/>Nur was ich bezahlen kann</label>}
+          </div>
           {!view.stock.length&&<div className={ui.waresEmpty}><img className={ui.emptyArt} src="/graphics/game-ui/leer-theke.webp" alt="" width={512} height={512} loading="lazy"/><p>Gerade liegt nichts auf der Theke.</p></div>}
-          {view.stock.length>0&&!visible.length&&<p className={ui.muted}>Kein Angebot passt zur Suche.</p>}
-          <div className={ui.waresGrid}>{visible.slice(0,60).map(s=><button type="button" data-nav data-stock-id={s.id} data-category={s.category} data-soldout={s.quantity<=0||undefined} data-expensive={view.wallet&&s.unitPriceMinor>balance||undefined} className={ui.ware} aria-pressed={selectedId===s.id} disabled={saving||!!pending} key={s.id} onClick={()=>{setSelectedId(s.id);setQuantity(1);}}>
+          {view.stock.length>0&&!visible.length&&<p className={ui.muted}>Kein Angebot passt. Ändere Suche, Art oder den Preisfilter.</p>}
+          <div className={ui.waresGrid}>{visible.slice(0,60).map(s=><button type="button" data-nav data-stock-id={s.id} data-category={s.category} data-soldout={s.quantity<=0||undefined} data-expensive={view.wallet&&s.unitPriceMinor>balance||undefined} className={ui.ware} aria-pressed={selectedId===s.id} disabled={saving||!!pending} key={s.id} onClick={()=>showWare(s)}>
             {s.asset?<img src={s.asset.thumbnailPath} alt="" width={128} height={128} loading="lazy" decoding="async"/>:<span className={ui.noImage} aria-hidden="true">{s.name.slice(0,1)}</span>}
             <span className={ui.wareStock}>{s.quantity>0?`×${s.quantity}`:'aus'}</span>
             <span className={ui.wareName}>{s.name}</span>
+            {!!s.rules?.facts.length&&<span className={ui.wareFacts}>{s.rules.facts.slice(0,2).map(f=><span key={f.label}><i>{f.label}</i><b>{f.value.replace('Körperkraft','Kraft')}</b></span>)}</span>}
             <span className={ui.priceTag}><Coins size={12} aria-hidden="true"/>{euros(s.unitPriceMinor)}</span>
           </button>)}</div>
           {visible.length>60&&<p className={ui.muted}>Die ersten 60 passenden Angebote. Grenze die Auswahl über Suche oder Kategorie ein.</p>}
@@ -163,6 +177,9 @@ export function CommercePanel({mode,characterId,onCharacterChange,onRefresh}:{mo
         <aside className={ui.tooltip} data-room-panel aria-live="polite">{!selected?<div className={ui.offerEmpty}><img className={ui.emptyArt} src="/graphics/game-ui/leer-theke.webp" alt="" width={512} height={512} loading="lazy"/><p>Zeig auf etwas im Regal. {view.selectedMerchant.name} nennt dir den Preis.</p></div>:<>
           <div className={ui.tooltipImage} data-category={selected.category}>{selected.asset?<img src={selected.asset.detailPath} alt={selected.name} width={240} height={240}/>:<span className={ui.noImageLarge} aria-hidden="true">{selected.name.slice(0,1)}</span>}</div>
           <p className={ui.eyebrow}>{selected.category}</p><h3>{selected.name}</h3><p className={ui.flavor}>{selected.description}</p>
+          {!!selected.rules?.facts.length&&<dl className={ui.rules} aria-label="Spielwerte">{selected.rules.facts.map(f=><div key={f.label}><dt>{f.label}</dt><dd>{f.value}</dd></div>)}</dl>}
+          {selected.rules?.note&&<p className={ui.ruleNote}>{selected.rules.note}</p>}
+          {selected.rules?.role==='weapon'&&selected.rules.group&&<div className={ui.fitting}><span>Passende Munition</span>{fitting.length?fitting.map(s=><button type="button" key={s.id} disabled={saving||!!pending} onClick={()=>{showWare(s);document.querySelector<HTMLElement>(`[data-stock-id="${s.id}"]`)?.scrollIntoView({block:'nearest'});}}>{s.name}<b>{euros(s.unitPriceMinor)}</b></button>):<small>Führt dieser Händler gerade nicht.</small>}</div>}
           <dl className={ui.facts}><div><dt>Stückpreis</dt><dd>{euros(selected.unitPriceMinor)}</dd></div><div><dt>Gewicht</dt><dd>{(selected.unitWeightGrams/1000).toLocaleString('de-DE')} kg</dd></div><div><dt>Vorrat</dt><dd>{selected.quantity}</dd></div></dl>
           <div className={ui.stepper}><span>Menge</span><button type="button" aria-label="Eins weniger" disabled={saving||!!pending||quantity<=1} onClick={()=>setQuantity(q=>Math.max(1,q-1))}><Minus size={14}/></button><input aria-label="Kaufmenge" type="number" min={1} max={max} step={1} value={quantity} disabled={saving||!!pending} onChange={e=>setQuantity(Number(e.target.value))}/><button type="button" aria-label="Eins mehr" disabled={saving||!!pending||quantity>=max} onClick={()=>setQuantity(q=>Math.min(max,q+1))}><Plus size={14}/></button></div>
           <div className={ui.receipt}><span>Summe</span><strong>{euros(total)}</strong><span>Danach</span><strong data-negative={!affordable||undefined}>{view.wallet?euros(balance-total):'–'}</strong></div>

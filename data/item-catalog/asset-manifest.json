@@ -100,6 +100,36 @@
     "path": null
   },
   {
+    "assetId": "item.katana-geschliffen",
+    "itemId": "item.katana-geschliffen",
+    "subject": "Geschliffenes Katana mit schwarzer Griffwicklung, blanke Klinge neben schwarzer Scheide",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Klinge schräg liegend, Schneide matt, ohne Spuren, leichte Dreiviertelansicht.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.langschwert",
+    "itemId": "item.langschwert",
+    "subject": "Gerades Langschwert mit Parierstange und lederumwickeltem Griff",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Klinge schräg liegend, Schneide matt, ohne Spuren, leichte Dreiviertelansicht.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.tomahawk-taktisch",
+    "itemId": "item.tomahawk-taktisch",
+    "subject": "Schwarzer taktischer Tomahawk mit Dorn und umwickeltem Griff",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Klinge schräg liegend, Schneide matt, ohne Spuren, leichte Dreiviertelansicht.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
     "assetId": "item.teleskopschlagstock",
     "itemId": "item.teleskopschlagstock",
     "subject": "Ausgefahrener schwarzer Teleskopschlagstock mit Gummigriff, daneben ein Holster",
@@ -450,6 +480,246 @@
     "path": null
   },
   {
+    "assetId": "item.pistole-dienst-9mm",
+    "itemId": "item.pistole-dienst-9mm",
+    "subject": "Große schwarze Dienstpistole mit Polymergriffstück und langem Schlitten, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht links, Lauf nach links, Verschluss geschlossen, mattes Finish.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.pistole-taktisch-45",
+    "itemId": "item.pistole-taktisch-45",
+    "subject": "Sandfarbene taktische Pistole mit Montageschiene, Gewindelauf und Waffenlicht, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht links, Lauf nach links, Verschluss geschlossen, mattes Finish.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.pistole-reihenfeuer",
+    "itemId": "item.pistole-reihenfeuer",
+    "subject": "Schwarze Pistole mit verlängertem Magazin und kurzem Anschlagschaft, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht links, Lauf nach links, Verschluss geschlossen, mattes Finish.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.mp-klein",
+    "itemId": "item.mp-klein",
+    "subject": "Kompakte kastenförmige Maschinenpistole mit Magazin im Griff, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht links, Lauf nach links, Magazin eingesetzt, mattes Finish.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.mp-gross",
+    "itemId": "item.mp-gross",
+    "subject": "Schwarze Maschinenpistole mit gebogenem Magazin und fester Schulterstütze, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht links, Lauf nach links, Magazin eingesetzt, mattes Finish.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.mp-schallgedaempft",
+    "itemId": "item.mp-schallgedaempft",
+    "subject": "Schwarze Maschinenpistole mit dickem integriertem Schalldämpferlauf und gebogenem Magazin, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht links, Lauf nach links, Magazin eingesetzt, mattes Finish.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.sturmgewehr-modern",
+    "itemId": "item.sturmgewehr-modern",
+    "subject": "Mattschwarzes modulares Sturmgewehr mit Schienen, verstellbarem Schaft und gebogenem Magazin, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.sturmgewehr-holzschaft",
+    "itemId": "item.sturmgewehr-holzschaft",
+    "subject": "Altes Sturmgewehr mit rötlichem Holzschaft und stark gebogenem Blechmagazin, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.sturmgewehr-kompakt",
+    "itemId": "item.sturmgewehr-kompakt",
+    "subject": "Sehr kurzes schwarzes Sturmgewehr mit Klappschaft, Vordergriff und gebogenem Magazin, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.scharfschuetzengewehr",
+    "itemId": "item.scharfschuetzengewehr",
+    "subject": "Olivgrünes Scharfschützengewehr mit schwerem Lauf, großem Zielfernrohr und angeklapptem Zweibein, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.scharfschuetzengewehr-schwer",
+    "itemId": "item.scharfschuetzengewehr-schwer",
+    "subject": "Sehr langes schweres Präzisionsgewehr mit großer Mündungsbremse, Zielfernrohr und Zweibein, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.praezisionsgewehr-selbstlader",
+    "itemId": "item.praezisionsgewehr-selbstlader",
+    "subject": "Schwarzes halbautomatisches Präzisionsgewehr mit langem Lauf, Zielfernrohr und kurzem Magazin, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.unterhebelrepetierer",
+    "itemId": "item.unterhebelrepetierer",
+    "subject": "Unterhebelrepetierer mit Messinggehäuse und dunklem Nussbaumschaft, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.maschinengewehr-leicht",
+    "itemId": "item.maschinengewehr-leicht",
+    "subject": "Leichtes Maschinengewehr mit Zweibein, Tragegriff und Trommelkasten, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.flinte-pump-abgesaegt",
+    "itemId": "item.flinte-pump-abgesaegt",
+    "subject": "Kurze Pumpflinte mit abgesägtem Lauf und Pistolengriff, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.flinte-doppellauf",
+    "itemId": "item.flinte-doppellauf",
+    "subject": "Klassische Doppelflinte mit langen Läufen und Nussholzschaft, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.flinte-halbautomatisch",
+    "itemId": "item.flinte-halbautomatisch",
+    "subject": "Schwarze halbautomatische Flinte mit langem Röhrenmagazin und Pistolengriffschaft, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.flinte-taktisch",
+    "itemId": "item.flinte-taktisch",
+    "subject": "Taktische Pumpflinte mit Teleskopschaft, Waffenlicht und seitlichem Patronenhalter, waagerecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Waagerecht über die volle Bildbreite, Schaft rechts.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.armbrust-jagd",
+    "itemId": "item.armbrust-jagd",
+    "subject": "Moderne schwarze Jagdarmbrust mit Umlenkrollen, Zieloptik und eingelegtem Bolzen, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht, Spannrichtung nach links, Mechanik klar erkennbar.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.compoundbogen",
+    "itemId": "item.compoundbogen",
+    "subject": "Schwarzer Compoundbogen mit Umlenkrollen, Visier und seitlichem Pfeilköcher, aufrecht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Seitenansicht, Spannrichtung nach links, Mechanik klar erkennbar.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.granate-splitter",
+    "itemId": "item.granate-splitter",
+    "subject": "Olivgrüne Splitterhandgranate mit Sicherungsbügel und Ring",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Einzelner Wurfkörper aufrecht, Dreiviertelansicht, neutrale Lackierung ohne Aufdruck.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.granate-blend",
+    "itemId": "item.granate-blend",
+    "subject": "Schwarze Blendgranate, gelochter Metallzylinder mit Sicherungsbügel und Ring",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Einzelner Wurfkörper aufrecht, Dreiviertelansicht, neutrale Lackierung ohne Aufdruck.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.granate-rauch",
+    "itemId": "item.granate-rauch",
+    "subject": "Graue zylindrische Rauchgranate mit Zündkopf, Bügel und Ring",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Einzelner Wurfkörper aufrecht, Dreiviertelansicht, neutrale Lackierung ohne Aufdruck.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.brandflasche",
+    "itemId": "item.brandflasche",
+    "subject": "Einzelne grüne Glasflasche mit hellem Stofflappen im Hals, nicht brennend",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Einzelner Wurfkörper aufrecht, Dreiviertelansicht, neutrale Lackierung ohne Aufdruck.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
     "assetId": "item.schreckschusspistole",
     "itemId": "item.schreckschusspistole",
     "subject": "Schwarze Schreckschusspistole mit verengter Laufmündung, Seitenansicht",
@@ -540,6 +810,146 @@
     "path": null
   },
   {
+    "assetId": "item.munition-gewehr-schachtel",
+    "itemId": "item.munition-gewehr-schachtel",
+    "subject": "Olivfarbene Kartonschachtel mit schlanken spitzen Gewehrpatronen in Reihe",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-hohlspitz",
+    "itemId": "item.munition-hohlspitz",
+    "subject": "Schachtel mit Pistolenpatronen mit deutlich sichtbarer Hohlspitze",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-panzerbrechend",
+    "itemId": "item.munition-panzerbrechend",
+    "subject": "Schachtel mit Pistolenpatronen mit dunklen gehärteten Spitzen",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-flintenlauf",
+    "itemId": "item.munition-flintenlauf",
+    "subject": "Schachtel mit grünen Flintenpatronen, daneben ein geriffeltes Bleigeschoss",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-gummischrot",
+    "itemId": "item.munition-gummischrot",
+    "subject": "Schachtel mit weißen Flintenpatronen, daneben schwarze Gummikugeln",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-brandschrot",
+    "itemId": "item.munition-brandschrot",
+    "subject": "Fünf orangefarbene Flintenpatronen nebeneinander",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-jagdbolzen",
+    "itemId": "item.munition-jagdbolzen",
+    "subject": "Sechs schwarze Carbonbolzen mit Stahlspitzen, gefächert",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.munition-pfeile",
+    "itemId": "item.munition-pfeile",
+    "subject": "Sechs Carbonpfeile mit Jagdspitzen und roten Federn, gefächert",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Geschlossene neutrale Schachtel leicht geöffnet, einige Patronen davor, keine Aufdrucke.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.schalldaempfer",
+    "itemId": "item.schalldaempfer",
+    "subject": "Mattschwarzer zylindrischer Schalldämpfer mit Gewinde und feinen Rillen",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Zubehör einzeln, Dreiviertelansicht, Funktionsform eindeutig.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.zielfernrohr",
+    "itemId": "item.zielfernrohr",
+    "subject": "Schwarzes Zielfernrohr mit Montageringen und Verstelltürmen, Seitenansicht",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Zubehör einzeln, Dreiviertelansicht, Funktionsform eindeutig.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.rotpunktvisier",
+    "itemId": "item.rotpunktvisier",
+    "subject": "Kompaktes schwarzes Rotpunktvisier mit Schienenmontage",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Zubehör einzeln, Dreiviertelansicht, Funktionsform eindeutig.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.laserzielgeraet",
+    "itemId": "item.laserzielgeraet",
+    "subject": "Kleines schwarzes Lasermodul mit Schienenklemme und roter Linse",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Zubehör einzeln, Dreiviertelansicht, Funktionsform eindeutig.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.waffenlicht",
+    "itemId": "item.waffenlicht",
+    "subject": "Kompakte schwarze Waffenlampe mit Schienenklemme",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Zubehör einzeln, Dreiviertelansicht, Funktionsform eindeutig.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.zweibein",
+    "itemId": "item.zweibein",
+    "subject": "Schwarzes klappbares Zweibein mit ausgezogenen Beinen und Schienenklemme",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Zubehör einzeln, Dreiviertelansicht, Funktionsform eindeutig.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
     "assetId": "item.holster-iwb",
     "itemId": "item.holster-iwb",
     "subject": "Schwarzes Kydex-Innenbundholster mit Gürtelclip",
@@ -623,6 +1033,16 @@
     "assetId": "item.schutzweste-ueberzieh",
     "itemId": "item.schutzweste-ueberzieh",
     "subject": "Olivfarbene Überziehweste mit Gurtbändern und Plattentaschen, frontal",
+    "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Frontal auf unsichtbarer Büste, Verschlüsse und Paneelkanten erkennbar.",
+    "status": "planned",
+    "source": null,
+    "license": null,
+    "path": null
+  },
+  {
+    "assetId": "item.vollschutz-einsatz",
+    "itemId": "item.vollschutz-einsatz",
+    "subject": "Schwarzer kompletter Einsatz-Schutzanzug mit Plattenweste, Schulter- und Beinpanzern, frontal, ohne Person",
     "artDirection": "[Stil urban-noir-plastic-single-v1, verbindlich] Plastisches, realistisch modelliertes, freigestelltes Einzelbild genau dieses einen Gegenstands im Stil der Referenz stadtrucksack.webp: Volumen, Materialstruktur und weiche Eigenschatten deutlich, ruhiges Urban-Noir, neutraler weicher Seitenlichteinfall, Objekt klar erkennbar und formatfüllend. Kein Icon, kein flaches Piktogramm, keine Icon-Sammlung, kein Sprite-Sheet, keine Mehrfachobjekte. Keine Texte, Marken, Logos, Hände oder Blut-Splatter. Transparenter Hintergrund, 512x512 PNG oder WebP. Frontal auf unsichtbarer Büste, Verschlüsse und Paneelkanten erkennbar.",
     "status": "planned",
     "source": null,
