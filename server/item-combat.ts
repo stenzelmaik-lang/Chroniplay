@@ -6,7 +6,8 @@ import {z} from 'zod';
 import ruleBook from '@/data/item-catalog/weapon-rules.json';
 import {database,gmOnly,HttpError,type Actor} from './access';
 import {characterBody} from './character-engine-service';
-import {findCatalogItem} from './item-catalog';
+import {catalogAsset,findCatalogItem} from './item-catalog';
+import {figureForCombat} from './live-figures';
 import {itemRows,inventoryWriteContext,ownItem,parseItem,recordBody,type InventoryRecord} from './inventory';
 import {liveRoomKey,type LiveRoom} from './live-game';
 import {prior,rateLimit,replay} from './live-checks';
@@ -22,21 +23,27 @@ import {stageVisible} from '@/domain/live-stage';
 import {catalogConsumable} from '@/domain/inventory-consumption';
 import {W10_ABILITY_KEYS,W10_ATTRIBUTE_KEYS} from '@/domain/trait-ids';
 import type {V20Report} from '@/domain/w10';
+import {healthOf} from '@/domain/standard-figures';
 import {evaluateV20} from '@/domain/w10-core';
 import {deriveW10Preview} from '@/domain/w10-selection';
+import {armsOf,canCarryWeapon,deriveFigureSoak,figureTraits,hurtAfter,loadFigure} from '@/domain/figure-arms';
 import {accessoryFits,attackCovers,attackRanges,attackZones,customWeapon,damageKindLabels,damageLevels,damageText,deriveAttack,deriveDamage,deriveSoak,equipmentBonus,modeLabels,roundsLeft,WEAPON_RULES_VERSION,
- type AmmoRules,type AttackTraits,type CombatItemAction,type CombatRef,type CombatResolution,type CombatView,type RulePart,type WeaponRuleBook,type WeaponRules} from '@/domain/weapon-rules';
+ type AccessoryRules,type AmmoRules,type Arsenal,type AttackTraits,type CombatItemAction,type CombatRef,type CombatResolution,type CombatView,type DamageKind,type DamageResult,type RulePart,type WeaponRuleBook,type WeaponRules} from '@/domain/weapon-rules';
 
 const book=ruleBook as unknown as WeaponRuleBook;
 const uuid=z.string().uuid(),itemKey=z.string().startsWith('item.').max(160);
 const common={sessionId:z.string().min(1).max(160),runId:uuid};
+const choice=z.object({mode:z.enum(['single','burst','auto']),range:z.enum(attackRanges),aim:z.number().int().min(0).max(10),cover:z.enum(attackCovers),zone:z.enum(attackZones),dark:z.boolean(),dice:z.number().int().min(-10).max(10),difficulty:z.number().int().min(-4).max(4)}).strict();
 export const combatCommandSchema=z.discriminatedUnion('action',[
- z.object({...common,action:z.literal('attack'),eventId:uuid,itemId:itemKey,accessoryIds:z.array(itemKey).max(6).default([]),choice:z.object({mode:z.enum(['single','burst','auto']),range:z.enum(attackRanges),aim:z.number().int().min(0).max(10),cover:z.enum(attackCovers),zone:z.enum(attackZones),dark:z.boolean(),dice:z.number().int().min(-10).max(10),difficulty:z.number().int().min(-4).max(4)}).strict()}).strict(),
+ z.object({...common,action:z.literal('attack'),eventId:uuid,itemId:itemKey,accessoryIds:z.array(itemKey).max(6).default([]),choice}).strict(),
+ z.object({...common,action:z.literal('figureArm'),figureId:uuid,weaponId:itemKey.nullable(),ammoId:itemKey.nullable()}).strict(),
+ z.object({...common,action:z.literal('figureAttack'),eventId:uuid,figureId:uuid,weaponId:itemKey,accessoryIds:z.array(itemKey).max(6).default([]),open:z.boolean(),choice}).strict(),
  z.object({...common,action:z.literal('damage'),eventId:uuid,attackId:uuid}).strict(),
  z.object({...common,action:z.literal('reload'),itemId:itemKey,ammoItemId:itemKey}).strict(),
  z.object({...common,action:z.literal('check'),eventId:uuid,itemId:itemKey,actionId:z.string().min(1).max(80),difficulty:z.number().int().min(2).max(10)}).strict(),
  z.object({...common,action:z.literal('soak'),eventId:uuid,damageId:uuid,open:z.boolean(),target:z.discriminatedUnion('kind',[
   z.object({kind:z.literal('character'),characterId:z.string().min(1).max(100)}).strict(),
+  z.object({kind:z.literal('figure'),figureId:uuid}).strict(),
   z.object({kind:z.literal('manual'),name:z.string().trim().min(1).max(80),victim:z.enum(['vampire','mortal']),stamina:z.number().int().min(0).max(10),fortitude:z.number().int().min(0).max(10),armor:z.number().int().min(0).max(10)}).strict()])}).strict(),
  z.object({...common,action:z.literal('apply'),damageId:uuid}).strict(),
 ]);
@@ -205,19 +212,24 @@ export async function combatCommand(a:Actor,userId:string,raw:unknown){
  if(d.action==='reload')return reload(a,userId,d,room);
  if(d.action==='check')return check(a,userId,d,room,request);
  gmOnly(a);
+ if(d.action==='figureArm')return figureArm(a,d);
+ if(d.action==='figureAttack')return figureAttack(a,d,room,request);
  return d.action==='soak'?soak(a,userId,d,room,request):applyDamage(a,d,room);
 }
 type Of<K extends CombatCommand['action']>=Extract<CombatCommand,{action:K}>;
 
+function fitted(weapon:WeaponRules,accessories:(AccessoryRules|undefined)[]){
+ const slots=new Set<string>();
+ return accessories.map(rules=>{
+  if(!rules||!accessoryFits(weapon,rules))throw new HttpError(409,'Dieses Zubehör passt nicht oder ist nicht dabei.');
+  if(slots.has(rules.slot))throw new HttpError(409,'Auf diesem Platz sitzt schon ein anderes Zubehör.');slots.add(rules.slot);return rules.kind;
+ });
+}
 async function attack(a:Actor,userId:string,d:Of<'attack'>,room:LiveRoom,request:string){
  const played=await playedItem(a,userId,d.sessionId,d.itemId,room),{row,item,items,body}=played,weapon=weaponOf(item);
  if(!weapon)throw new HttpError(409,'Dieser Gegenstand ist keine Waffe mit Werten.');
  const {traits,blocked}=traitsOf(body,weapon,items);if(!traits)throw new HttpError(409,blocked!);
- const slots=new Set<string>(),accessories=d.accessoryIds.map(id=>{
-  const found=items.find(i=>i.id===id&&carried(i,items)),rules=found?.catalogItemId?book.accessories[found.catalogItemId]:undefined;
-  if(!rules||!accessoryFits(weapon,rules))throw new HttpError(409,'Dieses Zubehör passt nicht oder ist nicht dabei.');
-  if(slots.has(rules.slot))throw new HttpError(409,'Auf diesem Platz sitzt schon ein anderes Zubehör.');slots.add(rules.slot);return rules.kind;
- });
+ const accessories=fitted(weapon,d.accessoryIds.map(id=>{const found=items.find(i=>i.id===id&&carried(i,items));return found?.catalogItemId?book.accessories[found.catalogItemId]:undefined;}));
  const loaded=loadedOf(recordBody(row),weapon),result=deriveAttack(weapon,traits,d.choice,loaded.rounds,accessories);
  if(result.blocked)throw new HttpError(409,result.blocked);
  await assertNotOffered(a,[item]);
@@ -226,10 +238,45 @@ async function attack(a:Actor,userId:string,d:Of<'attack'>,room:LiveRoom,request
  else if(weapon.kind==='thrown'&&catalogConsumable(findCatalogItem(item.catalogItemId??'')))before.push(...await consumeStatements(a,played,row,item,1,'Am Spieltisch geworfen',d.eventId,stamp));
  return rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,before,ref:{phase:'attack',title:item.name+(mode&&mode!=='single'?' · '+modeLabels[mode]:' · Angriff'),itemId:item.id,itemName:item.name,characterId:item.characterId,parts:result.poolParts,difficultyParts:result.difficultyParts,zone:d.choice.zone,...(mode?{mode,shots:result.shots}:{}),ammo:ammoOf(loaded)}});
 }
+/** Waffen, Munition und Zubehör des Katalogs für die Gegner der Spielleitung. */
+export function arsenal(a:Actor):Arsenal{
+ gmOnly(a);
+ const name=(id:string)=>findCatalogItem(id)?.name??id;
+ return {weapons:Object.entries(book.weapons).map(([id,rules])=>({id,name:name(id),group:findCatalogItem(id)?.subcategory??'Waffen',image:catalogAsset(id)?.thumbnailPath??null,rules})),
+  ammo:Object.entries(book.ammo).map(([id,rules])=>({id,name:name(id),rules})),accessories:Object.entries(book.accessories).map(([id,rules])=>({id,name:name(id),rules}))};
+}
+/** Nur Spielleitung: einer Figur eine Waffe geben, wegnehmen oder nachladen. Das Magazin ist danach voll; Vorräte zählen Gegner nicht. */
+async function figureArm(a:Actor,d:Of<'figureArm'>){
+ const {figure,write}=await figureForCombat(a,d.sessionId,d.figureId);
+ if(!canCarryWeapon(figure))throw new HttpError(409,'Diese Figur führt keine Waffen. Nutze ihre Schnellaktionen.');
+ const arms=d.weaponId?loadFigure(book,d.weaponId,d.ammoId):null;
+ if(d.weaponId&&!arms)throw new HttpError(404,'Diese Waffe gibt es im Katalog nicht.');
+ if(d.ammoId&&(!d.weaponId||!book.ammo[d.ammoId]||book.ammo[d.ammoId].group!==book.weapons[d.weaponId].ammoGroup))throw new HttpError(409,'Diese Munition passt nicht zur Waffe.');
+ if(!(await write({arms}).update.run()).meta.changes)throw new HttpError(409,'Die Figuren wurden gleichzeitig geändert. Bitte erneut versuchen.');
+ return {ok:true,loaded:arms?.rounds??undefined};
+}
+/** Nur Spielleitung: eine eingesetzte Figur greift an. Verdeckt sieht den Wurf nur die SL, offen sieht ihn die Runde ohne Werte der Figur. */
+async function figureAttack(a:Actor,d:Of<'figureAttack'>,room:LiveRoom,request:string){
+ const {figure,write}=await figureForCombat(a,d.sessionId,d.figureId),arms=armsOf(figure,book),weapon=arms?book.weapons[arms.weaponId]:undefined;
+ if(!arms||!weapon)throw new HttpError(409,'Diese Figur hat keine Waffe in der Hand.');
+ if(arms.weaponId!==d.weaponId)throw new HttpError(409,'Die Figur führt inzwischen eine andere Waffe.');
+ const {traits,blocked}=figureTraits(figure,weapon);if(!traits)throw new HttpError(409,blocked!);
+ const accessories=fitted(weapon,d.accessoryIds.map(id=>book.accessories[id]));
+ const result=deriveAttack(weapon,traits,d.choice,arms.rounds,accessories);if(result.blocked)throw new HttpError(409,result.blocked);
+ const before:Statement[]=[],mode=weapon.kind==='ranged'?d.choice.mode:undefined,name=findCatalogItem(arms.weaponId)?.name??'Waffe';
+ if(arms.rounds!==null){const saved=write({arms:{...arms,rounds:arms.rounds-result.shots}});before.push(saved.update,must(saved.check.exists,...saved.check.args));}
+ return rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,recipients:d.open?null:[a.id],before,ref:{phase:'attack',title:name+(mode&&mode!=='single'?' · '+modeLabels[mode]:' · Angriff'),itemId:arms.weaponId,itemName:name,figureId:figure.id,npc:true,parts:result.poolParts,difficultyParts:result.difficultyParts,zone:d.choice.zone,...(mode?{mode,shots:result.shots}:{}),ammo:arms.ammoId?book.ammo[arms.ammoId]??null:null}});
+}
 async function damage(a:Actor,d:Of<'damage'>,room:LiveRoom,request:string){
  const hit=await storedRoll(a,d.sessionId,d.runId,d.attackId,'attack'),ref=hit.combatRef;
  if(hit.authorId!==a.id&&!a.gm)throw new HttpError(403,'Den Schaden würfelt, wer angegriffen hat.');
  if(hit.report.outcome!=='success'||hit.report.netSuccesses<1)throw new HttpError(409,'Der Angriff ging daneben. Es gibt keinen Schaden.');
+ if(ref.figureId){
+  const {figure}=await figureForCombat(a,d.sessionId,ref.figureId),weapon=book.weapons[ref.itemId];
+  if(!weapon)throw new HttpError(409,'Diese Waffe gibt es im Katalog nicht mehr.');
+  const strength=figure.stats.attributes.Körperkraft??0,result=deriveDamage(weapon,{strength,potence:figure.stats.disciplines?.Potenz??0},hit.report.netSuccesses,ref.zone??'body',ref.ammo);
+  return rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,recipients:hit.recipients,once:{field:'attackId',id:d.attackId},ref:{...damageRef(ref,d.attackId,result),figureId:figure.id,npc:true}});
+ }
  const db=database(),[itemRow,characterRow]=await Promise.all([
   db.prepare("SELECT * FROM records WHERE id=? AND campaign_id=? AND kind='inventar'").bind(ref.itemId,a.campaignId).first<InventoryRecord>(),
   db.prepare("SELECT * FROM records WHERE id=? AND campaign_id=? AND owner_id=? AND kind='charaktere'").bind(ref.characterId??'',a.campaignId,hit.authorId).first<LegacyRecordRow>()]);
@@ -237,8 +284,9 @@ async function damage(a:Actor,d:Of<'damage'>,room:LiveRoom,request:string){
  if(!item||!weapon||!characterRow)throw new HttpError(409,'Waffe oder Figur sind nicht mehr verfügbar.');
  const body=characterBody(characterRow.body),strength=dots(body.attributes,'Körperkraft')??0;
  const result=deriveDamage(weapon,{strength,potence:discipline(body,'Potenz')},hit.report.netSuccesses,ref.zone??'body',ref.ammo);
- return rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,once:{field:'attackId',id:d.attackId},ref:{phase:'damage',title:item.name+' · Schaden ('+damageKindLabels[result.kind]+')',itemId:item.id,itemName:item.name,characterId:ref.characterId,parts:result.parts,difficultyParts:[],zone:ref.zone,ammo:ref.ammo,attackId:d.attackId,damageKind:result.kind,kindAgainstVampire:result.kindAgainstVampire,armorShift:result.armorShift}});
+ return rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,once:{field:'attackId',id:d.attackId},ref:{...damageRef({...ref,itemName:item.name},d.attackId,result),characterId:ref.characterId}});
 }
+const damageRef=(ref:CombatRef,attackId:string,result:DamageResult):CombatRef=>({phase:'damage',title:ref.itemName+' · Schaden ('+damageKindLabels[result.kind]+')',itemId:ref.itemId,itemName:ref.itemName,parts:result.parts,difficultyParts:[],zone:ref.zone,ammo:ref.ammo,attackId,damageKind:result.kind,kindAgainstVampire:result.kindAgainstVampire,armorShift:result.armorShift});
 async function reload(a:Actor,userId:string,d:Of<'reload'>,room:LiveRoom){
  const played=await playedItem(a,userId,d.sessionId,d.itemId,room),{row,item,items,rows}=played,weapon=weaponOf(item);
  if(!weapon?.capacity||!weapon.ammoGroup)throw new HttpError(409,'Diese Waffe wird nicht nachgeladen.');
@@ -273,21 +321,27 @@ async function check(a:Actor,userId:string,d:Of<'check'>,room:LiveRoom,request:s
 async function soak(a:Actor,userId:string,d:Of<'soak'>,room:LiveRoom,request:string){
  const hit=await storedRoll(a,d.sessionId,d.runId,d.damageId,'damage'),ref=hit.combatRef;
  if(ref.resolution)throw new HttpError(409,'Dieser Treffer ist schon abgewickelt.');
- let target:{name:string;characterId:string|null;victim:'vampire'|'mortal';stamina:number;fortitude:number;armor:number};
- if(d.target.kind==='manual')target={...d.target,characterId:null};
+ let target:{name:string;characterId:string|null;figureId?:string;victim:'vampire'|'mortal';absorb:(kind:DamageKind)=>{pool:number;difficulty:number;parts:readonly RulePart[]}};
+ if(d.target.kind==='manual'){const manual=d.target;target={name:manual.name,characterId:null,victim:manual.victim,absorb:kind=>deriveSoak(manual.victim,kind,manual,ref.armorShift)};}
+ else if(d.target.kind==='figure'){
+  const {figure}=await figureForCombat(a,d.sessionId,d.target.figureId),{victim,intangible}=deriveFigureSoak(figure,'bashing');
+  if(intangible)throw new HttpError(409,'Körperlos: Der Angriff geht durch diese Figur hindurch.');
+  target={name:figure.label,characterId:null,figureId:figure.id,victim,absorb:kind=>deriveFigureSoak(figure,kind,ref.armorShift)};
+ }
  else{
   const {row,body}=await previewCharacter(a,userId,d.sessionId,d.target.characterId);
   const items=(await itemRows(database(),a,row.id)).map(parseItem).filter((i):i is InventoryItem=>!!i&&i.lifecycleStatus==='ACTIVE');
-  target={name:row.title,characterId:row.id,victim:readVitals(body).generation!==null||typeof body.clan==='string'&&!!body.clan?'vampire':'mortal',stamina:dots(body.attributes,'Widerstandsfähigkeit')??0,fortitude:discipline(body,'Seelenstärke'),armor:wornArmor(items).value};
+  const victim=readVitals(body).generation!==null||typeof body.clan==='string'&&!!body.clan?'vampire' as const:'mortal' as const,values={stamina:dots(body.attributes,'Widerstandsfähigkeit')??0,fortitude:discipline(body,'Seelenstärke'),armor:wornArmor(items).value};
+  target={name:row.title,characterId:row.id,victim,absorb:kind=>deriveSoak(victim,kind,values,ref.armorShift)};
  }
- const kind=target.victim==='vampire'?ref.kindAgainstVampire??ref.damageKind!:ref.damageKind!,successes=Math.max(0,hit.report.netSuccesses),result=deriveSoak(target.victim,kind,target,ref.armorShift);
- const resolution=(soaked:number,soakId:string|null):CombatResolution=>({victim:target.victim,characterId:target.characterId,name:target.name,soakId,kind,levels:damageLevels(target.victim,kind,successes,soaked),applied:false,open:d.open});
+ const kind=target.victim==='vampire'?ref.kindAgainstVampire??ref.damageKind!:ref.damageKind!,successes=Math.max(0,hit.report.netSuccesses),result=target.absorb(kind);
+ const resolution=(soaked:number,soakId:string|null):CombatResolution=>({victim:target.victim,characterId:target.characterId,...(target.figureId?{figureId:target.figureId}:{}),name:target.name,soakId,kind,levels:damageLevels(target.victim,kind,successes,soaked),applied:false,open:d.open});
  if(!result.pool||!successes){
   const saved=await setResolution(a,d.damageId,resolution(0,null)).run();
   if(!saved.meta.changes)throw new HttpError(409,'Dieser Treffer ist schon abgewickelt.');
   return {ok:true,eventId:null};
  }
- const rolled=await rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,recipients:d.open?null:[a.id],once:{field:'damageId',id:d.damageId},ref:{phase:'soak',title:'Absorption · '+target.name,itemId:ref.itemId,itemName:ref.itemName,parts:result.parts,difficultyParts:[],damageId:d.damageId,damageKind:kind}});
+ const rolled=await rollEvent(a,room,{command:d,request,pool:result.pool,difficulty:result.difficulty,recipients:d.open?null:[a.id],once:{field:'damageId',id:d.damageId},ref:{phase:'soak',title:'Absorption · '+(target.figureId?'Gegner':target.name),...(target.figureId?{figureId:target.figureId,npc:true as const}:{}),itemId:ref.itemId,itemName:ref.itemName,parts:result.parts,difficultyParts:[],damageId:d.damageId,damageKind:kind}});
  const soaked=await storedRoll(a,d.sessionId,d.runId,d.eventId,'soak');
  await setResolution(a,d.damageId,resolution(Math.max(0,soaked.report.netSuccesses),d.eventId)).run();
  return rolled;
@@ -295,10 +349,23 @@ async function soak(a:Actor,userId:string,d:Of<'soak'>,room:LiveRoom,request:str
 /** Nur Spielleitung: das Ergebnis genau einmal auf die Gesundheitsleiste der Figur schreiben. */
 async function applyDamage(a:Actor,d:Of<'apply'>,room:LiveRoom){
  const ref=(await storedRoll(a,d.sessionId,d.runId,d.damageId,'damage')).combatRef,result=ref.resolution;
+ if(result?.figureId)return applyToFigure(a,d,result,result.figureId);
  if(!result?.characterId)throw new HttpError(409,'Für dieses Ziel gibt es keine Gesundheitsleiste am Tisch.');
  if(result.levels<1)throw new HttpError(409,'Der Schaden wurde vollständig absorbiert.');
  const mark=(applied:boolean)=>database().prepare("UPDATE records SET body=json_set(body,'$.combatRef.resolution.applied',json(?),'$.revision',COALESCE(json_extract(body,'$.revision'),1)+1),version=version+1,updated_at=? WHERE id=? AND campaign_id=? AND json_extract(body,'$.combatRef.resolution.applied')=?").bind(JSON.stringify(applied),now(),eventKey(d.damageId),a.campaignId,applied?0:1).run();
  if(!(await mark(true)).meta.changes)throw new HttpError(409,'Dieser Schaden ist schon eingetragen.');
  try{return {ok:true,summary:await changeCharacterVitals(a,room,result.characterId,{op:'damage',type:result.kind,levels:Math.min(10,result.levels),note:ref.itemName.slice(0,200)})};}
  catch(error){await mark(false);throw error;}
+}
+/** Treffer auf eine eingesetzte Figur: Leiste und Vermerk „eingetragen“ ändern sich zusammen oder gar nicht. */
+async function applyToFigure(a:Actor,d:Of<'apply'>,result:CombatResolution,figureId:string){
+ if(result.levels<1)throw new HttpError(409,'Der Schaden wurde vollständig absorbiert.');
+ if(result.applied)throw new HttpError(409,'Dieser Schaden ist schon eingetragen.');
+ const {figure,write}=await figureForCombat(a,d.sessionId,figureId),hurt=hurtAfter(figure,result.levels),saved=write({hurt}),id=eventKey(d.damageId);
+ try{await database().batch([
+  must("EXISTS(SELECT 1 FROM records WHERE id=? AND campaign_id=? AND json_extract(body,'$.combatRef.resolution.applied')=0)",id,a.campaignId),
+  saved.update,must(saved.check.exists,...saved.check.args),
+  database().prepare("UPDATE records SET body=json_set(body,'$.combatRef.resolution.applied',json('true'),'$.revision',COALESCE(json_extract(body,'$.revision'),1)+1),version=version+1,updated_at=? WHERE id=? AND campaign_id=?").bind(now(),id,a.campaignId),
+ ]);}catch(error){console.warn('figure damage rolled back',(error as Error).message);throw new HttpError(409,'Der Stand hat sich gerade geändert. Es wurde nichts doppelt eingetragen. Prüfe die Leiste und versuche es noch einmal.');}
+ return {ok:true,summary:figure.label+': '+hurt+' von '+healthOf(figure.stats).length+' Gesundheitsstufen verletzt.'};
 }

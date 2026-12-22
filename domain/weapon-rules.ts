@@ -75,7 +75,7 @@ export function deriveAttack(w: WeaponRules, t: AttackTraits, c: AttackChoice, l
   add('wounds', 'Verletzung', t.wounds, 'v20');
   if (w.attack.attribute === 'Geschick') add('armor', 'Getragene Rüstung', t.armorPenalty, 'v20');
   add('handling', ranged ? 'Schuss-Bonus der Waffe' : 'Führigkeit der Waffe', w.accuracy, 'haus');
-  add('weight', 'Zu schwer für deine Körperkraft', -Math.max(0, w.minStrength - t.strength), 'haus');
+  add('weight', 'Zu schwer für die Körperkraft', -Math.max(0, w.minStrength - t.strength), 'haus');
 
   difficultyParts.push(Object.freeze({ id: 'base', label: 'Grundwert', amount: 6, basis: 'v20' }));
   if (t.ability === 0 && untrainedSkills.has(w.attack.ability)) raise('untrained', w.attack.ability + ' ohne Wert', 1, 'v20');
@@ -178,9 +178,27 @@ export type CombatView = Readonly<{
 export type CombatPhase = 'attack' | 'damage' | 'soak' | 'check';
 /** Steht am Würfelereignis. Die Runde sieht Waffe, Rechnung und Ergebnis; `resolution` bleibt verdeckt, bis die SL offen würfelt. */
 export type CombatRef = Readonly<{
-  phase: CombatPhase; title: string; itemId: string; itemName: string; characterId?: string; parts: readonly RulePart[]; difficultyParts: readonly RulePart[];
+  phase: CombatPhase; title: string; itemId: string; itemName: string; characterId?: string;
+  /** Gesetzt, wenn eine Standardfigur der Spielleitung handelt oder widersteht. `figureId` verlässt den Server nur für die SL. */
+  figureId?: string; npc?: true; parts: readonly RulePart[]; difficultyParts: readonly RulePart[];
   zone?: AttackChoice['zone']; mode?: FireMode; shots?: number; ammo?: AmmoRules | null; attackId?: string; damageId?: string;
   damageKind?: DamageKind; kindAgainstVampire?: DamageKind; armorShift?: number;
   resolution?: CombatResolution;
 }>;
-export type CombatResolution = Readonly<{ victim: Victim; characterId: string | null; name: string; soakId: string | null; kind: DamageKind; levels: number; applied: boolean; open: boolean }>;
+export type CombatResolution = Readonly<{ victim?: Victim; characterId: string | null; figureId?: string; name: string; soakId: string | null; kind: DamageKind; levels: number; applied: boolean; open: boolean }>;
+
+/** Was die Runde von einem Wurf erfährt: Werte, Name und Kennung einer Gegnerfigur bleiben bei der Spielleitung. */
+export function playerCombatRef(ref: CombatRef): CombatRef {
+  const { resolution, figureId: _figure, ...rest } = ref; void _figure;
+  const secret: CombatRef = ref.npc ? { ...rest, parts: [], difficultyParts: [] } : rest;
+  if (!resolution?.open) return secret;
+  if (!resolution.figureId) return { ...secret, resolution };
+  const { figureId: _target, victim: _victim, ...shown } = resolution; void _target; void _victim;
+  return { ...secret, resolution: { ...shown, name: 'Gegner' } };
+}
+/** Alles, womit die Spielleitung eine Figur bewaffnen kann. */
+export type Arsenal = Readonly<{
+  weapons: readonly Readonly<{ id: string; name: string; group: string; image: string | null; rules: WeaponRules }>[];
+  ammo: readonly Readonly<{ id: string; name: string; rules: AmmoRules }>[];
+  accessories: readonly Readonly<{ id: string; name: string; rules: AccessoryRules }>[];
+}>;

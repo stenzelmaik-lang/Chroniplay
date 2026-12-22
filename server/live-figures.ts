@@ -140,6 +140,20 @@ export async function readFigure(a:Actor,sessionId:string,figureId:string){
 }
 
 /**
+ * Combat writes a figure inside the batch of its roll (server/item-combat.ts). `write` returns a compare-and-swap for that
+ * batch: `check` fails the whole batch when somebody changed the figures in between, so no shot is lost or counted twice.
+ */
+export async function figureForCombat(a:Actor,sessionId:string,figureId:string){
+ await gate(a,sessionId);
+ const key=figuresKey(a.campaignId,sessionId),raw=await readRaw(key),state=parseState(raw),figure=state.figures.find(f=>f.id===figureId);
+ if(!figure||raw===null)throw new HttpError(404,'Figur nicht gefunden. Vielleicht wurde sie schon entfernt.');
+ return {figure,write(patch:Partial<Pick<LiveFigure,'arms'|'hurt'>>){
+  const next=JSON.stringify({...state,rev:state.rev+1,figures:state.figures.map(f=>f.id===figureId?{...f,...patch}:f)});
+  return {update:database().prepare('UPDATE settings SET value=? WHERE key=? AND value=?').bind(next,key,raw),check:{exists:'EXISTS(SELECT 1 FROM settings WHERE key=? AND value=?)',args:[key,next]}};
+ }};
+}
+
+/**
  * Catalogue pictures (Gegnerkatalog): the GM stores the half-body ("portrait") or full-body ("fullbody") picture of one figure
  * type in the private gallery (R2 + `files`, visibility "sl", section "figuren") and links it to the type. The link of the same
  * type and role is replaced; the previous file stays in the gallery (nothing is deleted). Uploading the same picture again

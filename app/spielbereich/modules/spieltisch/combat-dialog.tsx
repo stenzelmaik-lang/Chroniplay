@@ -35,7 +35,9 @@ export function Ledger({label,parts,total,unit}:{label:string;parts:readonly Rul
 }
 function PoolDice({pool}:{pool:number}){return <span className={styles.poolDice} aria-hidden="true">{Array.from({length:Math.min(pool,30)},(_,i)=><i key={i}/>)}</span>;}
 
-export function AttackDialog({view,own,image,busy,run,onReload,onClose}:Base&{onReload:()=>void}){
+/** `command` und `extra` nutzt die Spielleitung für ihre Figuren; ohne sie greift die eigene Figur mit der eigenen Karte an. */
+type Announcement={eventId:string;accessoryIds:string[];choice:AttackChoice};
+export function AttackDialog({view,own,image,busy,run,onReload,onClose,actor,command,extra}:Base&{onReload:()=>void;actor?:string;command?:(d:Announcement)=>Record<string,unknown>;extra?:ReactNode}){
  const w=view.weapon!,ranged=w.kind==='ranged',meters=rangeMeters(w,own.ammo);
  const [choice,setChoice]=useState<AttackChoice>({...defaultAttack,mode:w.modes?.[0]??'single'}),[mounted,setMounted]=useState<string[]>([]),[error,setError]=useState('');
  // Dieselbe Kennung, bis der Wurf steht: ein zweiter Klick nach einem Verbindungsabbruch würfelt nicht noch einmal.
@@ -43,8 +45,8 @@ export function AttackDialog({view,own,image,busy,run,onReload,onClose}:Base&{on
  const set=(next:Partial<AttackChoice>)=>{setError('');setChoice(old=>({...old,...next}));};
  if(!own.traits)return null;
  const gear=own.accessories.filter(a=>mounted.includes(a.itemId)),result=deriveAttack(w,own.traits,choice,own.loaded,gear.map(a=>a.kind)),onHit=deriveDamage(w,own.traits,1,choice.zone,own.ammo);
- const roll=async()=>{const done=await run({action:'attack',eventId,itemId:view.itemId,accessoryIds:mounted,choice});if(done.ok)onClose();else setError(done.error);};
- return <Frame title={view.name} kicker={ranged?'Schuss ansagen':w.kind==='thrown'?'Wurf ansagen':'Angriff ansagen'} image={image} onClose={onClose}>
+ const roll=async()=>{const said={eventId,accessoryIds:mounted,choice},done=await run(command?command(said):{action:'attack',itemId:view.itemId,...said});if(done.ok)onClose();else setError(done.error);};
+ return <Frame title={view.name} kicker={(actor?actor+' · ':'')+(ranged?'Schuss ansagen':w.kind==='thrown'?'Wurf ansagen':'Angriff ansagen')} image={image} onClose={onClose}>
   <div className={styles.columns}>
    <div className={styles.controls}>
     {ranged&&(w.modes?.length??0)>1&&<Choice legend="Feuerart" value={choice.mode} onChange={mode=>set({mode})} options={w.modes!.map(id=>({id,label:modeLabels[id],note:id==='single'?'1 Schuss':id==='burst'?'3 Schuss · +2 Würfel':'ganzes Magazin · +10 Würfel'}))}/>}
@@ -55,9 +57,10 @@ export function AttackDialog({view,own,image,busy,run,onReload,onClose}:Base&{on
     {own.accessories.length>0&&<fieldset className={styles.gear}><legend>Zubehör an der Waffe</legend>{own.accessories.map(a=>{const on=mounted.includes(a.itemId),taken=!on&&gear.some(g=>g.slot===a.slot);return <label key={a.itemId} data-on={on||undefined}><input type="checkbox" checked={on} disabled={taken} onChange={()=>setMounted(old=>on?old.filter(id=>id!==a.itemId):[...old,a.itemId])}/><span>{a.name}<small>{taken?'Der Platz ist belegt.':a.note}</small></span></label>;})}</fieldset>}
     <label className={styles.toggle}><input type="checkbox" checked={choice.dark} onChange={e=>set({dark:e.target.checked})}/><span>Es ist dunkel</span></label>
     <details className={styles.announce}><summary>Ansage der Spielleitung</summary><Stepper label="Würfel" value={choice.dice} min={-10} max={10} onChange={dice=>set({dice})} format={n=>n?signed(n):'0'}/><Stepper label="Schwierigkeit" value={choice.difficulty} min={-4} max={4} onChange={difficulty=>set({difficulty})} format={n=>n?signed(n):'0'}/></details>
+    {extra}
    </div>
    <div className={styles.result}>
-    <Ledger label="Dein Würfelpool" parts={result.poolParts} total={result.pool} unit={result.capped?'Würfel (höchstens 30)':'Würfel'}/>
+    <Ledger label={actor?'Würfelpool':'Dein Würfelpool'} parts={result.poolParts} total={result.pool} unit={result.capped?'Würfel (höchstens 30)':'Würfel'}/>
     <Ledger label="Schwierigkeit" parts={result.difficultyParts} total={result.difficulty} unit="Erfolg ab"/>
     <p className={styles.preview}>Bei einem Treffer: <b>{onHit.pool} Schadenswürfel</b> ({damageText(w,own.ammo)}), dazu einer je weiterem Erfolg.{own.loaded!==null&&<> Im Magazin: <b>{own.loaded}</b>{own.ammo?' × '+own.ammo.label:''}{result.shots?', danach '+Math.max(0,own.loaded-result.shots):''}.</>}</p>
    </div>

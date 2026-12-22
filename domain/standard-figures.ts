@@ -346,6 +346,8 @@ export type LiveFigure = {
   id: string; typeId: string; tierId: TierId; label: string; stats: FigureStats;
   hurt: number; willpower: number; blood: number | null; note: string; imageFileId: string;
   createdAt: string;
+  /** Waffe in der Hand; fehlt der Eintrag, gilt der Vorschlag aus dem Wertekasten (domain/figure-arms.ts) */
+  arms?: { weaponId: string; rounds: number | null; ammoId: string | null } | null;
 };
 export type FigureStatePatch = Partial<Pick<LiveFigure, 'label' | 'hurt' | 'willpower' | 'blood' | 'note' | 'imageFileId'>>;
 

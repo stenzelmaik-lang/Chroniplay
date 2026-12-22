@@ -25,7 +25,7 @@ async function give(name,category,catalogItemId,quantity=1){
 }
 const chosen=await a.patch('/api/character-selection',{characterId:own.id});assert.equal(chosen.s,200,chosen.text);
 // Reste eines früheren Laufs wegräumen, damit das Trageprofil Platz hat.
-for(;;){const v=await inventory(),old=v.items.find(i=>i.description==='SYNTHETISCH – Waffentest');if(!old)break;
+for(;;){const v=await inventory(),old=v.items.find(i=>i.description.startsWith('SYNTHETISCH')&&i.location!=='STORED');if(!old)break;
  const r=await a.patch('/api/inventory',{id:old.id,action:'archive',expectedRevision:old.revision,expectedCarryRevision:v.carry.revision,characterId:own.id,name:old.name,category:old.category,catalogItemId:old.catalogItemId,description:old.description,unitWeightGrams:500,quantity:old.quantity,status:'Gelagert',location:'STORED',visibility:'private',tags:['TEST_DATA'],testData:true});assert.equal(r.s,200,r.text);}
 const gun=await give('Dienstpistole','Waffe','item.pistole-dienst-9mm'),ammo=await give('Ersatzmagazin','Waffe','item.ersatzmagazin');
 const shot=(extra={},choice={})=>({action:'attack',eventId:randomUUID(),itemId:gun,accessoryIds:[],choice:{mode:'single',range:'normal',aim:0,cover:'none',zone:'body',dark:false,dice:0,difficulty:0,...choice},...extra});
@@ -82,5 +82,47 @@ for(let i=0;i<8&&!applied;i++){const w=await wound(),before=await track(),r=awai
 assert.ok(applied,'One hit got through');
 await gm.post('/api/live-vitals',{sessionId,runId,characterId:foe.id,command:{op:'reset',target:'health'}});
 console.log('PASS soak: SL only, hidden target stays hidden, health track written exactly once');
+
+// Bewaffnete Gegner: nur die SL führt sie; die Runde sieht offene Würfe ohne Werte, verdeckte gar nicht.
+const figures=async()=>(await gm.get('/api/live-figures?sessionId='+encodeURIComponent(sessionId))).d.figures,spawn=async(typeId,c=gm)=>c.post('/api/live-figures',{action:'spawn',sessionId,requestId:randomUUID(),typeId,tierId:'standard',count:1});
+const known=new Set((await figures()).map(f=>f.id));
+for(const type of ['hunter_tactical','spirit_restless','animal_rat']){const r=await spawn(type);assert.equal(r.s,200,r.text);}
+const added=(await figures()).filter(f=>!known.has(f.id)),cop=added.find(f=>f.typeId==='hunter_tactical'),ghost=added.find(f=>f.typeId==='spirit_restless'),rat=added.find(f=>f.typeId==='animal_rat'),fresh=async()=>(await figures()).find(f=>f.id===cop.id);
+const fire=(extra={},choice={})=>({action:'figureAttack',eventId:randomUUID(),figureId:cop.id,weaponId:'item.sturmgewehr-modern',accessoryIds:[],open:false,choice:{mode:'single',range:'normal',aim:0,cover:'none',zone:'body',dark:false,dice:0,difficulty:0,...choice},...extra});
+const arm=(figureId,weaponId,ammoId=null)=>({action:'figureArm',figureId,weaponId,ammoId});
+assert.equal((await gm.get(route+'?view=arsenal')).d.weapons.length>50,true);assert.equal((await a.get(route+'?view=arsenal')).s,403);assert.ok([401,403].includes((await nobody.get(route+'?view=arsenal')).s));
+for(const body of [fire(),arm(cop.id,null),{action:'soak',eventId:randomUUID(),damageId:randomUUID(),open:false,target:{kind:'figure',figureId:cop.id}}]){assert.equal((await run(a,body)).s,403,'Players never run a figure');assert.ok([401,403].includes((await run(nobody,body)).s));}
+assert.equal((await run(gm,fire({figureId:randomUUID()}))).s,404);assert.equal((await run(gm,fire({weaponId:'item.mp-gross'}))).s,409);
+assert.equal((await run(gm,arm(rat.id,'item.mp-gross'))).s,409,'Animals carry no weapons');assert.equal((await run(gm,arm(cop.id,'item.gibt-es-nicht'))).s,404);assert.equal((await run(gm,arm(cop.id,'item.sturmgewehr-modern','item.munition-schrot-schachtel'))).s,409);
+const covert=fire();assert.equal((await run(gm,covert)).s,200);assert.equal((await run(gm,covert)).s,200);
+assert.equal((await fresh()).arms.rounds,29,'One shot per click');
+const covertRoll=(await events(gm)).find(e=>e.id===covert.eventId);assert.equal(covertRoll.roll.pool,5,'3 Geschick + 3 Schusswaffen + 1 Schuss − 2 Rüstung');
+assert.ok(!(await stage(a)).text.includes(covert.eventId),'A covert roll never reaches players');
+const overt=fire({open:true},{mode:'burst'});assert.equal((await run(gm,overt)).s,200);assert.equal((await fresh()).arms.rounds,26);
+const seen=(await events(a)).find(e=>e.id===overt.eventId);assert.ok(seen);assert.deepEqual([seen.combatRef.parts,seen.combatRef.difficultyParts],[[],[]]);
+for(const c of [a,b]){const texts=[(await stage(c)).text,(await c.get('/api/live-table?sessionId='+encodeURIComponent(sessionId))).text];for(const text of texts)assert.ok(!text.includes(cop.id)&&!text.includes(cop.label),'Neither id nor name of the figure reaches players');}
+// Zwei Klicks gleichzeitig: jeder gültige Schuss zählt genau einmal.
+const before=(await fresh()).arms.rounds,pair=await Promise.all([run(gm,fire()),run(gm,fire())]);assert.equal((await fresh()).arms.rounds,before-pair.filter(r=>r.s===200).length);
+assert.equal((await run(gm,arm(cop.id,'item.sturmgewehr-modern'))).s,200);assert.equal((await fresh()).arms.rounds,30,'Reloaded');
+console.log('PASS figures attack: SL only, magazine exact, covert stays covert, open rolls carry no values');
+
+// Schaden der Figur gegen eine Spielerfigur, danach Treffer der Spieler gegen die Figur.
+const slow=async body=>{for(;;){const r=await run(gm,body);if(r.s!==429)return r;await new Promise(done=>setTimeout(done,2000));}};
+let shotHit=null;for(let i=0;i<25&&!shotHit;i++){const body=fire({},{dice:10,difficulty:-4,range:'close'}),r=await slow(body);assert.equal(r.s,200,r.text);const e=(await events(gm)).find(x=>x.id===body.eventId);if(outcome(e)==='success')shotHit=e;}
+assert.ok(shotHit);const dmg={action:'damage',eventId:randomUUID(),attackId:shotHit.id};assert.equal((await run(a,dmg)).s,403);assert.equal((await slow(dmg)).s,200);assert.equal((await slow({...dmg,eventId:randomUUID()})).s,409);
+const dealt=(await events(gm)).find(e=>e.id===dmg.eventId);assert.equal(dealt.roll.pool,7+net(shotHit)-1);assert.ok(!(await stage(a)).text.includes(dmg.eventId),'Damage of a covert attack stays covert');
+let landed=false;for(let i=0;i<8&&!landed;i++){const w=await wound(),was=(await fresh()).hurt;
+ if(!i)assert.equal((await slow({action:'soak',eventId:randomUUID(),damageId:w.id,open:false,target:{kind:'figure',figureId:ghost.id}})).s,409,'A ghost cannot be shot');
+ const r=await slow({action:'soak',eventId:randomUUID(),damageId:w.id,open:true,target:{kind:'figure',figureId:cop.id}});assert.equal(r.s,200,r.text);
+ const result=(await events(gm)).find(e=>e.id===w.id).combatRef.resolution;assert.equal(result.figureId,cop.id);
+ const shownText=(await stage(a)).text;assert.ok(!shownText.includes(cop.id)&&!shownText.includes(cop.label));assert.equal((await events(a)).find(e=>e.id===w.id).combatRef.resolution.name,'Gegner');
+ if(!result.levels)continue;assert.equal((await run(a,{action:'apply',damageId:w.id})).s,403);
+ const twice=await Promise.all([run(gm,{action:'apply',damageId:w.id}),run(gm,{action:'apply',damageId:w.id})]);assert.deepEqual(twice.map(x=>x.s).sort(),[200,409],'Applied exactly once');
+ assert.equal((await fresh()).hurt,Math.min(7,was+result.levels));landed=true;}
+assert.ok(landed);
+await gm.post('/api/live-figures',{action:'update',sessionId,id:cop.id,patch:{hurt:7}});assert.equal((await slow(fire())).s,409,'Out of action');
+for(const f of added)await gm.post('/api/live-figures',{action:'retire',sessionId,id:f.id});
+assert.equal((await slow(fire())).s,404);
+console.log('PASS figures damage: once per hit, ghost untouched, health track written exactly once, no name for players');
 
 console.log('PASS weapon combat integration');

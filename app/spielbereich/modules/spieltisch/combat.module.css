@@ -121,3 +121,27 @@
 .resolved{display:flex;align-items:center;justify-content:center;gap:6px;color:#ffc9bd}
 .resolved svg{width:15px;height:15px}
 @media(max-width:760px){.columns{grid-template-columns:minmax(0,1fr)}.result{border-left:0;border-top:1px solid #c9a45c2e}.dialogImage{width:74px;height:50px}.dialogImage img{width:72px;height:50px}.roll{flex:1 1 100%;justify-content:center}.notice{left:8px;right:8px;top:60px}}
+
+/* Bewaffnung einer Gegnerfigur in der Regie. */
+.figureWeapon{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px;padding:8px;border:1px solid #c9a45c44;border-radius:6px;background:linear-gradient(100deg,#1b2536,#111924)}
+.figureWeaponImage{display:grid;place-items:center;width:84px;height:54px;flex:none;border-radius:5px;background:radial-gradient(circle at 50% 40%,#33405a,#101824 78%)}
+.figureWeaponImage{overflow:hidden}
+.figureWeaponImage img{width:84px;height:54px;object-fit:cover}
+/* Die Rechnung bleibt stehen, während links Zubehör und Ansagen durchlaufen. */
+@media(min-width:761px){.columns>.result{position:sticky;top:0;align-self:start;border-left:0}.columns{background:linear-gradient(90deg,transparent 55.5%,#c9a45c2e 55.5% calc(55.5% + 1px),#111a28 calc(55.5% + 1px))}}
+.figureWeaponImage svg{width:22px;height:22px;color:#c9a45c}
+.figureWeaponPick{display:grid;gap:4px;flex:1 1 170px;min-width:0}
+.figureWeaponPick select{width:100%;min-width:0}
+.figureWeaponPick small{font:12px/1.35 system-ui,sans-serif;color:#c3cdd8;font-variant-numeric:tabular-nums}
+.figureWeaponPick small b{color:#f0cd80}
+.figureWeaponPick small b[data-empty]{color:#ff9d8f}
+.figureWeaponActions{display:flex;flex-wrap:wrap;gap:6px}
+.figureWeaponActions button{display:flex;align-items:center;gap:6px;min-height:38px;padding:6px 11px;border:1px solid #c9a45c66;border-radius:4px;background:#1a2333;color:#f1e8d4;font:600 13px/1.2 system-ui,sans-serif;cursor:pointer}
+.figureWeaponActions button svg{width:15px;height:15px;flex:none}
+.figureWeaponActions button:hover:not(:disabled){background:#26324a}
+.figureWeaponActions button:disabled{opacity:.45;cursor:not-allowed}
+.figureWeaponActions button:focus-visible{outline:2px solid #f0cd80;outline-offset:2px}
+.figureWeaponActions button[data-primary]{border-color:#e0b866;background:#7a5a22;color:#fff6e0}
+.figureWeaponActions button[data-hit]{border-color:#d9685a;background:#7b231d;color:#fff1e6}
+.figureWeapon>p{flex-basis:100%;margin:0;font:12px/1.4 system-ui,sans-serif;color:#ffcf9b}
+.notice[data-window]{position:fixed;top:auto;bottom:16px;left:50%;right:auto;transform:translateX(-50%);z-index:60}
