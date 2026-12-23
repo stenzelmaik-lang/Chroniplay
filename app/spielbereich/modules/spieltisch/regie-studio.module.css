@@ -183,7 +183,7 @@
 :global([data-desk=tabletop]) .cards button>span{position:absolute;top:9px;left:calc(50% + 13px)}
 :global([data-desk=tabletop]) :is(.allTools,.zoneSwitch) b{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--desk-copper);color:var(--desk-ink);font:700 12px/1 var(--cp-font-text)}
 :global([data-desk=tabletop]) .allTools b{position:absolute;top:3px;left:calc(50% + 6px)}
-:global([data-desk=tabletop]) .cardBody{gap:18px;padding:16px 16px 26px}
+:global([data-desk=tabletop]) .cardBody{grid-template-columns:minmax(0,1fr);gap:18px;padding:16px 16px 26px}
 .middle{display:flex;flex:1;flex-direction:column;gap:14px;min-height:0;overflow:hidden auto;padding:14px 16px 26px}
 .middle>*{flex:none}
 :global([data-desk=tabletop]) .tableBody{overflow:visible;padding:0;border:0;border-radius:0;background:none}

@@ -209,6 +209,10 @@
 :global([data-desk=tabletop]) .person[data-person=npc][data-live]{border:0;background:#c27a4a21;box-shadow:inset 3.5px 0 var(--desk-copper)}
 :global([data-desk=tabletop]) .person[data-person=foe] h3::after{padding:2px 9px;border-radius:9px;background:#8d2f2c66;color:#ffc4b8;font:12.5px/1.3 var(--cp-font-text)}
 :global([data-desk=tabletop]) .portrait{width:44px;height:44px;border:0;object-position:50% 12%}
+/* Without a picture the hidden image leaves a gap; a plain silhouette shows through instead. */
+:global([data-desk=tabletop]) [data-cast-card]>header{position:relative}
+:global([data-desk=tabletop]) [data-cast-card]>header::before{position:absolute;width:44px;height:44px;border-radius:50%;background:radial-gradient(circle 8px at 50% 40%,#9b978c 0 95%,#0000),radial-gradient(ellipse 15px 13px at 50% 100%,#9b978c 0 97%,#0000),#2c3234;content:""}
+:global([data-desk=tabletop]) [data-cast-card]>header>*{position:relative}
 :global([data-desk=tabletop]) .role{margin-top:9px;color:#d5d0c5;font-size:14px}
 :global([data-desk=tabletop]) .role b{color:var(--desk-soft)}
 :global([data-desk=tabletop]) :is(.track,.health){flex-wrap:wrap;gap:6px;margin-top:9px;font-size:14px}

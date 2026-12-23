@@ -366,6 +366,17 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .drawerBody .noteToggle{justify-content:center}
 .app[data-view=tabletop] .drawerBody :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea):not([data-notebook] *){min-height:46px;border:0;border-radius:16px;background:#ffffff12;color:#ece5d8;font-size:15px;box-shadow:inset 0 0 0 1px #ffffff1f}
 .app[data-view=tabletop] .drawerBody>h3{margin:24px 0 8px;color:#f3b98c;font:400 20px/1.25 var(--cp-font-title)}
+.app[data-view=tabletop] .tablePlace h2{margin:22px 0 12px}
+.app[data-view=tabletop] .tablePlace>img{border-radius:18px}
+.app[data-view=tabletop] .tablePlace h3{margin:22px 0 6px;color:#f3b98c;font:400 20px/1.25 var(--cp-font-title)}
+.app[data-view=tabletop] .tablePlace dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:6px 16px;margin:20px 0 0;font-size:15px}
+.app[data-view=tabletop] .tablePlace dt{color:#aeb6b5}.app[data-view=tabletop] .tablePlace dd{margin:0}
+.knownRooms article{padding:14px 16px;border-radius:18px;background:#ffffff0d}
+.knownRooms article+article{margin-top:10px}
+.knownRooms h4{margin:0 0 4px;font:600 16px/1.35 var(--cp-font-text)}
+.knownRooms article>p{margin:10px 0 0;line-height:1.4}
+.knownRooms details{margin:0}.knownRooms summary{min-height:44px;padding:11px 0;line-height:1.4;cursor:pointer}
+.knownRooms small{margin-left:10px;color:#f3b98c;font-size:13.5px;font-weight:400}
 .app[data-view=tabletop] .drawerBody>:is(ol,ul):not([class]){display:grid;gap:10px;margin:0;padding:0 0 0 19px;list-style:disc;color:#d9d3c6;line-height:1.5}
 .app[data-view=tabletop] .drawerBody>:is(ol,ul):not([class]) li::marker{color:#d9925f}
 .app[data-view=tabletop] .drawerBody .placedList button{display:flex;align-items:center;gap:13px;min-height:46px;padding:9px 18px;border:0;border-radius:23px;background:#ffffff12;color:#ece5d8;font:400 15px/1.3 var(--cp-font-text)}
@@ -425,6 +436,8 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .publication button[title]{padding:0}
 .app[data-view=tabletop] .publication button:hover{background:#ffffff2b}
 .app[data-view=tabletop] .publication:not(:has(svg)) button:first-child:not(:only-child){background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
+/* The map lies on top of the narration and the welcome card; their last line must not look out below it. */
+.app[data-view=tabletop]:has(.tableMapMount) section[data-cover=bottom]{visibility:hidden}
 .app[data-view=tabletop] .tableMapMount{--atlas-brass:#f3b98c;--atlas-line:#ffffff1f;inset:auto calc(var(--tt-right) + var(--tt-side)) 14px var(--tt-left);width:min(900px,var(--tt-strip) - var(--tt-side));height:min(600px,calc(100% - 98px));margin-inline:auto;transform:none}
 .app[data-view=tabletop] .tableMap{padding:0 14px 14px;border:0;border-radius:28px;background:#12181cfa;color:#ece5d8;box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .tableMap>header{gap:14px;padding:14px 2px 12px 12px}

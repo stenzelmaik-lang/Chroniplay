@@ -383,9 +383,15 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  const search=<PultSearch items={searchItems} onPick={pickSearch}/>;
  const seat=(id:string)=>({color:seatColor(standing&&Object.hasOwn(standing.figures,id)?standing.figures[id].seat:-1),src:figurePicture(id).src});
  const planned=snapshot?.scenes||[],improvised=(snapshot?.moreScenes||[]).filter(x=>x.id===s?.id||x.id===snapshot?.stageSceneId);
+ const plan=newView&&snapshot&&room&&places.table&&<TablePlan sessionId={room.sessionId} viewer={a.id} snapshot={snapshot} table={places.table} rectOf={things.rectOf} picture={figurePicture} onFigure={places.moveFigure} onThing={things.place} actions={planActions}/>;
+ /** Conditions and sheets of the round while no scene is open. */
+ const conditions=snapshot?.vitals&&room&&<>
+  <section aria-label="Zustände der Runde"><h2>Zustände der Runde</h2><RegieVitals vitals={snapshot.vitals} crew={snapshot.crew} busy={busy} run={(body,done)=>run(body,null,done||'')}/></section>
+  <section aria-label="Spieler & Charaktere"><h2>Spieler & Charaktere</h2><RegiePlayers a={a} sessionId={room.sessionId} vitals={snapshot.vitals} busy={busy} run={payload=>run({action:'vitals',...payload})}/></section>
+ </>;
  return <div className={styles.app} data-regie-window="true" data-desk={desk}>
   <header className={styles.header}>
-   {newView?<><span className={styles.mark} aria-hidden="true"><Clapperboard size={20}/></span><div className={styles.brand}><strong>Regie</strong><small>{snapshot?.title||'Spielabend'}</small></div></>
+   {newView?<><span className={styles.mark} aria-hidden="true"><Clapperboard size={20}/></span><div className={styles.brand}><strong>Regie</strong><small title={snapshot?.title}>{snapshot?.title||'Spielabend'}</small></div></>
     :<div className={styles.brand}><span>CHRONIPLAY</span><strong>Live-Regie</strong><small><Lock size={12}/> nur Spielleitung</small></div>}
    <CampaignMenu members={snapshot?.campaignCrew||waitingCrew} faces={newView&&<RoundFaces members={snapshot?.campaignCrew||waitingCrew} crew={snapshot?.crew||[]}/>}/>
    {newView&&context&&search}
@@ -394,12 +400,19 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
     <button type="button" className={styles.tableLink} title="Zum Spieltisch" onClick={()=>{if(window.opener&&!window.opener.closed)window.opener.focus();else window.open('/spielbereich?bereich=sitzung','_blank');}}><BookOpen size={15}/> Zum Spieltisch</button>
   </header>
   {(error||notice)&&<div className={error?styles.error:styles.notice} role={error?'alert':'status'}>{error||notice}<button type="button" aria-label="Meldung schließen" onClick={()=>{setError('');setNotice('');}}><X size={14}/></button></div>}
-  {!context?<main className={styles.loading}>
+  {!context&&newView&&snapshot&&room&&(!sceneId||contextError?.id===sceneId)?<main className={`${styles.studioHost} ${styles.openEvening}`} data-open-evening="true">
+   <div>
+    <section aria-label="Szene wählen"><h2>Womit geht es los?</h2>
+     {sceneId&&contextError?<p role="alert">{contextError.message}</p>:<p>{allScenes.length?'Wähle eine Szene. Zuerst siehst nur du sie, am Tisch ändert sich noch nichts.':'Es ist noch keine Szene vorbereitet. Du kannst trotzdem spielen: Figuren, Würfel und Zettel liegen bereit.'}</p>}
+     {allScenes.length>0&&<SceneCards scenes={planned} extra={snapshot.moreScenes||[]} extraLabel="Aus der Kampagne" stageSceneId={snapshot.stageSceneId||''} viewedId={sceneId} onView={chooseScene}/>}
+    </section>
+    <section aria-label="Der Abend"><h2>Der Abend</h2><RegieEvening sessionId={room.sessionId} stageSceneId={snapshot.stageSceneId||''} viewedSceneId={sceneId} onView={chooseScene} busy={busy} activate={activate}/></section>
+    <TableMaterialLibrary a={a} compact live={{snapshot,busy,command:body=>run(body)}}/>
+   </div>
+   <div>{plan}{conditions}</div>
+  </main>:!context?<main className={styles.loading}>
    {contextError?.id===sceneId?<p role="alert">{contextError.message}</p>:sceneId?<p role="status">Regie wird geladen …</p>:<p>Wähle oben eine Szene der Kampagne.</p>}
-   {snapshot?.vitals&&room&&(!sceneId||contextError?.id===sceneId)&&<>
-    <section aria-label="Zustände der Runde"><h2>Zustände der Runde</h2><RegieVitals vitals={snapshot.vitals} crew={snapshot.crew} busy={busy} run={(body,done)=>run(body,null,done||'')}/></section>
-    <section aria-label="Spieler & Charaktere"><h2>Spieler & Charaktere</h2><RegiePlayers a={a} sessionId={room.sessionId} vitals={snapshot.vitals} busy={busy} run={payload=>run({action:'vitals',...payload})}/></section>
-   </>}
+   {(!sceneId||contextError?.id===sceneId)&&conditions}
    {snapshot&&<TableMaterialLibrary a={a} compact live={{snapshot,busy,command:body=>run(body)}}/>}
   </main>:
    <main className={styles.studioHost} data-scene={s!.id}><RegieStudio area={area} onArea={chooseArea} contextKey={a.campaignId+':'+a.id+':'+s!.id} pending={openTargets} newView={newView}
@@ -417,7 +430,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
      </select></label>
      {!newView&&search}</>}
     table={<>
-     {newView&&snapshot&&places.table&&<TablePlan sessionId={room!.sessionId} viewer={a.id} snapshot={snapshot} table={places.table} rectOf={things.rectOf} picture={figurePicture} onFigure={places.moveFigure} onThing={things.place} actions={planActions}/>}
+     {plan}
      <h2 className={styles.zoneTitle}>{newView?'Die Runde':'Am Tisch · Spieler, Beteiligte, Gegner'}</h2>
      <div className={styles.people}>
       <PlayerCards vitals={snapshot?.vitals} crew={crew} busy={busy} run={run} onPager={memberId=>{draft(()=>setAudience('pager')([memberId]));pult.current?.openTool('Pager · spontan');}} seat={newView?seat:undefined}/>

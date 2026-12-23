@@ -47,7 +47,7 @@ export function PultTimeline({scenes,stageSceneId,viewedId,onView}:{scenes:{id:s
 
 type SceneEntry={id:string;title:string;image?:string};
 /** New look: the evening as a row of cards, each with picture, number and title. `extra` are improvised scenes in use. */
-export function SceneCards({scenes,extra,stageSceneId,viewedId,onView}:{scenes:SceneEntry[];extra:SceneEntry[];stageSceneId:string;viewedId:string;onView:(id:string)=>void}){
+export function SceneCards({scenes,extra,extraLabel='Zwischendurch',stageSceneId,viewedId,onView}:{scenes:SceneEntry[];extra:SceneEntry[];extraLabel?:string;stageSceneId:string;viewedId:string;onView:(id:string)=>void}){
  const running=scenes.findIndex(s=>s.id===stageSceneId),row=useRef<HTMLElement>(null);
  useEffect(()=>{row.current?.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});},[viewedId]);
  const card=(s:SceneEntry,number:string,state:'live'|'done'|'next')=><button type="button" key={s.id} data-timeline-scene={s.id} aria-current={s.id===viewedId?'true':undefined} data-state={state} title={s.title+(state==='live'?' · läuft am Tisch':'')} onClick={()=>onView(s.id)}>
@@ -55,7 +55,7 @@ export function SceneCards({scenes,extra,stageSceneId,viewedId,onView}:{scenes:S
  </button>;
  return <nav ref={row} className={styles.sceneCards} aria-label="Szenen des Abends">
   {scenes.map((s,i)=>card(s,String(i+1).padStart(2,'0'),s.id===stageSceneId?'live':running>=0&&i<running?'done':'next'))}
-  {extra.map(s=>card(s,'Zwischendurch',s.id===stageSceneId?'live':'next'))}
+  {extra.map(s=>card(s,extraLabel,s.id===stageSceneId?'live':'next'))}
  </nav>;
 }
 

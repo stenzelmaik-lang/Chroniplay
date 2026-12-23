@@ -8,6 +8,7 @@ import {TableMilestones} from './table-milestones';
 import {api} from '../api-client';
 import {RichTextView} from '../rich-text';
 import {mapDiscoveryLabels, mapMarkersForPlaces, playerMapPlaces, type WorldHubPlace} from '../world-map-contract';
+import {stateLabel} from '../world-experience-labels';
 import styles from './stage.module.css';
 
 const WorldMap = lazy(async () => ({default:(await import('../world-maplibre')).WorldMapLibre}));
@@ -60,7 +61,21 @@ export function TableMap({panelRef,gm,onClose,onSelect}:{panelRef:Ref<HTMLElemen
  </div>;
 }
 
-export function TablePlace({id,gm,onBack}:{id:string;gm:boolean;onBack:()=>void}){
+/** Areas and rooms the group already knows. The server only sends what has been released to them. */
+function KnownRooms({areas}:{areas:PlaceProjection['location']['areas']}){
+ const state=(value:Parameters<typeof stateLabel>[0])=>value==='active'?null:<small>{stateLabel(value)}</small>;
+ if(!areas.length)return null;
+ return <section className={styles.knownRooms} aria-label="Bekannte Bereiche und Räume">
+  <h3>Was ihr dort kennt</h3>
+  {areas.map(area=><article key={area.viewKey}>
+   <h4>{area.redacted?'Ungeklärt':area.title}{!area.redacted&&state(area.worldState)}</h4>
+   {area.playerHint&&<RichTextView value={area.playerHint} readable flowing/>}
+   {area.rooms.map(room=>room.short?<details key={room.viewKey}><summary>{room.title.replace(/^\d+\s/,'')}{state(room.worldState)}</summary><RichTextView value={room.short} readable flowing/></details>:<p key={room.viewKey}>{room.title.replace(/^\d+\s/,'')}{state(room.worldState)}</p>)}
+  </article>)}
+ </section>;
+}
+
+export function TablePlace({id,gm,onBack,rooms=false}:{id:string;gm:boolean;onBack:()=>void;rooms?:boolean}){
  const {data,failed}=useLocationData<{projection:PlaceProjection}>('target='+(gm?'group':'player')+'&place='+encodeURIComponent(id));
  const place=data?.projection.location;
  return <>
@@ -77,6 +92,7 @@ export function TablePlace({id,gm,onBack}:{id:string;gm:boolean;onBack:()=>void}
       {place.address&&<><dt>Adresse</dt><dd>{place.address}</dd></>}
       {place.district&&<><dt>Gebiet</dt><dd>{place.district}</dd></>}
      </dl>}
+     {rooms&&<KnownRooms areas={place.areas}/>}
    </article>}
  </>;
 }

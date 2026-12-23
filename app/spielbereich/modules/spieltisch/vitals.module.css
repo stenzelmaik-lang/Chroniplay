@@ -193,6 +193,7 @@
 :global([data-view=tabletop]) .willDots>i{width:9px;height:9px}
 :global([data-view=tabletop]) .roundRow{grid-template-columns:minmax(0,1fr) 46px auto auto;gap:7px;border-left-color:transparent;padding-left:0}
 :global([data-view=tabletop]) .roundRow small{font-size:12px}
+:global([data-view=tabletop]) .roundName{overflow-wrap:anywhere}
 :global([data-view=tabletop]) .willDots>i{border-color:#9cc7f27a}
 :global([data-view=tabletop]) .willDots>i[data-on=true]{background:#9cc7f2;border-color:#9cc7f2}
 :global([data-view=tabletop]) .roundBlock{border-top-color:#ffffff1f}
