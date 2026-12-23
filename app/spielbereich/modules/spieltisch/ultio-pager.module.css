@@ -132,7 +132,5 @@
 .pager,.mirror{-webkit-user-select:none;user-select:none}
 
 /* 3D table: the folded pager lies beside the music record; both stay free of an open drawer. */
-@media(min-width:601px){
- :global([data-view=tabletop]) .pager,:global([data-view=tabletop]) .mirror{right:var(--tt-right);bottom:22px}
- :global([data-view=tabletop]) .pager[data-expanded=false],:global([data-view=tabletop]) .mirror[data-open=false]{right:calc(var(--tt-right) + 64px);bottom:14px}
-}
+@media(min-width:601px){:global([data-view=tabletop]) .pager,:global([data-view=tabletop]) .mirror{right:var(--tt-right);bottom:22px}}
+:global([data-view=tabletop]) .pager[data-expanded=false],:global([data-view=tabletop]) .mirror[data-open=false]{right:calc(var(--tt-right) + var(--tt-beside));bottom:var(--tt-rest)}

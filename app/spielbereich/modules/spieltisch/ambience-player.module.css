@@ -32,12 +32,14 @@
 .record[data-spinning=true]{border-color:#a9d6b9aa;box-shadow:0 0 0 2px #a9d6b933,0 4px 14px #0007}
 
 /* 3D table: lower right corner; the drawer opens upwards. */
-:global([data-view=tabletop]) .ambience{inset:auto var(--tt-right) 14px auto}
+:global([data-view=tabletop]) .ambience{inset:auto var(--tt-right) var(--tt-rest) auto;gap:18px}
 :global([data-view=tabletop]) .ambience>.record{order:3}
 :global([data-view=tabletop]) .record{width:50px;height:50px;border:0;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
 :global([data-view=tabletop]) .record[data-spinning=true]{box-shadow:0 0 0 2px #a9d6b966,var(--tt-shadow)}
 :global([data-view=tabletop]) .ambience[data-open=false] .drawer{inset:auto 58px 0 auto;transform-origin:bottom right}
-@media(max-width:700px){:global([data-view=tabletop]) .ambience{inset:auto 8px 84px auto}:global([data-view=tabletop]) .record{width:44px;height:44px}}
-:global([data-view=tabletop]) .drawer{padding:13px;border:0;border-radius:22px;background:#12181cfa;box-shadow:var(--tt-shadow)}
+@media(max-width:700px){:global([data-view=tabletop]) .record{width:44px;height:44px}}
+/* Open, it stands beside the row of round devices and above the pager, so that the music button stays in reach. */
+:global([data-view=tabletop]) .ambience[data-open=true] .drawer{margin-right:var(--tt-beside)}
+:global([data-view=tabletop]:has([data-corner=wide])) .ambience[data-open=true]{gap:44px}
+:global([data-view=tabletop]) .drawer{grid-template-columns:minmax(0,1fr);padding:13px;border:0;border-radius:22px;background:#12181cfa;box-shadow:var(--tt-shadow)}
 :global([data-view=tabletop]) .tap{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
-@media(max-width:760px){:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .ambience{bottom:200px}}

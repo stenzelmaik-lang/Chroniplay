@@ -31,11 +31,11 @@
 .main:hover{filter:brightness(1.07)}.quiet:hover,.whole:hover,.waiting:hover,.round:hover{background:#27333b}
 .main:active,.quiet:active,.whole:active,.waiting:active{transform:translateY(1px)}
 .round{display:grid;flex:none;place-items:center;width:44px;height:44px;padding:0;border:1px solid #ffffff2b;border-radius:50%;background:#1b2429;color:#ece5d8}
-.whole,.waiting{position:absolute;z-index:6;inset:auto var(--tt-right) var(--tt-bottom) var(--tt-left);width:fit-content;max-width:var(--tt-strip);margin-inline:auto;border:0;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
+.whole,.waiting{position:absolute;z-index:6;inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);width:fit-content;max-width:calc(var(--tt-strip) - var(--tt-side));margin-inline:auto;border:0;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
 .waiting{box-shadow:var(--tt-shadow),0 0 0 2px #d9925f}
 
 /* The words to the dice */
-.card{position:absolute;z-index:8;inset:auto var(--tt-right) var(--tt-bottom) var(--tt-left);display:grid;gap:12px;width:min(580px,var(--tt-strip));max-height:min(46%,420px);margin-inline:auto;padding:18px 22px 20px 26px;overflow:auto;border-radius:28px;background:var(--tt-glass);color:#ece5d8;box-shadow:var(--tt-shadow);animation:come .28s cubic-bezier(.2,.8,.2,1) both}
+.card{position:absolute;z-index:8;inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);display:grid;gap:12px;width:min(580px,var(--tt-strip) - var(--tt-side));max-height:min(46%,420px);margin-inline:auto;padding:18px 22px 20px 26px;overflow:auto;border-radius:28px;background:var(--tt-glass);color:#ece5d8;box-shadow:var(--tt-shadow);animation:come .28s cubic-bezier(.2,.8,.2,1) both}
 .card header{display:flex;align-items:flex-start;justify-content:space-between;gap:14px}
 .card h2{margin:0;font:700 22px/1.2 var(--cp-font-title);overflow-wrap:anywhere}
 .card header p{margin:3px 0 0;color:#b9b6ab;font-size:14px;line-height:1.35}
@@ -78,6 +78,8 @@
  .card{max-height:52%;padding:16px 16px 18px;border-radius:24px}
  .name{padding:3px 8px;font-size:11.5px;line-height:1.15}
  .card .main{flex:1 1 140px}
+ /* On a phone the whole sheet fits only from above; there the names would lie on top of each other and under the finger. */
+ .table[data-camera=above] .names{opacity:0}
 }
 @media(prefers-reduced-motion:reduce){.card,.reading,.note,.item{animation:none}.names,.title,.main,.quiet,.whole,.waiting{transition:none}}
 :global(.user-reduced-motion) :is(.card,.reading,.note,.item){animation:none}

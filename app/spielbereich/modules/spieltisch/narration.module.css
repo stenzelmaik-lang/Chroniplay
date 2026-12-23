@@ -48,7 +48,7 @@
 
 /* 3D table: narration as one rounded card at the lower edge, so the table stays in view. The large reading view is unchanged in purpose. */
 :global([data-view=tabletop]) .narration{border:0;border-radius:28px;background:var(--tt-glass);color:#ece5d8;box-shadow:var(--tt-shadow);-webkit-backdrop-filter:none;backdrop-filter:none}
-:global([data-view=tabletop]) .narration:not([data-expanded=true]){inset:auto var(--tt-right) var(--tt-bottom) var(--tt-left);width:min(820px,var(--tt-strip));max-height:min(46%,430px);margin-inline:auto}
+:global([data-view=tabletop]) .narration:not([data-expanded=true]){inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);width:min(820px,var(--tt-strip) - var(--tt-side));max-height:min(46%,430px);margin-inline:auto}
 :global([data-view=tabletop]) .narration[data-expanded=true]{top:84px;bottom:14px;z-index:9;left:max(116px,calc(50% - 560px));right:max(14px,calc(50% - 560px))}
 :global([data-view=tabletop]) .header{padding:12px 14px 0 30px}
 :global([data-view=tabletop]) .header small{color:#f3b98c;font:400 13px/1.3 var(--cp-font-text);letter-spacing:0}
@@ -62,3 +62,13 @@
 :global([data-view=tabletop]) .narration[data-expanded=true] .prose{max-width:70ch;font-size:calc(21px * var(--narration-scale))}
 /* While dice are in the air the strip belongs to the throw. */
 :global([data-view=tabletop] :has(>[data-camera=tray])) .narration:not([data-expanded=true]){visibility:hidden}
+:global([data-view=tabletop]) .title:last-child{padding-bottom:18px}
+/* Phones: label and reading tools share one line, so more of the text fits. */
+@media(max-width:700px){
+ :global([data-view=tabletop]) .header{gap:8px 6px;padding:10px 12px 0 20px}
+ :global([data-view=tabletop]) .header small{flex:1 1 auto}
+ :global([data-view=tabletop]) .tools{display:contents}
+ :global([data-view=tabletop]) .tools .labelled{flex:1 1 100%}
+ :global([data-view=tabletop]) .title{margin-inline:20px}
+ :global([data-view=tabletop]) .body{padding:8px 20px 22px}
+}

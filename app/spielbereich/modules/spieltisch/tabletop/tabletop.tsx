@@ -147,19 +147,25 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   follow();
  });
 
- /* The camera keeps clear of what the interface covers */
+ /* The camera keeps clear of what the interface covers, and so do the small devices in the lower right corner */
+ const measured=useRef<()=>void>(()=>{}),covers=useRef<{watch:ResizeObserver;known:WeakSet<Element>}|null>(null);
+ useEffect(()=>()=>{covers.current?.watch.disconnect();covers.current=null;},[]);
  useLayoutEffect(()=>{
   const surface=touch.current,root=surface?.closest<HTMLElement>('[data-view="tabletop"]');if(!world||!surface||!root)return;
   const measure=()=>{
-   const all=surface.getBoundingClientRect(),margin={left:0,right:0,top:0,bottom:0};if(!all.width)return;
+   const all=surface.getBoundingClientRect(),margin={left:0,right:0,top:0,bottom:0},rules=getComputedStyle(root),corner=all.right-(parseFloat(rules.getPropertyValue('--tt-right'))||0)-(parseFloat(rules.getPropertyValue('--tt-corner'))||0);let floor=0;if(!all.width)return;
    // The own condition at the bottom left covers no part of the table that matters, except when the dice tray comes close.
    for(const el of root.querySelectorAll<HTMLElement>(scene.view==='tray'&&all.width>760?'[data-cover],[data-side="body"]':'[data-cover]')){
     const r=el.getBoundingClientRect(),side=(el.dataset.cover||'left') as keyof typeof margin;if(!r.width||!r.height)continue;
+    if(side==='bottom'&&r.right>corner)floor=Math.max(floor,Math.round(all.bottom-r.top));
     const covered=side==='left'?r.right-all.left:side==='right'?all.right-r.left:side==='top'?r.bottom-all.top:all.bottom-r.top,most=(side==='left'||side==='right'?all.width:all.height)*.55;
     if(covered>0&&covered<=most)margin[side]=Math.max(margin[side],Math.round(covered));
    }
    roof.current=margin.top+(root.dataset.header?58:0);world.margins(margin); // the pressure pills may have a line of their own below the header
+   root.style.setProperty('--tt-floor',floor+'px');root.toggleAttribute('data-raised',floor>0);
   };
+  measured.current=measure;const sizes=covers.current??={watch:new ResizeObserver(()=>measured.current()),known:new WeakSet()};
+  for(const el of root.querySelectorAll('[data-cover]'))if(!sizes.known.has(el)){sizes.known.add(el);sizes.watch.observe(el);}
   measure();window.addEventListener('resize',measure);root.addEventListener('transitionend',measure);root.addEventListener('animationend',measure);
   return()=>{window.removeEventListener('resize',measure);root.removeEventListener('transitionend',measure);root.removeEventListener('animationend',measure);};
  });

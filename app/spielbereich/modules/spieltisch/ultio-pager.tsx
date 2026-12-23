@@ -176,7 +176,7 @@ export function UltioPager({pagers,runId,actorId,receiver,onAcknowledge,onRead,o
  function expand(){setExpanded(true);queueMicrotask(()=>deviceRef.current?.querySelector<HTMLElement>('[tabindex="0"]')?.focus({preventScroll:true}));}
  function collapse(){setExpanded(false);queueMicrotask(()=>launcher.current?.focus({preventScroll:true}));}
  if(!messages.length)return null;
- return <section ref={section} {...drag} className={styles.pager} aria-label="Pager" data-expanded={expanded} data-alert={urgentOpen}>
+ return <section ref={section} {...drag} className={styles.pager} aria-label="Pager" data-corner="wide" data-expanded={expanded} data-alert={urgentOpen}>
   <span className={styles.srOnly} role="status">{announce}</span>
   {expanded?<div ref={deviceRef} className={styles.window}>
    <div className={styles.toolbar}>
@@ -245,7 +245,7 @@ export function PagerMirror({pagers,crew,actorId}:{pagers:PagerMessage[];crew:{i
   ...(p.recipients?{sender:'SL',title:'GEZIELT',text:'An '+p.recipients.map(name).join(', ')+'. Inhalt nur in der Regie.'}:{sender:p.sender||'',title:p.title||'',text:p.text})}));
  const latest=list[0],selected=messages.find(m=>m.id===device.selectedId);
  function key(k:PagerKey){const {state,effect}=pressPagerKey(device,k,messages,menuViews());setDevice(state);if(effect?.type==='collapse')setOpen(false);}
- return <section ref={section} {...drag} className={styles.mirror} aria-label="Pager-Spiegel" data-open={open}>
+ return <section ref={section} {...drag} className={styles.mirror} aria-label="Pager-Spiegel" data-corner="wide" data-open={open}>
   <span className={styles.srOnly} role="status">{announce}</span>
   {/* Freestanding device like the players' pager: no window, only a small close button and the read status. */}
   {open?<div className={styles.mirrorFree}>

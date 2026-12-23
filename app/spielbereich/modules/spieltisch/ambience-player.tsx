@@ -92,7 +92,7 @@ export function AmbiencePlayer({music,actorId}:{music:AmbienceState;actorId:stri
  },[target,factor]);
  const toggle=(next:boolean)=>{setOpen(next);remember(openKey,next?'1':'0');};
  const spinning=sounding&&gmPlaying;
- return <aside className={styles.ambience} data-open={open} aria-label="Ambiente-Musik">
+ return <aside className={styles.ambience} data-corner="slim" data-open={open} aria-label="Ambiente-Musik">
   <button type="button" className={styles.record} data-spinning={spinning} aria-expanded={open} aria-label={(open?'Ambiente-Player einklappen':'Ambiente-Player öffnen')+' · '+(spinning?'läuft: ':gmPlaying?'bereit: ':'pausiert: ')+track.title} onClick={()=>toggle(!open)}>
    <span className={styles.disc} aria-hidden="true"><i/></span>
   </button>

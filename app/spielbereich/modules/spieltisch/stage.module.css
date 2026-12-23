@@ -300,8 +300,18 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
    3D table (data-view="tabletop"): the same tools and drawers, now floating over the whole table. Round and quiet, copper
    marks what is active. Everything from here on applies to this view only; the flat view above stays as it is.
    --tt-left / --tt-right / --tt-bottom: the free strip at the bottom where narration, checks and throws appear. */
-.app[data-view=tabletop]{--rail-w:0px;--accent:#f3b98c;--line:#ffffff1f;--tt-glass:#12181cf2;--tt-raised:#1f292f;--tt-hover:#2c3942;--tt-soft:#b9b6ab;--tt-copper:linear-gradient(170deg,#eeb68e,#c47b4a);--tt-ink:#1d110a;--tt-shadow:0 16px 38px #000a,0 2px 7px #0008,inset 0 1px #ffffff12,0 0 0 1px #ffffff17;--tt-left:116px;--tt-tools:104px;--tt-right:14px;--tt-bottom:14px;--tt-strip:calc(100% - var(--tt-left) - var(--tt-right));background:#07090b;color:#ece5d8;font-family:var(--cp-font-text)}
+.app[data-view=tabletop]{--rail-w:0px;--accent:#f3b98c;--line:#ffffff1f;--tt-glass:#12181cf2;--tt-raised:#1f292f;--tt-hover:#2c3942;--tt-soft:#b9b6ab;--tt-copper:linear-gradient(170deg,#eeb68e,#c47b4a);--tt-ink:#1d110a;--tt-shadow:0 16px 38px #000a,0 2px 7px #0008,inset 0 1px #ffffff12,0 0 0 1px #ffffff17;--tt-left:116px;--tt-tools:104px;--tt-right:14px;--tt-bottom:14px;--tt-strip:calc(100% - var(--tt-left) - var(--tt-right));--tt-beside:0px;--tt-corner:0px;--tt-open:0px;--tt-side:clamp(0px,var(--tt-strip) - 560px,max(var(--tt-corner),var(--tt-open)));--tt-rest:max(var(--tt-bottom),calc(var(--tt-floor,0px) + 10px));background:#07090b;color:#ece5d8;font-family:var(--cp-font-text)}
 .app[data-view=tabletop]:has([data-side=body]){--tt-left:322px}
+/* Pager, music and record rest in the lower right corner. --tt-corner: width they take, which wide cards leave free (--tt-side);
+   --tt-floor: height of a card that reaches there all the same (tabletop.tsx), they then rest on top of it (--tt-rest). */
+.app[data-view=tabletop]:has([data-corner=slim]){--tt-beside:64px;--tt-corner:64px}
+.app[data-view=tabletop]:has([data-corner=wide]:not([style*=left])){--tt-corner:114px}
+.app[data-view=tabletop]:has([data-corner=slim]):has([data-corner=wide]:not([style*=left])){--tt-corner:178px}
+/* An opened pager is wide: narration and throws move beside it where there is room. A pager somebody dragged away needs none. */
+@media(min-width:1520px){.app[data-view=tabletop]:has([data-corner=wide]:is([data-expanded=true],[data-open=true]):not([style*=left])){--tt-open:590px}}
+@media(max-width:1519px){.app[data-view=tabletop]:has([data-camera=tray]) [data-corner=wide]:is([data-expanded=true],[data-open=true]){visibility:hidden}}
+/* Narrow windows: while dice are in the hand or in the air, the place above the card belongs to the tray. */
+.app[data-view=tabletop][data-raised]:has([data-camera=tray]) [data-corner]{visibility:hidden}
 @media(min-width:1180px){.app[data-view=tabletop]:has(.rightDrawer){--tt-right:420px}.app[data-view=tabletop]:has(.diceDrawer){--tt-right:456px}.app[data-view=tabletop]:has(.resizableDrawer){--tt-right:var(--tt-drawer,420px)}}
 .app[data-view=tabletop] .stage,.app[data-view=tabletop] .hud{inset:0}
 /* The upper edge gets darker so that seats and buttons stay readable on every picture. */
@@ -384,7 +394,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .toast.error{background:#4a2624fa}
 
 /* What the table says: welcome, short notices, a new check, the chosen thing */
-.app[data-view=tabletop] .welcome{inset:auto var(--tt-right) var(--tt-bottom) var(--tt-left);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 26px;justify-items:start;align-content:center;width:min(820px,var(--tt-strip));max-height:44%;margin-inline:auto;padding:22px 26px 23px 30px;transform:none;border:0;border-radius:28px;background:var(--tt-glass);box-shadow:var(--tt-shadow);text-align:left;pointer-events:auto;animation-name:welcomeUp}
+.app[data-view=tabletop] .welcome{inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 26px;justify-items:start;align-content:center;width:min(820px,var(--tt-strip) - var(--tt-side));max-height:44%;margin-inline:auto;padding:22px 26px 23px 30px;transform:none;border:0;border-radius:28px;background:var(--tt-glass);box-shadow:var(--tt-shadow);text-align:left;pointer-events:auto;animation-name:welcomeUp}
 @keyframes welcomeUp{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
 .app[data-view=tabletop] .welcome small{color:#f3b98c;font:400 13px/1.4 var(--cp-font-text);letter-spacing:.02em;text-transform:none}
 .app[data-view=tabletop] .welcome h2{font:400 clamp(24px,2.4vw,34px)/1.18 var(--cp-font-title)}
@@ -406,7 +416,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .checkNotice span strong{font:400 21px/1.2 var(--cp-font-title)}
 .app[data-view=tabletop] .checkNotice button{min-width:48px;min-height:48px;border:0;border-radius:24px;background:#ffffff17;color:#ece5d8}
 .app[data-view=tabletop] .checkNotice button:nth-of-type(1){padding:0 26px;background:var(--tt-copper);color:var(--tt-ink);font-size:16px;font-weight:700}
-.app[data-view=tabletop] .selectionTools{inset:auto var(--tt-right) var(--tt-bottom) var(--tt-left);display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:fit-content;max-width:var(--tt-strip);margin-inline:auto;padding:9px 10px 9px 22px;border:0;border-radius:30px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
+.app[data-view=tabletop] .selectionTools{inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:fit-content;max-width:calc(var(--tt-strip) - var(--tt-side));margin-inline:auto;padding:9px 10px 9px 22px;border:0;border-radius:30px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .selectionHead{order:-1;min-width:0;max-width:260px}
 .app[data-view=tabletop] .selectionHead strong{overflow:hidden;font:400 18px/1.25 var(--cp-font-title);text-overflow:ellipsis;white-space:nowrap}
 .app[data-view=tabletop] .selectionHead button{display:none}
@@ -415,7 +425,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .publication button[title]{padding:0}
 .app[data-view=tabletop] .publication button:hover{background:#ffffff2b}
 .app[data-view=tabletop] .publication:not(:has(svg)) button:first-child:not(:only-child){background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
-.app[data-view=tabletop] .tableMapMount{--atlas-brass:#f3b98c;--atlas-line:#ffffff1f;inset:auto var(--tt-right) 14px var(--tt-left);width:min(900px,var(--tt-strip));height:min(600px,calc(100% - 98px));margin-inline:auto;transform:none}
+.app[data-view=tabletop] .tableMapMount{--atlas-brass:#f3b98c;--atlas-line:#ffffff1f;inset:auto calc(var(--tt-right) + var(--tt-side)) 14px var(--tt-left);width:min(900px,var(--tt-strip) - var(--tt-side));height:min(600px,calc(100% - 98px));margin-inline:auto;transform:none}
 .app[data-view=tabletop] .tableMap{padding:0 14px 14px;border:0;border-radius:28px;background:#12181cfa;color:#ece5d8;box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .tableMap>header{gap:14px;padding:14px 2px 12px 12px}
 .app[data-view=tabletop] .tableMap>header small{font:400 13px/1.3 var(--cp-font-text);letter-spacing:0}
@@ -471,11 +481,12 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop][data-header] :is(.checkNotice,.tableNotice,.toast){top:138px}
 
 /* Phones: tools as a row at the bottom, own condition and pressure as one line under the header. */
-/* The media view somebody closed for themselves can be opened again: a pill above the music record. */
-.app[data-view=tabletop] .contextTrigger{right:14px;bottom:78px!important;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--tt-glass);color:#ece5d8;font-size:14px;box-shadow:var(--tt-shadow)}
+/* The media view somebody closed for themselves can be opened again: a pill above music and record. */
+.app[data-view=tabletop] .contextTrigger{right:var(--tt-right);bottom:calc(var(--tt-rest) + 64px)!important;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--tt-glass);color:#ece5d8;font-size:14px;box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .contextTrigger:hover{background:var(--tt-hover)}
+@media(max-width:760px){.app[data-view=tabletop]:has(.annotation[data-active=true]){--tt-rest:200px}}
 @media(max-width:700px){
- .app[data-view=tabletop] .contextTrigger{right:8px;bottom:148px!important}
+ .app[data-view=tabletop]:has([data-corner=slim]){--tt-beside:52px}
  .app[data-view=tabletop],.app[data-view=tabletop]:has([data-side=body]){--rail-w:0px;--tt-left:8px;--tt-right:8px;--tt-bottom:84px}
  .app[data-view=tabletop] .topbar{gap:8px;padding:8px 8px 0}
  .app[data-view=tabletop] .simulation{gap:6px;margin-top:5px}

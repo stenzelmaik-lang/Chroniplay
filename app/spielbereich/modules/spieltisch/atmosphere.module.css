@@ -83,3 +83,22 @@
 .music .musicStart{background:#d6b36f;border-color:#d6b36f;color:#141a1b;padding:0 10px;white-space:nowrap}
 .music input{width:84px;accent-color:#d6b36f}
 @media(max-width:600px){.music{top:56px;left:10px;max-width:calc(100% - 20px)}.music input{width:60px}}
+
+/* 3D table: a small device in the lower right corner, above the music record when both play. Its controls open upwards. */
+:global([data-view=tabletop]) .music{inset:auto var(--tt-right) var(--tt-rest) auto;display:grid;justify-items:end;gap:18px;max-width:none;padding:0;border:0;background:none;pointer-events:none}
+:global([data-view=tabletop]) .music:has(+[data-corner]){bottom:calc(var(--tt-rest) + 58px)}
+:global([data-view=tabletop]) .music>*{pointer-events:auto}
+:global([data-view=tabletop]) .musicToggle{width:50px;height:50px;padding:0;border:0;border-radius:50%;background:var(--tt-glass);color:#d6d3c8;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .musicToggle:hover{background:var(--tt-hover)}
+:global([data-view=tabletop]) .musicToggle[data-playing]{color:#a9d6b9;box-shadow:0 0 0 2px #a9d6b966,var(--tt-shadow)}
+:global([data-view=tabletop]) .musicPanel{display:flex;flex-wrap:wrap;align-items:center;gap:10px;width:min(300px,calc(100vw - 24px));padding:15px 18px 14px;border-radius:26px;background:#12181cfa;color:#ece5d8;font-size:14px;box-shadow:var(--tt-shadow);transform-origin:bottom right;transition:transform .32s ease,opacity .32s ease}
+:global([data-view=tabletop]) .music[data-open=false] .musicPanel{position:absolute;right:0;bottom:0;opacity:0;visibility:hidden;transform:translateY(-10px) scale(.96);pointer-events:none;transition:transform .32s ease,opacity .32s ease,visibility 0s .32s}
+:global([data-view=tabletop]) .musicPanel>svg{display:none}
+:global([data-view=tabletop]) .musicPanel .musicTitle{flex:1 1 100%;white-space:normal;overflow-wrap:anywhere;font:400 17px/1.3 var(--cp-font-title)}
+:global([data-view=tabletop]) .musicPanel button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14;color:#ece5d8}
+:global([data-view=tabletop]) .musicPanel button:hover{background:#ffffff29}
+:global([data-view=tabletop]) .musicPanel button[aria-pressed=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .musicPanel input{flex:1;min-width:0;width:auto;accent-color:#f3b98c}
+:global([data-view=tabletop]) .music .musicStart{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a;font-size:14px;font-weight:700;box-shadow:var(--tt-shadow)}
+@media(max-width:700px){:global([data-view=tabletop]) .music:has(+[data-corner]){bottom:calc(var(--tt-rest) + 52px)}:global([data-view=tabletop]) .musicToggle{width:44px;height:44px}}
+@media(prefers-reduced-motion:reduce){:global([data-view=tabletop]) .musicPanel,:global([data-view=tabletop]) .music[data-open=false] .musicPanel{transition:none}}
