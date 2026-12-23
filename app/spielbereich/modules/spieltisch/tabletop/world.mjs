@@ -37,7 +37,7 @@ function createPictures(){
 export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,sound=createDiceSound(),surface:touch}={}){
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement,scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(29,1,.5,160),pictures=createPictures();
  canvas.setAttribute('aria-hidden','true');canvas.style.display='block';host.append(canvas);
- let closed=false,frame=0,last=0,dirty=true,shadows=true,first=true,tall=null,side=1;const moving=[],timers=new Set(),pickable=[],stats={frames:0,time:0,longest:0};
+ let closed=false,frame=0,last=0,dirty=true,shadows=true,first=true,tall=null,side=1;const moving=[],timers=new Set(),pickable=[];
  const start=()=>{if(!frame&&!closed){last=performance.now();frame=requestAnimationFrame(draw);}};
  const wake=(withShadows=true)=>{dirty=true;if(withShadows)shadows=true;start();};
  /** Runs by the clock, not by frames: it ends on time on slow devices and in background tabs. `finish` jumps to the end. */
@@ -109,7 +109,7 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   if(gap<=0||gap>150){gaps=[];return;}gaps.push(gap);if(gaps.length<24)return;const middle=gaps.sort((a,b)=>a-b)[12];gaps=[];beat=Math.min(beat,middle);
   if(middle>Math.max(23,beat*1.45)){smooth=0;if(sharpness>.75){sharpness=Math.max(.75,sharpness-.125);patience*=2;fit();}}else if(sharpness<1&&++smooth>=patience){smooth=0;sharpness=Math.min(1,sharpness+.125);fit();}
  }
- function render(){const begun=performance.now();if(shadows){renderer.shadowMap.needsUpdate=true;shadows=false;}renderer.render(scene,camera);dirty=false;on.frame?.();const took=performance.now()-begun;stats.frames++;stats.time+=took;stats.longest=Math.max(stats.longest,took);}
+ function render(){if(shadows){renderer.shadowMap.needsUpdate=true;shadows=false;}renderer.render(scene,camera);dirty=false;on.frame?.();}
  function draw(now){
   frame=0;if(closed)return;regulate(now-last);const dt=clamp((now-last)/1000,0,.05);last=now;let more=false;
   for(let i=moving.length-1;i>=0;i--){more=shadows=true;if(moving[i]())moving.splice(i,1);}
@@ -137,21 +137,16 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   get zoomed(){return look.shift.zoom>1.02;},
   /** Moves the camera to its goal at once, so places on the screen can be measured right away. */
   jump(){if(closed)return;first=dirty=true;cancelAnimationFrame(frame);frame=0;last=performance.now();draw(performance.now());},
-  dragging:()=>pointer.busy(),cancelDrag:()=>pointer.cancel(),
+  dragging:()=>pointer.busy(),
   /** Dice */
-  prepare:motion=>dice.prepare(motion),roll:t=>dice.roll(t),finishRoll:()=>dice.finish(),clearDice:()=>{dice.clear();wake();},get motion(){return dice.motion;},get diceState(){return dice.state;},get diceId(){return dice.id;},
-  dieSpot(i){return dice.end&&i<dice.count?toScreen(dice.group.localToWorld(vec(dice.end[i*7],dice.radius*1.6,dice.end[i*7+2]))):null;},
-  traySpot:()=>toScreen(vec(tray.position.x,.5,tray.position.z)),
-  trayBox:()=>box([[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>toScreen(vec(tray.position.x+a*2.35,.4,tray.position.z+b*2.1)))),
-  /** Screen place of a figure: at its foot or its head. */
-  figureSpot(id,where='foot'){const e=figures.get(id);if(!e)return null;const p=e.group.position.clone();if(where==='foot')p.z+=.52*e.scale;else p.y+=e.height*e.scale;return toScreen(p);},
-  figureBox(id){const e=figures.get(id);if(!e)return null;const p=e.group.position,half=.52*e.scale;return box([toScreen(vec(p.x-half,p.y,p.z+half)),toScreen(vec(p.x+half,p.y,p.z+half)),toScreen(vec(p.x,p.y+e.height*e.scale,p.z))]);},
+  prepare:motion=>dice.prepare(motion),roll:t=>dice.roll(t),finishRoll:()=>dice.finish(),get motion(){return dice.motion;},
+  /** The board leans back a little, so its top lies further away than its foot. */
+  figureBox(id){const e=figures.get(id);if(!e)return null;const p=e.group.position,half=.52*e.scale,lean=e.board.rotation.x;return box([toScreen(vec(p.x-half,p.y,p.z+half)),toScreen(vec(p.x+half,p.y,p.z+half)),toScreen(vec(p.x,p.y+(.07+e.height*Math.cos(lean))*e.scale,p.z+e.height*Math.sin(lean)*e.scale))]);},
   thingBox(id){const corners=things.corners(id);return corners?box(corners.map(c=>toScreen(vec(...c)))):null;},
   /** Where the shared sketch lies on the screen while looking straight down. */
   sketchFrame(){const {x,z,width,depth}=sketchNow(),a=toScreen(vec(x-width/2,0,z-depth/2)),b=toScreen(vec(x+width/2,0,z+depth/2));return {left:a.x,top:a.y,width:b.x-a.x,height:b.y-a.y};},
   sketchSize(){const {width,depth}=sketchNow();return {width,height:depth};},
   sound,
-  get tall(){return tall===true;},get side(){return side;},ready:()=>!!surface.source&&figures.ready()&&things.ready(),stats:()=>({...stats,sharpness,calls:renderer.info.render.calls,triangles:renderer.info.render.triangles,geometries:renderer.info.memory.geometries,textures:renderer.info.memory.textures}),
   dispose(){
    if(closed)return;closed=true;cancelAnimationFrame(frame);frame=0;for(const t of timers)clearTimeout(t);timers.clear();moving.length=0;watcher.disconnect();pointer.dispose();canvas.removeEventListener('webglcontextlost',lost);document.removeEventListener('visibilitychange',shown);
    dice.dispose();const materials=new Set(),geometries=new Set();scene.traverse(o=>{if(o.geometry)geometries.add(o.geometry);for(const m of [o.material||[]].flat())materials.add(m);});

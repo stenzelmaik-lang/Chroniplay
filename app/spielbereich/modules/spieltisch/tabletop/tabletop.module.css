@@ -17,10 +17,10 @@
 .name[data-asked]{background:#5a3a22f2;box-shadow:0 0 0 1px #f3b98c,0 4px 14px #0008}
 .plate[data-selected] .name{box-shadow:0 0 0 2px #f3b98c,0 4px 14px #0008}
 .title{bottom:calc(100% + 6px);padding:5px 12px;transform:translate(-50%,4px);background:#0d1215f2;box-shadow:0 0 0 1px #ffffff1f,0 6px 16px #0009;opacity:0;transition:opacity .16s,transform .16s}
-.plate[data-hover] .title,.plate[data-selected] .title,.plate:focus-visible .title,.title[data-private]{opacity:1;transform:translate(-50%,0)}
-/* What only the GM sees carries its label at the lower edge, clear of the names above it. */
-.title[data-private]{bottom:auto;top:calc(100% - 10px)}
-.name em,.title em{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9px;background:#6b2c2ccc;color:#ffe2d6;font:400 11px/1.4 var(--cp-font-text)}
+.plate[data-hover] .title,.plate[data-selected] .title,.plate:focus-visible .title{opacity:1;transform:translate(-50%,0)}
+/* What only the GM sees wears a small mark at its upper corner, clear of the names. */
+.mark{position:absolute;right:0;top:0;transform:translate(35%,-45%)}
+.name em,.mark em{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9px;background:#6b2c2cf2;color:#ffe2d6;white-space:nowrap;font:400 11px/1.4 var(--cp-font-text)}
 
 /* Buttons of this view */
 .table button,.card button,.reading button,.whole,.waiting,.looks button{font-family:var(--cp-font-text)}
@@ -56,7 +56,7 @@
 .note,.item{position:relative;animation:come .28s cubic-bezier(.2,.8,.2,1) both}
 .note{width:min(330px,100%);height:min(380px,82%)}
 .item{width:min(340px,100%);height:min(480px,86%)}
-.reading .round{position:absolute;right:-18px;top:-18px;z-index:3;background:#12181c;box-shadow:0 6px 16px #0009}
+.reading .round{position:absolute;left:calc(100% + 12px);top:0;z-index:3;border:0;background:#12181c;box-shadow:0 6px 16px #0009}
 
 /* Own dice tray, in the dice drawer */
 .looks{display:grid;justify-items:start;gap:12px;margin-top:26px;padding-top:20px;border-top:1px solid var(--cp-line)}
@@ -72,6 +72,7 @@
 @keyframes come{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 @keyframes show{from{opacity:0}to{opacity:1}}
 @media(max-width:700px){
+ .reading .round{left:auto;right:0;top:-56px}
  .card{max-height:52%;padding:16px 16px 18px;border-radius:24px}
  .name{padding:3px 8px;font-size:11.5px;line-height:1.15}
  .card .main{flex:1 1 140px}

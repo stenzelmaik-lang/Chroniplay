@@ -40,3 +40,4 @@
 @media(max-width:700px){:global([data-view=tabletop]) .ambience{inset:auto 8px 84px auto}:global([data-view=tabletop]) .record{width:44px;height:44px}}
 :global([data-view=tabletop]) .drawer{padding:13px;border:0;border-radius:22px;background:#12181cfa;box-shadow:var(--tt-shadow)}
 :global([data-view=tabletop]) .tap{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+@media(max-width:760px){:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .ambience{bottom:200px}}

@@ -171,9 +171,9 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
  },[drawing,world,aspect,scene.fitted]); // eslint-disable-line react-hooks/exhaustive-deps -- `onSketchFrame` only stores the box.
 
  const closeRoll=()=>{throwing.close();onRollClosed();};
- const open=object(editing||opened),shut=()=>{setOpened('');if(editing)onEdit('');};
+ const open=object(editing||opened),shut=()=>setOpened('');
  useEffect(()=>{
-  if(!open)return;const escape=(event:globalThis.KeyboardEvent)=>{if(event.key!=='Escape'||event.defaultPrevented||window.document.querySelector('dialog[open]'))return;event.preventDefault();event.stopPropagation();shut();};
+  if(!open||editing)return;const escape=(event:globalThis.KeyboardEvent)=>{if(event.key!=='Escape'||event.defaultPrevented||window.document.querySelector('dialog[open]'))return;event.preventDefault();event.stopPropagation();shut();};
   window.document.addEventListener('keydown',escape);return()=>window.document.removeEventListener('keydown',escape);
  });
  const plate=(id:string,kind:'figure'|'thing',label:string,shown:ReactNode,extra:Record<string,unknown>={})=><button type="button" key={id} className={css.plate} data-plate={kind} data-id={id} data-selected={selected===id||undefined} data-hover={hover===id||undefined} aria-label={label+(mayMove(id)?kind==='figure'&&person(id)?': Pfeiltasten verschieben die Figur':': Pfeiltasten verschieben, + und − ändern die Größe, [ und ] drehen':'')} onClick={event=>{if(event.detail===0)tap({kind,id});}} onKeyDown={event=>step(event,id)} {...extra}>{shown}</button>;
@@ -185,7 +185,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
    <div ref={names} className={css.names} role="group" aria-label="Figuren und Dinge auf dem Tisch" inert={drawing}>
     {people.map(p=>plate(p.id,'figure',p.title+(p.own?' (deine Figur)':''),<span className={css.name} data-own={p.own||undefined} data-asked={asked(p)||undefined}>{p.title}</span>,{'data-character':p.id}))}
     {npcs.map(o=>plate(o.id,'figure',o.title,a.gm&&<span className={css.name}>{o.title}{o.visibility==='sl'&&onlyMe}</span>,{'data-object':o.id}))}
-    {things.map(o=>plate(o.id,'thing',o.kind==='note'?'Notizzettel von '+o.ownerName:o.title,<span className={css.title} data-private={o.visibility==='sl'||undefined}>{o.kind==='note'?o.ownerName:o.title}{o.visibility==='sl'&&onlyMe}</span>,{'data-object':o.id}))}
+    {things.map(o=>plate(o.id,'thing',o.kind==='note'?'Notizzettel von '+o.ownerName:o.title,<><span className={css.title}>{o.kind==='note'?o.ownerName:o.title}</span>{o.visibility==='sl'&&<span className={css.mark}>{onlyMe}</span>}</>,{'data-object':o.id}))}
    </div>
    {!world&&dry&&<p className={css.setting} role="status">Der Tisch wird gedeckt …</p>}
   </div>
@@ -194,7 +194,8 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
    <section className={open.kind==='note'?css.note:css.item} role="dialog" aria-label={open.kind==='note'?'Notizzettel von '+open.ownerName:open.title}>
     {open.kind==='note'?<StickyNote key={open.id} note={open} viewer={a.id} busy={busy} editing={editing===open.id} onEdit={()=>{setOpened(open.id);onEdit(open.id);}} onFinish={()=>onEdit('')} onAction={onNote} onStart={nothing} onMove={nothing} onEnd={nothing} onCancel={nothing} onKey={nothing}/>
      :<TableItemCard title={open.title} item={open.item!} text={open.documentContent} src={open.item!.assetPath||(open.media==='image'?asset(open.id):undefined)} busy={busy} onRemove={a.gm||open.ownerId===a.id?()=>{setOpened('');onRemove(open);}:undefined} drag={still3}/>}
-    <button type="button" className={css.round} aria-label="Zurück zum Tisch" title="Zurück zum Tisch" onClick={shut}><X size={18}/></button>
+    {/* While writing, only the note's own buttons end it: nobody loses a text by accident. */}
+    {editing!==open.id&&<button type="button" className={css.round} aria-label="Zurück zum Tisch" title="Zurück zum Tisch" onClick={shut}><X size={18}/></button>}
    </section>
   </div>}
   {throwing.active&&!drawing&&<ThrowCard hand={throwing.hand} shown={throwing.shown} phase={throwing.phase} waiting={throwing.waiting} still={still} onThrow={()=>throwing.throwNow()} onPutBack={()=>{throwing.putBack();onRollClosed();}} onFinish={throwing.finish} onClose={closeRoll} onCloseShared={a.gm&&throwing.shown?.status==='settled_open'?dice.closeShared:undefined} onNext={throwing.next}/>}

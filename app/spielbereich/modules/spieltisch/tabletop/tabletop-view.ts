@@ -11,7 +11,7 @@ import type {Rect,StageObject} from '../types';
 export type Spot={u:number;v:number};
 export type Placed=Exclude<StageObject,{kind:'note'}>;
 export type Figure={id:string;name:string;src:string;portrait:boolean;color:string;u:number;v:number;ring:null|'turn'|'selected';size:number};
-export type Thing={id:string;kind:'note'|'photo'|'paper'|'letter'|'device';src:string;title:string;text:string;color?:string;u:number;v:number;rotation:number;scale:number;private:boolean};
+export type Thing={id:string;kind:'note'|'photo'|'paper'|'letter'|'device'|'screen';src:string;title:string;text:string;color?:string;u:number;v:number;rotation:number;scale:number;private:boolean};
 
 const clamp=(value:number,low:number,high:number)=>Math.min(high,Math.max(low,value));
 const entry=<T>(map:Record<string,T>,key:string):T|undefined=>Object.hasOwn(map,key)?map[key]:undefined;
@@ -22,10 +22,10 @@ export function idNumber(id:string){let n=2166136261;for(let i=0;i<id.length;i++
 /** Width an object gets when it is laid down; the size in 3D is relative to it. */
 const usualWidth=(o:StageObject)=>o.kind==='note'?.16:o.presentation==='vision'?.38:o.media==='image'?.17:o.media==='audio'?.26:o.media==='video'?.36:.22;
 const usualHeight=(o:Placed)=>o.media==='image'?.4:.6;
-/** The four places each kind is laid down at (`placement` in domain/live-stage.ts), given as middle of the rectangle. */
+/** The places each kind is laid down at, given as middle of the rectangle: four by the game master (`placement` in domain/live-stage.ts), one for what a player lays back on the table (`pocketMutation` in server/live-stage.ts). */
 function usualMiddles(o:StageObject):[number,number][]{
- if(o.kind==='note')return [[.26,.315]];if(o.presentation)return [];
- return [0,.035,.07,.105].map(s=>o.media==='image'?[.125+s,.28+s]:o.media==='video'?[.45+s,.31]:[.79+s/2,.36+s]);
+ if(o.kind==='note')return [[.26,.315]];const laidBack:[number,number]=[.5,.46];if(o.presentation)return [laidBack];
+ return [laidBack,...[0,.035,.07,.105].map<[number,number]>(s=>o.media==='image'?[.125+s,.28+s]:o.media==='video'?[.45+s,.31]:[.79+s/2,.36+s])];
 }
 /** Nobody has moved, sized or turned this object since it was laid down. */
 export function unarranged(o:StageObject):boolean{
@@ -136,7 +136,7 @@ export function thingOf(o:StageObject,spot:Spot,rect:Rect,sources:ThingSources):
  if(o.kind==='note')return {...place,kind:'note',src:'',text:short(o.content.trim()||'…',240),color:o.color||'gelb',private:o.visibility==='private'&&o.ownerId!==sources.viewer};
  const src=thingPicture(o,sources),film=o.media==='video'||o.material?.type==='video';
  const text=o.presentation?'':o.pages&&o.pages.length>1?o.pages.length+' Seiten':short(sources.plain(o.documentContent||'').trim()||'Zum Lesen antippen');
- return {...place,kind:o.presentation==='letter'?'letter':o.media==='image'&&!o.item&&(!o.material||o.material.type==='image')?'photo':film&&!src?'device':'paper',src,text,private:o.visibility==='sl'};
+ return {...place,kind:o.presentation==='letter'?'letter':o.media==='image'&&!o.item&&(!o.material||o.material.type==='image')?'photo':film?src?'screen':'device':'paper',src,text,private:o.visibility==='sl'};
 }
 
 /* ---- The tray ---- */

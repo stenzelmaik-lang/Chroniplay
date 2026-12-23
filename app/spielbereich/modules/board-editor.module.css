@@ -98,3 +98,52 @@
  .segment{padding-right:10px}
  .hint{font-size:12px;white-space:normal}
 }
+
+/* 3D table: the tools stand beside the left column, the title below the people. Same look as the other windows there. */
+:global([data-view=tabletop]) .editor[data-variant=stage]{--ink:#ece5d8;--muted:#b9b6ab;--gold:#f3b98c;--line:#ffffff1f;--glass:#12181cf2;--deep:#0c1114;--danger:#8d2f2c;font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) .editor[data-variant=stage] :is(.head,.dock,.style,.toast){border:0;border-radius:28px;box-shadow:var(--tt-shadow);backdrop-filter:none}
+:global([data-view=tabletop]) .editor[data-variant=stage] .head{top:82px;padding:6px 6px 6px 22px;font-size:14px}
+:global([data-view=tabletop]) .editor[data-variant=stage] .head strong{color:#ece5d8;font:400 20px/1.2 var(--cp-font-title);letter-spacing:0}
+:global([data-view=tabletop]) .editor[data-variant=stage] .chip{padding:5px 12px;border:0;background:#ffffff14;font-size:13px}
+:global([data-view=tabletop]) .editor[data-variant=stage] :is(.headActions,.segment,.hint,.toast,.note) button{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:#ffffff14;color:#ece5d8;font:500 14px/1.2 var(--cp-font-text)}
+:global([data-view=tabletop]) .editor[data-variant=stage] :is(.headActions,.segment,.hint,.toast,.note) button:hover:not(:disabled){background:#ffffff2b}
+:global([data-view=tabletop]) .editor[data-variant=stage] .headActions .close{width:44px;padding:0}
+:global([data-view=tabletop]) .editor[data-variant=stage] :is(.headActions,.segment) button[aria-pressed=true]{background:var(--tt-copper);color:var(--tt-ink)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .danger{color:#f1aaa2!important}
+:global([data-view=tabletop]) .editor[data-variant=stage] .danger:hover:not(:disabled){background:var(--danger);color:#fff!important}
+:global([data-view=tabletop]) .editor[data-variant=stage] .dock{left:116px;gap:4px;padding:7px}
+:global([data-view=tabletop]) .editor[data-variant=stage] .dock button{border:0;border-radius:50%;color:#d6d3c8}
+:global([data-view=tabletop]) .editor[data-variant=stage] .dock button:hover:not(:disabled){background:var(--tt-hover);color:#fff}
+:global([data-view=tabletop]) .editor[data-variant=stage] .dock button[aria-pressed=true]{background:var(--tt-copper);color:var(--tt-ink);box-shadow:none}
+:global([data-view=tabletop]) .editor[data-variant=stage] .style{bottom:14px;padding:7px 18px;font-size:14px}
+:global([data-view=tabletop]) .editor[data-variant=stage] .swatch{width:32px;height:32px;border-color:#12181c}
+:global([data-view=tabletop]) .editor[data-variant=stage] .widths button{width:42px;height:42px;border:0;border-radius:50%}
+:global([data-view=tabletop]) .editor[data-variant=stage] .widths button[aria-pressed=true]{background:#ffffff24}
+:global([data-view=tabletop]) .editor[data-variant=stage] .hint{font:400 15px/1.45 var(--cp-font-text)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .toast{bottom:86px;padding:8px 8px 8px 20px;font-size:14px}
+:global([data-view=tabletop]) .editor[data-variant=stage] .note{gap:8px;padding:10px;border:0;border-radius:22px;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .note textarea{padding:10px 13px;border:0;border-radius:14px;font:17px/1.4 var(--cp-font-title)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .note button:first-child{background:var(--tt-copper);color:var(--tt-ink)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .confirm{padding:26px 28px;border:0;border-radius:28px;background:#12181c;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .confirm h3{color:#ece5d8;font:400 23px/1.3 var(--cp-font-title)}
+:global([data-view=tabletop]) .editor[data-variant=stage] .confirm p{font-size:15px}
+:global([data-view=tabletop]) .editor[data-variant=stage] .confirm button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#ffffff17;font-size:15px}
+/* A check that is waiting stays visible above the title. */
+:global([data-view=tabletop]:has([data-own-hint])) .editor[data-variant=stage] .head{top:110px}
+/* On a phone the drawing tools take the place of the tool bar while somebody draws. */
+@media(max-width:760px){
+ :global([data-view=tabletop]) .editor[data-variant=stage] .head{top:66px;flex-wrap:wrap;justify-content:center;gap:4px 8px;width:max-content;max-width:calc(100% - 16px);padding:4px 4px 4px 18px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .head strong{font-size:17px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .headActions{gap:4px;margin-left:0}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .headActions button{min-width:44px;padding:0}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .dock{left:50%;bottom:14px;gap:0;width:max-content;padding:6px;border-radius:28px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .dock .rule{display:none}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .style{bottom:80px;flex-wrap:wrap;justify-content:center;gap:8px 10px;width:max-content;padding:8px 14px;overflow:visible}
+ :global([data-view=tabletop]) .editor[data-variant=stage] :is(.segment,.widths){padding:0;border:0}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .swatches{gap:6px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .swatch{width:30px;height:30px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .widths{gap:2px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .widths button{width:36px;height:40px}
+ :global([data-view=tabletop]) .editor[data-variant=stage] .toast{bottom:196px}
+ :global([data-view=tabletop]:has([data-own-hint])) .editor[data-variant=stage] .head{top:66px}
+}

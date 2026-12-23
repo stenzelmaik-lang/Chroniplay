@@ -48,7 +48,6 @@ export function createFigures(table){
   straighten(camera,target){const away=Math.hypot(camera.position.y,camera.position.z-target.z);for(const e of figures.values())if(e.board)e.board.rotation.z=Math.max(-.2,Math.min(.2,(e.group.position.x-camera.position.x)/away*camera.position.y/away*.8));},
   get:id=>{const e=figures.get(id);return e?.group?.visible?e:null;},
   shown:()=>[...figures.values()].filter(e=>e.group?.visible),
-  ready:()=>[...figures.values()].every(e=>e.group),
   dispose(){kit.dispose();},
  };
 }

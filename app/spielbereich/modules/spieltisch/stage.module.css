@@ -308,6 +308,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .stage::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:120px;background:linear-gradient(#07090bcc,#07090b00);pointer-events:none}
 .app[data-view=tabletop] .objects{pointer-events:none}
 .app[data-view=tabletop] .annotation[data-active=false]{visibility:hidden}
+@media(max-width:760px){.app[data-view=tabletop]:has(.annotation[data-active=true]) .rail{visibility:hidden}}
 
 /* The left column keeps room for the pressure pills (vitals.module.css), which lie beside the menu. */
 .app[data-view=tabletop]{--tt-pills:360px}
@@ -396,6 +397,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .openRegie:hover{filter:brightness(1.07)}
 .app[data-view=tabletop] .tableNotice{top:84px;padding:12px 22px;border:0;background:var(--tt-glass);color:#ece5d8;font:400 17px/1.35 var(--cp-font-title);box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .checkNotice{inset:84px auto auto calc(50% - (var(--tt-right) - 14px)/2);gap:12px;width:min(540px,100% - 130px - var(--tt-right));max-width:none;transform:translateX(-50%);padding:14px 14px 14px 26px;border:0;border-radius:30px;background:#12181cfa;box-shadow:var(--tt-shadow),0 0 0 2px #d9925f}
+.app[data-view=tabletop]:has(.checkNotice) [data-own-hint]{display:none}
 .app[data-view=tabletop] .checkNotice span{flex:1}
 .app[data-view=tabletop] .checkNotice span small{color:#f3b98c;font:400 13px/1.35 var(--cp-font-text);letter-spacing:0;text-transform:none}
 .app[data-view=tabletop] .checkNotice span strong{font:400 21px/1.2 var(--cp-font-title)}
@@ -407,7 +409,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .selectionHead button{display:none}
 .app[data-view=tabletop] .publication{margin:0;gap:6px}
 .app[data-view=tabletop] .publication button{flex:none;min-width:44px;min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
-.app[data-view=tabletop] .publication button:has(>svg:only-child){padding:0}
+.app[data-view=tabletop] .publication button[title]{padding:0}
 .app[data-view=tabletop] .publication button:hover{background:#ffffff2b}
 .app[data-view=tabletop] .publication:not(:has(svg)) button:first-child:not(:only-child){background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
 .app[data-view=tabletop] .tableMapMount{--atlas-brass:#f3b98c;--atlas-line:#ffffff1f;inset:auto var(--tt-right) 14px var(--tt-left);width:min(900px,var(--tt-strip));height:min(600px,calc(100% - 98px));margin-inline:auto;transform:none}
@@ -421,6 +423,43 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .tableMapCanvas{border:0;border-radius:18px;outline:0;overflow:hidden}
 .app[data-view=tabletop] .tableMapPreview{left:12px;bottom:12px;padding:8px;border:0;border-radius:16px;background:#12181cf5;color:#ece5d8}
 .app[data-view=tabletop] .tableMapPreview img{border-radius:10px}
+/* A note somebody reads: large enough for fingers. */
+.app[data-view=tabletop] .stickyTop{min-height:46px;padding:5px 6px 0 10px}
+.app[data-view=tabletop] .stickyTop .stickyGrip{display:none}
+.app[data-view=tabletop] .stickyTools{gap:4px}
+.app[data-view=tabletop] .stickyTools button{width:42px;height:42px;border-radius:50%}
+.app[data-view=tabletop] .stickyTools svg{width:19px;height:19px}
+.app[data-view=tabletop] .stickyOwner{padding-left:8px;font:400 14px/1.3 var(--cp-font-text)}
+.app[data-view=tabletop] .stickyPaper .stickyText{padding:8px 22px 20px;font-size:20px}
+.app[data-view=tabletop] .stickyEditor{padding:2px 16px 8px}
+.app[data-view=tabletop] .stickyEditor textarea{padding:10px 12px;border:0;border-radius:12px;font:20px/1.45 "Segoe Print","Bradley Hand","Comic Sans MS",cursive}
+.app[data-view=tabletop] .stickyEditor>small{font:400 13px/1.3 var(--cp-font-text)}
+.app[data-view=tabletop] .stickyActions{flex-flow:row wrap;gap:6px;padding:8px 14px 14px;letter-spacing:0}
+.app[data-view=tabletop] .stickyActions>button{min-width:42px;min-height:42px;padding:0 14px;border-radius:21px;background:#0000000f;color:var(--note-ink);font:600 14px/1.2 var(--cp-font-text)}
+.app[data-view=tabletop] .stickyActions>button:hover:not(:disabled){background:#00000021}
+.app[data-view=tabletop] .stickyActions>button[aria-label]{flex:none;padding:0}
+.app[data-view=tabletop] .stickyActions>button:not([aria-label]){flex:1}
+.app[data-view=tabletop] .stickyColors{gap:9px;flex-basis:100%;margin:2px 0 4px}
+.app[data-view=tabletop] .stickySwatch{width:30px;height:30px}
+/* Readers and shared media come up in the middle of the screen. */
+.app[data-view=tabletop] .reader{margin:auto;border:0;border-radius:28px;background:#12181c;color:#ece5d8;box-shadow:0 30px 90px #000c}
+.app[data-view=tabletop] .reader::backdrop{background:#05080abf}
+.app[data-view=tabletop] .reader>header{padding:12px 14px 12px 28px;border-bottom:1px solid #ffffff14}
+.app[data-view=tabletop] .reader>header>h2{margin:0;font:400 23px/1.25 var(--cp-font-title)}
+.app[data-view=tabletop] .reader>header button,.app[data-view=tabletop] .handoutPages nav button{width:46px;min-width:46px;height:46px;border:0;border-radius:50%;background:#ffffff17;color:#ece5d8}
+.app[data-view=tabletop] .reader>header button:hover,.app[data-view=tabletop] .handoutPages nav button:hover:not(:disabled){background:#ffffff2b}
+.app[data-view=tabletop] .reader>header span{color:var(--tt-soft);font-size:14px;font-variant-numeric:tabular-nums}
+.app[data-view=tabletop] .reader>p{margin:0;padding:10px 28px;color:var(--tt-soft);font-size:14px}
+.app[data-view=tabletop] .reader>footer{display:flex;flex-wrap:wrap;gap:8px;padding:0 24px 20px}
+.app[data-view=tabletop] .reader>footer button,.app[data-view=tabletop] .readerViewport>button,.app[data-view=tabletop] .readerViewport>section>button{min-height:46px;margin:0 8px 8px 0;padding:0 20px;border:0;border-radius:23px;background:#ffffff17;color:#ece5d8;font-size:15px}
+.app[data-view=tabletop] .reader>footer button:hover:not(:disabled),.app[data-view=tabletop] .readerViewport>button:hover,.app[data-view=tabletop] .readerViewport>section>button:hover:not(:disabled){background:#ffffff2b}
+.app[data-view=tabletop] .readerViewport>section>button:last-child{background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
+.app[data-view=tabletop] .handoutPages nav{width:fit-content;margin:0 auto 14px;padding:6px;border-radius:29px;background:#1b2429f2}
+.app[data-view=tabletop] .handoutPages span{font-size:15px}
+.app[data-view=tabletop] .readPaper{border-radius:3px}
+.app[data-view=tabletop] .readerViewport nav[aria-label=PDF-Seiten]{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin-top:14px}
+.app[data-view=tabletop] .readerViewport nav[aria-label=PDF-Seiten] button{min-height:46px;padding:0 20px;border:0;border-radius:23px;background:#ffffff17;color:#ece5d8;font-size:15px}
+.app[data-view=tabletop] .readerViewport nav[aria-label=PDF-Seiten] button:hover:not(:disabled){background:#ffffff2b}
 .app[data-view=tabletop] .tableMapCredits{margin:8px 6px -4px 0;padding:0;background:none;font:400 12px/1.3 var(--cp-font-text)}
 .app[data-view=tabletop] .tableMapCredits :is(a,summary){color:var(--tt-soft)}
 @media(prefers-reduced-motion:reduce){.app[data-view=tabletop] .welcome{animation:none}}
@@ -457,4 +496,13 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
  .app[data-view=tabletop] .selectionTools{justify-content:center;padding:10px 12px}
  .app[data-view=tabletop] .selectionHead{flex-basis:100%;max-width:none;justify-content:center}
  .app[data-view=tabletop] .tableMapMount{bottom:84px;height:min(560px,calc(100% - 200px))}
+ .app[data-view=tabletop] .tableMapCredits{align-self:start;margin:8px 0 -4px 12px}
+ .app[data-view=tabletop] .tableMapCredits summary{text-align:left}
+ .app[data-view=tabletop] .reader{width:calc(100vw - 16px);height:calc(100dvh - 16px);max-width:none;max-height:none;border-radius:24px}
+ .app[data-view=tabletop] .reader>header{gap:8px;padding:12px 12px 12px 20px;flex-wrap:nowrap}
+ .app[data-view=tabletop] .reader>header>h2{flex:1 1 0;font-size:19px}
+ .app[data-view=tabletop] .reader>header>div:last-child{flex-wrap:nowrap;gap:4px}
+ .app[data-view=tabletop] .reader>header button{width:44px;min-width:44px;height:44px}
+ .app[data-view=tabletop] .reader>header span{min-width:38px;font-size:12px}
+ .app[data-view=tabletop] .readerViewport>img{zoom:.46}
 }

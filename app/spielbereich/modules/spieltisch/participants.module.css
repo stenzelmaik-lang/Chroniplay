@@ -141,6 +141,8 @@
  :global([data-view=tabletop]) .avatar{width:37px;height:37px;font-size:13px}
  :global([data-view=tabletop]) .rosterFold{display:none}
  :global([data-view=tabletop]) .actions{top:66px}
+ :global([data-view=tabletop]) .ownHint:not(.ownHintInline){top:calc(100% + 53px)}
+ :global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .ownHint:not(.ownHintInline){top:calc(100% + 65px)}
  :global([data-view=tabletop]:has(aside[data-cover])) .ownHint{display:none}
  :global([data-view=tabletop]) .drawer{inset:132px 8px auto;max-height:calc(100dvh - 140px)}
 }

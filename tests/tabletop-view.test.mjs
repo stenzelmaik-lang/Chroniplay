@@ -23,6 +23,9 @@ test('objects nobody arranged are recognised for every kind, with the places the
  assert.equal(unarranged({...paper,rect:{...paper.rect,x:paper.rect.x-.01}}),false);assert.equal(unarranged({...paper,rect:{...paper.rect,r:4}}),false);
  // Fitting the field to the picture keeps the middle (stage.tsx, fitAspect), so it does not count as arranging.
  const {x,y,w,h}=paper.rect;assert.equal(unarranged({...paper,rect:{x,y:y+.15,w,h:h-.3}}),true);
+ // What a player lays back on the table always comes to the middle (pocketMutation in server/live-stage.ts): it gets a seat of its own as well.
+ const laidBack={x:.39,y:.28,w:.22,h:.36};assert.ok([paper,{...paper,media:'image'},{...paper,presentation:'letter'}].every(o=>unarranged({...o,rect:laidBack})));
+ assert.equal(unarranged({...paper,presentation:'letter',rect:{x:.72,y:.14,w:.22,h:.28}}),false,'a letter keeps the place the game master gave it');
 });
 
 test('a place in 3D and its rectangle are the same thing, for every size and tilt',()=>{
@@ -70,6 +73,7 @@ test('each kind of object shows its own picture or is written, and only through 
  const effect={open:'fade',close:'fade',speed:'normal',afterClose:'closed',sound:false},thing=(o,extra)=>thingOf({...base,...o},spot,base.rect,{...sources,...extra});
  assert.deepEqual([thing({media:'image'}).kind,thing({media:'image'}).src],['photo','/asset?o=o 1']);
  assert.deepEqual([thing({media:'video'}).kind,thing({media:'video'}).src],['device','']);
+ const housing=thing({media:'video',material:{type:'video',display:'single',effect,states:[{key:'closed'}]}});assert.deepEqual([housing.kind,housing.src],['screen','/asset?o=o 1&state=closed']);
  assert.equal(thing({media:'pages',pages:[{},{}],documentRevision:3}).src,'/asset?o=o 1&page=0&v=3');
  assert.deepEqual([thing({documentContent:'<p>Text</p>'}).kind,thing({documentContent:'<p>Text</p>'}).text],['paper','Text']);assert.equal(thing({}).text,'Zum Lesen antippen');
  assert.equal(thing({documentContent:'x'.repeat(5000)}).text.length,422);

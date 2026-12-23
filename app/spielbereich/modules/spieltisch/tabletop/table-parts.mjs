@@ -76,6 +76,13 @@ const cassette=thing=>sheet(2.5,1.6,painted(720,460,(g,w,h)=>{
  g.fillStyle='#2c2418';g.font='600 42px '+serif;writeText(g,thing.title,78,104,w-156,46,1);
  g.beginPath();g.moveTo(170,h-8);g.lineTo(210,h-94);g.lineTo(w-210,h-94);g.lineTo(w-170,h-8);g.fillStyle='#2c3338';g.fill();
 }),0,true);
+/** A film in its own housing: dark glass shows through the window of the frame, a play sign lies on top. */
+function screen(g,w,h,picture,title){
+ const glass=g.createLinearGradient(0,0,w,h);glass.addColorStop(0,'#26323a');glass.addColorStop(.45,'#10171b');glass.addColorStop(1,'#070a0c');g.beginPath();g.roundRect(w*.06,h*.07,w*.88,h*.86,w*.04);g.fillStyle=glass;g.fill();
+ g.drawImage(picture,0,0,w,h);const r=Math.min(w,h)*.13;g.beginPath();g.arc(w/2,h*.46,r,0,7);g.fillStyle='#e4a778';g.fill();
+ g.beginPath();g.moveTo(w/2-r*.34,h*.46-r*.5);g.lineTo(w/2+r*.56,h*.46);g.lineTo(w/2-r*.34,h*.46+r*.5);g.fillStyle='#1d110a';g.fill();
+ g.textAlign='center';g.font='600 '+Math.round(h*.066)+'px '+serif;g.lineWidth=h*.02;g.strokeStyle='#070a0ccc';g.strokeText(title,w/2,h*.76,w*.72);g.fillStyle='#ece5d8';g.fillText(title,w/2,h*.76,w*.72);
+}
 const fit=(picture,edge)=>Math.min(1,edge/Math.max(picture.width,picture.height));
 /** Builds what a thing looks like. `load` gives a decoded picture or null. */
 export async function buildThing(thing,load){
@@ -83,6 +90,7 @@ export async function buildThing(thing,load){
  const picture=thing.src?await load(thing.src):null;
  if(picture){
   const aspect=picture.width/picture.height;
+  if(thing.kind==='screen'){const depth=aspect>1.07?2.9/aspect:2.7,f=fit(picture,900);return sheet(depth*aspect,depth,painted(Math.max(1,Math.round(picture.width*f)),Math.max(1,Math.round(picture.height*f)),(g,w,h)=>screen(g,w,h,picture,thing.title)),0,true);}
   if(hasHoles(picture)){const depth=aspect>1.2?2.9/aspect:2.7,f=fit(picture,720);return sheet(depth*aspect,depth,painted(Math.round(picture.width*f),Math.round(picture.height*f),(g,w,h)=>g.drawImage(picture,0,0,w,h)),0,true);}
   if(thing.kind==='photo'){ // like a print with a white border
    const [w,h]=aspect>1.1?[760,560]:[560,680];
@@ -90,7 +98,7 @@ export async function buildThing(thing,load){
   }
   const depth=aspect>1.07?2.9/aspect:2.7,f=fit(picture,900);return sheet(depth*aspect,depth,painted(Math.max(1,Math.round(picture.width*f)),Math.max(1,Math.round(picture.height*f)),(g,w,h)=>g.drawImage(picture,0,0,w,h)),1);
  }
- return thing.kind==='letter'?envelope(thing):thing.kind==='device'?cassette(thing):writtenPage(thing);
+ return thing.kind==='letter'?envelope(thing):thing.kind==='device'||thing.kind==='screen'?cassette(thing):writtenPage(thing);
 }
 
 /** Front, back and cut edge of a cardboard figure in one body, so one draw call. The shape is really cut out. */

@@ -59,6 +59,5 @@ export function createThings(table){
    const object=things.get(id)?.object;if(!object)return null;const {width,height}=object.geometry.parameters,k=object.scale,c=Math.cos(object.rotation.y),s=Math.sin(object.rotation.y);
    return [[-1,-1],[1,-1],[1,1],[-1,1]].map(([a,b])=>{const x=a*width/2*k.x,z=b*height/2*k.z;return [object.position.x+x*c+z*s,object.position.y,object.position.z-x*s+z*c];});
   },
-  ready:()=>[...things.values()].every(e=>e.object),
  };
 }

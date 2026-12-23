@@ -186,7 +186,7 @@ export function BoardEditor({a,sessionId,elements,epoch,enabled,locked=false,col
      {onClose&&<button type="button" className={styles.close} aria-label="Zeichenmodus schließen" title="Zeichenmodus schließen (Esc)" onClick={onClose}><X size={18}/></button>}
     </span>
    </header>
-   <div className={styles.dock} role="toolbar" aria-label="Zeichenwerkzeuge" aria-orientation={variant==='stage'?'vertical':'horizontal'}>
+   <div className={styles.dock} data-cover="left" role="toolbar" aria-label="Zeichenwerkzeuge" aria-orientation={variant==='stage'?'vertical':'horizontal'}>
     {tools.map(({id,label,key,Icon},i)=><span key={id} className={styles.slot}>{(i===1||i===5)&&<i className={styles.rule} aria-hidden="true"/>}<button type="button" disabled={!mayDraw} aria-label={label} aria-pressed={tool===id} title={`${label} (${key})`} onClick={()=>{setTool(id);setSelected('');}}>{id==='shape'&&shapeKind==='ellipse'?<Circle size={20}/>:id==='line'&&lineKind==='line'?<Minus size={20}/>:<Icon size={20}/>}</button></span>)}
     <i className={styles.rule} aria-hidden="true"/>
     <button type="button" disabled={!mayDraw||!undo.length} aria-label="Rückgängig" title="Rückgängig (Strg+Z)" onClick={()=>history(true)}><Undo2 size={20}/></button>
