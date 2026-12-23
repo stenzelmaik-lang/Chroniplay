@@ -468,7 +468,11 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 @media(max-width:1000px){.app[data-view=tabletop],.app[data-view=tabletop][data-gm]{--tt-pills:46px}}
 
 /* Phones: tools as a row at the bottom, own condition and pressure as one line under the header. */
+/* The media view somebody closed for themselves can be opened again: a pill above the music record. */
+.app[data-view=tabletop] .contextTrigger{right:14px;bottom:78px!important;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--tt-glass);color:#ece5d8;font-size:14px;box-shadow:var(--tt-shadow)}
+.app[data-view=tabletop] .contextTrigger:hover{background:var(--tt-hover)}
 @media(max-width:700px){
+ .app[data-view=tabletop] .contextTrigger{right:8px;bottom:148px!important}
  .app[data-view=tabletop],.app[data-view=tabletop]:has([data-side=body]){--rail-w:0px;--tt-left:8px;--tt-right:8px;--tt-bottom:84px;--tt-pills:46px}
  .app[data-view=tabletop][data-gm]{--tt-pills:46px}
  .app[data-view=tabletop] .topbar{gap:8px;padding:8px 8px 0}

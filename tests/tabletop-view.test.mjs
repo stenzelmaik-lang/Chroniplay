@@ -26,6 +26,10 @@ test('objects nobody arranged are recognised for every kind, with the places the
  // What a player lays back on the table always comes to the middle (pocketMutation in server/live-stage.ts): it gets a seat of its own as well.
  const laidBack={x:.39,y:.28,w:.22,h:.36};assert.ok([paper,{...paper,media:'image'},{...paper,presentation:'letter'}].every(o=>unarranged({...o,rect:laidBack})));
  assert.equal(unarranged({...paper,presentation:'letter',rect:{x:.72,y:.14,w:.22,h:.28}}),false,'a letter keeps the place the game master gave it');
+ // Shown equipment lies in twelve slots across the middle (slot in server/stage-item.ts), where the figures stand in 3D.
+ const item={itemId:'item.x',holder:'A',category:'Werkzeug',quantity:1},slot=n=>({x:.2+(n%4)*.19,y:.22+(Math.floor(n/4)%3)*.08,w:.18,h:.44});
+ for(let n=0;n<14;n++){const shown={...paper,item,rect:slot(n)};assert.equal(unarranged(shown),true,'slot '+n);assert.equal(thingScale(shown),1);}
+ assert.equal(unarranged({...paper,item,rect:{...slot(1),x:.5}}),false);
 });
 
 test('a place in 3D and its rectangle are the same thing, for every size and tilt',()=>{

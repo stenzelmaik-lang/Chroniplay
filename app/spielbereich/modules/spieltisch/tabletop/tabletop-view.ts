@@ -20,11 +20,13 @@ export function idNumber(id:string){let n=2166136261;for(let i=0;i<id.length;i++
 
 /* ---- Places ---- */
 /** Width an object gets when it is laid down; the size in 3D is relative to it. */
-const usualWidth=(o:StageObject)=>o.kind==='note'?.16:o.presentation==='vision'?.38:o.media==='image'?.17:o.media==='audio'?.26:o.media==='video'?.36:.22;
+const usualWidth=(o:StageObject)=>o.kind==='note'?.16:o.item?.18:o.presentation==='vision'?.38:o.media==='image'?.17:o.media==='audio'?.26:o.media==='video'?.36:.22;
 const usualHeight=(o:Placed)=>o.media==='image'?.4:.6;
-/** The places each kind is laid down at, given as middle of the rectangle: four by the game master (`placement` in domain/live-stage.ts), one for what a player lays back on the table (`pocketMutation` in server/live-stage.ts). */
+/** The places each kind is laid down at, given as middle of the rectangle: four by the game master (`placement` in domain/live-stage.ts), one for what a player lays back on the table (`pocketMutation` in server/live-stage.ts), twelve for shown equipment (`slot` in server/stage-item.ts). */
 function usualMiddles(o:StageObject):[number,number][]{
- if(o.kind==='note')return [[.26,.315]];const laidBack:[number,number]=[.5,.46];if(o.presentation)return [laidBack];
+ if(o.kind==='note')return [[.26,.315]];
+ if(o.item)return Array.from({length:12},(_,n)=>[.29+n%4*.19,.44+Math.floor(n/4)*.08]);
+ const laidBack:[number,number]=[.5,.46];if(o.presentation)return [laidBack];
  return [laidBack,...[0,.035,.07,.105].map<[number,number]>(s=>o.media==='image'?[.125+s,.28+s]:o.media==='video'?[.45+s,.31]:[.79+s/2,.36+s])];
 }
 /** Nobody has moved, sized or turned this object since it was laid down. */
