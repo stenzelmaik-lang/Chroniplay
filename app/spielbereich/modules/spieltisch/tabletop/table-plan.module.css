@@ -15,7 +15,7 @@
 .tray>svg{width:22%;height:auto;color:#ffffff40}
 
 /* A piece is a point; everything it shows is centred on it. */
-.map .piece{position:absolute;width:0;height:0;padding:0;border:0;background:none;color:var(--desk-text);cursor:pointer;touch-action:manipulation}
+.map .piece{--face:clamp(28px,2.4cqw + 24px,54px);--word:clamp(10.5px,.25cqw + 9.9px,13px);position:absolute;width:0;height:0;padding:0;border:0;background:none;color:var(--desk-text);cursor:pointer;touch-action:manipulation}
 .map .piece[data-movable]{cursor:grab;touch-action:none}
 .map .piece[data-held]{cursor:grabbing}
 .face{--ring-width:2.5px;position:absolute;left:0;top:0;display:grid;place-items:center;border-radius:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 5px #000b);transition:transform .14s,filter .14s}
@@ -31,7 +31,7 @@
 .map .piece:focus-visible{outline:0}
 .piece:focus-visible .face,.piece[aria-pressed=true] .face{outline:2.5px solid #f3b98c;outline-offset:4px}
 /* Names stand above the figures: papers usually lie in front of them. Near the upper edge and in a crowd they go below (nameplates in plan-view.ts). */
-.name,.title{position:absolute;left:0;bottom:calc(var(--face,36px)*.5 + 5px);width:max-content;padding:2px 7px;border-radius:9px;transform:translateX(-50%);background:#0d1215d9;color:#ece5d8;font:600 var(--word,11px)/1.18 var(--cp-font-text);text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;pointer-events:none}
+.name,.title{position:absolute;left:0;bottom:calc(var(--face,36px)*.5 + 5px - var(--lift,0px));width:max-content;padding:2px 7px;border-radius:9px;transform:translateX(-50%);background:#0d1215d9;color:#ece5d8;font:600 var(--word,11px)/1.18 var(--cp-font-text);text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;pointer-events:none}
 .name{max-width:clamp(52px,calc(var(--near)*1cqw - 3px),130px)}
 .piece:is([data-kind=thing],[data-kind=note]) .title{bottom:calc(var(--face,36px)*.35 + 6px)}
 .piece[data-below] .name,.piece[data-below] .title{top:calc(var(--face,36px)*.5 + 5px);bottom:auto}
@@ -54,10 +54,12 @@
 .actions button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--desk-raised);color:var(--desk-text);font:400 14px/1.2 var(--cp-font-text);cursor:pointer;transition:background .16s}
 .actions button:hover:not(:disabled){background:var(--desk-hover)}
 
-.large{--face:54px;--word:13px;width:fit-content;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);margin:auto;padding:14px 18px 16px;overflow:auto;border:0;border-radius:26px;background:#12181c;color:var(--desk-text);box-shadow:0 30px 80px #000e}
+.large{width:fit-content;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);margin:auto;padding:14px 18px 16px;overflow:auto;border:0;border-radius:26px;background:#12181c;color:var(--desk-text);box-shadow:0 30px 80px #000e}
 .large[open]{display:grid;gap:10px}
 .large::backdrop{background:#05080ac9}
 .large .map{width:min(1240px,calc(100vw - 56px),calc((100dvh - 170px)*var(--ratio)))}
 .large h2{font-size:22px}
-@media(max-width:760px){.large .detail[data-chosen]{grid-template-columns:minmax(0,1fr) auto}.large .detail[data-chosen] .actions{grid-column:1/-1;grid-row:2}.large{padding:10px 10px 12px;border-radius:20px}.large .map{width:calc(100vw - 40px)}.large{--face:40px;--word:11px}}
+@media(max-width:760px){.large .detail[data-chosen]{grid-template-columns:minmax(0,1fr) auto}.large .detail[data-chosen] .actions{grid-column:1/-1;grid-row:2}.large{padding:10px 10px 12px;border-radius:20px}.large .map{width:calc(100vw - 40px)}}
+/* One column: the plan already takes the whole width. */
+@media(max-width:1019px){.map .enlarge{display:none}}
 @media(prefers-reduced-motion:reduce){.face,.title,.card .fold,.actions button{transition:none}}

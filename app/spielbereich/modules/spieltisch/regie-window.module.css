@@ -330,7 +330,7 @@
  */
 .viewSwitch{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:transparent;color:#c5bcaa;font-size:12px}
 .viewSwitch:hover{background:#182125;color:#eee8dc}
-@media(max-width:760px){.viewSwitch{grid-column:1/3;grid-row:3;justify-self:start}}
+@media(max-width:760px){.viewSwitch{grid-column:1/3;grid-row:3;justify-self:start;min-height:32px}}
 .app:global([data-desk=tabletop]),.waiting:global([data-desk=tabletop]),.controlPopover:global([data-desk=tabletop]){
  --desk-ground:#0c1013;--desk-panel:#0f1417;--desk-side:#11171b;--desk-card:#1a2227;--desk-sheet:#1b2429;--desk-raised:#ffffff17;--desk-hover:#ffffff2b;--desk-line:#ffffff14;
  --desk-text:#ece5d8;--desk-soft:#b9b6ab;--desk-copper:#d9925f;--desk-bright:#f3b98c;--desk-live:#c27a4a26;--desk-main:linear-gradient(170deg,#eeb68e,#c47b4a);--desk-ink:#1d110a;--desk-good:#9fd3a8;
@@ -485,6 +485,10 @@
 }
 /* Shared pieces from other areas (library, connections, milestones) bring their own fields and buttons; here they join the look. */
 .app:global([data-desk=tabletop]),.controlPopover:global([data-desk=tabletop]){color-scheme:dark}
+/* Whatever unfolds is one row with an arrow at its end. */
+:global([data-desk=tabletop]) .studioHost :where(details:not([data-regie-status],:global([data-game-ui] *)))>summary{display:flex;align-items:center;gap:9px;min-height:38px;list-style:none}
+:global([data-desk=tabletop]) .studioHost :where(details:not([data-regie-status],:global([data-game-ui] *)))>summary::after{content:'';flex:none;width:7px;height:7px;margin:-4px 4px 0 auto;border:solid currentColor;border-width:0 1.6px 1.6px 0;transform:rotate(45deg);opacity:.75}
+:global([data-desk=tabletop]) .studioHost :where(details:not([data-regie-status],:global([data-game-ui] *)))[open]>summary::after{margin-top:4px;transform:rotate(225deg)}
 :global([data-desk=tabletop]) .studioHost :where(input),.controlPopover:global([data-desk=tabletop]) :where(input){accent-color:#d9925f}
 :global([data-desk=tabletop]) .studioHost :where(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea):where(:not(:global([data-game-ui] *))){min-height:42px;padding:9px 14px;border:0;border-radius:14px;background-color:#ffffff14;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}
 :global([data-desk=tabletop]) .studioHost :where(option),.controlPopover:global([data-desk=tabletop]) :where(option){background:#1b2429;color:#ece5d8}

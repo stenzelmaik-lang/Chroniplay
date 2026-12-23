@@ -39,7 +39,10 @@ export function createPointer(table,{canvas,surface,camera,tray,dice,figures,thi
    look.shift.x=clamp(look.shift.x+g.from.x-p.x,-9,9);look.shift.z=clamp(look.shift.z+g.from.z-p.z,-6,6);look.jump();return;
   }
   if(g){
-   if(!g.loose&&far(here,g.start)<(e.pointerType==='touch'?10:7)||!g.free)return;if(!g.loose){g.loose=true;on.drag?.(true);surface.style.cursor='grabbing';}
+   if(!g.loose&&far(here,g.start)<(e.pointerType==='touch'?10:7))return;
+   // What somebody may not move is no obstacle: the drag looks around instead, and it never counts as a tap.
+   if(!g.free){aim(...g.start);grip={kind:'pan',start:g.start,from:at(),loose:true};return;}
+   if(!g.loose){g.loose=true;on.drag?.(true);surface.style.cursor='grabbing';}
    const p=at(g.floor);if(!p)return;g.object.position.set(clamp(p.x+g.offset.x,-12.5,12.5),g.floor+.34,clamp(p.z+g.offset.z,-7,7));table.wake();return;
   }
   const label=named(e),found=look.view==='above'?null:label||hit(),next=!label&&overDice()?'dice':found?.kind==='tray'&&look.view==='tray'?null:found?.root||null;

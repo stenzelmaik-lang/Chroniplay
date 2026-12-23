@@ -53,7 +53,9 @@ const seenBy=(o:StageObject,crew:Snapshot['crew'])=>o.kind==='note'?(o.visibilit
 
 function Plan({sessionId,viewer,snapshot,table,rectOf,picture,onFigure,onThing,actions,done,large,children}:Props&{done:()=>void;large?:boolean;children?:ReactNode}){
  const map=useRef<HTMLDivElement>(null),grab=useRef<{piece:Piece;dx:number;dy:number;x:number;y:number}|null>(null),dragged=useRef(false);
- const [held,setHeld]=useState<{id:string;spot:Spot}|null>(null),[chosen,setChosen]=useState(''),[shape,setShape]=useState({src:'',aspect:16/9});
+ const [held,setHeld]=useState<{id:string;spot:Spot}|null>(null),[chosen,setChosen]=useState(''),[width,setWidth]=useState(large?1100:420),[shape,setShape]=useState({src:'',aspect:16/9});
+ // Names depend on the room there really is.
+ useEffect(()=>{const box=map.current;if(!box)return;const watch=new ResizeObserver(([entry])=>setWidth(Math.max(200,Math.round(entry.contentRect.width/10)*10)));watch.observe(box);return()=>watch.disconnect();},[]);
  const asset=(id:string)=>'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&objectId='+encodeURIComponent(id);
  const surface=snapshot.backdrop?asset('backdrop')+'&k='+encodeURIComponent(snapshot.backdrop.key):bareTable,aspect=shape.src===surface?shape.aspect:16/9;
 
@@ -64,7 +66,7 @@ function Plan({sessionId,viewer,snapshot,table,rectOf,picture,onFigure,onThing,a
   ...objects.map((o):Piece=>({id:o.id,title:o.kind==='note'?'Zettel von '+o.ownerName:o.title,who:seenBy(o,snapshot.crew),spot:spotOf(o.id,storedSpot(rectOf(o))),movable:o.kind!=='note'||o.ownerId===viewer,hidden:o.kind==='note'?o.visibility==='private':o.visibility==='sl',object:o})),
   ...people.map((p):Piece=>({id:p.id,title:p.title,who:p.ownerName,spot:spotOf(p.id,table.figures[p.id]),movable:table.readable,hidden:false,person:p})),
  ];
- const names=nameplates(pieces.filter(p=>p.person||p.object?.kind==='npc').map(({id,title,spot})=>({id,title,...onPlan(spot)})),large?1100:420);
+ const names=nameplates(pieces.filter(p=>p.person||p.object?.kind==='npc').map(({id,title,spot})=>({id,title,...onPlan(spot)})),width);
 
  const put=({id,person,object}:Piece,spot:Spot,soon=false)=>{if(person)onFigure(id,spot,soon);else if(object)onThing(object,rectAt(rectOf(object),spot),soon);};
  const under=(event:PointerEvent,{dx,dy}:{dx:number;dy:number})=>{const box=map.current!.getBoundingClientRect();return fromPlan({left:(event.clientX-dx-box.left)/box.width*100,top:(event.clientY-dy-box.top)/box.height*100});};
@@ -95,7 +97,7 @@ function Plan({sessionId,viewer,snapshot,table,rectOf,picture,onFigure,onThing,a
    {pieces.map(piece=>{
     const {left,top}=onPlan(piece.spot),{person,object}=piece,figure=!!person||object?.kind==='npc',plate=names.get(piece.id);
     return <button type="button" key={piece.id} className={css.piece} data-plan-piece={piece.id} data-kind={person?'player':object!.kind==='npc'?'npc':object!.kind==='note'?'note':'thing'} data-movable={piece.movable||undefined} data-hidden={piece.hidden||undefined} data-held={held?.id===piece.id||undefined} data-below={(plate?plate.below:top<24)||undefined} aria-pressed={chosen===piece.id} title={!figure||plate?.name!==piece.title?piece.title:undefined}
-     aria-label={piece.title+' · '+piece.who+(piece.movable?': Pfeiltasten verschieben':'')} style={{left:left+'%',top:top+'%',zIndex:held?.id===piece.id?250:Math.round(top)+(figure?100:0),'--near':plate?.room} as CSSProperties}
+     aria-label={piece.title+' · '+piece.who+(piece.movable?': Pfeiltasten verschieben':'')} style={{left:left+'%',top:top+'%',zIndex:held?.id===piece.id?250:Math.round(top)+(figure?100:0),'--near':plate?.room,...plate?.lift?{'--lift':plate.lift+'px'}:{}} as CSSProperties}
      onPointerDown={event=>down(event,piece)} onPointerMove={drag} onPointerUp={drop} onPointerCancel={letGo} onLostPointerCapture={letGo} onKeyDown={event=>step(event,piece)}
      onClick={()=>{if(dragged.current){dragged.current=false;return;}setChosen(old=>old===piece.id?'':piece.id);}}>
      <span className={css.face}>{figure?<Face name={piece.title} src={person?picture(person.id).src:asset(piece.id)} ring={person?seatColor(table.figures[person.id].seat):seatColor(-1)}/>:<ThingFace object={object!}/>}</span>

@@ -24,25 +24,33 @@ export const sketchPlace=(aspect:number)=>box(sketchArea(aspect));
 /** Six corners with this radius on the table, see trayShape in dice-bodies.mjs. */
 export const trayPlace=(spot:{x:number;z:number})=>box({...spot,width:4.7,depth:4.2});
 
-export type Nameplate={/** What fits: the whole name, or a short form as long as it stays clear who is meant. */ name:string;/** Percent of the plan the name may take. */ room:number;below:boolean};
+export type Nameplate={/** What fits: the whole name, or a short form as long as it stays clear who is meant. */ name:string;/** Percent of the plan the name may take. */ room:number;below:boolean;/** Pixels it moves towards the figure, so it stays on the plan. */ lift:number};
+/** Sizes on a plan of this width in pixels, the same as in table-plan.module.css (.piece). */
+const sizes=(width:number)=>({face:clamp(width*.024+24,28,54),word:clamp(width*.0025+9.9,10.5,13)});
 /**
  * Names on the plan, `width` pixels wide. Where figures stand close together the names get short and take turns above and
- * below, so everybody stays readable; the whole name is in the label, and choosing a figure shows it.
+ * below, so everybody stays readable; the whole name is in the label, and choosing a figure shows it. Above is the usual
+ * side, because papers lie in front of the figures and the next row stands there; only without room at the upper edge it is below.
  */
 export function nameplates(figures:readonly {id:string;title:string;left:number;top:number}[],width:number):Map<string,Nameplate>{
- const plates=new Map<string,Nameplate>(),row=[...figures].sort((a,b)=>a.left-b.left||a.id.localeCompare(b.id));
+ const plates=new Map<string,Nameplate>(),row=[...figures].sort((a,b)=>a.left-b.left||a.id.localeCompare(b.id)),{face,word}=sizes(width),height=width/planRatio;
  for(const one of row){
-  const beside=row.filter(p=>p!==one&&Math.abs(p.top-one.top)<=18),near=(list:typeof row)=>list.reduce((least,p)=>Math.min(least,Math.abs(p.left-one.left)),30),crowded=near(beside)*width/100<96;
-  const last=row.slice(0,row.indexOf(one)).reverse().find(p=>beside.includes(p)),below=one.top<24||crowded&&!!last&&plates.get(last.id)?.below===false;
-  plates.set(one.id,{name:crowded?shortName(one.title,row.map(p=>p.title)):one.title,room:0,below});
+  const beside=row.filter(p=>p!==one&&Math.abs(p.top-one.top)<=18),near=(list:typeof row)=>list.reduce((least,p)=>Math.min(least,Math.abs(p.left-one.left)),30),crowded=beside.length>0&&near(beside)*width/100<96;
+  const last=row.slice(0,row.indexOf(one)).reverse().find(p=>beside.includes(p)),short=shortName(one.title,row.map(p=>p.title));
+  // Estimated height of a name above the figure against the room up to the edge; it may cover a little of the figure.
+  const missing=(name:string)=>face/2+6+Math.ceil((name.length*word*.58+14)/Math.min(130,width*.3))*word*1.18+4-one.top/100*height,fits=(name:string)=>missing(name)<=12;
+  const name=crowded||!fits(one.title)&&fits(short)?short:one.title,below=!fits(name)||crowded&&!!last&&plates.get(last.id)?.below===false;
+  plates.set(one.id,{name,room:0,below,lift:below?0:Math.max(0,Math.ceil(missing(name)))});
  }
  // A name reaches half way to the next name on the same side, and never over the edge.
  for(const one of row){const plate=plates.get(one.id)!;plate.room=Math.max(0,Math.min(2*one.left-1,2*(100-one.left)-1,row.reduce((least,p)=>p===one||plates.get(p.id)!.below!==plate.below||Math.abs(p.top-one.top)>18?least:Math.min(least,Math.abs(p.left-one.left)),30)));}
  return plates;
 }
-/** The first word of a name; with the initial of the last one where somebody else has the same first word. */
+const polite=/^(herr|frau|dr|prof|sir|lady|lord|mr|mrs|ms)\.?$/i;
+/** The first word of a name, with the initial of the last one where somebody else has the same first word. Herr Schäfer is Schäfer. */
 export function shortName(title:string,all:readonly string[]):string{
- const words=title.trim().split(/\s+/),first=words[0]||title;
+ const parts=(name:string)=>name.trim().split(/\s+/),words=parts(title),first=words[0]||title,last=words[words.length-1];
  if(words.length<2)return title;
- return all.filter(other=>(other.trim().split(/\s+/)[0]||'')===first).length>1?first+' '+words[words.length-1].slice(0,1):first;
+ if(polite.test(first))return all.filter(other=>parts(other).includes(last)).length>1?title:last;
+ return all.filter(other=>parts(other)[0]===first).length>1?first+' '+last.slice(0,1):first;
 }

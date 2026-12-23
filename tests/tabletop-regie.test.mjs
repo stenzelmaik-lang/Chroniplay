@@ -36,6 +36,11 @@ test('names on the plan: alone the whole name, in a crowd short names that take 
  assert.ok([...nameplates(row(['Mira Falkenberg','Johann Sebastian von Trauenfels'],10),1100).values()].every(p=>p.name.includes(' ')));
  // Near the upper edge a name goes below, and no name leaves the plan at the side.
  const edge=nameplates([{id:'a',title:'Herr Schäfer',left:3,top:8}],420).get('a');assert.equal(edge.below,true);assert.ok(edge.room<=6);
+ // The row behind keeps its names above at every size, away from the names of the row in front of it.
+ for(const width of [280,340,420,760,1100]){
+  const npc=nameplates([...row(['Mira Falkenberg','Noor el-Amin','Raban'],8,52),{id:'npc',title:'Herr Schäfer',left:19,top:20}],width).get('npc');
+  assert.equal(npc.name,width<340?'Schäfer':'Herr Schäfer','alone in the row, short only where two lines have no room, at '+width);assert.equal(npc.below,false,'above at '+width);assert.ok(npc.lift<=12&&(width>400||npc.lift>0),'may cover a little of the figure at '+width);
+ }
  assert.equal(nameplates([],420).size,0);
 });
 
@@ -43,6 +48,8 @@ test('short names stay clear when two people share the first word',()=>{
  const all=['SYNTHETISCH – Regiecharakter A','SYNTHETISCH – Regiecharakter B','Mira Falkenberg','Raban'];
  assert.deepEqual(all.map(name=>shortName(name,all)),['SYNTHETISCH A','SYNTHETISCH B','Mira','Raban']);
  assert.equal(shortName('  ',['  ']),'  ');
+ // "Herr" alone says nothing: the surname stays, and the whole name where that would be unclear.
+ const polite=['Herr Schäfer','Dr. Anna Weber','Frau Müller','Herr Müller'];assert.deepEqual(polite.map(name=>shortName(name,polite)),['Schäfer','Weber','Frau Müller','Herr Müller']);
 });
 
 test('answers without places keep the known table; a real answer always wins',()=>{
