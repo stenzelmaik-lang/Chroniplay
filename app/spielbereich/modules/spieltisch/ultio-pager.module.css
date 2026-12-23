@@ -134,3 +134,9 @@
 /* 3D table: the folded pager lies beside the music record; both stay free of an open drawer. */
 @media(min-width:601px){:global([data-view=tabletop]) .pager,:global([data-view=tabletop]) .mirror{right:var(--tt-right);bottom:22px}}
 :global([data-view=tabletop]) .pager[data-expanded=false],:global([data-view=tabletop]) .mirror[data-open=false]{right:calc(var(--tt-right) + var(--tt-beside));bottom:var(--tt-rest)}
+/* The two buttons of the mirror are big enough for a finger; the line above the device keeps clear of them. */
+:global([data-view=tabletop]) :is(.mirrorClose,.mirrorSound){top:-14px;width:42px;height:42px;border:0;background:var(--tt-glass);color:#ece5d8;box-shadow:var(--tt-shadow);backdrop-filter:none}
+:global([data-view=tabletop]) .mirrorClose{right:-6px}
+:global([data-view=tabletop]) .mirrorSound{right:42px}
+:global([data-view=tabletop]) :is(.mirrorClose,.mirrorSound):hover{background:var(--tt-hover)}
+:global([data-view=tabletop]) .mirrorStatus{justify-self:start;max-width:calc(100% - 92px);background:var(--tt-glass);color:#ece5d8;font-size:13px;backdrop-filter:none}

@@ -6,3 +6,4 @@
 :global(.user-reduced-motion) .host{animation:none}
 /* 3D table on a phone: while dice are in the hand or rolling, the tray needs the room. The sound keeps playing. */
 @media(max-width:760px){:global([data-view=tabletop]:has([data-camera=tray])) .host{visibility:hidden}}
+@media(max-width:760px){:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .host{visibility:hidden}}

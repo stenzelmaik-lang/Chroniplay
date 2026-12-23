@@ -401,7 +401,9 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .checkPointer small{color:#f3b98c;font-size:13px;letter-spacing:0;text-transform:none}
 .app[data-view=tabletop] .checkPointer strong{font:400 18px/1.25 var(--cp-font-title)}
 .app[data-view=tabletop] .checkPointer button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
-.app[data-view=tabletop] .toast{top:84px;bottom:auto;padding:13px 20px;border:0;border-radius:24px;background:#12181cfa;box-shadow:var(--tt-shadow);font-size:15px}
+.app[data-view=tabletop] .toast{top:84px;bottom:auto;width:max-content;max-width:min(620px,100% - 16px);padding:13px 20px;border:0;border-radius:24px;background:#12181cfa;box-shadow:var(--tt-shadow);font-size:15px;line-height:1.45}
+.app[data-view=tabletop] .toast a{color:#f3b98c;font-weight:700;text-underline-offset:3px}
+.app[data-view=tabletop] .toast button{display:grid;place-items:center;flex:none;width:44px;height:44px;margin:-10px -14px -10px 0;border-radius:22px}
 .app[data-view=tabletop] .toast.error{background:#4a2624fa}
 
 /* What the table says: welcome, short notices, a new check, the chosen thing */
@@ -419,7 +421,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .welcomeImage{grid-row:1/span 5;align-self:center;height:auto;max-height:190px;border:0;border-radius:20px}
 .openRegie{display:inline-flex;align-items:center;justify-content:center;gap:10px;grid-column:-2;grid-row:1/span 5;align-self:center;min-height:50px;padding:0 24px;border:0;border-radius:25px;background:var(--tt-copper);color:var(--tt-ink)!important;font-size:16px!important;font-weight:700!important;white-space:nowrap;box-shadow:0 8px 22px #c27a4a4d,inset 0 1px #fff7;cursor:pointer}
 .openRegie:hover{filter:brightness(1.07)}
-.app[data-view=tabletop] .tableNotice{top:84px;padding:12px 22px;border:0;background:var(--tt-glass);color:#ece5d8;font:400 17px/1.35 var(--cp-font-title);box-shadow:var(--tt-shadow)}
+.app[data-view=tabletop] .tableNotice{top:84px;width:max-content;padding:12px 22px;border:0;border-radius:24px;background:var(--tt-glass);color:#ece5d8;font:400 17px/1.35 var(--cp-font-title);box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .checkNotice{inset:84px auto auto calc(50% - (var(--tt-right) - 14px)/2);gap:12px;width:min(540px,100% - 130px - var(--tt-right));max-width:none;transform:translateX(-50%);padding:14px 14px 14px 26px;border:0;border-radius:30px;background:#12181cfa;box-shadow:var(--tt-shadow),0 0 0 2px #d9925f}
 .app[data-view=tabletop]:has(.checkNotice) [data-own-hint]{display:none}
 .app[data-view=tabletop] .checkNotice span{flex:1}
@@ -438,6 +440,10 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .publication:not(:has(svg)) button:first-child:not(:only-child){background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
 /* The map lies on top of the narration and the welcome card; their last line must not look out below it. */
 .app[data-view=tabletop]:has(.tableMapMount) section[data-cover=bottom]{visibility:hidden}
+/* Pager and music then rest on the lower edge again; higher up they would lie on the controls of the map. The same holds for a drawer over the right side. */
+.app[data-view=tabletop]:has(.tableMapMount){--tt-rest:var(--tt-bottom)}
+@media(max-width:1179px){.app[data-view=tabletop]:has(.rightDrawer){--tt-rest:var(--tt-bottom)}}
+@media(max-width:700px){.app[data-view=tabletop]:has(.leftDrawer){--tt-rest:var(--tt-bottom)}}
 .app[data-view=tabletop] .tableMapMount{--atlas-brass:#f3b98c;--atlas-line:#ffffff1f;inset:auto calc(var(--tt-right) + var(--tt-side)) 14px var(--tt-left);width:min(900px,var(--tt-strip) - var(--tt-side));height:min(600px,calc(100% - 98px));margin-inline:auto;transform:none}
 .app[data-view=tabletop] .tableMap{padding:0 14px 14px;border:0;border-radius:28px;background:#12181cfa;color:#ece5d8;box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .tableMap>header{gap:14px;padding:14px 2px 12px 12px}
@@ -497,7 +503,6 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 /* The media view somebody closed for themselves can be opened again: a pill above music and record. */
 .app[data-view=tabletop] .contextTrigger{right:var(--tt-right);bottom:calc(var(--tt-rest) + 64px)!important;min-height:46px;padding:0 20px;border:0;border-radius:23px;background:var(--tt-glass);color:#ece5d8;font-size:14px;box-shadow:var(--tt-shadow)}
 .app[data-view=tabletop] .contextTrigger:hover{background:var(--tt-hover)}
-@media(max-width:760px){.app[data-view=tabletop]:has(.annotation[data-active=true]){--tt-rest:200px}}
 @media(max-width:700px){
  .app[data-view=tabletop]:has([data-corner=slim]){--tt-beside:52px}
  .app[data-view=tabletop],.app[data-view=tabletop]:has([data-side=body]){--rail-w:0px;--tt-left:8px;--tt-right:8px;--tt-bottom:84px}
@@ -520,7 +525,8 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
  .app[data-view=tabletop] .welcomeImage{display:none}
  .openRegie{width:100%;margin-top:8px}
  .app[data-view=tabletop] .tableNotice{top:118px;max-width:calc(100% - 16px)}
- .app[data-view=tabletop] .toast{top:66px}
+ .app[data-view=tabletop] .toast{top:118px}
+ .app[data-view=tabletop]:has(aside[data-cover]) .toast{top:auto;bottom:162px}
  .app[data-view=tabletop] .checkNotice{inset:118px 8px auto;width:auto;transform:none;padding:14px 14px 14px 20px;flex-wrap:nowrap;border-radius:26px}
  .app[data-view=tabletop] .checkNotice span{flex-basis:0}
  .app[data-view=tabletop] .selectionTools{justify-content:center;padding:10px 12px}
@@ -536,3 +542,8 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
  .app[data-view=tabletop] .reader>header span{min-width:38px;font-size:12px}
  .app[data-view=tabletop] .readerViewport>img{zoom:.46}
 }
+
+/* While somebody draws, the strip begins beside the drawing tools and ends above the colours; pager and music keep their corner. */
+.app[data-view=tabletop]:has(.annotation[data-active=true]){--tt-left:calc(var(--tt-tools) + 88px);--tt-bottom:84px;--tt-rest:max(14px,calc(var(--tt-floor,0px) + 10px))}
+.app[data-view=tabletop]:has(.annotation[data-active=true]) .welcome{visibility:hidden}
+@media(max-width:760px){.app[data-view=tabletop]:has(.annotation[data-active=true]){--tt-left:8px;--tt-bottom:196px;--tt-rest:max(var(--tt-bottom),calc(var(--tt-floor,0px) + 10px))}}

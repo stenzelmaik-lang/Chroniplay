@@ -66,9 +66,14 @@
 /* Phones: label and reading tools share one line, so more of the text fits. */
 @media(max-width:700px){
  :global([data-view=tabletop]) .header{gap:8px 6px;padding:10px 12px 0 20px}
- :global([data-view=tabletop]) .header small{flex:1 1 auto}
+ :global([data-view=tabletop]) .header small{flex:1 1 0;min-width:0}
  :global([data-view=tabletop]) .tools{display:contents}
  :global([data-view=tabletop]) .tools .labelled{flex:1 1 100%}
  :global([data-view=tabletop]) .title{margin-inline:20px}
  :global([data-view=tabletop]) .body{padding:8px 20px 22px}
 }
+/* While somebody draws, the drawing surface lies on top: the card keeps to its title and a few lines, so the paper stays free. */
+:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .narration:not([data-expanded=true]){max-height:min(24%,180px)}
+:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .narration[data-expanded=true]{visibility:hidden}
+:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .header{display:none}
+:global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .title{margin-top:16px}

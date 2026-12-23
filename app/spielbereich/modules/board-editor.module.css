@@ -111,7 +111,7 @@
 :global([data-view=tabletop]) .editor[data-variant=stage] :is(.headActions,.segment) button[aria-pressed=true]{background:var(--tt-copper);color:var(--tt-ink)}
 :global([data-view=tabletop]) .editor[data-variant=stage] .danger{color:#f1aaa2!important}
 :global([data-view=tabletop]) .editor[data-variant=stage] .danger:hover:not(:disabled){background:var(--danger);color:#fff!important}
-:global([data-view=tabletop]) .editor[data-variant=stage] .dock{left:116px;gap:4px;padding:7px}
+:global([data-view=tabletop]) .editor[data-variant=stage] .dock{left:calc(var(--tt-tools) + 12px);gap:4px;padding:7px}
 :global([data-view=tabletop]) .editor[data-variant=stage] .dock button{border:0;border-radius:50%;color:#d6d3c8}
 :global([data-view=tabletop]) .editor[data-variant=stage] .dock button:hover:not(:disabled){background:var(--tt-hover);color:#fff}
 :global([data-view=tabletop]) .editor[data-variant=stage] .dock button[aria-pressed=true]{background:var(--tt-copper);color:var(--tt-ink);box-shadow:none}

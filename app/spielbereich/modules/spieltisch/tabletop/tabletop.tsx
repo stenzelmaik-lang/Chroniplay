@@ -158,7 +158,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
    for(const el of root.querySelectorAll<HTMLElement>(scene.view==='tray'&&all.width>760?'[data-cover],[data-side="body"]':'[data-cover]')){
     const r=el.getBoundingClientRect(),side=(el.dataset.cover||'left') as keyof typeof margin;if(!r.width||!r.height)continue;
     if(side==='bottom'&&r.right>corner)floor=Math.max(floor,Math.round(all.bottom-r.top));
-    const covered=side==='left'?r.right-all.left:side==='right'?all.right-r.left:side==='top'?r.bottom-all.top:all.bottom-r.top,most=(side==='left'||side==='right'?all.width:all.height)*.55;
+    const covered=side==='left'?r.right-all.left:side==='right'?all.right-r.left:side==='top'?r.bottom-all.top:all.bottom-r.top,most=side==='left'||side==='right'?all.width*.55:all.height*.62;
     if(covered>0&&covered<=most)margin[side]=Math.max(margin[side],Math.round(covered));
    }
    roof.current=margin.top+(root.dataset.header?58:0);world.margins(margin); // the pressure pills may have a line of their own below the header
