@@ -8,7 +8,7 @@ import s from './audio-table-device.module.css';
 /** A personal, movable prop on the existing playfield. Playback and layout never publish stage commands. */
 export function AudioTableDevice({tracks,personalKey,bounds,corner,onWithdraw,busy}:{tracks:AudioTrack[];personalKey:string;bounds:{w:number;h:number};/** 3D table: smaller, first in the upper right corner, with a place of its own. */ corner?:boolean;onWithdraw?:()=>void;busy?:boolean}){
  const storageKey='chroniplay:audio-device-layout:'+personalKey+(corner?':3d':'');
- const [layout,setLayout]=useState<AudioDeviceLayout>(corner?{x:1,y:82/Math.max(400,bounds.h),width:340}:{x:.48,y:.24,width:450}),[moving,setMoving]=useState(false),[compact,setCompact]=useState(true);
+ const [layout,setLayout]=useState<AudioDeviceLayout>(corner?{x:1,y:(bounds.w>1000?82:bounds.w>700?140:120)/Math.max(400,bounds.h),width:340}:{x:.48,y:.24,width:450}),[moving,setMoving]=useState(false),[compact,setCompact]=useState(true);
  const [view,setView]=useViewerState(personalKey);
  const drag=useRef<{pointer:number;x:number;y:number;start:AudioDeviceLayout;last:AudioDeviceLayout}|null>(null);
  const compactWidth=Math.min(corner?340:450,bounds.w*.72),fitted=fitAudioDevice({...layout,width:compact?compactWidth:layout.width},bounds),first=tracks[0];

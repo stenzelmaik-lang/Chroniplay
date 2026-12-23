@@ -1,7 +1,10 @@
 /* 3D table (data-view="tabletop"). The picture itself comes from world.mjs; here are only the words and controls around it. */
 .table{position:absolute;z-index:0;inset:0;overflow:hidden;background:radial-gradient(ellipse at 50% 42%,#1d2529 0%,#0e1417 58%,#07090b 100%);user-select:none;-webkit-user-select:none}
 .world,.names{position:absolute;inset:0}
-.names{overflow:hidden;pointer-events:none}
+.names{overflow:hidden;pointer-events:none;transition:opacity .2s}
+/* While the camera looks at the dice, names would only lie across the edge of the picture. */
+.table[data-camera=tray] .names{opacity:0}
+.table[data-camera=tray] .name{pointer-events:none}
 .setting{position:absolute;left:50%;top:50%;margin:0;transform:translate(-50%,-50%);color:var(--cp-text-muted);font:400 20px/1.3 var(--cp-font-title)}
 
 /* A figure or thing as a button over the picture: hands use the picture, keyboards and screen readers use the button. */
@@ -9,11 +12,14 @@
 .table .plate:focus-visible{outline:2px solid var(--cp-focus);outline-offset:6px}
 .name,.title{position:absolute;left:50%;display:flex;align-items:center;gap:6px;width:max-content;max-width:186px;overflow:hidden;border-radius:15px;color:#ece5d8;font:400 13px/1.25 var(--cp-font-text);text-overflow:ellipsis;white-space:nowrap}
 .name{top:100%;flex-wrap:wrap;justify-content:center;gap:2px 6px;max-width:var(--room,200px);padding:5px 12px;transform:translate(-50%,1px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:#0d1215d9;box-shadow:0 0 0 1px #ffffff1f,0 4px 12px #0007;pointer-events:auto;touch-action:none;cursor:pointer}
+.plate[data-object] .name{top:auto;bottom:calc(100% + 5px);transform:translate(-50%,0)}
 .name[data-own]{box-shadow:0 0 0 1px #d9925faa,0 4px 12px #0007}
 .name[data-asked]{background:#5a3a22f2;box-shadow:0 0 0 1px #f3b98c,0 4px 14px #0008}
 .plate[data-selected] .name{box-shadow:0 0 0 2px #f3b98c,0 4px 14px #0008}
 .title{bottom:calc(100% + 6px);padding:5px 12px;transform:translate(-50%,4px);background:#0d1215f2;box-shadow:0 0 0 1px #ffffff1f,0 6px 16px #0009;opacity:0;transition:opacity .16s,transform .16s}
 .plate[data-hover] .title,.plate[data-selected] .title,.plate:focus-visible .title,.title[data-private]{opacity:1;transform:translate(-50%,0)}
+/* What only the GM sees carries its label at the lower edge, clear of the names above it. */
+.title[data-private]{bottom:auto;top:calc(100% - 10px)}
 .name em,.title em{display:inline-flex;align-items:center;gap:3px;padding:1px 7px;border-radius:9px;background:#6b2c2ccc;color:#ffe2d6;font:400 11px/1.4 var(--cp-font-text)}
 
 /* Buttons of this view */
@@ -70,7 +76,7 @@
  .name{padding:3px 8px;font-size:11.5px;line-height:1.15}
  .card .main{flex:1 1 140px}
 }
-@media(prefers-reduced-motion:reduce){.card,.reading,.note,.item{animation:none}.title,.main,.quiet,.whole,.waiting{transition:none}}
+@media(prefers-reduced-motion:reduce){.card,.reading,.note,.item{animation:none}.names,.title,.main,.quiet,.whole,.waiting{transition:none}}
 :global(.user-reduced-motion) :is(.card,.reading,.note,.item){animation:none}
 
 /* Menu at the top left */

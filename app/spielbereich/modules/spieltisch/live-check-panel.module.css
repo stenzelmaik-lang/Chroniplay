@@ -95,3 +95,15 @@
 :global([data-view=tabletop]) .panel select{min-height:44px;border:0;border-radius:14px;background:#ffffff14;color:#ece5d8}
 :global([data-view=tabletop]) .panel select option{background:#1b2429}
 :global([data-view=tabletop]) .selectionHint,:global([data-view=tabletop]) .pool small{color:#b9b6ab;font-size:13px}
+:global([data-view=tabletop]) .progress{gap:10px}
+:global([data-view=tabletop]) .progress>li{gap:5px;padding:14px 18px;border:0;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1.5px #d9925f66}
+:global([data-view=tabletop]) .progress>li[data-done=true]{box-shadow:none;opacity:1}
+:global([data-view=tabletop]) .progress header strong{font:400 18px/1.25 var(--cp-font-title);color:#ece5d8}
+:global([data-view=tabletop]) .progress header span{color:#f3b98c;font-size:13px}
+:global([data-view=tabletop]) .progress>li[data-done=true] header span{color:#9fd3a8}
+:global([data-view=tabletop]) .progress>li>small{color:#b9b6ab;font-size:13px}
+:global([data-view=tabletop]) .progress ul li{font-size:14px;color:#d9d3c6}
+:global([data-view=tabletop]) .progress ul li em{color:#f3b98c}
+:global([data-view=tabletop]) .progress ul li button{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
+:global([data-view=tabletop]) .progress ul li button:hover{background:#ffffff2b}
+:global([data-view=tabletop]) .consequence{padding:8px 14px;border:0;border-radius:14px;background:#ffffff0d;color:#d9d3c6;font-size:13px}

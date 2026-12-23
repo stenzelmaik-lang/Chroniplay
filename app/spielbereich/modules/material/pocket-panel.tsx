@@ -20,7 +20,7 @@ export function PocketPanel({version,busy,onPlay,actorId}:{version:number;busy:b
  if(!items)return <p className={styles.hint}>Wird geladen …</p>;
  return <>
   <p className={styles.hint}>Was du am Tisch eingesteckt hast, liegt in deinem Inventar. Von hier legst du es jederzeit wieder für alle auf den Tisch.</p>
-  {!items.length?<p className={styles.empty}>Noch nichts eingesteckt. Fahre über ein Material auf dem Tisch und wähle „Einstecken“.</p>:
+  {!items.length?<p className={styles.empty}>Noch nichts eingesteckt. Öffne ein Material auf dem Tisch und wähle „Einstecken“.</p>:
   <ul className={styles.list}>{items.map(item=><li key={item.id}>
    <span className={styles.cover}><MaterialCover material={item}/></span>
    <div><strong>{item.title}</strong>

@@ -12,3 +12,12 @@
 .body p{margin:8px 0 0}
 .body strong{color:#ece5d8}
 @media(max-width:560px){.panel{position:fixed;left:16px;right:16px;top:auto;bottom:16px;width:auto;max-height:70vh;overflow:auto}}
+/* 3D table at the Spieltisch: round, quiet, same words. */
+:global([data-view=tabletop]) .trigger{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font:400 14px/1.2 var(--cp-font-text);white-space:nowrap}
+:global([data-view=tabletop]) .trigger:hover{background:#ffffff2b}
+:global([data-view=tabletop]) .trigger svg{color:#f3b98c}
+:global([data-view=tabletop]) .panel{border:0;border-radius:24px;background:#1f292f;box-shadow:0 16px 38px #000c,0 0 0 1px #ffffff1a}
+:global([data-view=tabletop]) .panel header{padding:14px 12px 10px 22px;border-bottom-color:#ffffff14}
+:global([data-view=tabletop]) .panel h2{font:400 20px/1.25 var(--cp-font-title)}
+:global([data-view=tabletop]) .panel header button{width:44px;height:44px;border-radius:50%;background:#ffffff14;color:#ece5d8}
+:global([data-view=tabletop]) .body{padding:14px 22px 20px;font:400 15px/1.55 var(--cp-font-text)}

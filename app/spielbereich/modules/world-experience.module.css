@@ -740,3 +740,9 @@
 @media (prefers-reduced-motion: reduce) { .infoCardInner { transition: none; } }
 :global(.user-reduced-motion) .infoCardInner, :global(.user-reduced-motion) .infoCard { transition: none; }
 :global(.user-reduced-motion) .infoCard:hover, :global(.user-reduced-motion) .infoCard:focus-within { transform: none; }
+/* 3D table at the Spieltisch: round map buttons and a quiet legend. */
+:global([data-view=tabletop]) .mapLibreControls[data-compact]{top:12px;right:12px;gap:6px}
+:global([data-view=tabletop]) .mapLibreControls[data-compact] button{width:44px;height:44px;border:0;border-radius:50%;background:#12181cf0;color:#ece5d8;box-shadow:0 3px 10px #0007}
+:global([data-view=tabletop]) .mapLibreControls[data-compact] button:hover:not(:disabled){background:#2c3942;color:#fff}
+:global([data-view=tabletop]) .mapDiscoveryLegend[data-compact]{top:12px;left:12px;max-width:calc(100% - 190px);gap:3px 12px;padding:9px 15px;border:0;border-radius:19px;background:#12181cf0;color:#ece5d8;font:400 13px/1.3 var(--cp-font-text);box-shadow:0 3px 10px #0007}
+:global([data-view=tabletop]) .mapDiscoveryLegend li>span{color:#d9d3c6}

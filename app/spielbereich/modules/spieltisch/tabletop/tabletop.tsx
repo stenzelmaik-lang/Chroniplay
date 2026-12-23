@@ -127,7 +127,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   for(const el of list.children){
    if(!(el instanceof HTMLElement))continue;const {plate,id}=el.dataset,box=plate==='figure'?world.figureBox(id):world.thingBox(id);el.style.visibility=box?'':'hidden';if(!box)continue;
    el.style.transform=`translate(${Math.round(box.x*2)/2}px,${Math.round(box.y*2)/2}px)`;el.style.width=Math.round(box.width)+'px';el.style.height=Math.round(box.height)+'px';
-   if(plate==='figure'&&el.firstElementChild)standing.push({el,x:box.x+box.width/2,y:box.y+box.height});
+   if(plate==='figure'&&el.firstElementChild)standing.push({el,x:box.x+box.width/2,y:el.dataset.object?box.y:box.y+box.height});
   }
   for(const one of standing){
    const near=standing.reduce((room,other)=>other===one||Math.abs(other.y-one.y)>42?room:Math.min(room,Math.abs(other.x-one.x)-8),200);

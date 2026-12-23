@@ -8,3 +8,11 @@
 .actions button{display:inline-flex;align-items:center;gap:5px;min-height:34px;padding:0 10px;border:1px solid #c5a46a55;border-radius:6px;background:#182125;color:#eee5d2;font-size:12px;cursor:pointer}
 .actions .primary{background:#d6b36f;color:#171b1b;border-color:#d6b36f}
 .actions button:disabled{opacity:.5;cursor:default}
+/* 3D table at the Spieltisch: same pocket, round and quiet. */
+:global([data-view=tabletop]) .hint{color:#d9d3c6;font:400 15px/1.5 var(--cp-font-text)}
+:global([data-view=tabletop]) .empty{border:0;border-radius:20px;background:#ffffff0d;color:#b9b6ab;font-size:14px;line-height:1.5}
+:global([data-view=tabletop]) .list>li{padding:12px;border:0;border-radius:22px;background:#ffffff0d}
+:global([data-view=tabletop]) .list strong{color:#ece5d8;font:400 18px/1.25 var(--cp-font-title)}
+:global([data-view=tabletop]) .actions button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
+:global([data-view=tabletop]) .actions button:hover:not(:disabled){background:#ffffff2b}
+:global([data-view=tabletop]) .actions .primary,:global([data-view=tabletop]) .actions .primary:hover:not(:disabled){background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a;font-weight:700}

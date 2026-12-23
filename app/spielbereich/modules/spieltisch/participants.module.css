@@ -141,6 +141,27 @@
  :global([data-view=tabletop]) .avatar{width:37px;height:37px;font-size:13px}
  :global([data-view=tabletop]) .rosterFold{display:none}
  :global([data-view=tabletop]) .actions{top:66px}
+ :global([data-view=tabletop]:has(aside[data-cover])) .ownHint{display:none}
  :global([data-view=tabletop]) .drawer{inset:132px 8px auto;max-height:calc(100dvh - 140px)}
 }
 :global([data-view=tabletop]) .tip>span[role=tooltip]{padding:8px 14px;border:0;border-radius:17px;background:#2c3942;color:#ece5d8;font:400 13px/1.35 var(--cp-font-text);box-shadow:0 8px 22px #0009}
+:global([data-view=tabletop]) .content{padding:22px 28px 30px;font:400 15px/1.6 var(--cp-font-text)}
+:global([data-view=tabletop]) .content h3{color:#ece5d8;font:400 26px/1.25 var(--cp-font-title)}
+:global([data-view=tabletop]) .content h4{color:#f0dcc0;font:400 20px/1.35 var(--cp-font-title)}
+:global([data-view=tabletop]) .caption{font-size:13px!important;letter-spacing:0;text-transform:none}
+:global([data-view=tabletop]) .sectionTabs{gap:5px;padding-bottom:16px;border-bottom-color:#ffffff14}
+:global([data-view=tabletop]) .sectionTabs>button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ffffff0f;color:#d6d3c8;font-size:14px}
+:global([data-view=tabletop]) .sectionTabs>button:hover{background:#ffffff24;color:#fff}
+:global([data-view=tabletop]) .sectionTabs>button:is([aria-selected=true],[aria-pressed=true],[aria-current=page],[aria-current=true]){border:0;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .characterSheet .checkTrait{min-height:44px;margin:4px 0;padding:6px 16px;border-color:transparent;border-radius:22px;background:#ffffff0f;color:#ece5d8;font-size:14px}
+:global([data-view=tabletop]) .characterSheet .checkTrait b{color:#d9b98a}
+:global([data-view=tabletop]) .characterSheet .checkTrait:hover:not(:disabled){border-color:#d9925f}
+:global([data-view=tabletop]) .characterSheet .checkTrait[data-preset=true]{border-color:#f3b98c;color:#f3b98c;box-shadow:0 0 0 1px #f3b98c55,0 0 16px #d9925f4d}
+:global([data-view=tabletop]) .characterSheet .checkTrait[aria-pressed=true]{border-color:transparent;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a;box-shadow:none}
+:global([data-view=tabletop]) .characterSheet .checkTrait[aria-pressed=true] b{color:#1d110a}
+:global([data-view=tabletop]) .content>div[role=alert] button,:global([data-view=tabletop]) .characterChoice select{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8}
+:global([data-view=tabletop]) .figureCard{border:0;border-radius:22px;background:#ffffff0d}
+:global([data-view=tabletop]) .figureGallery img{border-radius:16px}
+:global([data-view=tabletop]) .galleryThumbs button{border:0;border-radius:14px}
+:global([data-view=tabletop]) .playerTraits li{padding:5px 13px;border:0;border-radius:14px;background:#ffffff14;color:#ece5d8;font-size:13px}
+@media(max-width:700px){:global([data-view=tabletop]) .content{padding:18px 18px 26px}}

@@ -302,7 +302,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
    --tt-left / --tt-right / --tt-bottom: the free strip at the bottom where narration, checks and throws appear. */
 .app[data-view=tabletop]{--rail-w:0px;--accent:#f3b98c;--line:#ffffff1f;--tt-glass:#12181cf2;--tt-raised:#1f292f;--tt-hover:#2c3942;--tt-soft:#b9b6ab;--tt-copper:linear-gradient(170deg,#eeb68e,#c47b4a);--tt-ink:#1d110a;--tt-shadow:0 16px 38px #000a,0 2px 7px #0008,inset 0 1px #ffffff12,0 0 0 1px #ffffff17;--tt-left:116px;--tt-right:14px;--tt-bottom:14px;--tt-strip:calc(100% - var(--tt-left) - var(--tt-right));background:#07090b;color:#ece5d8;font-family:var(--cp-font-text)}
 .app[data-view=tabletop]:has([data-side=body]){--tt-left:322px}
-@media(min-width:1180px){.app[data-view=tabletop]:has(.rightDrawer){--tt-right:420px}.app[data-view=tabletop]:has(.diceDrawer){--tt-right:456px}}
+@media(min-width:1180px){.app[data-view=tabletop]:has(.rightDrawer){--tt-right:420px}.app[data-view=tabletop]:has(.diceDrawer){--tt-right:456px}.app[data-view=tabletop]:has(.resizableDrawer){--tt-right:var(--tt-drawer,420px)}}
 .app[data-view=tabletop] .stage,.app[data-view=tabletop] .hud{inset:0}
 /* The upper edge gets darker so that seats and buttons stay readable on every picture. */
 .app[data-view=tabletop] .stage::before{content:'';position:absolute;z-index:1;inset:0 0 auto;height:120px;background:linear-gradient(#07090bcc,#07090b00);pointer-events:none}
@@ -313,7 +313,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop]{--tt-pills:360px}
 .app[data-view=tabletop][data-gm]{--tt-pills:270px}
 .app[data-view=tabletop]:not(:has([data-side=pressure])){--tt-pills:46px}
-.app[data-view=tabletop] .topbar{display:grid;grid-template-columns:minmax(var(--tt-pills),1fr) auto minmax(max-content,1fr);align-items:start;gap:12px;height:auto;padding:12px 14px 0;border:0;background:none;pointer-events:none}
+.app[data-view=tabletop] .topbar{z-index:31;display:grid;grid-template-columns:minmax(var(--tt-pills),1fr) auto minmax(max-content,1fr);align-items:start;gap:12px;height:auto;padding:12px 14px 0;border:0;background:none;pointer-events:none}
 .app[data-view=tabletop] .topbar>*{pointer-events:auto}
 .app[data-view=tabletop] .simulation{justify-self:end;gap:8px;margin-top:6px}
 .app[data-view=tabletop] .regieWindow{gap:9px;min-height:46px;padding:0 19px 0 16px;border:0!important;border-radius:23px;background:var(--tt-glass)!important;color:#ece5d8!important;font-size:15px;box-shadow:var(--tt-shadow)}
@@ -337,18 +337,44 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .rightDrawer{right:14px}
 .app[data-view=tabletop] .leftDrawer{left:116px}
 .app[data-view=tabletop] .drawer>header{padding:20px 18px 14px 24px;border-bottom-color:#ffffff14;background:none;box-shadow:none}
-.app[data-view=tabletop] .drawer>header small{color:#f3b98c}
+.app[data-view=tabletop] .drawer>header small{color:#f3b98c;font-size:13px;letter-spacing:.01em}
 .app[data-view=tabletop] .drawer>header>button{flex:none;width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14;color:#ece5d8}
 .app[data-view=tabletop] .drawer>header>button:hover{background:#ffffff29}
 .app[data-view=tabletop] .drawerBody{padding:18px 24px 26px;font-size:15px}
-.app[data-view=tabletop] .drawerBody>button,.app[data-view=tabletop] .drawerBody section button{min-height:46px;padding:10px 18px;border:0;border-radius:23px;background:#ffffff17;color:#ece5d8;font-size:14px}
-.app[data-view=tabletop] .drawerBody>button:hover,.app[data-view=tabletop] .drawerBody section button:hover{background:#ffffff2b}
+.app[data-view=tabletop] .drawerBody>button,.app[data-view=tabletop] .drawerBody section button:not([data-notebook] *){min-height:46px;padding:10px 18px;border:0;border-radius:23px;background:#ffffff17;color:#ece5d8;font-size:14px}
+.app[data-view=tabletop] .drawerBody>button:hover,.app[data-view=tabletop] .drawerBody section button:not([data-notebook] *):hover{background:#ffffff2b}
+.app[data-view=tabletop] .drawerBody>button+button{margin-top:8px}
+.app[data-view=tabletop] .drawerBody>p:first-child{margin-top:0}
+.app[data-view=tabletop] .drawerBody>p:first-child+button{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;margin-top:16px;background:var(--tt-copper);color:var(--tt-ink);font-size:16px;font-weight:700}
+.app[data-view=tabletop] .drawerBody>p:first-child+button:hover:not(:disabled){background:var(--tt-copper);filter:brightness(1.07)}
+.app[data-view=tabletop] .drawerBody>p:first-child+button+button{width:100%}
+.app[data-view=tabletop] .drawerBody>button:disabled,.app[data-view=tabletop] .drawerBody section button:disabled{opacity:.5}
 .app[data-view=tabletop] .drawerBody .noteToggle{justify-content:center}
-.app[data-view=tabletop] .drawerBody :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea){min-height:46px;border:0;border-radius:16px;background:#ffffff12;color:#ece5d8;font-size:15px;box-shadow:inset 0 0 0 1px #ffffff1f}
+.app[data-view=tabletop] .drawerBody :is(input:not([type=checkbox],[type=radio],[type=range],[type=color]),select,textarea):not([data-notebook] *){min-height:46px;border:0;border-radius:16px;background:#ffffff12;color:#ece5d8;font-size:15px;box-shadow:inset 0 0 0 1px #ffffff1f}
+.app[data-view=tabletop] .drawerBody>h3{margin:24px 0 8px;color:#f3b98c;font:400 20px/1.25 var(--cp-font-title)}
+.app[data-view=tabletop] .drawerBody>:is(ol,ul):not([class]){display:grid;gap:10px;margin:0;padding:0 0 0 19px;list-style:disc;color:#d9d3c6;line-height:1.5}
+.app[data-view=tabletop] .drawerBody>:is(ol,ul):not([class]) li::marker{color:#d9925f}
+.app[data-view=tabletop] .drawerBody .placedList button{display:flex;align-items:center;gap:13px;min-height:46px;padding:9px 18px;border:0;border-radius:23px;background:#ffffff12;color:#ece5d8;font:400 15px/1.3 var(--cp-font-text)}
+.app[data-view=tabletop] .drawerBody .placedList button:hover{background:#ffffff26}
+.app[data-view=tabletop] .drawerBody .placedList svg{flex:none;width:16px;height:16px;color:#f3b98c}
+.app[data-view=tabletop] .notebookHead .hint{font-size:14px}
+.app[data-view=tabletop] .notebookHead>:last-child{flex:none}
+.app[data-view=tabletop] .noteListItem{margin-top:10px;padding:14px 18px;border:0;border-radius:20px;background:#ffffff0d}
+.app[data-view=tabletop] .noteListItem>small{color:#f3b98c;font-size:13px}
+.app[data-view=tabletop] .noteListItem>p{margin:6px 0 0;font:400 16px/1.45 var(--cp-font-title)}
+.app[data-view=tabletop] .rawRoll,.app[data-view=tabletop] .moreScenes{margin:6px 0 0;padding:0;border:0;background:none}
+.app[data-view=tabletop] :is(.rawRoll,.moreScenes)>summary{display:flex;align-items:center;gap:10px;min-height:46px;margin:0 0 10px;padding:0 18px;border-radius:23px;background:#ffffff17;color:#ece5d8;font:400 15px/1.3 var(--cp-font-text);list-style:none;cursor:pointer}
+.app[data-view=tabletop] :is(.rawRoll,.moreScenes)>summary::before{content:'';width:8px;height:8px;margin:0 2px;border:solid #f3b98c;border-width:0 2px 2px 0;rotate:-45deg;transition:rotate .18s}
+.app[data-view=tabletop] :is(.rawRoll,.moreScenes)[open]>summary::before{rotate:45deg}
+.app[data-view=tabletop] :is(.rawRoll,.moreScenes)>summary:hover{background:#ffffff2b}
+.app[data-view=tabletop] .resizeHandle{border-radius:28px}
 .app[data-view=tabletop] .diceDesk :global(.dice-panel){padding:0;border:0;border-radius:0;background:none;box-shadow:none}
 .app[data-view=tabletop] .diceDesk :global(.dice-panel h2){font-size:22px}
 .app[data-view=tabletop] .diceDesk :global(.dice-panel > .button){min-height:52px;margin-top:6px;border-radius:26px;background:var(--tt-copper);color:var(--tt-ink);font-size:16px}
-.app[data-view=tabletop] .checkPointer{padding:13px 14px 13px 18px;border:0;border-radius:22px;background:#d9925f29}
+.app[data-view=tabletop] .checkPointer{flex-wrap:wrap;padding:14px 14px 14px 20px;border:0;border-radius:26px;background:#d9925f29}
+.app[data-view=tabletop] .checkPointer span{flex:1 1 170px}
+.app[data-view=tabletop] .checkPointer small{color:#f3b98c;font-size:13px;letter-spacing:0;text-transform:none}
+.app[data-view=tabletop] .checkPointer strong{font:400 18px/1.25 var(--cp-font-title)}
 .app[data-view=tabletop] .checkPointer button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
 .app[data-view=tabletop] .toast{top:84px;bottom:auto;padding:13px 20px;border:0;border-radius:24px;background:#12181cfa;box-shadow:var(--tt-shadow);font-size:15px}
 .app[data-view=tabletop] .toast.error{background:#4a2624fa}
@@ -384,10 +410,23 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .publication button:has(>svg:only-child){padding:0}
 .app[data-view=tabletop] .publication button:hover{background:#ffffff2b}
 .app[data-view=tabletop] .publication:not(:has(svg)) button:first-child:not(:only-child){background:var(--tt-copper);color:var(--tt-ink);font-weight:700}
-.app[data-view=tabletop] .tableMapMount{bottom:18px;height:min(560px,calc(100% - 110px));width:min(860px,calc(100% - 250px))}
-.app[data-view=tabletop] .tableMap{padding:4px 16px 16px;border-radius:28px}
-.app[data-view=tabletop] .tableMapCanvas{border-radius:16px;overflow:hidden}
+.app[data-view=tabletop] .tableMapMount{--atlas-brass:#f3b98c;--atlas-line:#ffffff1f;inset:auto var(--tt-right) 14px var(--tt-left);width:min(900px,var(--tt-strip));height:min(600px,calc(100% - 98px));margin-inline:auto;transform:none}
+.app[data-view=tabletop] .tableMap{padding:0 14px 14px;border:0;border-radius:28px;background:#12181cfa;color:#ece5d8;box-shadow:var(--tt-shadow)}
+.app[data-view=tabletop] .tableMap>header{gap:14px;padding:14px 2px 12px 12px}
+.app[data-view=tabletop] .tableMap>header small{font:400 13px/1.3 var(--cp-font-text);letter-spacing:0}
+.app[data-view=tabletop] .tableMap h2{font:400 25px/1.2 var(--cp-font-title)}
+.app[data-view=tabletop] .tableMap>header button{justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:#ffffff14;color:#ece5d8}
+.app[data-view=tabletop] .tableMap>header button:hover{background:#ffffff29}
+.app[data-view=tabletop] .tableMapFallback button{min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#ffffff17;color:#ece5d8}
+.app[data-view=tabletop] .tableMapCanvas{border:0;border-radius:18px;outline:0;overflow:hidden}
+.app[data-view=tabletop] .tableMapPreview{left:12px;bottom:12px;padding:8px;border:0;border-radius:16px;background:#12181cf5;color:#ece5d8}
+.app[data-view=tabletop] .tableMapPreview img{border-radius:10px}
+.app[data-view=tabletop] .tableMapCredits{margin:8px 6px -4px 0;padding:0;background:none;font:400 12px/1.3 var(--cp-font-text)}
+.app[data-view=tabletop] .tableMapCredits :is(a,summary){color:var(--tt-soft)}
 @media(prefers-reduced-motion:reduce){.app[data-view=tabletop] .welcome{animation:none}}
+
+/* Tablets: the pressure pills move into a line of their own, so the seats keep their room. */
+@media(max-width:1000px){.app[data-view=tabletop],.app[data-view=tabletop][data-gm]{--tt-pills:46px}}
 
 /* Phones: tools as a row at the bottom, own condition and pressure as one line under the header. */
 @media(max-width:700px){
@@ -417,5 +456,5 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
  .app[data-view=tabletop] .checkNotice span{flex-basis:0}
  .app[data-view=tabletop] .selectionTools{justify-content:center;padding:10px 12px}
  .app[data-view=tabletop] .selectionHead{flex-basis:100%;max-width:none;justify-content:center}
- .app[data-view=tabletop] .tableMapMount{bottom:84px;width:calc(100% - 16px);height:min(420px,calc(100% - 210px))}
+ .app[data-view=tabletop] .tableMapMount{bottom:84px;height:min(560px,calc(100% - 200px))}
 }

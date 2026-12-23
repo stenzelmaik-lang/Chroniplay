@@ -95,3 +95,19 @@
 :global([data-room=notizen]) .paper {outline:5px solid var(--stone);outline-offset:1px;box-shadow:0 0 0 8px var(--edge),0 16px 42px #000a}
 :global([data-room=notizen]) .sheet {box-shadow:inset 12px 0 24px #51371618}
 :global([data-room=notizen]) .topic {font-family:Georgia,serif}
+/* 3D table at the Spieltisch: the index in the round look of this view; the page stays paper. */
+:global([data-view=tabletop]) .notebook{--nb-gold:#f3b98c;--nb-frame-line:#ffffff1f}
+:global([data-view=tabletop]) .notebook .newPage{min-height:50px;border:0;border-radius:25px;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a;font-size:16px}
+:global([data-view=tabletop]) .notebook .newPage:hover{filter:brightness(1.07)}
+:global([data-view=tabletop]) .notebook .search{min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#ffffff12;box-shadow:inset 0 0 0 1px #ffffff1f}
+:global([data-view=tabletop]) .notebook .search input{font-size:15px}
+:global([data-view=tabletop]) .notebook .search:focus-within{box-shadow:inset 0 0 0 2px #f3b98c}
+:global([data-view=tabletop]) .notebook .tagFilter button{min-height:36px;padding:0 14px;border:0;border-radius:18px;background:#ffffff12;font-size:13px}
+:global([data-view=tabletop]) .notebook .tagFilter button[aria-pressed=true]{background:#d9925f40}
+:global([data-view=tabletop]) .notebook .count{font-size:13px}
+:global([data-view=tabletop]) .notebook .pageList{gap:6px}
+:global([data-view=tabletop]) .notebook .pageList button{padding:13px 18px;border:0;border-radius:20px;background:#ffffff0d}
+:global([data-view=tabletop]) .notebook .pageList button:hover,:global([data-view=tabletop]) .notebook .pageList button[aria-current=true]{background:#ffffff1f}
+:global([data-view=tabletop]) .notebook .meta span{padding:1px 8px;border:0;border-radius:9px;background:#ffffff14}
+:global([data-view=tabletop]) .notebook .paper{border-radius:5px 24px 24px 5px}
+:global([data-view=tabletop]) .notebook .sheet button{min-height:40px;border-radius:20px}

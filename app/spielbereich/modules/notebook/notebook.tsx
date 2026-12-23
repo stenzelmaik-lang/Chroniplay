@@ -216,7 +216,7 @@ export function Notebook({ a, layout, memberId }: { a: Actor; layout: "wide" | "
     </div>
   </article> : <div className={styles.placeholder}><p>{readOnly ? "Wähle links eine Seite." : "Wähle eine Seite oder beginne eine neue."}</p></div>;
 
-  return <div className={`${styles.notebook} ${narrow ? styles.narrow : styles.wide}`} data-editing={editing || undefined}>
+  return <div className={`${styles.notebook} ${narrow ? styles.narrow : styles.wide}`} data-notebook data-editing={editing || undefined}>
     {readOnly && <p className={styles.readNote}>Notizbuch von {data.owner.name} · nur lesen. Übernommene Briefe sind ausgeblendet.</p>}
     {(!narrow || !editing) && list}
     {(!narrow || editing) && sheet}

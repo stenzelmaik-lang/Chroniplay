@@ -207,3 +207,23 @@
   .metrics > div:nth-child(odd) { border-left: 0; }
   .metrics > div:nth-child(n + 3) { border-top: 1px solid #bfa57435; }
 }
+
+/* 3D table: the same journal in the round, quiet look of this view. */
+:global([data-view=tabletop]) .journal{--journal-brass:#f3b98c;--journal-paper:#ece5d8;--journal-muted:#b9b6ab;--journal-felt:#ffffff0d;--journal-line:#ffffff1a;gap:16px;font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) .views{padding:4px;border:0;border-radius:25px;background:#ffffff12}
+:global([data-view=tabletop]) .views button{min-height:44px;border:0;border-radius:22px;font-size:14px}
+:global([data-view=tabletop]) .views button[aria-pressed="true"]{background:#ffffff26;color:#fff}
+:global([data-view=tabletop]) .filter{gap:7px;font-size:13px}
+:global([data-view=tabletop]) .group,:global([data-view=tabletop]) .statistics{overflow:hidden;border:0;border-radius:20px;background:#ffffff0d}
+:global([data-view=tabletop]) .person{padding:12px 18px 8px;border:0;border-radius:0;background:none}
+:global([data-view=tabletop]) .person h3,:global([data-view=tabletop]) .distribution h3{font:400 18px/1.3 var(--cp-font-title)}
+:global([data-view=tabletop]) .person>span,:global([data-view=tabletop]) .distribution header>span{font-size:13px}
+:global([data-view=tabletop]) .rolls{padding:0 6px 6px}
+:global([data-view=tabletop]) .rolls li+li{border:0}
+:global([data-view=tabletop]) .roll{min-height:50px;padding:8px 12px;border-radius:16px}
+:global([data-view=tabletop]) .roll:hover{background:#ffffff17}
+:global([data-view=tabletop]) .rollIdentity strong{font-size:15px;font-weight:400}
+:global([data-view=tabletop]) .rollIdentity small,:global([data-view=tabletop]) .outcome{font-size:13px}
+:global([data-view=tabletop]) .journal .metrics dd{font:400 27px/1.1 var(--cp-font-title)}
+:global([data-view=tabletop]) .journal .clear{min-height:46px;padding:0 18px;border:0;border-radius:23px;background:#ffffff17}
+:global([data-view=tabletop]) .reset p{font-size:13px}
