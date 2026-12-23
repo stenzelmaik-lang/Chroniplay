@@ -77,3 +77,21 @@
 .switch span{display:grid;gap:2px}.switch strong{font-size:13px;color:#f0dcae}.switch small{font-size:12px;color:#a59d8c}
 .switch button{flex:none;width:auto;min-width:64px;min-height:34px;padding:4px 12px;border:1px solid #5f5745;border-radius:999px;background:#262923;color:#d9cfbd;font-weight:600}
 .switch[data-on=true] button{border-color:#7fae8a;background:#24402e;color:#dff2e3}
+
+/* 3D table (data-view="tabletop"): the check at the own sheet in the look of the table. */
+:global([data-view=tabletop]) .checkBar{column-gap:18px;row-gap:8px;padding:16px 18px 16px 20px;border:0;border-radius:22px;background:#1b2429;box-shadow:0 0 0 1.5px #d9925f88,0 12px 26px #0007}
+:global([data-view=tabletop]) .panel[data-state=done] .checkBar{box-shadow:0 0 0 1.5px #9fd3a866,0 12px 26px #0007}
+:global([data-view=tabletop]) .kicker{color:#f3b98c;font-size:13px;letter-spacing:0;text-transform:none}
+:global([data-view=tabletop]) .panel[data-state=done] .kicker{color:#9fd3a8}
+:global([data-view=tabletop]) .checkBar strong{font:400 21px/1.2 var(--cp-font-title);color:#ece5d8}
+:global([data-view=tabletop]) .steps li{min-height:32px;padding:4px 12px;border:0;background:#ffffff12;font-size:13px}
+:global([data-view=tabletop]) .steps li[data-done=true]{background:#d6b36f2e;color:#e4c589}
+:global([data-view=tabletop]) .steps li:has(>button){padding:0}
+:global([data-view=tabletop]) .steps li>button{display:flex;align-items:center;gap:7px;min-height:44px;padding:4px 16px;border:0;border-radius:22px;background:#ffffff14;color:inherit;font-size:14px;cursor:pointer}
+:global([data-view=tabletop]) .steps li>button[aria-pressed=true]{background:none}
+:global([data-view=tabletop]) .checkBar p{margin:0}
+:global([data-view=tabletop]) .rollButton{min-height:50px;padding:0 22px;border:0;border-radius:25px;background:var(--tt-copper);color:var(--tt-ink);font-size:16px;font-weight:700}
+:global([data-view=tabletop]) .rollButton:disabled{background:#ffffff14;color:#b9b6ab;font-size:14px;font-weight:400}
+:global([data-view=tabletop]) .panel select{min-height:44px;border:0;border-radius:14px;background:#ffffff14;color:#ece5d8}
+:global([data-view=tabletop]) .panel select option{background:#1b2429}
+:global([data-view=tabletop]) .selectionHint,:global([data-view=tabletop]) .pool small{color:#b9b6ab;font-size:13px}

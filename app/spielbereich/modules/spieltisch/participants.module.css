@@ -143,3 +143,4 @@
  :global([data-view=tabletop]) .actions{top:66px}
  :global([data-view=tabletop]) .drawer{inset:132px 8px auto;max-height:calc(100dvh - 140px)}
 }
+:global([data-view=tabletop]) .tip>span[role=tooltip]{padding:8px 14px;border:0;border-radius:17px;background:#2c3942;color:#ece5d8;font:400 13px/1.35 var(--cp-font-text);box-shadow:0 8px 22px #0009}

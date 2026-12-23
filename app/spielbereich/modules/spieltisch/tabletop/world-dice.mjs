@@ -27,7 +27,7 @@ export function createDice(table,tray,disc){
  }
  /** @param {(index:number,position:THREE.Vector3,rotation:THREE.Quaternion)=>void} write */
  function pose(write){size.setScalar(radius);for(const {mesh,list} of piles){list.forEach((i,k)=>{write(i,place,turn);mesh.setMatrixAt(k,matrix.compose(place,turn.multiply(labels[i]),size));});mesh.instanceMatrix.needsUpdate=true;}}
- const poseHand=()=>pose((i,p,q)=>{const h=heap[i];p.set(h.x,h.y,h.z).applyQuaternion(tilt);p.x+=spot[0];p.y+=hand.y;p.z+=spot[1];q.copy(roll).multiply(h.q);});
+ const poseHand=()=>pose((i,p,q)=>{const h=heap[i];p.set(h.x,h.y,h.z).applyQuaternion(tilt);p.x+=spot[0];p.y+=hand.y;p.z+=spot[1];q.copy(roll).multiply(h.turn);});
  /** Successes glow golden, ones red, the rest steps back. */
  function mark(marks,instant){
   if(!marks)return undefined;const colors=marks.map(m=>m==='gone'?half:m==='no'?faded:white),plain=marks.every(m=>m==='no');

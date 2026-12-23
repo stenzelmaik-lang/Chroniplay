@@ -369,7 +369,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .openRegie{display:inline-flex;align-items:center;justify-content:center;gap:10px;grid-column:-2;grid-row:1/span 5;align-self:center;min-height:50px;padding:0 24px;border:0;border-radius:25px;background:var(--tt-copper);color:var(--tt-ink)!important;font-size:16px!important;font-weight:700!important;white-space:nowrap;box-shadow:0 8px 22px #c27a4a4d,inset 0 1px #fff7;cursor:pointer}
 .openRegie:hover{filter:brightness(1.07)}
 .app[data-view=tabletop] .tableNotice{top:84px;padding:12px 22px;border:0;background:var(--tt-glass);color:#ece5d8;font:400 17px/1.35 var(--cp-font-title);box-shadow:var(--tt-shadow)}
-.app[data-view=tabletop] .checkNotice{inset:84px var(--tt-right) auto var(--tt-left);gap:12px;width:min(560px,var(--tt-strip));max-width:none;margin-inline:auto;padding:14px 14px 14px 26px;border:0;border-radius:30px;background:#12181cfa;box-shadow:var(--tt-shadow),0 0 0 2px #d9925f}
+.app[data-view=tabletop] .checkNotice{inset:84px auto auto calc(50% - (var(--tt-right) - 14px)/2);gap:12px;width:min(540px,100% - 130px - var(--tt-right));max-width:none;transform:translateX(-50%);padding:14px 14px 14px 26px;border:0;border-radius:30px;background:#12181cfa;box-shadow:var(--tt-shadow),0 0 0 2px #d9925f}
 .app[data-view=tabletop] .checkNotice span{flex:1}
 .app[data-view=tabletop] .checkNotice span small{color:#f3b98c;font:400 13px/1.35 var(--cp-font-text);letter-spacing:0;text-transform:none}
 .app[data-view=tabletop] .checkNotice span strong{font:400 21px/1.2 var(--cp-font-title)}
@@ -413,7 +413,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
  .openRegie{width:100%;margin-top:8px}
  .app[data-view=tabletop] .tableNotice{top:118px;max-width:calc(100% - 16px)}
  .app[data-view=tabletop] .toast{top:66px}
- .app[data-view=tabletop] .checkNotice{top:118px;padding:14px 14px 14px 20px;flex-wrap:nowrap;border-radius:26px}
+ .app[data-view=tabletop] .checkNotice{inset:118px 8px auto;width:auto;transform:none;padding:14px 14px 14px 20px;flex-wrap:nowrap;border-radius:26px}
  .app[data-view=tabletop] .checkNotice span{flex-basis:0}
  .app[data-view=tabletop] .selectionTools{justify-content:center;padding:10px 12px}
  .app[data-view=tabletop] .selectionHead{flex-basis:100%;max-width:none;justify-content:center}
