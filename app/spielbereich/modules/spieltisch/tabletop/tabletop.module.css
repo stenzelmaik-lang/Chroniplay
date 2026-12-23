@@ -13,10 +13,12 @@
 .name,.title{position:absolute;left:50%;display:flex;align-items:center;gap:6px;width:max-content;max-width:186px;overflow:hidden;border-radius:15px;color:#ece5d8;font:400 13px/1.25 var(--cp-font-text);text-overflow:ellipsis;white-space:nowrap}
 .name{top:100%;flex-wrap:wrap;justify-content:center;gap:2px 6px;max-width:var(--room,200px);padding:5px 12px;transform:translate(-50%,1px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:#0d1215d9;box-shadow:0 0 0 1px #ffffff1f,0 4px 12px #0007;pointer-events:auto;touch-action:none;cursor:pointer}
 .plate[data-object] .name{top:auto;bottom:calc(100% + 5px);transform:translate(-50%,0)}
+.plate[data-object][data-below] .name{top:100%;bottom:auto;transform:translate(-50%,1px)}
 .name[data-own]{box-shadow:0 0 0 1px #d9925faa,0 4px 12px #0007}
 .name[data-asked]{background:#5a3a22f2;box-shadow:0 0 0 1px #f3b98c,0 4px 14px #0008}
 .plate[data-selected] .name{box-shadow:0 0 0 2px #f3b98c,0 4px 14px #0008}
 .title{bottom:calc(100% + 6px);padding:5px 12px;transform:translate(-50%,4px);background:#0d1215f2;box-shadow:0 0 0 1px #ffffff1f,0 6px 16px #0009;opacity:0;transition:opacity .16s,transform .16s}
+.plate[data-below] .title{top:calc(100% + 6px);bottom:auto}
 .plate[data-hover] .title,.plate[data-selected] .title,.plate:focus-visible .title{opacity:1;transform:translate(-50%,0)}
 /* What only the GM sees wears a small mark at its upper corner, clear of the names. */
 .mark{position:absolute;right:0;top:0;transform:translate(35%,-45%)}

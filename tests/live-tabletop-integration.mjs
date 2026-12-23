@@ -1,5 +1,7 @@
 import {randomUUID} from 'node:crypto';
 import {engineFixture} from './fixtures/engine-character.mjs';
+import {emptyScene} from '../domain/story-scene.ts';
+import {emptyStory} from '../domain/command-workspace.ts';
 // Tabletop view: places of the player figures and the own dice tray. Everything else on the table keeps its existing routes.
 export async function liveTabletopIntegration({req,check,base,ids,localSql,sqlQuote}){
  const sessionId=randomUUID(),key='live-tabletop:chronik-von-kleve:'+sessionId,same={Origin:base};
@@ -12,7 +14,7 @@ export async function liveTabletopIntegration({req,check,base,ids,localSql,sqlQu
  const choose=(who,characterId)=>req('/api/character-selection',who,'PATCH',{characterId}),earlier={};
  for(const [who,id] of [['a',mine],['b',other]]){earlier[who]=(await req('/api/character-selection',who)).d.characterId;check((await choose(who,id)).s===200,'TABLETOP '+who+' chooses the own figure through the existing route');}
  await req('/api/live-table','gm','POST',{action:'start',sessionId,title:'SYNTHETIC tabletop',create:true});
- const url='/api/live-stage?sessionId='+sessionId,plain=who=>req(url,who),table=who=>req(url+'&tabletop=1',who),start=(await table('gm')).d,runId=start.runId;
+ const url='/api/live-stage?sessionId='+sessionId,plain=(who,extra='')=>req(url+extra,who),table=(who,extra='')=>req(url+'&tabletop=1'+extra,who),start=(await table('gm')).d,runId=start.runId;
  const post=(who,command,extra={},headers=same)=>req('/api/live-tabletop',who,'POST',{sessionId,runId,command,...extra},headers);
  const place=(characterId,u,v)=>({action:'placeFigure',characterId,u,v}),stored=()=>localSql(`SELECT value FROM settings WHERE key=${sqlQuote(key)}`,true)[0]?.value;
  // Reading: optional part, the answer without it stays exactly as before.
@@ -43,6 +45,14 @@ export async function liveTabletopIntegration({req,check,base,ids,localSql,sqlQu
  check((await req(url,'a')).d.tabletop===undefined&&!JSON.stringify((await req('/api/records?kind=notizen','b')).d).includes('burgund'),'TABLETOP the places are not reachable through other routes');
  const both=await Promise.all([post('a',place(mine,.3,.3)),post('b',place(other,.6,.6)),post('gm',{action:'setTray',cloth:'nacht'})]);
  const after=JSON.parse(stored());check(both.every(r=>r.s===200)&&after.figures[mine].u===.3&&after.figures[other].u===.6&&after.trays['sprint1-gm'].cloth==='nacht'&&after.trays['sprint1-a'].cloth==='burgund','TABLETOP simultaneous changes never overwrite each other');
+ // Scene cards in the Regie: the picture comes only together with the new part, and only to the SL.
+ const form=new FormData();form.set('file',new Blob([new Uint8Array([137,80,78,71,13,10,26,10])],{type:'image/png'}),'tabletop-scene.png');form.set('visibility','sl');
+ const picture=(await(await fetch(base+'/api/files',{method:'POST',headers:{...ids.gm,Origin:base},body:form})).json()).id,story=await req('/api/command-center/story','gm','POST',{action:'create',clientRequestId:randomUUID(),document:{...emptyStory(),title:'SYNTHETIC tabletop story'}});
+ const scene=await req('/api/command-center/scenes','gm','POST',{action:'create',clientRequestId:randomUUID(),document:{...emptyScene(story.d.story.id),title:'SYNTHETIC tabletop scene',backdropFileId:picture}});check(!!picture&&scene.s===201,'TABLETOP scene with a picture through the existing routes');
+ const card=d=>[...d.scenes,...d.moreScenes||[]].find(s=>s.id===scene.d.scene.id),cards=[(await plain('gm','&catalog=1')).d,(await table('gm','&catalog=1')).d];
+ check(card(cards[0])?.image===''&&card(cards[1])?.image===picture,'TABLETOP the scene picture comes only with the new part, the earlier answer keeps its empty field');
+ check(JSON.stringify([...cards[0].scenes,...cards[0].moreScenes||[]].map(s=>({...s,image:''})))===JSON.stringify([...cards[1].scenes,...cards[1].moreScenes||[]].map(s=>({...s,image:''}))),'TABLETOP apart from the pictures the list of scenes is the same');
+ for(const who of ['a','b']){const d=(await table(who,'&catalog=1')).d;check(!(d.scenes||[]).length&&!JSON.stringify(d).includes(picture)&&!JSON.stringify(d).includes('SYNTHETIC tabletop scene'),'TABLETOP '+who+' gets neither scenes nor their pictures');}
  // Restricted round: what a player does not see is not sent and cannot be addressed.
  const share=async roundView=>{const v=(await plain('gm')).d.vitals.version;return req('/api/live-vitals','gm','POST',{sessionId,runId,expectedVersion:v,table:{op:'settings',roundView}});};
  check((await share('shared')).s===200,'TABLETOP existing round setting limited');

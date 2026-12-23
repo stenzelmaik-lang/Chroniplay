@@ -5,7 +5,7 @@
  * calculated from it, and moving it in 3D gives a rectangle again. Nothing here is a second store.
  */
 import type {TabletopCommand,TrayLook,TraySpot,TabletopView} from '@/domain/live-tabletop';
-import type {Rect,StageObject} from '../types';
+import type {Rect,Snapshot,StageObject} from '../types';
 
 /** Shares of the free area beside the tray: 0/0 is far left, 1/1 is near right. */
 export type Spot={u:number;v:number};
@@ -78,6 +78,16 @@ export function rectAt(rect:Rect,spot:Spot,change:{w?:number;h?:number;r?:number
  const w=clamp(change.w??rect.w,.1,.65),h=clamp(change.h??rect.h,.13,.85),tilt=change.r??rect.r;
  const x=clamp(spot.u,0,1)*(1-w),y=clamp(spot.v,0,1)*(1-h);
  return {x,y,w,h,...(tilt===undefined?{}:{r:clamp(Math.round(tilt*10)/10,-40,40)})};
+}
+
+/**
+ * Answers to commands carry neither the places nor the pictures of the scenes; both only come when the table is asked for.
+ * What is known stays until then.
+ */
+export function withKnownTable(next:Snapshot,before:Snapshot|null):Snapshot{
+ if(next.tabletop||!before?.tabletop)return next;
+ const known=new Map([...before.scenes,...before.moreScenes||[]].map(s=>[s.id,s.image])),pictured=<T extends {id:string;image:string}>(list:T[])=>list.map(s=>s.image?s:{...s,image:known.get(s.id)||''});
+ return {...next,tabletop:before.tabletop,...next.catalogIncluded?{scenes:pictured(next.scenes),...next.moreScenes?{moreScenes:pictured(next.moreScenes)}:{}}:{}};
 }
 
 /* ---- Tilt and size ---- */

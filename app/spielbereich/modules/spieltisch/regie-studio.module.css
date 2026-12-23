@@ -126,3 +126,133 @@
 .headerStatus dd[data-tone=ok]{color:#bcd9b0}
 /* Phones: the status shrinks to its icon (details still open in place), so the title keeps its width. */
 @media(max-width:760px){.workHeader .place{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.headerStatus>summary{min-height:40px;padding:6px 9px}.headerStatusText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}.headerStatus>dl{position:fixed;left:12px;right:12px;top:auto;width:auto}.editMissing{margin:0 14px 6px}}
+
+/*
+ * ───────────── New look (data-desk="tabletop", see regie-window.module.css) ─────────────
+ * Three columns without boxes: lead the scene, table and round, everything prepared. Tools open in the right column,
+ * so the table stays in sight. Below 1020px one column at a time.
+ */
+:global([data-desk=tabletop]) .studio{--studio-ground:var(--desk-ground);--studio-surface:var(--desk-panel);--studio-sheet:var(--desk-sheet);--studio-raised:var(--desk-raised);--studio-line:var(--desk-line);--studio-gold:var(--desk-copper);--studio-ember:var(--desk-copper);--studio-text:var(--desk-text);--studio-muted:var(--desk-soft);
+ gap:0;padding:0;background:none;font:15px/1.45 var(--cp-font-text);
+ grid-template-columns:minmax(330px,1.12fr) minmax(0,1fr) minmax(300px,1fr);grid-template-rows:auto auto minmax(0,1fr);grid-template-areas:"top top top" "live live live" "lead table play"}
+:global([data-desk=tabletop]) .studio *{scrollbar-color:#ffffff2e transparent}
+:global([data-desk=tabletop]) .studio :focus-visible{outline:2.5px solid var(--desk-bright);outline-offset:2px}
+:global([data-desk=tabletop]) .studio ::selection{background:#d9925f59;color:#fff}
+:global([data-desk=tabletop]) .iconButton{width:38px;min-height:38px;border:0;border-radius:50%;color:var(--desk-soft)}
+:global([data-desk=tabletop]) .iconButton:hover,:global([data-desk=tabletop]) .iconButton[aria-expanded=true]{background:var(--desk-raised);color:var(--desk-text)}
+
+/* Scenes, place and preparation. */
+:global([data-desk=tabletop]) .top{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"evening scenes place pick" "evening scenes meta meta";gap:4px 12px;align-items:center;min-height:0;padding:10px 16px 0;border:0;border-radius:0;background:none}
+:global([data-desk=tabletop]) .eveningButton{grid-area:evening;flex-direction:column;justify-content:center;gap:5px;width:66px;min-height:68px;padding:0;border:0;border-radius:16px;background:var(--desk-raised);color:var(--desk-soft);font-size:13px}
+:global([data-desk=tabletop]) .eveningButton svg{width:20px;height:20px}
+:global([data-desk=tabletop]) .eveningButton:hover{background:var(--desk-hover);color:var(--desk-text)}
+:global([data-desk=tabletop]) .eveningButton[aria-expanded=true]{background:#ffffff2b;color:#fff}
+:global([data-desk=tabletop]) .eveningButton[aria-expanded=true] svg{color:var(--desk-bright)}
+:global([data-desk=tabletop]) .topMeta{grid-area:meta;justify-content:flex-end;gap:4px;margin:0}
+:global([data-desk=tabletop]) .top :is([class],label):has(>select){grid-area:pick;justify-self:end}
+:global([data-desk=tabletop]) .editLink{min-height:32px;padding:0 12px;border:0;border-radius:16px;color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .editLink:hover{background:var(--desk-raised);color:var(--desk-text)}
+:global([data-desk=tabletop]) .topMeta .iconButton{width:32px;min-height:32px}
+:global([data-desk=tabletop]) .headerStatus{font-size:13.5px}
+:global([data-desk=tabletop]) .headerStatus>summary{min-height:32px;padding:0 12px;border:0;border-radius:16px;color:var(--desk-soft)}
+:global([data-desk=tabletop]) .headerStatus>summary:hover,:global([data-desk=tabletop]) .headerStatus[open]>summary{background:var(--desk-raised);color:var(--desk-text)}
+:global([data-desk=tabletop]) .headerStatus>summary b{color:var(--desk-text)}
+:global([data-desk=tabletop]) .headerStatus>dl{z-index:60;padding:16px 20px;border:0;border-radius:20px;background:#1b2429;box-shadow:0 18px 44px #000c,inset 0 1px #ffffff12}
+:global([data-desk=tabletop]) .headerStatus dd[data-tone=ok]{color:var(--desk-good)}
+
+/* What lies on the table. */
+:global([data-desk=tabletop]) .live{gap:6px 14px;min-height:46px;margin:10px 16px;padding:6px 8px 6px 16px;border:0;border-radius:18px;background:#c27a4a1f;box-shadow:inset 0 0 0 1px #c27a4a4d}
+:global([data-desk=tabletop]) .liveLabel{color:var(--desk-bright);font:600 14px/1.2 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) .liveLabel::before{content:none}
+:global([data-desk=tabletop]) .liveItems{flex-wrap:wrap;gap:5px;max-height:76px;padding:1px 0;overflow:hidden auto}
+:global([data-desk=tabletop]) .liveItems>*{flex-shrink:1}
+:global([data-desk=tabletop]) .private{padding-right:8px;font-size:13px}
+
+/* Columns. */
+:global([data-desk=tabletop]) .lead,:global([data-desk=tabletop]) .table,:global([data-desk=tabletop]) .play{border:0;border-radius:0;box-shadow:inset 0 1px var(--desk-line);background:var(--desk-panel)}
+:global([data-desk=tabletop]) .lead{background:var(--desk-side)}
+:global([data-desk=tabletop]) .table{gap:0;box-shadow:inset 0 1px var(--desk-line),inset 1px 0 var(--desk-line),inset -1px 0 var(--desk-line)}
+:global([data-desk=tabletop]) .cards,:global([data-desk=tabletop]) .allTools{display:flex;flex:none;flex-wrap:nowrap;gap:2px;padding:7px 8px 6px;border:0;background:none;box-shadow:inset 0 -1px var(--desk-line)}
+:global([data-desk=tabletop]) .allTools::before{content:none}
+:global([data-desk=tabletop]) .cards button,:global([data-desk=tabletop]) .allTools button{position:relative;top:0;display:flex;flex:1 1 auto;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-width:0;min-height:52px;padding:5px 5px 4px;border:0;border-radius:14px;background:none;color:var(--desk-soft);font:400 12.5px/1.15 var(--cp-font-text);text-align:center;transition:background .16s,color .16s}
+:global([data-desk=tabletop]) .cards button{flex:1 1 0;font-size:13px}
+:global([data-desk=tabletop]) .cards button:hover,:global([data-desk=tabletop]) .allTools button:hover{background:#ffffff12;color:var(--desk-text)}
+:global([data-desk=tabletop]) .cards button[aria-current=true],:global([data-desk=tabletop]) .allTools button[aria-pressed=true]{border:0;background:#ffffff1f;color:#fff}
+:global([data-desk=tabletop]) .cards button[aria-current=true] svg,:global([data-desk=tabletop]) .allTools button[aria-pressed=true] svg{color:var(--desk-bright)}
+:global([data-desk=tabletop]) .cards kbd{display:none}
+:global([data-desk=tabletop]) .cards button>span{position:absolute;top:9px;left:calc(50% + 13px)}
+:global([data-desk=tabletop]) :is(.allTools,.zoneSwitch) b{display:grid;place-items:center;min-width:19px;height:19px;padding:0 5px;border-radius:10px;background:var(--desk-copper);color:var(--desk-ink);font:700 12px/1 var(--cp-font-text)}
+:global([data-desk=tabletop]) .allTools b{position:absolute;top:3px;left:calc(50% + 6px)}
+:global([data-desk=tabletop]) .cardBody{gap:18px;padding:16px 16px 26px}
+.middle{display:flex;flex:1;flex-direction:column;gap:14px;min-height:0;overflow:hidden auto;padding:14px 16px 26px}
+.middle>*{flex:none}
+:global([data-desk=tabletop]) .tableBody{overflow:visible;padding:0;border:0;border-radius:0;background:none}
+:global([data-desk=tabletop]) .lower{grid-template-columns:minmax(0,1fr);gap:18px;max-height:none;overflow:visible;padding:0;border:0;border-radius:0;background:none}
+.playBody[hidden]{display:none}
+:global([data-desk=tabletop]) .playBody{gap:18px;padding:16px 16px 26px}
+
+/* A tool fills the right column. Its groups are the pictograms above, so the header is not needed twice. */
+:global([data-desk=tabletop]) .tool{position:static;flex:1;min-height:0;border:0;border-radius:0;background:none;box-shadow:none}
+:global([data-desk=tabletop]) .toolHeader{display:none}
+:global([data-desk=tabletop]) .filters{flex:none;gap:6px;padding:11px 16px;border:0;box-shadow:inset 0 -1px var(--desk-line)}
+:global([data-desk=tabletop]) .filters button{min-height:32px;padding:0 13px;border:0;border-radius:16px;background:#ffffff0f;color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .filters button:hover{background:var(--desk-hover);color:var(--desk-text)}
+:global([data-desk=tabletop]) .filters button[aria-pressed=true]{background:#ffffff2b;color:#fff}
+:global([data-desk=tabletop]) .toolBody{gap:22px;padding:16px 16px 26px}
+:global([data-desk=tabletop]) .sectionTitle{margin-bottom:9px;color:var(--desk-bright);font:600 14.5px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
+
+/* Drawer and help. */
+:global([data-desk=tabletop]) .evening{top:8px;left:12px;bottom:12px;width:min(400px,calc(100% - 24px));border:0;border-radius:26px;background:#151c21;box-shadow:0 26px 70px #000d,inset 0 1px #ffffff12}
+:global([data-desk=tabletop]) .evening>header{padding:14px 14px 8px 22px}
+:global([data-desk=tabletop]) .evening>header h2{color:var(--desk-text);font:400 21px/1.2 var(--cp-font-title)}
+:global([data-desk=tabletop]) .eveningBody{gap:20px;padding:6px 16px 20px}
+:global([data-desk=tabletop]) .help{top:8px;padding:16px 20px 18px;border:0;border-radius:24px;background:#151c21;box-shadow:0 26px 70px #000d,inset 0 1px #ffffff12;font-size:14px}
+:global([data-desk=tabletop]) .help h3{color:var(--desk-text);font:400 19px/1.25 var(--cp-font-title)}
+:global([data-desk=tabletop]) .help kbd{border:0;border-radius:7px;background:var(--desk-raised);color:var(--desk-text);font:12.5px/1.6 var(--cp-font-text)}
+
+@media(min-width:1020px){
+ :global([data-desk=tabletop]) .zoneSwitch{display:none}
+ /* An inventory is laid out for a whole desk: while one is open, it takes the middle column as well. */
+ :global([data-desk=tabletop]) .studio:has(.toolSection:not([hidden]) :global([data-open-inventory][aria-pressed=true])) .table{display:none}
+ :global([data-desk=tabletop]) .studio:has(.toolSection:not([hidden]) :global([data-open-inventory][aria-pressed=true])) .play{grid-column:2/-1}
+}
+@media(max-width:1359px){
+ :global([data-desk=tabletop]) .top{grid-template-columns:auto minmax(0,1fr) auto auto;grid-template-areas:"scenes scenes scenes scenes" "evening place pick meta";gap:8px 10px}
+ :global([data-desk=tabletop]) .eveningButton{flex-direction:row;gap:7px;width:auto;min-height:34px;padding:0 14px;border-radius:17px}
+ :global([data-desk=tabletop]) .eveningButton svg{width:16px;height:16px}
+}
+/* The scene on the table is marked on its card, so the status needs only its icon here; it still opens the details. */
+@media(max-width:1279px){
+ :global([data-desk=tabletop]) .headerStatus>summary{padding:0 9px}
+ :global([data-desk=tabletop]) .headerStatusText{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+}
+@media(max-width:1180px){:global([data-desk=tabletop]) .allTools button{font-size:11.5px;padding-inline:2px}}
+@media(max-width:1019px){
+ :global([data-desk=tabletop]) .studio{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr);grid-template-areas:"top" "live" "switch" "zone"}
+ :global([data-desk=tabletop]) .zoneSwitch{grid-area:switch;display:flex;gap:3px;margin:0 12px 10px;padding:4px;border-radius:25px;background:#ffffff0d}
+ :global([data-desk=tabletop]) .zoneSwitch button{display:inline-flex;flex:1;align-items:center;justify-content:center;gap:8px;min-height:42px;border:0;border-radius:21px;background:none;color:var(--desk-soft)}
+ :global([data-desk=tabletop]) .zoneSwitch button[aria-pressed=true]{background:#ffffff26;color:#fff;font-weight:600}
+ :global([data-desk=tabletop]) :is(.lead,.table,.play){grid-area:zone;display:none;box-shadow:inset 0 1px var(--desk-line)}
+ :global([data-desk=tabletop]) .studio[data-narrow=lead] .lead,:global([data-desk=tabletop]) .studio[data-narrow=table] .table,:global([data-desk=tabletop]) .studio[data-narrow=play] .play{display:flex}
+ :global([data-desk=tabletop]) .live{margin:9px 12px}
+ :global([data-desk=tabletop]) .private{display:none}
+ :global([data-desk=tabletop]) .allTools button{font-size:12.5px}
+ :global([data-desk=tabletop]) .editLink{gap:0;padding:0 9px;font-size:0}
+ :global([data-desk=tabletop]) .editLink svg{width:16px;height:16px}
+}
+@media(max-width:760px){
+ :global([data-desk=tabletop]) .top{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"scenes scenes scenes" "place place place" "evening pick meta";padding:8px 10px 0;overflow:visible}
+ :global([data-desk=tabletop]) .top :is([class],label):has(>select){justify-self:stretch}
+ :global([data-desk=tabletop]) .headerStatus>dl{position:fixed;left:10px;right:10px;top:auto;width:auto}
+ :global([data-desk=tabletop]) .live{flex-wrap:wrap;margin:8px 10px;padding:8px 10px;gap:6px}
+ :global([data-desk=tabletop]) .liveItems{flex:1 1 100%;flex-wrap:nowrap;max-height:none;overflow:auto hidden;scrollbar-width:none}
+ :global([data-desk=tabletop]) .liveItems>*{flex-shrink:0}
+ :global([data-desk=tabletop]) .zoneSwitch{margin:0 10px 8px}
+ :global([data-desk=tabletop]) .zoneSwitch button{flex:1 1 auto;gap:6px;padding:0 6px}
+ :global([data-desk=tabletop]) .allTools{overflow-x:auto}
+ :global([data-desk=tabletop]) .allTools button{flex:1 0 auto;min-width:56px;padding-inline:7px}
+ :global([data-desk=tabletop]) .cardBody,:global([data-desk=tabletop]) .middle,:global([data-desk=tabletop]) :is(.playBody,.toolBody){padding-inline:11px}
+}
+/* Everything inside a tool stands with the same distance, whatever component it comes from. */
+:global([data-desk=tabletop]) .toolSection:not([hidden]){display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:10px}
+:global([data-desk=tabletop]) .toolSection .sectionTitle{margin:0}

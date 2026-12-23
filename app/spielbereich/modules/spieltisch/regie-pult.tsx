@@ -1,6 +1,6 @@
 "use client";
 /* eslint-disable @next/next/no-img-element -- Authenticated GM media must never use a public optimization proxy. */
-import {useEffect,useMemo,useRef,useState,type ComponentType,type ReactNode} from 'react';
+import {useEffect,useMemo,useRef,useState,type ComponentType,type CSSProperties,type ReactNode} from 'react';
 import {Backpack,BookOpen,Check,ChevronRight,Dices,Eye,FileText,Film,Image as ImageIcon,KeyRound,Lightbulb,Lock,MapPin,MessageSquare,Music,NotebookPen,Play,Radio,Search,Send,Sparkles,Timer,Undo2,UserMinus,UserPlus,Users,X,Zap} from 'lucide-react';
 import {castPresenceLabels,castRoleLabels,materialHowLabels,type RegieCastRole} from '@/domain/regie-workshop';
 import {dialogueLine,dialogueLines,regieSearch,searchExcerpt,type RegieSearchItem} from '@/domain/regie-studio';
@@ -10,7 +10,9 @@ import {eventStateNames,type EventState,type MomentView} from '@/domain/command-
 import {stageEffects,type StageEffect} from '@/domain/live-stage';
 import {richTextToPlainText} from '@/domain/location-rich-text';
 import type {RegieContext,Snapshot,StageObject,PreparedPager} from './types';
+import {ThumbImage} from '../file-thumb';
 import {effectLabels} from './atmosphere';
+import {Face} from './tabletop/face';
 import {usePult,type PultApi} from './regie-studio';
 export type {PultApi};
 import styles from './regie-pult.module.css';
@@ -40,6 +42,20 @@ export function PultTimeline({scenes,stageSceneId,viewedId,onView}:{scenes:{id:s
   {scenes.map((s,i)=><button type="button" key={s.id} data-timeline-scene={s.id} aria-current={s.id===viewedId?'true':undefined} data-state={s.id===stageSceneId?'live':running>=0&&i<running?'done':'next'} title={s.title+(s.id===stageSceneId?' · läuft am Tisch':'')} onClick={()=>onView(s.id)}>
    <span>{String(i+1).padStart(2,'0')}</span>{s.id===viewedId&&<strong>{s.title}</strong>}{running>=0&&i<running&&<Check size={12} aria-hidden="true"/>}
   </button>)}
+ </nav>;
+}
+
+type SceneEntry={id:string;title:string;image?:string};
+/** New look: the evening as a row of cards, each with picture, number and title. `extra` are improvised scenes in use. */
+export function SceneCards({scenes,extra,stageSceneId,viewedId,onView}:{scenes:SceneEntry[];extra:SceneEntry[];stageSceneId:string;viewedId:string;onView:(id:string)=>void}){
+ const running=scenes.findIndex(s=>s.id===stageSceneId),row=useRef<HTMLElement>(null);
+ useEffect(()=>{row.current?.querySelector<HTMLElement>('[aria-current]')?.scrollIntoView({block:'nearest',inline:'nearest'});},[viewedId]);
+ const card=(s:SceneEntry,number:string,state:'live'|'done'|'next')=><button type="button" key={s.id} data-timeline-scene={s.id} aria-current={s.id===viewedId?'true':undefined} data-state={state} title={s.title+(state==='live'?' · läuft am Tisch':'')} onClick={()=>onView(s.id)}>
+  {s.image&&<ThumbImage id={s.image}/>}<span>{number}{state==='live'?' läuft':state==='done'?' gespielt':''}</span><strong>{s.title}</strong>
+ </button>;
+ return <nav ref={row} className={styles.sceneCards} aria-label="Szenen des Abends">
+  {scenes.map((s,i)=>card(s,String(i+1).padStart(2,'0'),s.id===stageSceneId?'live':running>=0&&i<running?'done':'next'))}
+  {extra.map(s=>card(s,'Zwischendurch',s.id===stageSceneId?'live':'next'))}
  </nav>;
 }
 
@@ -91,18 +107,25 @@ function Track({label,value,max,kind,onMinus,onPlus,minusLabel,plusLabel,busy,mi
  </div>;
 }
 
-/** One card per player character: blood, willpower and health with −/+, and the quick ways to the detailed tools. */
-export function PlayerCards({vitals,crew,busy,run,onPager}:{vitals?:Vitals;crew:Crew;busy:boolean;run:Run;onPager:(memberId:string)=>void}){
+/** Opens the full player tool at this character and unfolds the sheet or the inventory there. In the `narrow` right column it goes straight to it. */
+export function openPlayerTool(openTool:PultApi['openTool'],id:string,part:'sheet'|'inventory',narrow=false){
+ const block='[data-player-block="'+CSS.escape(id)+'"]';openTool('players',block);
+ let tries=0;const tick=()=>{const button=document.querySelector<HTMLButtonElement>(block+' [data-open-'+part+']');if(button){if(button.getAttribute('aria-pressed')!=='true')button.click();if(narrow)window.setTimeout(()=>button.scrollIntoView({block:'start',behavior:'smooth'}),160);}else if(++tries<20)requestAnimationFrame(tick);};requestAnimationFrame(tick);
+}
+
+/**
+ * One card per player character: blood, willpower and health with −/+, and the quick ways to the detailed tools.
+ * `seat` belongs to the new look: colour and picture of the figure as everybody sees it on the 3D table.
+ */
+export function PlayerCards({vitals,crew,busy,run,onPager,seat}:{vitals?:Vitals;crew:Crew;busy:boolean;run:Run;onPager:(memberId:string)=>void;seat?:(characterId:string)=>{color:string;src:string}}){
  const {openTool}=usePult();
  if(!vitals)return <p className={styles.muted}>Zustandswerte werden geladen …</p>;
  if(!vitals.characters.length)return <p className={styles.muted}>Noch keine spielbereite Figur am Tisch.</p>;
  const char=(id:string,command:Record<string,unknown>,done:string)=>run({action:'vitals',characterId:id,command},null,done);
- // Opens the full player tool at this character and unfolds the sheet or the inventory there.
- const openPlayer=(id:string,part:'sheet'|'inventory')=>{const block='[data-player-block="'+CSS.escape(id)+'"]';openTool('players',block);
-  let tries=0;const tick=()=>{const button=document.querySelector<HTMLButtonElement>(block+' [data-open-'+part+']');if(button){if(button.getAttribute('aria-pressed')!=='true')button.click();}else if(++tries<20)requestAnimationFrame(tick);};requestAnimationFrame(tick);};
- return <>{vitals.characters.map(c=>{const b=c.vitals.blood,w=c.vitals.willpower,h=c.vitals.health,presence=crew.find(m=>m.id===c.ownerId)?.presence||'offline';
-  return <article key={c.id} className={styles.person} data-person="player" data-player-card={c.id} data-status={h.status}>
-   <header><span className={styles.dot} data-state={presence} aria-hidden="true"/><div><h3>{c.title}</h3><small>{c.ownerName}</small></div></header>
+ const openPlayer=(id:string,part:'sheet'|'inventory')=>openPlayerTool(openTool,id,part,!!seat);
+ return <>{vitals.characters.map(c=>{const b=c.vitals.blood,w=c.vitals.willpower,h=c.vitals.health,presence=crew.find(m=>m.id===c.ownerId)?.presence||'offline',at=seat?.(c.id);
+  return <article key={c.id} className={styles.person} data-person="player" data-player-card={c.id} data-status={h.status} style={at?{'--seat':at.color} as CSSProperties:undefined}>
+   <header>{at?<Face name={c.title} src={at.src} presence={presence}/>:<span className={styles.dot} data-state={presence} aria-hidden="true"/>}<div><h3>{c.title}</h3><small>{c.ownerName}</small></div></header>
    <Track label="Blut" kind="blood" value={b.current} max={b.max} busy={busy} minusLabel={c.title+': 1 Blut ausgeben'} plusLabel={c.title+': 1 Blut dazu'} minusOff={!b.current||c.bloodRemaining===0} plusOff={b.current===null||b.max===null||b.current===b.max}
     onMinus={()=>void char(c.id,{op:'blood.spend',amount:1},c.title+': −1 Blut.')} onPlus={()=>void char(c.id,{op:'blood.gain',amount:1},c.title+': +1 Blut.')}/>
    <Track label="Willenskraft" kind="will" value={w.temporary} max={w.permanent} busy={busy} minusLabel={c.title+': Willenskraft einsetzen'} plusLabel={c.title+': Willenskraft zurück'} minusOff={w.permanent===null||!w.temporary} plusOff={w.permanent===null||w.temporary===null||w.temporary>=w.permanent}

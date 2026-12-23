@@ -95,15 +95,50 @@
 :global([data-view=tabletop]) .panel select{min-height:44px;border:0;border-radius:14px;background:#ffffff14;color:#ece5d8}
 :global([data-view=tabletop]) .panel select option{background:#1b2429}
 :global([data-view=tabletop]) .selectionHint,:global([data-view=tabletop]) .pool small{color:#b9b6ab;font-size:13px}
-:global([data-view=tabletop]) .progress{gap:10px}
-:global([data-view=tabletop]) .progress>li{gap:5px;padding:14px 18px;border:0;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1.5px #d9925f66}
-:global([data-view=tabletop]) .progress>li[data-done=true]{box-shadow:none;opacity:1}
-:global([data-view=tabletop]) .progress header strong{font:400 18px/1.25 var(--cp-font-title);color:#ece5d8}
-:global([data-view=tabletop]) .progress header span{color:#f3b98c;font-size:13px}
-:global([data-view=tabletop]) .progress>li[data-done=true] header span{color:#9fd3a8}
-:global([data-view=tabletop]) .progress>li>small{color:#b9b6ab;font-size:13px}
-:global([data-view=tabletop]) .progress ul li{font-size:14px;color:#d9d3c6}
-:global([data-view=tabletop]) .progress ul li em{color:#f3b98c}
-:global([data-view=tabletop]) .progress ul li button{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
-:global([data-view=tabletop]) .progress ul li button:hover{background:#ffffff2b}
-:global([data-view=tabletop]) .consequence{padding:8px 14px;border:0;border-radius:14px;background:#ffffff0d;color:#d9d3c6;font-size:13px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress{gap:10px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress>li{gap:5px;padding:14px 18px;border:0;border-radius:20px;background:#ffffff0d;box-shadow:inset 0 0 0 1.5px #d9925f66}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress>li[data-done=true]{box-shadow:none;opacity:1}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress header strong{font:400 18px/1.25 var(--cp-font-title);color:#ece5d8}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress header span{color:#f3b98c;font-size:13px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress>li[data-done=true] header span{color:#9fd3a8}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress>li>small{color:#b9b6ab;font-size:13px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress ul li{font-size:14px;color:#d9d3c6}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress ul li em{color:#f3b98c}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress ul li button{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .progress ul li button:hover{background:#ffffff2b}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .consequence{padding:8px 14px;border:0;border-radius:14px;background:#ffffff0d;color:#d9d3c6;font-size:13px}
+
+/* New look of the Regie (data-desk="tabletop", see regie-window.module.css): issuing and following checks. */
+:global([data-desk=tabletop]) .desk{gap:14px}
+:global([data-desk=tabletop]) .switch{margin-bottom:14px;padding:14px 16px;border:0;border-radius:18px;background:#ffffff0d}
+:global([data-desk=tabletop]) .switch strong{color:var(--desk-text);font-size:15px}
+:global([data-desk=tabletop]) .switch small{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .switch button{min-width:70px;min-height:38px;border:0;background:var(--desk-raised);color:var(--desk-text)}
+:global([data-desk=tabletop]) .switch[data-on=true] button{background:#2d5a3d;color:#e2f6e6}
+:global([data-desk=tabletop]) .issue{gap:14px;padding:18px;border:0;border-radius:20px;background:var(--desk-sheet);color:var(--desk-text)}
+:global([data-desk=tabletop]) .issue h3,:global([data-desk=tabletop]) .deskTitle{color:var(--desk-text);font:400 20px/1.25 var(--cp-font-title)}
+:global([data-desk=tabletop]) .issue h3 small{color:var(--desk-soft);font:14px/1.4 var(--cp-font-text)}
+:global([data-desk=tabletop]) .issue label{gap:6px;color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) :is(.issue input:not([type=checkbox]):not([type=radio]),.issue select,.issue textarea){min-height:44px;padding:9px 14px;border:0;border-radius:14px;background:#ffffff14;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}
+:global([data-desk=tabletop]) .issueGrid{grid-template-columns:84px minmax(0,1fr) minmax(0,1fr);gap:10px}
+:global([data-desk=tabletop]) .issueAudience legend{margin-bottom:7px;color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .issueAudience button{flex:0 1 auto;max-width:100%;min-height:38px;padding:4px 15px;border:0;background:var(--desk-raised);color:var(--desk-text);font-size:14px}
+:global([data-desk=tabletop]) .issueAudience button:hover{background:var(--desk-hover)}
+:global([data-desk=tabletop]) .issueAudience button[aria-pressed=true]{background:#f3b98c2e;box-shadow:inset 0 0 0 1.5px var(--desk-copper);color:#ffe9d8}
+:global([data-desk=tabletop]) .issueAudience button small{margin-left:7px;color:var(--desk-soft);font-size:13px}
+:global([data-desk=tabletop]) :is(.issueHint,.issue details summary){color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .issue .primary{min-height:46px;padding:0 22px;border:0;border-radius:23px;background:var(--desk-main);color:var(--desk-ink);font-size:15px}
+:global([data-desk=tabletop]) .issueDone{padding:11px 16px;border:0;border-radius:14px;background:#9fd3a822;color:#dff3e2;font-size:14px}
+:global([data-desk=tabletop]) .prepared{gap:9px;padding-bottom:16px;border-bottom-color:var(--desk-line)}
+:global([data-desk=tabletop]) .prepared li{gap:12px;padding:10px 10px 10px 16px;border:0;border-radius:16px;background:#ffffff0d}
+:global([data-desk=tabletop]) .prepared li[data-issued]{box-shadow:inset 3.5px 0 var(--desk-good)}
+:global([data-desk=tabletop]) .prepared strong{color:var(--desk-text);font:400 17px/1.25 var(--cp-font-title)}
+:global([data-desk=tabletop]) .prepared small{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .preparedActions{flex-wrap:wrap;justify-content:flex-end}
+:global([data-desk=tabletop]) .preparedActions button{min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--desk-raised);color:var(--desk-text);font-size:14px}
+:global([data-desk=tabletop]) .preparedActions button:hover:not(:disabled){background:var(--desk-hover)}
+:global([data-desk=tabletop]) .preparedActions button[aria-label]{width:36px;justify-content:center;padding:0}
+:global([data-desk=tabletop]) .preparedActions button.primary{min-height:36px;padding:0 16px;background:var(--desk-main);color:var(--desk-ink);font-size:14px}
+:global([data-desk=tabletop]) .emptyState{color:var(--desk-soft);font-size:14px}
+:global([data-desk=tabletop]) .progress ul li button{min-height:34px;padding:0 14px;border-radius:17px}
+@media(max-width:600px){:global([data-desk=tabletop]) .issueGrid{grid-template-columns:1fr 1fr}:global([data-desk=tabletop]) .prepared li{flex-wrap:wrap}}

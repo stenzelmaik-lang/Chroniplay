@@ -477,3 +477,16 @@
 .storageBar > strong { font-weight:500; font-size:16px; margin-right:auto; } .storageBar > strong small { color:var(--muted); font-size:12px; font-weight:400; }
 .storageBar :global(.button) { padding:6px 11px; font-size:12px; }
 .profilePicker button[data-locked] { opacity:.55; } .profilePicker button[data-locked] svg { margin-right:3px; vertical-align:-1px; }
+
+/* In the new Regie (data-desk="tabletop", see regie-window.module.css) the inventory goes by the width of its tool instead of the window. */
+:global([data-desk=tabletop]) .gameLayout{grid-template-columns:minmax(360px,.92fr) minmax(330px,1.2fr) minmax(270px,.86fr);gap:14px}
+:global([data-desk=tabletop]) .tabs{flex-wrap:wrap}
+:global([data-desk=tabletop]) .tabs button kbd{display:none}
+@container (max-width:1040px){
+ :global([data-desk=tabletop]) .gameLayout{grid-template-columns:minmax(360px,1fr) minmax(300px,1.2fr)}
+ :global([data-desk=tabletop]) .detailColumn{grid-column:1/-1;position:static}
+ :global([data-desk=tabletop]) .hud{grid-template-columns:minmax(0,1fr)}
+}
+@container (max-width:740px){
+ :global([data-desk=tabletop]) .gameLayout{grid-template-columns:minmax(0,1fr)}
+}

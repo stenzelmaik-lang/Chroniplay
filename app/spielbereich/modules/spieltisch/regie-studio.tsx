@@ -1,7 +1,7 @@
 "use client";
 
 import {Children,createContext,isValidElement,useCallback,useContext,useEffect,useLayoutEffect,useMemo,useRef,useState,type ReactNode} from 'react';
-import {BookOpen,Keyboard,ListOrdered,Pencil,Radio,Users,Wrench,X,Zap} from 'lucide-react';
+import {BookOpen,CloudMoon,Dices,FolderOpen,Keyboard,ListChecks,ListOrdered,Lock,MessageSquare,Pencil,Radio,Split,Swords,UserRound,Users,Wrench,X,Zap} from 'lucide-react';
 import {regieAreaLabels,regieCards,regiePlayGroups,regieTarget,regieTileId,type RegieCard,type RegiePlayGroup} from '@/domain/regie-studio';
 import type {RegieEditTarget} from '@/domain/regie-guide';
 import {Block,type TileProps} from './regie-tiles';
@@ -34,6 +34,12 @@ const cardKey=(contextKey:string)=>'chroniplay:regie-karte:'+contextKey;
 const scrollKey=(contextKey:string,card:string)=>'chroniplay:regie-lesestelle:'+contextKey+':'+card;
 const typing=(target:EventTarget|null)=>target instanceof HTMLElement&&!!target.closest('input,textarea,select,[contenteditable="true"]');
 
+/** Pictograms of the new look: the four switch cards and the tools. */
+const cardIcons:Record<RegieCard,typeof BookOpen>={erzaehlung:BookOpen,dialoge:MessageSquare,wenn:Split,fuehrung:Lock};
+const toolIcons:Record<RegiePlayGroup,typeof BookOpen>={material:FolderOpen,figures:Swords,pager:Radio,mood:CloudMoon,checks:Dices,players:UserRound};
+
+const CardIcon=({id}:{id:RegieCard})=>{const Icon=cardIcons[id];return <Icon size={19} aria-hidden="true"/>;};
+
 /** One switch card. Each keeps its own reading position per scene, so switching never loses the place. */
 function CardPane({id,title,active,contextKey,children}:{id:RegieCard;title:string;active:boolean;contextKey:string;children:ReactNode}){
  const scroll=useRef<HTMLDivElement>(null);
@@ -52,7 +58,7 @@ function CardPane({id,title,active,contextKey,children}:{id:RegieCard;title:stri
  * the table with knowledge and events, on the right everything prepared, the atmosphere and spontaneous tools. Every
  * detailed tool opens over the middle and closes with Esc. Presentation only; every action is the window's command.
  */
-export function RegieStudio({children,area,onArea,contextKey,top,live,evening,table,lower,ready,pending=0,edit,headerStatus,cardBadges={}}:{
+export function RegieStudio({children,area,onArea,contextKey,top,live,evening,table,lower,ready,pending=0,edit,headerStatus,cardBadges={},newView=false}:{
  children:ReactNode;area:string;onArea:(area:string)=>void;contextKey:string;
  /** Scene timeline, place and search. */ top:ReactNode;
  /** What the players see and hear right now, each with its own withdraw. */ live:ReactNode;
@@ -62,6 +68,7 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
  /** Prepared things, atmosphere, spontaneous. */ ready:ReactNode;
  pending?:number;edit:RegieEditTarget;headerStatus?:ReactNode;
  /** Small markers on the card tabs (e.g. someone is speaking). */ cardBadges?:Partial<Record<RegieCard,ReactNode>>;
+ /** The look that belongs to the 3D table: pictograms, all tools above the prepared things, one scrolling middle column. */ newView?:boolean;
 }){
  const elements=Children.toArray(children).filter(isValidElement<TileProps>).filter(item=>item.type===Block);
  const blocks=useMemo(()=>new Map(elements.map(item=>[regieTileId(item.props.area||item.props.title),item.props])),[elements]);
@@ -88,13 +95,14 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
   const first=regieCards.find(c=>c.id===next)?.areas[0];if(first){lastRequest.current=first;onArea(first);}
   if(focus)highlight(focus,document.getElementById('regie-karte-'+next));
  },[contextKey,highlight,onArea]);
+ const toolZone=newView?'play':'table';
  const openTool=useCallback((requested:string,focus?:string)=>{
   const target=regieTarget(requested);
   if(target.zone==='card'){openCard(target.card,focus);onArea(target.area);return;}
-  setTool({group:target.group,area:target.area});setNarrow('table');
+  setTool({group:target.group,area:target.area});setNarrow(toolZone);
   requestAnimationFrame(()=>{if(toolBody.current)toolBody.current.scrollTop=0;});
   if(focus)highlight(focus,toolBody.current);
- },[openCard,onArea,highlight]);
+ },[openCard,onArea,highlight,toolZone]);
  const closeTool=useCallback(()=>setTool(null),[]);
  const reveal=useCallback((selector:string,expand:boolean)=>{
   highlight(selector);
@@ -135,6 +143,33 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
  const activeGroup=tool?regiePlayGroups.find(g=>g.id===tool.group)!:null;
  const toolAreas=activeGroup?(activeGroup.areas as readonly string[]).filter(id=>blocks.has(id)):[];
 
+ const allTools=<nav className={styles.allTools} aria-label="Alle Werkzeuge">
+     {newView&&<button type="button" aria-pressed={!tool} title="Alles für diese Szene Vorbereitete (Esc)" onClick={closeTool}><ListChecks size={19} aria-hidden="true"/>Bereit</button>}
+     {groups.map(g=>{const Icon=toolIcons[g.id];return <button type="button" key={g.id} data-tool-open={g.id} aria-pressed={newView?tool?.group===g.id:undefined} onClick={()=>{setTool({group:g.id,area:null});setNarrow(toolZone);}} title={g.title+' (Alt '+g.key+')'}>{newView&&<Icon size={19} aria-hidden="true"/>}{g.title}{g.id==='checks'&&pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>;})}
+    </nav>;
+ /** A detailed tool: it covers the middle, or fills the right column in the new look, where table and round stay in sight. */
+ const toolPane=tool&&activeGroup&&<section className={styles.tool} aria-label={'Werkzeug: '+activeGroup.title} data-tool-group={activeGroup.id}>
+     <header className={styles.toolHeader}><h2><Wrench size={16} aria-hidden="true"/> {activeGroup.title}</h2>
+      <nav className={styles.toolGroups} aria-label="Werkzeuge">
+       {groups.map(g=><button type="button" key={g.id} data-play-group={g.id} aria-current={g.id===activeGroup.id?'true':undefined} title={g.title+' (Alt '+g.key+')'} onClick={()=>setTool({group:g.id,area:null})}>{g.title}{g.id==='checks'&&pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>)}
+      </nav>
+      <button type="button" className={styles.closeTool} aria-label="Werkzeug schließen" title="Schließen (Esc)" onClick={()=>setTool(null)}><X size={18}/></button></header>
+     {toolAreas.length>1&&<nav className={styles.filters} aria-label={'Filter: '+activeGroup.title}>
+      <button type="button" aria-pressed={tool.area===null} onClick={()=>setTool({group:activeGroup.id,area:null})}>Alle</button>
+      {toolAreas.map(id=><button type="button" key={id} data-area-button={id} aria-pressed={tool.area===id} onClick={()=>setTool({group:activeGroup.id,area:tool.area===id?null:id})}>{regieAreaLabels[id]}</button>)}
+     </nav>}
+     <div className={styles.toolBody} ref={toolBody} data-play-body={activeGroup.id}>
+      {toolAreas.map(id=><section key={id} id={'regie-bereich-'+id} data-area={id} data-slot="play" className={styles.toolSection} hidden={tool.area!==null&&tool.area!==id} aria-label={regieAreaLabels[id]||blocks.get(id)!.title}>
+       {toolAreas.length>1&&<h3 className={styles.sectionTitle}>{regieAreaLabels[id]||blocks.get(id)!.title}</h3>}
+       {blocks.get(id)!.children}
+      </section>)}
+     </div>
+    </section>;
+ const middle=<>
+    <div className={styles.tableBody}>{table}</div>
+    <div className={styles.lower}>{lower}</div>
+ </>;
+
  return <PultContext.Provider value={pult}>
   <div className={styles.studio} data-regie-studio="true" data-reaktionspult="true" data-narrow={narrow} data-evening-open={eveningOpen} data-tool-open={!!tool}>
    <div className={styles.top}>
@@ -146,7 +181,7 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
     </div>
    </div>
    <div className={styles.live} role="region" aria-label="Live am Tisch">
-    <span className={styles.liveLabel}><Radio size={14} aria-hidden="true"/> Am Tisch</span>
+    <span className={styles.liveLabel}><Radio size={14} aria-hidden="true"/> {newView?'Auf dem Tisch':'Am Tisch'}</span>
     <div className={styles.liveItems}>{live}</div>
     <span className={styles.private}>Privat · nur SL</span>
    </div>
@@ -165,7 +200,7 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
    <section className={styles.lead} aria-label="Szene führen">
     <nav className={styles.cards} aria-label="Wechselkarten">
      {regieCards.map(c=><button type="button" key={c.id} data-card-button={c.id} aria-current={card===c.id?'true':undefined} title={c.title+' (Taste '+c.key+')'} onClick={()=>openCard(c.id)}>
-      {c.title}{cardBadges[c.id]}<kbd aria-hidden="true">{c.key}</kbd></button>)}
+      {newView&&<CardIcon id={c.id}/>}{c.title}{cardBadges[c.id]}<kbd aria-hidden="true">{c.key}</kbd></button>)}
     </nav>
     <div className={styles.cardStack}>
      {regieCards.map(c=><CardPane key={c.id} id={c.id} title={c.title} active={card===c.id} contextKey={contextKey}>
@@ -175,32 +210,13 @@ export function RegieStudio({children,area,onArea,contextKey,top,live,evening,ta
    </section>
 
    <section className={styles.table} aria-label="Am Tisch">
-    <div className={styles.tableBody}>{table}</div>
-    <div className={styles.lower}>{lower}</div>
-    {tool&&activeGroup&&<section className={styles.tool} aria-label={'Werkzeug: '+activeGroup.title} data-tool-group={activeGroup.id}>
-     <header className={styles.toolHeader}><h2><Wrench size={16} aria-hidden="true"/> {activeGroup.title}</h2>
-      <nav className={styles.toolGroups} aria-label="Werkzeuge">
-       {groups.map(g=><button type="button" key={g.id} data-play-group={g.id} aria-current={g.id===activeGroup.id?'true':undefined} title={g.title+' (Alt '+g.key+')'} onClick={()=>setTool({group:g.id,area:null})}>{g.title}{g.id==='checks'&&pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>)}
-      </nav>
-      <button type="button" className={styles.closeTool} aria-label="Werkzeug schließen" title="Schließen (Esc)" onClick={()=>setTool(null)}><X size={18}/></button></header>
-     {toolAreas.length>1&&<nav className={styles.filters} aria-label={'Filter: '+activeGroup.title}>
-      <button type="button" aria-pressed={tool.area===null} onClick={()=>setTool({group:activeGroup.id,area:null})}>Alle</button>
-      {toolAreas.map(id=><button type="button" key={id} data-area-button={id} aria-pressed={tool.area===id} onClick={()=>setTool({group:activeGroup.id,area:tool.area===id?null:id})}>{regieAreaLabels[id]}</button>)}
-     </nav>}
-     <div className={styles.toolBody} ref={toolBody} data-play-body={activeGroup.id}>
-      {toolAreas.map(id=><section key={id} id={'regie-bereich-'+id} data-area={id} data-slot="play" className={styles.toolSection} hidden={tool.area!==null&&tool.area!==id} aria-label={regieAreaLabels[id]||blocks.get(id)!.title}>
-       {toolAreas.length>1&&<h3 className={styles.sectionTitle}>{regieAreaLabels[id]||blocks.get(id)!.title}</h3>}
-       {blocks.get(id)!.children}
-      </section>)}
-     </div>
-    </section>}
+    {newView?<div className={styles.middle}>{middle}</div>:<>{middle}{toolPane}</>}
    </section>
 
    <section className={styles.play} aria-label="Ausspielen">
-    <div className={styles.playBody}>{ready}</div>
-    <nav className={styles.allTools} aria-label="Alle Werkzeuge">
-     {groups.map(g=><button type="button" key={g.id} data-tool-open={g.id} onClick={()=>{setTool({group:g.id,area:null});setNarrow('table');}} title={g.title+' (Alt '+g.key+')'}>{g.title}{g.id==='checks'&&pending>0&&<b aria-label={pending+' Würfe ausstehend'}>{pending}</b>}</button>)}
-    </nav>
+    {newView&&allTools}
+    <div className={styles.playBody} hidden={newView&&!!tool}>{ready}</div>
+    {newView?toolPane:allTools}
    </section>
 
    {help&&<aside className={styles.help} aria-label="Tastenkürzel"><header><h3>Schnell durch die Regie</h3><button type="button" className={styles.iconButton} aria-label="Tastenkürzel schließen" onClick={()=>setHelp(false)}><X size={18}/></button></header>

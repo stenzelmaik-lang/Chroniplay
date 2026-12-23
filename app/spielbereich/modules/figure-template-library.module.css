@@ -13,3 +13,11 @@
 .library [role=alert]{color:#ffb4ae}
 .library [role=status]{color:#b7d8b0}
 @media(max-width:600px){.library,.editor{padding:12px}.toolbar>*{width:100%}}
+
+/* New look of the Regie (data-desk="tabletop", see spieltisch/regie-window.module.css). */
+:global([data-desk=tabletop]) .library{margin-block:0;padding:16px 18px;border:0;border-radius:18px;background:#ffffff0d;color:var(--desk-text)}
+:global([data-desk=tabletop]) .library label{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) :is(.library input:not([type=checkbox]),.library select){min-height:42px;padding:9px 14px;border:0;border-radius:14px;background:#ffffff14;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}
+:global([data-desk=tabletop]) .hint{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .editor{padding:16px;border:0;border-radius:16px;background:#ffffff0a}
+:global([data-desk=tabletop]) .library summary{color:var(--desk-bright)}

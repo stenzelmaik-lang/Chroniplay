@@ -191,11 +191,22 @@
 :global([data-view=tabletop]) .resourceName{font-size:12px;font-weight:400;color:#d6d3c8}
 :global([data-view=tabletop]) .willDots{gap:3px}
 :global([data-view=tabletop]) .willDots>i{width:9px;height:9px}
-:global([data-view=tabletop]) .roundRow{grid-template-columns:minmax(0,1fr) 58px auto auto;gap:7px;border-left-color:transparent;padding-left:0}
+:global([data-view=tabletop]) .roundRow{grid-template-columns:minmax(0,1fr) 46px auto auto;gap:7px;border-left-color:transparent;padding-left:0}
 :global([data-view=tabletop]) .roundRow small{font-size:12px}
 :global([data-view=tabletop]) .willDots>i{border-color:#9cc7f27a}
 :global([data-view=tabletop]) .willDots>i[data-on=true]{background:#9cc7f2;border-color:#9cc7f2}
 :global([data-view=tabletop]) .roundBlock{border-top-color:#ffffff1f}
+/* The others fold away on their own, so a full round leaves the table free. The card stands on the ground: opened, it grows upwards. */
+.roundFold{display:none}
+@media(min-width:701px){
+ :global([data-view=tabletop]) .hudSlot[data-round] .hudBox{padding-bottom:52px}
+ :global([data-view=tabletop]) .hudSlot[data-round=closed] .roundBlock{display:none}
+ :global([data-view=tabletop]) .roundFold{position:absolute;inset:auto 8px 8px;display:flex;align-items:center;gap:8px;min-height:38px;padding:0 13px 0 9px;border:0;border-radius:19px;background:none;color:#b9b6ab;font:400 13.5px/1.2 var(--cp-font-text);pointer-events:auto;cursor:pointer}
+ :global([data-view=tabletop]) .roundFold:hover{background:#ffffff17;color:#ece5d8}
+ :global([data-view=tabletop]) .roundFold>svg:last-child{margin-left:auto}
+ :global([data-view=tabletop]) .roundFold[aria-expanded=false]>svg:last-child{transform:rotate(180deg)}
+ :global([data-view=tabletop]) .roundFold>b{color:#ffb3a8;font-weight:600;text-align:left}
+}
 :global([data-view=tabletop]) .hudFold{inset:8px 9px auto auto!important;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#b9b6ab}
 :global([data-view=tabletop]) .hudFold:hover{background:#ffffff1f;color:#ece5d8}
 :global([data-view=tabletop]) .hudHandle{min-height:46px;border:0;border-radius:23px;background:var(--tt-glass);font:400 16px/1.2 var(--cp-font-title);box-shadow:var(--tt-shadow)}
@@ -213,8 +224,9 @@
 :global([data-view=tabletop]) .chip[data-level='2'],:global([data-view=tabletop]) .chip[data-level='3']{color:#ffb3a8}
 :global([data-view=tabletop]) .pressureRow>.meter{position:absolute;inset:auto 0 0;gap:0}
 :global([data-view=tabletop]) .pressureRow>.meter>i{height:3px;border-radius:0}
-/* Tablets: the pills stand in a line of their own under the header and step back while a drawer is open. */
-@media(max-width:1000px){:global([data-view=tabletop]) .hudSlot[data-side=pressure]{inset:84px auto auto 118px}:global([data-view=tabletop]:has(aside[data-cover])) .hudSlot[data-side=pressure]{display:none}}
+/* No room beside the seats (tabletop/use-table-fit.ts): the pills stand in a line of their own under the header and step back while a drawer is open. */
+:global([data-view=tabletop][data-header]) .hudSlot[data-side=pressure]{inset:84px auto auto calc(var(--tt-tools) + 14px)}
+:global([data-view=tabletop][data-header]:has(aside[data-cover])) .hudSlot[data-side=pressure]{display:none}
 /* Phone: one line of pills under the header; every value stays, only the captions go. */
 @media(max-width:700px){
  :global([data-view=tabletop]) .hudSlot[data-side=body],:global([data-view=tabletop]) .hudSlot[data-side=body]:not([data-collapsed=true]){inset:66px auto auto 8px;width:max-content;max-width:calc(100vw - 150px)}
@@ -232,30 +244,48 @@
  :global([data-view=tabletop]) .pressureName>span,:global([data-view=tabletop]) .chip,:global([data-view=tabletop]) .chip[data-level]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
  :global([data-view=tabletop]) .hudSlot[data-panel=true]{display:none}
 }
-/* 3D table: the detailed panel in the drawer. */
-:global([data-view=tabletop]) .panel{gap:14px;font:400 15px/1.5 var(--cp-font-text)}
-:global([data-view=tabletop]) :is(.group,.card,.settings){padding:18px 20px;border:0;border-radius:22px;background:#ffffff0d}
-:global([data-view=tabletop]) :is(.group h3,.trait h4){color:#ece5d8;font:400 19px/1.3 var(--cp-font-title)}
-:global([data-view=tabletop]) :is(.group h3,.trait h4)>svg{color:#f3b98c}
-:global([data-view=tabletop]) :is(.group h3,.trait h4,.card header) small{color:#b9b6ab;font:400 13px/1.4 var(--cp-font-text)}
-:global([data-view=tabletop]) .card>header{border-bottom-color:#ffffff14}
-:global([data-view=tabletop]) .card h3{font:400 21px/1.25 var(--cp-font-title)}
-:global([data-view=tabletop]) .state{padding:4px 12px;border:0;border-radius:13px;background:#8d2f2c;color:#ffe2dc;font:400 13px/1.4 var(--cp-font-text)}
-:global([data-view=tabletop]) .trait{border-bottom-color:#ffffff12}
-:global([data-view=tabletop]) .panel button{min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
-:global([data-view=tabletop]) .panel button:hover:not(:disabled){background:#ffffff2b}
-:global([data-view=tabletop]) .panel button:disabled{opacity:.45}
-:global([data-view=tabletop]) .panel .danger,:global([data-view=tabletop]) .panel .danger:hover:not(:disabled){background:#8d2f2c;color:#fff}
-:global([data-view=tabletop]) :is(.panel .hint,.legend,.check,.log,.damage small,.settings fieldset label){font-size:13px;color:#b9b6ab}
-:global([data-view=tabletop]) .panel .warn{font-size:13px}
-:global([data-view=tabletop]) .healthChart{gap:4px}
-:global([data-view=tabletop]) .healthChart li{min-height:34px;padding:3px 6px 3px 12px;border-radius:14px;font-size:14px}
-:global([data-view=tabletop]) .healthChart li[data-current=true]{background:#d9925f33}
-:global([data-view=tabletop]) .healthChart b{width:26px;height:26px;border:0;border-radius:9px;background:#ffffff17;color:#ece5d8}
-:global([data-view=tabletop]) .damage{border-top:1px solid #ffffff14}
-:global([data-view=tabletop]) .damage label{font-size:13px;color:#b9b6ab}
-:global([data-view=tabletop]) .damage input{width:78px}
-:global([data-view=tabletop]) .footer{border-top-color:#ffffff14}
-:global([data-view=tabletop]) .settings summary{color:#ece5d8}
-:global([data-view=tabletop]) .log time{color:#f3b98c}
-:global([data-view=tabletop]) .gmSwitch{border:0;border-radius:18px;background:#ffffff0d}
+/* 3D table and the new look of the Regie: the detailed panel. */
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel{gap:14px;font:400 15px/1.5 var(--cp-font-text)}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) :is(.group,.card,.settings){padding:18px 20px;border:0;border-radius:22px;background:#ffffff0d}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) :is(.group h3,.trait h4){color:#ece5d8;font:400 19px/1.3 var(--cp-font-title)}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) :is(.group h3,.trait h4)>svg{color:#f3b98c}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) :is(.group h3,.trait h4,.card header) small{color:#b9b6ab;font:400 13px/1.4 var(--cp-font-text)}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .card>header{border-bottom-color:#ffffff14}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .card h3{font:400 21px/1.25 var(--cp-font-title)}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .state{padding:4px 12px;border:0;border-radius:13px;background:#8d2f2c;color:#ffe2dc;font:400 13px/1.4 var(--cp-font-text)}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .trait{border-bottom-color:#ffffff12}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel button:where(:not(:global([data-game-ui] *))){min-height:44px;padding:0 16px;border:0;border-radius:22px;background:#ffffff17;color:#ece5d8;font-size:14px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel button:where(:not(:global([data-game-ui] *))):hover:not(:disabled){background:#ffffff2b}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel button:where(:not(:global([data-game-ui] *))):disabled{opacity:.45}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel .danger,:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel .danger:hover:not(:disabled){background:#8d2f2c;color:#fff}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) :is(.panel .hint,.legend,.check,.log,.damage small,.settings fieldset label){font-size:13px;color:#b9b6ab}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .panel .warn{font-size:13px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .healthChart{gap:4px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .healthChart li{min-height:34px;padding:3px 6px 3px 12px;border-radius:14px;font-size:14px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .healthChart li[data-current=true]{background:#d9925f33}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .healthChart b{width:26px;height:26px;border:0;border-radius:9px;background:#ffffff17;color:#ece5d8}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .damage{border-top:1px solid #ffffff14}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .damage label{font-size:13px;color:#b9b6ab}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .damage input{width:78px}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .footer{border-top-color:#ffffff14}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .settings summary{color:#ece5d8}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .log time{color:#f3b98c}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .gmSwitch{border:0;border-radius:18px;background:#ffffff0d}
+:global([data-desk=tabletop]) .playerBlock{gap:10px;padding:0;border:0}
+:global([data-desk=tabletop]) .playerBlock+.playerBlock{margin-top:8px}
+:global([data-desk=tabletop]) .playerOwner{color:var(--desk-bright);font:600 14.5px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) .playerBlock>.actions{margin:0}
+:global([data-desk=tabletop]) .panel button:where(:not(:global([data-game-ui] *))){min-height:38px;padding:0 15px;border-radius:19px}
+:global([data-desk=tabletop]) .panel button:where(:not(:global([data-game-ui] *)))[aria-pressed=true]{background:var(--desk-live);box-shadow:inset 0 0 0 1.5px var(--desk-copper);color:#ffe9d8}
+:global([data-desk=tabletop]) .playerDetail{container-type:inline-size;padding:16px;border:0;border-radius:20px;background:#ffffff0a}
+:global([data-desk=tabletop]) .card{background:var(--desk-card)}
+:global([data-desk=tabletop]) .boxes{gap:4px}
+:global([data-desk=tabletop]) .boxes>i{width:14px;height:14px;border:0;border-radius:5px;background:#ffffff1f}
+:global([data-desk=tabletop]) .boxes[data-shape=dot]>i{border-radius:50%}
+:global([data-desk=tabletop]) .boxes>i[data-on=true]{background:var(--desk-copper)}
+:global([data-desk=tabletop]) .boxes[data-tone=blood]>i[data-on=true]{background:#d0474b}
+:global([data-desk=tabletop]) .boxes[data-tone=will]>i[data-on=true]{background:#9cc7f2}
+:global([data-desk=tabletop]) .damage :is(select,input),:global([data-desk=tabletop]) .settings select{min-height:42px;padding:0 13px;border:0;border-radius:14px;background:#ffffff14;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}
+:global([data-desk=tabletop]) .gmSwitch{padding:13px 16px}
+:global([data-desk=tabletop]) .gmSwitch strong{color:var(--desk-text);font-size:15px}
+:global([data-desk=tabletop]) .gmSwitch small{color:var(--desk-soft);font-size:13.5px}

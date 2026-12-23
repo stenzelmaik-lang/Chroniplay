@@ -147,10 +147,10 @@ export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=fals
  const catalog:{id:string;title:string;kind:string;sourceKind:'entity'|'file';image?:string;mime?:string}[]=[];
  let scenes:{id:string;title:string;image:string;version:number;storyId:string}[]=[],moreScenes:typeof scenes=[],evening:RegieEvening|null=null;
  if(a.gm&&includeCatalog){
-  const [entities,files,availableScenes,preparation]=await Promise.all([loadEntities(database(),a.campaignId),database().prepare('SELECT id,name,mime FROM files WHERE campaign_id=? AND (owner_id=? OR visibility IN (\'group\',\'sl\')) AND key NOT LIKE \'users/%/figuren/%\' ORDER BY name LIMIT 300').bind(a.campaignId,a.id).all<{id:string;name:string;mime:string}>(),listScenes(database(),a,{search:false}),preparedSession(database(),a,sessionId).catch(()=>null)]);
+  const [entities,files,availableScenes,preparation]=await Promise.all([loadEntities(database(),a.campaignId),database().prepare('SELECT id,name,mime FROM files WHERE campaign_id=? AND (owner_id=? OR visibility IN (\'group\',\'sl\')) AND key NOT LIKE \'users/%/figuren/%\' ORDER BY name LIMIT 300').bind(a.campaignId,a.id).all<{id:string;name:string;mime:string}>(),listScenes(database(),a,{search:false,backdrop:includeTabletop}),preparedSession(database(),a,sessionId).catch(()=>null)]);
   for(const e of entities.filter(e=>['NPC','HANDOUT'].includes(e.type)))catalog.push({id:e.id,title:e.title,kind:e.type==='NPC'?'npc':'document',sourceKind:'entity',...(e.type==='NPC'?{image:'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&catalogId='+encodeURIComponent(e.id)}:{})});
   for(const f of files.results)if(/^(image\/|application\/pdf|audio\/|video\/)/.test(f.mime))catalog.push({id:f.id,title:f.name,kind:'document',sourceKind:'file',mime:f.mime});
-  const split=liveSceneChoice(sessionId,preparation?.view.document.sceneIds||[],availableScenes),card=(s:SceneSummary)=>({id:s.id,title:s.title,image:'',version:s.version,storyId:s.storyId});
+  const split=liveSceneChoice(sessionId,preparation?.view.document.sceneIds||[],availableScenes),card=(s:SceneSummary)=>({id:s.id,title:s.title,image:s.backdropFileId||'',version:s.version,storyId:s.storyId});
   scenes=split.session.map(card);moreScenes=split.more.map(card);
   // CP-001: preparation, calendar and live state are separate statements. A calendar entry only counts when it was
   // deliberately linked (registration of the played evening); nothing is matched by title or date.

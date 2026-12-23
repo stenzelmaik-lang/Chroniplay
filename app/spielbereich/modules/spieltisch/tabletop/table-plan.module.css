@@ -1,0 +1,63 @@
+/* The table from above in the Regie. Colours come from the desk (--desk-* in regie-window.module.css). */
+.card{display:grid;gap:8px;min-width:0;padding:10px 12px 8px;border-radius:18px;background:var(--desk-card)}
+.card>header,.large>header{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.card h2,.large h2{margin:0;padding-left:4px;color:var(--desk-text);font:400 18px/1.2 var(--cp-font-title)}
+.card .fold,.large .fold{display:grid;flex:none;place-items:center;width:36px;height:36px;padding:0;border:0;border-radius:50%;background:none;color:var(--desk-soft);cursor:pointer;transition:background .16s}
+.card .fold:hover,.large .fold:hover{background:var(--desk-raised);color:var(--desk-text)}
+.fold[aria-expanded=true] svg{transform:rotate(180deg)}
+
+.map{position:relative;width:100%;aspect-ratio:var(--ratio);overflow:hidden;border-radius:14px;background:radial-gradient(ellipse at 50% 42%,#1d2529,#0b0f12 90%);box-shadow:inset 0 0 0 1px #ffffff17;container-type:inline-size;user-select:none;-webkit-user-select:none}
+.map::after{content:'';position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 26px #000a;pointer-events:none}
+.surface,.sketch{position:absolute;max-width:none;pointer-events:none}
+.surface{object-fit:fill}
+.tray{position:absolute;display:grid;place-items:center;clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);background:#0b0f1299;pointer-events:none}
+.tray::after{content:'';position:absolute;inset:3px;clip-path:inherit;background:#ffffff14}
+.tray>svg{width:22%;height:auto;color:#ffffff40}
+
+/* A piece is a point; everything it shows is centred on it. */
+.map .piece{position:absolute;width:0;height:0;padding:0;border:0;background:none;color:var(--desk-text);cursor:pointer;touch-action:manipulation}
+.map .piece[data-movable]{cursor:grab;touch-action:none}
+.map .piece[data-held]{cursor:grabbing}
+.face{--ring-width:2.5px;position:absolute;left:0;top:0;display:grid;place-items:center;border-radius:50%;transform:translate(-50%,-50%);filter:drop-shadow(0 3px 5px #000b);transition:transform .14s,filter .14s}
+/* Fingers get more room than the picture shows. */
+.piece::before{content:'';position:absolute;left:-22px;top:-22px;width:44px;height:44px;border-radius:50%}
+.piece:is([data-kind=thing],[data-kind=note]) .face{width:calc(var(--face,36px)*.86);height:calc(var(--face,36px)*.7);overflow:hidden;border-radius:6px;background:#efe6d3;box-shadow:0 0 0 1.5px #fff8ea;color:#4a3d2a}
+.face img{pointer-events:none}
+.piece[data-kind=thing] .face>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover}
+.piece[data-kind=note] .face{background:#f0d98c;box-shadow:none}
+.piece[data-hidden] .face{opacity:.72;outline:1.5px dashed #ffb27f;outline-offset:3px}
+.piece[data-movable]:hover .face{transform:translate(-50%,-53%) scale(1.05)}
+.piece[data-held] .face,.piece[data-held]:hover .face{transform:translate(-50%,-58%) scale(1.14);filter:drop-shadow(0 12px 10px #000b)}
+.map .piece:focus-visible{outline:0}
+.piece:focus-visible .face,.piece[aria-pressed=true] .face{outline:2.5px solid #f3b98c;outline-offset:4px}
+/* Names stand above the figures: papers usually lie in front of them. Near the upper edge and in a crowd they go below (nameplates in plan-view.ts). */
+.name,.title{position:absolute;left:0;bottom:calc(var(--face,36px)*.5 + 5px);width:max-content;padding:2px 7px;border-radius:9px;transform:translateX(-50%);background:#0d1215d9;color:#ece5d8;font:600 var(--word,11px)/1.18 var(--cp-font-text);text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;pointer-events:none}
+.name{max-width:clamp(52px,calc(var(--near)*1cqw - 3px),130px)}
+.piece:is([data-kind=thing],[data-kind=note]) .title{bottom:calc(var(--face,36px)*.35 + 6px)}
+.piece[data-below] .name,.piece[data-below] .title{top:calc(var(--face,36px)*.5 + 5px);bottom:auto}
+.title{z-index:2;max-width:150px;background:#0d1215f2;box-shadow:0 0 0 1px #ffffff26,0 6px 14px #000a;opacity:0;transition:opacity .14s}
+.piece:hover .title,.piece:focus-visible .title,.piece[aria-pressed=true] .title{opacity:1}
+.map[data-dragging] .title{opacity:0}
+.mark{position:absolute;left:9px;top:-20px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#6b2c2c;color:#ffe2d6;pointer-events:none}
+.map .enlarge{position:absolute;right:8px;bottom:8px;z-index:300;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#12181ce6;color:#ece5d8;box-shadow:0 4px 12px #0009;cursor:pointer}
+.map .enlarge:hover{background:#2c3942}
+
+/* What the chosen piece offers: beside its name where there is room (large plan), below it otherwise. */
+.detail{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:6px 10px;min-height:42px;padding:0 0 0 4px}
+.detail[data-chosen] .actions{grid-column:1/-1;grid-row:2;padding-bottom:4px}
+.large .detail[data-chosen]{grid-template-columns:minmax(0,1fr) auto auto}
+.large .detail[data-chosen] .actions{grid-column:2;grid-row:1;padding:0}
+.detail p{min-width:0;margin:0;color:var(--desk-soft);font-size:13.5px;line-height:1.35}
+.detail strong{display:block;color:var(--desk-text);font:400 16px/1.2 var(--cp-font-title);overflow-wrap:anywhere}
+.detail small{font-size:13px}
+.actions{display:flex;flex-wrap:wrap;gap:6px}
+.actions button{display:inline-flex;align-items:center;gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--desk-raised);color:var(--desk-text);font:400 14px/1.2 var(--cp-font-text);cursor:pointer;transition:background .16s}
+.actions button:hover:not(:disabled){background:var(--desk-hover)}
+
+.large{--face:54px;--word:13px;width:fit-content;max-width:calc(100vw - 20px);max-height:calc(100dvh - 20px);margin:auto;padding:14px 18px 16px;overflow:auto;border:0;border-radius:26px;background:#12181c;color:var(--desk-text);box-shadow:0 30px 80px #000e}
+.large[open]{display:grid;gap:10px}
+.large::backdrop{background:#05080ac9}
+.large .map{width:min(1240px,calc(100vw - 56px),calc((100dvh - 170px)*var(--ratio)))}
+.large h2{font-size:22px}
+@media(max-width:760px){.large .detail[data-chosen]{grid-template-columns:minmax(0,1fr) auto}.large .detail[data-chosen] .actions{grid-column:1/-1;grid-row:2}.large{padding:10px 10px 12px;border-radius:20px}.large .map{width:calc(100vw - 40px)}.large{--face:40px;--word:11px}}
+@media(prefers-reduced-motion:reduce){.face,.title,.card .fold,.actions button{transition:none}}

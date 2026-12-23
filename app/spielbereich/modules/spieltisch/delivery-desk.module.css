@@ -82,3 +82,51 @@
 .confirm button, .inline { display: inline-flex; gap: 5px; align-items: center; padding: 5px 10px; color: #e8edf0; background: #182635; border: 1px solid #4a5a68; border-radius: 4px; font: inherit; font-size: 12.5px; cursor: pointer; }
 .confirm .danger { background: #4a1d24; border-color: #b4505d; color: #ffd9de; }
 .inline { margin-left: 6px; padding: 2px 8px; }
+
+/* ───────────── New look (data-desk="tabletop", see regie-window.module.css) ───────────── */
+:global([data-desk=tabletop]) .desk{gap:11px}
+:global([data-desk=tabletop]) :is(.empty,.note){color:var(--desk-soft);font-size:14px}
+:global([data-desk=tabletop]) .notice{padding:11px 16px;border:0;border-radius:14px;background:#9fd3a822;color:#dff3e2;font-size:14px}
+:global([data-desk=tabletop]) .error{padding:11px 16px;border:0;border-radius:14px;background:#8d2f2c4d;color:#ffd3c9;font-size:14px}
+:global([data-desk=tabletop]) .section{color:var(--desk-bright);font:600 14.5px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) .item{overflow:hidden;border:0;border-radius:18px;background:#ffffff0d}
+:global([data-desk=tabletop]) .item[data-open]{background:var(--desk-sheet)}
+:global([data-desk=tabletop]) :is(.item,.composer)[data-kind=vision]{box-shadow:inset 3.5px 0 #a99bd6}
+:global([data-desk=tabletop]) :is(.item,.composer)[data-kind=letter]{box-shadow:inset 3.5px 0 #d6b36f}
+:global([data-desk=tabletop]) .row{gap:12px;padding:11px 11px 11px 16px}
+:global([data-desk=tabletop]) .row:hover{background:#ffffff0d}
+:global([data-desk=tabletop]) .icon{width:36px;height:36px;background:var(--desk-raised);color:var(--desk-bright)}
+:global([data-desk=tabletop]) :is(.item,.composer) h4{color:var(--desk-text);font:400 17px/1.25 var(--cp-font-title)}
+:global([data-desk=tabletop]) .item small{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) :is(.head h4,.head small){overflow:visible;overflow-wrap:anywhere;white-space:normal}
+:global([data-desk=tabletop]) .status{padding:4px 12px;border:0;border-radius:13px;background:#ffffff14;color:#d5d0c5;font-size:13px;white-space:normal}
+:global([data-desk=tabletop]) .status[data-state=active]{background:#a99bd63d;color:#e4deff}
+:global([data-desk=tabletop]) .status[data-state=done]{background:#9fd3a82b;color:var(--desk-good)}
+:global([data-desk=tabletop]) .status[data-state=withdrawn]{background:#8d2f2c4d;color:#ffd3c9}
+:global([data-desk=tabletop]) .status[data-state=idle]{color:var(--desk-soft)}
+:global([data-desk=tabletop]) :is(.toggle,.close){width:36px;height:36px;border:0;border-radius:50%;background:var(--desk-raised);color:var(--desk-text)}
+:global([data-desk=tabletop]) :is(.toggle,.close):hover{background:var(--desk-hover)}
+:global([data-desk=tabletop]) .body{gap:12px;padding:14px 16px 16px;border-top-color:var(--desk-line)}
+:global([data-desk=tabletop]) .choice{gap:8px 16px;padding-top:10px;border-top-color:var(--desk-line);color:var(--desk-text);font-size:14px}
+:global([data-desk=tabletop]) .choice legend{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .players{gap:8px 14px;padding:10px 15px;border-radius:14px;background:#ffffff0d}
+:global([data-desk=tabletop]) :is(.actions button,.runs button,.confirm button,.inline){gap:7px;min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--desk-raised);color:var(--desk-text);font-size:14px}
+:global([data-desk=tabletop]) :is(.actions button,.runs button,.confirm button,.inline):hover:not(:disabled){background:var(--desk-hover);color:var(--desk-text)}
+:global([data-desk=tabletop]) .actions .primary,:global([data-desk=tabletop]) .actions .primary:hover:not(:disabled){background:var(--desk-main);color:var(--desk-ink);font-weight:600}
+:global([data-desk=tabletop]) .runs>li{gap:8px 12px;padding:9px 9px 9px 15px;border:0;border-radius:16px;background:#ffffff0d;font-size:14px}
+:global([data-desk=tabletop]) .when{color:var(--desk-soft)}
+:global([data-desk=tabletop]) .receipts li{padding:4px 12px;border:0;background:#ffffff14;color:#d5d0c5}
+:global([data-desk=tabletop]) .receipts li[data-status=running]{background:#a99bd63d;color:#e4deff}
+:global([data-desk=tabletop]) .receipts li[data-status=acknowledged]{background:#9fd3a82b;color:var(--desk-good)}
+:global([data-desk=tabletop]) .receipts li[data-status=withdrawn]{background:#8d2f2c4d;color:#ffd3c9}
+:global([data-desk=tabletop]) .receipts li button{min-height:28px;padding:0 10px;font-size:13px}
+:global([data-desk=tabletop]) .composer{gap:14px;padding:17px 18px 18px;border:0;border-radius:20px;background:var(--desk-sheet)}
+:global([data-desk=tabletop]) .composer label{gap:6px;color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .composer :is(.choice,.players,.keep) label,:global([data-desk=tabletop]) .keep{color:var(--desk-text);font-size:14px}
+:global([data-desk=tabletop]) :is(.composer input:not([type=checkbox]):not([type=radio]),.composer select,.composer textarea){min-height:42px;padding:9px 14px;border:0;border-radius:14px;background:#ffffff14;color:var(--desk-text);font:15px/1.5 var(--cp-font-text)}
+:global([data-desk=tabletop]) .richNote{padding:12px 16px;border:0;border-radius:15px;background:#ffffff0d;font-size:14px}
+:global([data-desk=tabletop]) .richNote p{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .mediaPick button{width:80px;height:58px;border:0;border-radius:12px;background:#0b1013}
+:global([data-desk=tabletop]) .mediaPick button[aria-pressed=true]{box-shadow:0 0 0 2.5px var(--desk-copper)}
+:global([data-desk=tabletop]) .confirm{padding:11px 12px 11px 16px;border:0;border-radius:16px;background:#8d2f2c4d;color:#ffd3c9;font-size:14px}
+:global([data-desk=tabletop]) .confirm .danger,:global([data-desk=tabletop]) .confirm .danger:hover:not(:disabled){background:#a33b36;color:#fff}

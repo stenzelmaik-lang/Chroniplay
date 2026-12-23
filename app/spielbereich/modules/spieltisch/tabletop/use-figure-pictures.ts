@@ -13,7 +13,8 @@ const again=180_000;
  */
 export function useFigurePictures(sessionId:string,people:readonly Person[]):(id:string)=>FigurePicture{
  const [sources,setSources]=useState<Record<string,string[]>>({}),[maker,setMaker]=useState<Maker|null>(null),[,redraw]=useState(0),asked=useRef(new Map<string,number>());
- useEffect(()=>{let live=true,made:Maker|null=null;void import('./figure-pictures.mjs').then(m=>{if(!live)return;made=m.createFigurePictures(()=>{if(live)redraw(n=>n+1);}) as Maker;setMaker(made);}).catch(()=>{/* Silhouettes stay. */});return()=>{live=false;made?.dispose();};},[]);
+ const some=people.length>0;
+ useEffect(()=>{if(!some)return;let live=true,made:Maker|null=null;void import('./figure-pictures.mjs').then(m=>{if(!live)return;made=m.createFigurePictures(()=>{if(live)redraw(n=>n+1);}) as Maker;setMaker(made);}).catch(()=>{/* Silhouettes stay. */});return()=>{live=false;setMaker(null);made?.dispose();};},[some]);
  const key=people.map(p=>p.id+'\n'+p.ownerId).join('\n\n');
  useEffect(()=>{
   let live=true;const times=asked.current,list=key?key.split('\n\n').map(line=>line.split('\n')):[];

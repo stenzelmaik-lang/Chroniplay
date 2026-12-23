@@ -321,3 +321,176 @@
 .narrationHead .textTools>div{margin-left:0}
 /* Reaktionspult: the read-aloud text in a book face, like the table. */
 .studioHost [data-area="narration"] .studioProse{font-family:Georgia,'Times New Roman',serif;font-size:1.12em;line-height:1.65;color:#e9e2d4}
+
+/*
+ * ───────────── New look: the desk that belongs to the 3D table ─────────────
+ * Same controls, same commands, same order as above; only colours, shapes and the arrangement change. The previous look
+ * stays untouched and can be chosen on every device (tabletop/use-regie-view.ts). Popovers are drawn outside of the
+ * window's root, so they carry the marker themselves.
+ */
+.viewSwitch{display:flex;align-items:center;gap:7px;min-height:36px;padding:0 12px;border:1px solid var(--line);border-radius:5px;background:transparent;color:#c5bcaa;font-size:12px}
+.viewSwitch:hover{background:#182125;color:#eee8dc}
+@media(max-width:760px){.viewSwitch{grid-column:1/3;grid-row:3;justify-self:start}}
+.app:global([data-desk=tabletop]),.waiting:global([data-desk=tabletop]),.controlPopover:global([data-desk=tabletop]){
+ --desk-ground:#0c1013;--desk-panel:#0f1417;--desk-side:#11171b;--desk-card:#1a2227;--desk-sheet:#1b2429;--desk-raised:#ffffff17;--desk-hover:#ffffff2b;--desk-line:#ffffff14;
+ --desk-text:#ece5d8;--desk-soft:#b9b6ab;--desk-copper:#d9925f;--desk-bright:#f3b98c;--desk-live:#c27a4a26;--desk-main:linear-gradient(170deg,#eeb68e,#c47b4a);--desk-ink:#1d110a;--desk-good:#9fd3a8;
+ --accent:var(--desk-copper);--line:var(--desk-line);--panel:var(--desk-sheet);color:var(--desk-text);font:15px/1.45 var(--cp-font-text)}
+.app:global([data-desk=tabletop]),.waiting:global([data-desk=tabletop]){background:var(--desk-ground)}
+:global([data-desk=tabletop]) .primary{min-height:38px;padding:0 16px;border:0!important;border-radius:20px;background:var(--desk-main)!important;color:var(--desk-ink)!important;box-shadow:0 5px 16px #c47b4a2e;font-size:14px}
+:global([data-desk=tabletop]) .primary:hover:not(:disabled){filter:brightness(1.07)}
+.app:global([data-desk=tabletop]) :focus-visible,.controlPopover:global([data-desk=tabletop]) :focus-visible{outline:2.5px solid var(--desk-bright);outline-offset:2px}
+
+/* Header: who is there, search, connection, ways out. */
+:global([data-desk=tabletop]) .header{z-index:45;flex-wrap:nowrap;gap:12px;min-height:60px;padding:8px 16px;border:0;background:#131a1f;box-shadow:0 1px #ffffff12}
+:global([data-desk=tabletop]) .mark{display:grid;flex:none;place-items:center;width:40px;height:40px;border-radius:50%;background:#ffffff14;color:var(--desk-bright)}
+:global([data-desk=tabletop]) .brand{min-width:0;gap:1px}
+:global([data-desk=tabletop]) .brand strong{color:var(--desk-text);font:400 20px/1.15 var(--cp-font-title)}
+:global([data-desk=tabletop]) .brand small{display:block;max-width:34ch;color:var(--desk-soft);font-size:13.5px;line-height:1.25;letter-spacing:0;overflow-wrap:anywhere}
+:global([data-desk=tabletop]) .headerMenu{flex:none}
+:global([data-desk=tabletop]) .headerMenu summary{gap:12px;min-height:46px;padding:0 16px 0 6px;border:0;border-radius:23px;background:none;color:var(--desk-soft);font-size:14px;transition:background .16s}
+:global([data-desk=tabletop]) .headerMenu summary:hover,:global([data-desk=tabletop]) .headerMenu[open] summary{background:var(--desk-raised);color:var(--desk-text)}
+:global([data-desk=tabletop]) .menuBody{min-width:min(280px,calc(100vw - 32px));padding:10px;border:0;border-radius:20px;background:#1b2429;box-shadow:0 18px 44px #000c,inset 0 1px #ffffff12}
+:global([data-desk=tabletop]) .crew{gap:2px}
+:global([data-desk=tabletop]) .crew li{gap:9px;min-height:38px;padding:4px 10px;border:0;border-radius:12px;font-size:14px}
+:global([data-desk=tabletop]) .crew li small{color:var(--desk-soft);font-size:12.5px;white-space:normal;text-align:right}
+:global([data-desk=tabletop]) .header>[data-regie-search]{margin:0 auto}
+:global([data-desk=tabletop]) .sync{flex:none;margin:0;padding:0 2px;font-size:13px;white-space:nowrap}
+:global([data-desk=tabletop]) .sync[data-fresh=true]{color:var(--desk-good)}
+:global([data-desk=tabletop]) .sync[data-fresh=false]{color:#ffb9a6}
+:global([data-desk=tabletop]) :is(.tableLink,.viewSwitch){flex:none;gap:9px;min-height:40px;padding:0 16px;border:0;border-radius:20px;background:var(--desk-raised);color:var(--desk-text);font-size:14px;white-space:nowrap;transition:background .16s}
+:global([data-desk=tabletop]) :is(.tableLink,.viewSwitch):hover{background:var(--desk-hover)}
+:global([data-desk=tabletop]) .viewSwitch{padding:0;width:40px;justify-content:center;background:none;color:var(--desk-soft)}
+:global([data-desk=tabletop]) .viewSwitch:hover{color:var(--desk-text)}
+:global([data-desk=tabletop]) .viewSwitch>span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:global([data-desk=tabletop]) :is(.error,.notice){position:absolute;z-index:70;left:50%;bottom:22px;max-width:min(560px,calc(100vw - 32px));margin:0;padding:8px 8px 8px 20px;border:0;border-radius:24px;box-shadow:0 14px 40px #000c;font-size:14.5px;transform:translateX(-50%)}
+:global([data-desk=tabletop]) .notice{background:#26352d;color:#dff3e2}
+:global([data-desk=tabletop]) .error{background:#5a2824;color:#ffe0d8}
+:global([data-desk=tabletop]) :is(.error,.notice) button{border-radius:50%}
+:global([data-desk=tabletop]) :is(.error,.notice) button:hover{background:#ffffff1f}
+.waiting:global([data-desk=tabletop]) h1{color:var(--desk-text);font:400 32px/1.2 var(--cp-font-title)}
+.waiting:global([data-desk=tabletop]) .eyebrow{color:var(--desk-bright);letter-spacing:0;font-size:14px}
+.waiting:global([data-desk=tabletop]) .headerMenu{justify-self:center;margin-top:8px}
+.waiting:global([data-desk=tabletop]) .menuBody{--panel:#1b2429;--line:transparent}
+.waiting:global([data-desk=tabletop]) .headerMenu summary{padding:0 16px;background:var(--desk-raised)}
+
+/* Row of the evening: choice of any scene, and what lies on the table. */
+:global([data-desk=tabletop]) .scenePick select{max-width:190px;min-height:34px;padding:0 10px 0 13px;border:0;border-radius:17px;background:#232c32;color:var(--desk-text);font-size:13.5px}
+:global([data-desk=tabletop]) .extraScene{padding:6px 13px;border-radius:15px;background:var(--desk-live);color:var(--desk-bright);font:400 14px/1.3 var(--cp-font-title)}
+:global([data-desk=tabletop]) .liveChip{max-width:330px;min-height:32px;padding:3px 4px 3px 12px;border:0;border-radius:16px;background:#ffffff14;color:#c9c5ba;font-size:13.5px}
+:global([data-desk=tabletop]) .liveChip>span{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.25}
+:global([data-desk=tabletop]) .liveChip>span small{color:var(--desk-soft);font-size:12.5px}
+:global([data-desk=tabletop]) .liveChip>svg,:global([data-desk=tabletop]) .liveEffects svg,:global([data-desk=tabletop]) .quickMusic>button svg{color:var(--desk-soft)}
+:global([data-desk=tabletop]) .liveChip[data-live]{border:0;background:#ffffff1c;color:var(--desk-text)}
+:global([data-desk=tabletop]) .liveChip[data-live]>svg,:global([data-desk=tabletop]) .liveEffects[data-live=true] svg,:global([data-desk=tabletop]) .quickMusic>button[data-playing=true] svg{color:var(--desk-bright)}
+:global([data-desk=tabletop]) .liveChip>button:hover:not(:disabled){background:#ffffff26}
+:global([data-desk=tabletop]) .liveChip:not(:has(button)){padding-right:13px}
+:global([data-desk=tabletop]) .quickMusic>button,:global([data-desk=tabletop]) .liveEffects{min-height:32px;padding:3px 12px;border:0;border-radius:16px;background:#ffffff14;color:#c9c5ba;font-size:13.5px}
+:global([data-desk=tabletop]) .quickMusic>button[data-playing=true],:global([data-desk=tabletop]) .liveEffects[data-live=true]{border:0;background:#ffffff1c;color:var(--desk-text)}
+:global([data-desk=tabletop]) .quickMusic>button:hover:not(:disabled),:global([data-desk=tabletop]) .liveEffects:hover{background:var(--desk-hover)}
+:global([data-desk=tabletop]) .quickMusic button.quickStop{min-width:32px;padding:0;border-radius:16px}
+:global([data-desk=tabletop]) .quickMusic button.quickStop:disabled{display:none}
+
+/* Middle. */
+:global([data-desk=tabletop]) .zoneTitle{margin:16px 0 9px;color:var(--desk-bright);font:600 14.5px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) .people{grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:10px;margin-bottom:18px}
+:global([data-desk=tabletop]) .speakingDot{background:var(--desk-copper);box-shadow:0 0 8px var(--desk-copper)}
+
+/* Reading, releasing, recipients. */
+:global([data-desk=tabletop]) .narrationHead{gap:8px}
+:global([data-desk=tabletop]) .textTools button{min-width:34px;min-height:34px;border:0;border-radius:50%;background:var(--desk-raised);color:var(--desk-text)}
+:global([data-desk=tabletop]) .textTools button:hover:not(:disabled){background:var(--desk-hover)}
+.app:global([data-desk=tabletop]) .studioHost [data-area=narration] .studioProse{color:#f2ecdf;font:400 1.3em/1.58 var(--cp-font-title)}
+:global([data-desk=tabletop]) .releaseBar{border:0;border-radius:18px;background:var(--desk-sheet);box-shadow:0 -10px 24px #0f1417,0 10px 26px #0009}
+:global([data-desk=tabletop]) .audience{gap:6px}
+.app:global([data-desk=tabletop]) .studioHost .audience button{min-height:32px;padding:0 13px;border:0;border-radius:16px;background:var(--desk-raised);color:var(--desk-text);font-size:13.5px}
+.app:global([data-desk=tabletop]) .studioHost .audience button:hover{background:var(--desk-hover)}
+.app:global([data-desk=tabletop]) .studioHost .audience button[aria-pressed=true]{background:#f3b98c2e;box-shadow:inset 0 0 0 1.5px var(--desk-copper);color:#ffe9d8}
+:global([data-desk=tabletop]) .audience small{color:#ffb9a6;font-size:13px}
+.app:global([data-desk=tabletop]) .studioHost .actions button:not(.primary),:global([data-desk=tabletop]) .effectRow button,:global([data-desk=tabletop]) .compact button,:global([data-desk=tabletop]) .ambienceGroup>button,:global([data-desk=tabletop]) .vitalsRow button{min-height:36px;padding:0 14px;border:0;border-radius:18px;background:var(--desk-raised);color:var(--desk-text);font-size:14px}
+.app:global([data-desk=tabletop]) .studioHost .actions button:not(.primary):hover:not(:disabled),:global([data-desk=tabletop]) .effectRow button:hover:not(:disabled),:global([data-desk=tabletop]) .compact button:hover:not(:disabled),:global([data-desk=tabletop]) .ambienceGroup>button:hover:not(:disabled),:global([data-desk=tabletop]) .vitalsRow button:hover:not(:disabled){background:var(--desk-hover);color:#fff}
+.app:global([data-desk=tabletop]) .studioHost .primary{border-radius:20px;box-shadow:0 5px 16px #c47b4a2e}
+
+/* Prepared things in the tools. */
+.app:global([data-desk=tabletop]) .studioHost .item{padding:13px;border:0;border-radius:18px;background:#ffffff0d}
+:global([data-desk=tabletop]) .item h3{color:var(--desk-text);font:400 17.5px/1.25 var(--cp-font-title)}
+.app:global([data-desk=tabletop]) .studioHost :is(.thumb,.fileIcon,.portrait){border:0;border-radius:12px;background:#0b1013;color:var(--desk-soft)}
+.app:global([data-desk=tabletop]) .studioHost .itemBody>p[data-placed]{padding:3px 11px;border-radius:12px;background:#ffffff12;font-size:13px}
+.app:global([data-desk=tabletop]) .studioHost .itemBody>p[data-placed=true]{background:var(--desk-live);color:var(--desk-bright)}
+:global([data-desk=tabletop]) .summary{color:#d5d0c5;font-size:14px}
+:global([data-desk=tabletop]) .secret summary{color:#e4c589;font-size:13.5px}
+.app:global([data-desk=tabletop]) .studioHost .compact li,:global([data-desk=tabletop]) .compact li{padding:7px 8px 7px 14px;border:0;border-radius:15px;background:#ffffff0d}
+.app:global([data-desk=tabletop]) .studioHost .compact li[data-active=true],:global([data-desk=tabletop]) .compact li[data-active=true]{background:var(--desk-live);box-shadow:inset 3.5px 0 var(--desk-copper)}
+:global([data-desk=tabletop]) .compact li>span{font-size:14.5px}
+:global([data-desk=tabletop]) .compact small{color:var(--desk-soft);font-size:13px}
+.app:global([data-desk=tabletop]) .studioHost .effects button,:global([data-desk=tabletop]) .effects button{display:flex;align-items:center;gap:9px;min-height:46px;padding:0 14px;border:0;border-radius:15px;background:#ffffff0f;color:var(--desk-text);font-size:14px}
+.app:global([data-desk=tabletop]) .studioHost .effects button:hover:not(:disabled),:global([data-desk=tabletop]) .effects button:hover:not(:disabled){background:var(--desk-hover)}
+.app:global([data-desk=tabletop]) .studioHost .effects button[aria-pressed=true],:global([data-desk=tabletop]) .effects button[aria-pressed=true]{background:var(--desk-live);box-shadow:inset 0 0 0 1.5px var(--desk-copper);color:#ffe9d8}
+.app:global([data-desk=tabletop]) .studioHost .effects button svg,:global([data-desk=tabletop]) .effects button svg{color:var(--desk-soft)}
+.app:global([data-desk=tabletop]) .studioHost .effects button[aria-pressed=true] svg,:global([data-desk=tabletop]) .effects button[aria-pressed=true] svg{color:var(--desk-bright)}
+.app:global([data-desk=tabletop]) .studioHost .preparedPagers>li{padding:13px;border:0;border-radius:18px;background:#ffffff0d}
+:global([data-desk=tabletop]) .preparedPagers>li[data-sent=true]{box-shadow:inset 3.5px 0 var(--desk-good)}
+:global([data-desk=tabletop]) .pagerCard{border-radius:10px}
+:global([data-desk=tabletop]) .pager label{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .pager :is(input:not([type=checkbox]),textarea),:global([data-desk=tabletop]) .vitalsSetting select{padding:9px 14px;border:0;border-radius:14px;background:#ffffff12;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}
+:global([data-desk=tabletop]) .check{color:var(--desk-text);font-size:14px}
+:global([data-desk=tabletop]) :is(.textArea,.milestones)>h3{color:var(--desk-bright);font:400 19px/1.3 var(--cp-font-title)}
+.app:global([data-desk=tabletop]) .studioHost :is(.textArea,.milestones)>h3::after{content:none}
+.app:global([data-desk=tabletop]) .studioHost .textArea+.textArea{margin-top:22px}
+:global([data-desk=tabletop]) .atTable{padding:0;border:0;background:none}
+:global([data-desk=tabletop]) .atTable h3{color:var(--desk-bright);font:600 14.5px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) .atTable li{font-size:15px}
+:global([data-desk=tabletop]) .atTable li small{color:var(--desk-soft);font-size:13px}
+:global([data-desk=tabletop]) .vitalsToolbar{border-bottom-color:var(--desk-line)}
+:global([data-desk=tabletop]) .vitalsList>li{padding:13px 14px;border:0;border-radius:18px;background:var(--desk-card)}
+:global([data-desk=tabletop]) .vitalsList header strong{color:var(--desk-text);font:400 18px/1.25 var(--cp-font-title)}
+:global([data-desk=tabletop]) .vitalsRow b{color:var(--desk-text)}
+:global([data-desk=tabletop]) .track i{border-color:#ffffff30;border-radius:6px}
+:global([data-desk=tabletop]) .nightConfirm{padding:12px 16px;border:0;border-radius:16px;background:var(--desk-live)}
+:global([data-desk=tabletop]) .muted{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .ambienceState{padding:9px 14px;border:0;border-radius:14px;background:#ffffff0d;font-size:14px}
+:global([data-desk=tabletop]) .ambienceState[data-playing=true]{background:var(--desk-live);color:#ffe9d8}
+:global([data-desk=tabletop]) .ambienceGroup{border-top-color:var(--desk-line)}
+:global([data-desk=tabletop]) .ambienceGroup h4{color:var(--desk-bright);font-size:14px}
+
+/* Small windows over the desk. */
+.controlPopover:global([data-desk=tabletop]){gap:12px;padding:18px;border:0;border-radius:24px;background:#1b2429;box-shadow:0 20px 50px #000c,inset 0 1px #ffffff14;scrollbar-color:#ffffff2e transparent}
+.controlPopover:global([data-desk=tabletop]) h3{color:var(--desk-text);font:400 20px/1.25 var(--cp-font-title)}
+.controlPopover:global([data-desk=tabletop]) button:not(:disabled):hover{filter:none}
+
+@media(max-width:1240px){
+ :global([data-desk=tabletop]) .sync[data-fresh=true]{width:22px;overflow:hidden;font-size:0;gap:0}
+ :global([data-desk=tabletop]) .sync svg{flex:none;width:17px;height:17px}
+}
+@media(max-width:1019px){
+ :global([data-desk=tabletop]) .tableLink{width:40px;padding:0;justify-content:center;font-size:0;gap:0}
+ :global([data-desk=tabletop]) .header .headerMenu summary{padding-right:6px}
+ :global([data-desk=tabletop]) .tableLink svg{width:18px;height:18px}
+}
+/* The faces already show who is there; the campaign's name needs the room more. */
+@media(min-width:761px) and (max-width:1019px){:global([data-desk=tabletop]) .header .headerMenu summary>span+span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}}
+@media(max-width:760px){
+ :global([data-desk=tabletop]) .header{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;gap:6px 8px;padding:8px 10px}
+ :global([data-desk=tabletop]) .mark{display:none}
+ :global([data-desk=tabletop]) .brand{grid-column:1/3;grid-row:1;padding-left:4px}
+ :global([data-desk=tabletop]) .brand small{display:block}
+ :global([data-desk=tabletop]) .viewSwitch{grid-column:3;grid-row:1}
+ :global([data-desk=tabletop]) .header .tableLink{grid-column:4;grid-row:1;padding:0}
+ :global([data-desk=tabletop]) .header>.headerMenu{grid-column:1/3;grid-row:2;position:static}
+ :global([data-desk=tabletop]) .header summary{min-height:40px;padding:0 10px 0 4px;font-size:13.5px;gap:9px}
+ :global([data-desk=tabletop]) .sync{grid-column:4;grid-row:2;justify-content:center;width:40px}
+ :global([data-desk=tabletop]) .sync[data-fresh=true]{width:40px}
+ :global([data-desk=tabletop]) .header>[data-regie-search]{grid-column:1/-1;grid-row:3;margin:0;max-width:none;width:100%}
+ :global([data-desk=tabletop]) .menuBody{inset-inline:10px}
+ .app:global([data-desk=tabletop]) .studioHost .item{grid-template-columns:64px minmax(0,1fr)}
+}
+/* Shared pieces from other areas (library, connections, milestones) bring their own fields and buttons; here they join the look. */
+.app:global([data-desk=tabletop]),.controlPopover:global([data-desk=tabletop]){color-scheme:dark}
+:global([data-desk=tabletop]) .studioHost :where(input),.controlPopover:global([data-desk=tabletop]) :where(input){accent-color:#d9925f}
+:global([data-desk=tabletop]) .studioHost :where(input:not([type=checkbox],[type=radio],[type=range],[type=file]),select,textarea):where(:not(:global([data-game-ui] *))){min-height:42px;padding:9px 14px;border:0;border-radius:14px;background-color:#ffffff14;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}
+:global([data-desk=tabletop]) .studioHost :where(option),.controlPopover:global([data-desk=tabletop]) :where(option){background:#1b2429;color:#ece5d8}
+:global([data-desk=tabletop]) .studioHost [data-slot=play]>button,:global([data-desk=tabletop]) .studioHost :global(.button){display:inline-flex;align-items:center;justify-self:start;gap:8px;width:auto;min-height:38px;padding:0 16px;border:0;border-radius:19px;background:var(--desk-raised);color:var(--desk-text);font:14px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) .studioHost [data-slot=play]>button:hover:not(:disabled),:global([data-desk=tabletop]) .studioHost :global(.button):hover:not(:disabled){background:var(--desk-hover)}
+:global([data-desk=tabletop]) .studioHost [data-slot=play]>button>svg{width:16px;height:16px;flex:none}
+:global([data-desk=tabletop]) .studioHost :global(.field)>span{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .studioHost :is([data-open-sheet],[data-open-inventory]){scroll-margin-top:12px}
+:global([data-desk=tabletop]) .studioHost a:not([class]){color:var(--desk-bright);text-underline-offset:3px}

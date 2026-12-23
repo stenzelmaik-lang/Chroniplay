@@ -2,6 +2,7 @@
 import {useEffect,useRef,useState} from 'react';
 import {Droplets,Flame,Heart,Activity,EyeOff,Eye,Moon,RotateCcw,Minus,Plus,ChevronRight,ChevronDown,ChevronUp,ShieldAlert,User,Users} from 'lucide-react';
 import {useCollapsed,type CollapsibleHud} from './use-collapsed';
+import {storedRoundOpen,storeRoundOpen} from './tabletop/view-choice';
 import {vitalHealthLevels,damageLabels,damageMarks,controlProfiles,stressBands,stressMaximum,personalStressEffect,masqueradeViews,masqueradeViewLabels,roundViews,roundViewLabels,damageModes,damageModeLabels,type DamageType,type ControlProfile,type MasqueradeView} from '@/domain/character-vitals';
 import type {VitalsSnapshot,TableCharacter,Snapshot} from './types';
 import styles from './vitals.module.css';
@@ -126,31 +127,33 @@ function useReserve(key:'vitals'|'pressure'){
  * Wraps one table HUD part with a fold tab. Folded, only a small handle stays at the same corner to open it again.
  * The choice is a per-device view preference (localStorage) and changes no data.
  */
-function HudSlot({id,label,icon,name,hidden,panelOpen,reserve,children}:{id:CollapsibleHud;label:string;icon:React.ReactNode;name:string;hidden:boolean;panelOpen:boolean;reserve:React.Ref<HTMLButtonElement>;children:React.ReactNode}){
+function HudSlot({id,label,icon,name,hidden,panelOpen,reserve,round,children}:{id:CollapsibleHud;label:string;icon:React.ReactNode;name:string;hidden:boolean;panelOpen:boolean;reserve:React.Ref<HTMLButtonElement>;/** 3D table only: the others fold away on their own. */round?:'open'|'closed';children:React.ReactNode}){
  const [collapsed,setCollapsed]=useCollapsed(id);
  if(collapsed)return <div className={styles.hudSlot} data-side={id} data-hidden={hidden} data-panel={panelOpen} data-collapsed="true">
   <button ref={reserve} type="button" className={styles.hudHandle} aria-expanded="false" aria-label={`${label} einblenden`} title={`${label} einblenden`} onClick={()=>setCollapsed(false)}>{icon}<span className={styles.hudHandleName}>{name}</span><ChevronUp size={14} aria-hidden="true"/></button>
  </div>;
- return <div className={styles.hudSlot} data-side={id} data-hidden={hidden} data-panel={panelOpen}>
+ return <div className={styles.hudSlot} data-side={id} data-hidden={hidden} data-panel={panelOpen} data-round={round}>
   {children}
   <button type="button" className={styles.hudFold} aria-expanded="true" aria-label={`${label} ausblenden`} title={`${label} ausblenden`} onClick={()=>setCollapsed(true)}><ChevronDown size={15} aria-hidden="true"/></button>
  </div>;
 }
-function BodyHud({vitals,gm,crew,onOpen,hidden,panelOpen}:{vitals:VitalsSnapshot;gm:boolean;crew:Crew;onOpen:()=>void;hidden:boolean;panelOpen:boolean}){
- const round=vitals.round||[],hits=useHits(round),reserve=useReserve('vitals');
+function BodyHud({vitals,gm,crew,onOpen,hidden,panelOpen,foldRound}:{vitals:VitalsSnapshot;gm:boolean;crew:Crew;onOpen:()=>void;hidden:boolean;panelOpen:boolean;foldRound?:boolean}){
+ const round=vitals.round||[],hits=useHits(round),reserve=useReserve('vitals'),[roundOpen,setRoundOpen]=useState(storedRoundOpen);
  // The SL sees every character in the Regie; at the table only an own character counts (hidden by default).
  if(gm&&!vitals.characters.some(x=>x.own))return null;
  const c=vitals.characters.find(x=>x.own),others=gm?[]:round.filter(r=>!r.own);
  if(!c)return others.length?<HudSlot id="body" label="Zustände der Runde" icon={<Users size={14} aria-hidden="true"/>} name="Am Tisch" hidden={hidden} panelOpen={panelOpen} reserve={reserve}><button ref={reserve} type="button" className={`${styles.hudBox} ${styles.bodyHud}`} data-hidden={hidden} data-panel={panelOpen} onClick={onOpen} aria-label="Zustände der Runde öffnen"><span className={styles.hudTitle}><Users size={14}/><span className={styles.hudName}>Am Tisch</span><ChevronRight size={14}/></span><span className={styles.roundBlock}><RoundRows round={others} crew={crew} hits={hits}/></span></button></HudSlot>:null;
  const b=c.vitals.blood,w=c.vitals.willpower,h=c.vitals.health,tone=healthTone(h);
- return <HudSlot id="body" label="Charakterpanel" icon={<Heart size={14} className={styles.heart} aria-hidden="true"/>} name={c.title} hidden={hidden} panelOpen={panelOpen} reserve={reserve}><button ref={reserve} type="button" className={`${styles.hudBox} ${styles.bodyHud}`} data-hidden={hidden} data-panel={panelOpen} data-tone={tone} onClick={onOpen} aria-label={`Zustand von ${c.title}: ${conditionLabel(h)}. Öffnen`}>
+ // Until somebody decides on this device, a small round is open and a large one is folded.
+ const folds=!!foldRound&&others.length>0,open=roundOpen??(others.length<3&&window.innerHeight>=760),struck=others.filter(r=>hits.includes(r.id));
+ return <HudSlot round={folds?open?'open':'closed':undefined} id="body" label="Charakterpanel" icon={<Heart size={14} className={styles.heart} aria-hidden="true"/>} name={c.title} hidden={hidden} panelOpen={panelOpen} reserve={reserve}><button ref={reserve} type="button" className={`${styles.hudBox} ${styles.bodyHud}`} data-hidden={hidden} data-panel={panelOpen} data-tone={tone} onClick={onOpen} aria-label={`Zustand von ${c.title}: ${conditionLabel(h)}. Öffnen`}>
   <span className={styles.hudTitle}><Heart size={15} className={styles.heart}/><span className={styles.hudName} title={c.title}>{c.title}</span><ChevronRight size={14}/></span>
   <span className={styles.condition} data-tone={tone}><b>{conditionLabel(h)}</b>{h.status==='active'&&<small>{penaltyText(h.penalty)}</small>}</span>
   <HealthBar h={h}/>
   <span className={styles.bodyRow}><Droplets size={14} aria-hidden="true"/><span className={styles.resourceName}>Blut</span><BloodBar b={b}/><small>{b.current??'–'}<span>/{b.max??'–'}</span></small></span>
   <span className={styles.bodyRow}><Flame size={14} aria-hidden="true"/><span className={styles.resourceName}>Willenskraft</span><WillDots w={w}/><small>{w.temporary??'–'}<span>/{w.permanent??'–'}</span></small></span>
   {!!others.length&&<span className={styles.roundBlock} role="group" aria-label="Am Tisch"><RoundRows round={others} crew={crew} hits={hits}/></span>}
- </button></HudSlot>;
+ </button>{folds&&<button type="button" className={styles.roundFold} aria-expanded={open} title={open?'Die anderen einklappen':'Zustände der anderen zeigen'} onClick={()=>{storeRoundOpen(!open);setRoundOpen(!open);}}><Users size={15} aria-hidden="true"/>{!open&&struck.length?<b role="status">Schaden: {struck.map(r=>r.title).join(', ')}</b>:<span>Die Runde · {others.length} {others.length===1?'weitere Figur':'weitere Figuren'}</span>}<ChevronDown size={15} aria-hidden="true"/></button>}</HudSlot>;
 }
 
 /** Part 2 on the table: personal stress, group stress and masquerade risk, kept apart from the body. */
@@ -168,11 +171,11 @@ function PressureHud({vitals,gm,onOpen,hidden,panelOpen}:{vitals:VitalsSnapshot;
 }
 
 /** Always visible on the table: two separate parts, body and pressure, plus the wound vignette for the own view. */
-export function VitalsHud({vitals,gm,crew=[],onOpenBody,onOpenPressure,panelOpen,hideBody,hidePressure}:{vitals:VitalsSnapshot;gm:boolean;crew?:Crew;onOpenBody:()=>void;onOpenPressure:()=>void;panelOpen:boolean;hideBody:boolean;hidePressure:boolean}){
+export function VitalsHud({vitals,gm,crew=[],onOpenBody,onOpenPressure,panelOpen,hideBody,hidePressure,foldRound}:{/** 3D table: the others in the own condition fold away on their own. */foldRound?:boolean;vitals:VitalsSnapshot;gm:boolean;crew?:Crew;onOpenBody:()=>void;onOpenPressure:()=>void;panelOpen:boolean;hideBody:boolean;hidePressure:boolean}){
  const own=gm?undefined:vitals.characters.find(c=>c.own);
  return <>
   {own&&<WoundVignette c={own}/>}
-  <BodyHud vitals={vitals} gm={gm} crew={crew} onOpen={onOpenBody} hidden={hideBody} panelOpen={panelOpen}/>
+  <BodyHud vitals={vitals} gm={gm} crew={crew} onOpen={onOpenBody} hidden={hideBody} panelOpen={panelOpen} foldRound={foldRound}/>
   <PressureHud vitals={vitals} gm={gm} onOpen={onOpenPressure} hidden={hidePressure} panelOpen={panelOpen}/>
  </>;
 }

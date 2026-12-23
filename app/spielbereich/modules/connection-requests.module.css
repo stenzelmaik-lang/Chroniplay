@@ -18,3 +18,14 @@
 .form input,.form textarea,.actions select,.actions input{min-height:36px;padding:6px 10px;border:1px solid var(--cp-line,#b99a6133);border-radius:var(--cp-radius,4px);background:var(--cp-surface-2,#141f24);color:var(--cp-text,#ece5d8);font:14px var(--cp-font-text,sans-serif)}
 .actions{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .actions span,.hint{color:var(--cp-text-muted,#9fa49b);font-size:13px;margin:0}
+
+/* New look of the Regie (data-desk="tabletop", see spieltisch/regie-window.module.css). */
+:global([data-desk=tabletop]) .box h4{color:var(--desk-text);font-size:17px}
+:global([data-desk=tabletop]) :is(.requests,.links) li{padding:11px 15px;border:0;border-radius:15px;background:#ffffff0d}
+:global([data-desk=tabletop]) .requests li>span{color:var(--desk-soft);font-size:13.5px}
+:global([data-desk=tabletop]) .requests p{font-size:14.5px}
+:global([data-desk=tabletop]) .requests .answer{color:var(--desk-bright)}
+:global([data-desk=tabletop]) .links li button{width:34px;height:34px;border-radius:50%}
+:global([data-desk=tabletop]) .links li button:hover{background:var(--desk-raised)}
+:global([data-desk=tabletop]) .form label>span{color:var(--desk-soft);font:13.5px/1.4 var(--cp-font-text);letter-spacing:0;text-transform:none}
+:global([data-desk=tabletop]) :is(.form input,.form textarea,.actions select,.actions input){min-height:42px;padding:9px 14px;border:0;border-radius:14px;background:#ffffff14;color:var(--desk-text);font:15px/1.4 var(--cp-font-text)}

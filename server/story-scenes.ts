@@ -49,7 +49,7 @@ export async function readScene(db: D1Database, a: Actor, id: string) {
   if (!row) throw new HttpError(404, 'Szene nicht verfügbar.');
   return decode(row);
 }
-export async function listScenes(db: D1Database, a: Actor, options: { search?: boolean } = {}): Promise<SceneSummary[]> {
+export async function listScenes(db: D1Database, a: Actor, options: { search?: boolean; backdrop?: boolean } = {}): Promise<SceneSummary[]> {
   gmOnly(a);
   return (await sceneRows<SceneListRow>(db, a.campaignId, 'id,version,updated_at,title,gm_body,content')).map(row => summarizeSceneRow(row, options));
 }

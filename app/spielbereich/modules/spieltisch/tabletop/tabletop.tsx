@@ -48,7 +48,7 @@ type Handlers=NonNullable<Parameters<typeof createWorld>[1]>;
  * of player figures and trays have their own command (see domain/live-tabletop.ts). Names lie over the picture as page text.
  */
 export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop,drawing,dice,tray,sound,selected,editing,busy,canArrange,onSelect,onEdit,onOpen,onPerson,onDice,onPlace,onFigure,onTray,onNote,onRemove,onSketchFrame,onRollClosed,onUnavailable}:Props){
- const touch=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),names=useRef<HTMLDivElement>(null),handlers=useRef<Handlers>({});
+ const touch=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),names=useRef<HTMLDivElement>(null),/** Height the header covers at the top. */roof=useRef(0),handlers=useRef<Handlers>({});
  const [world,setWorld]=useState<World|null>(null),[attempt,setAttempt]=useState(0),[dragging,setDragging]=useState(false),[hover,setHover]=useState(''),[zoomed,setZoomed]=useState(false),[focus,setFocus]=useState(''),[opened,setOpened]=useState(''),[aspect,setAspect]=useState(0),[dry,setDry]=useState(false);
  const throwing=useTableDice({world,dice,viewer:a.id,still:stillTable}),still=stillTable();
 
@@ -121,13 +121,14 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   if(!move&&!size&&!turn)return;event.preventDefault();
   onPlace(o,rectAt(rect,{u:spot.u+(move?.[0]||0),v:spot.v+(move?.[1]||0)},{...size?{w:rect.w+size,h:rect.h+size}:{},...turn?{r:(rect.r||0)+turn}:{}}),true);
  };
- /** Names and frames follow their figure or thing on the screen. A name wraps before it reaches the name beside it. */
+ /** Names and frames follow their figure or thing on the screen. A name wraps before it reaches the name beside it and never hides behind the header. */
  const follow=()=>{
   const list=names.current;if(!list||!world)return;const standing:{el:HTMLElement;x:number;y:number}[]=[];
   for(const el of list.children){
    if(!(el instanceof HTMLElement))continue;const {plate,id}=el.dataset,box=plate==='figure'?world.figureBox(id):world.thingBox(id);el.style.visibility=box?'':'hidden';if(!box)continue;
    el.style.transform=`translate(${Math.round(box.x*2)/2}px,${Math.round(box.y*2)/2}px)`;el.style.width=Math.round(box.width)+'px';el.style.height=Math.round(box.height)+'px';
-   if(plate==='figure'&&el.firstElementChild)standing.push({el,x:box.x+box.width/2,y:el.dataset.object?box.y:box.y+box.height});
+   const below=box.y<roof.current+40;el.toggleAttribute('data-below',below);
+   if(plate==='figure'&&el.firstElementChild)standing.push({el,x:box.x+box.width/2,y:el.dataset.object&&!below?box.y:box.y+box.height});
   }
   for(const one of standing){
    const near=standing.reduce((room,other)=>other===one||Math.abs(other.y-one.y)>42?room:Math.min(room,Math.abs(other.x-one.x)-8),200);
@@ -157,7 +158,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
     const covered=side==='left'?r.right-all.left:side==='right'?all.right-r.left:side==='top'?r.bottom-all.top:all.bottom-r.top,most=(side==='left'||side==='right'?all.width:all.height)*.55;
     if(covered>0&&covered<=most)margin[side]=Math.max(margin[side],Math.round(covered));
    }
-   world.margins(margin);
+   roof.current=margin.top+(root.dataset.header?58:0);world.margins(margin); // the pressure pills may have a line of their own below the header
   };
   measure();window.addEventListener('resize',measure);root.addEventListener('transitionend',measure);root.addEventListener('animationend',measure);
   return()=>{window.removeEventListener('resize',measure);root.removeEventListener('transitionend',measure);root.removeEventListener('animationend',measure);};

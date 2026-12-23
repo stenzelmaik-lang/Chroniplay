@@ -1,0 +1,15 @@
+/* A person as a small round picture. Size and ring come from the place it is used at (--face, --face-ring). */
+.face{position:relative;display:inline-grid;flex:none;width:var(--face,36px);height:var(--face,36px)}
+.round{position:relative;display:grid;place-items:center;overflow:hidden;border-radius:50%;background:#2a3238;box-shadow:0 0 0 var(--ring-width,2px) var(--face-ring,transparent);color:#ece5d8;font:600 calc(var(--face,36px)*.36)/1 var(--cp-font-text)}
+.round>img{position:absolute;inset:0;width:100%;height:100%;max-width:none;object-fit:cover;object-position:50% 0;background:#2a3238}
+.face[data-presence]::after{content:'';position:absolute;right:-1px;bottom:-1px;width:28%;height:28%;min-width:10px;min-height:10px;border-radius:50%;background:#5a6469;box-shadow:0 0 0 2.5px var(--behind,#131a1f)}
+.face[data-presence=connected]::after{background:#7fce90}
+.face[data-presence=afk]::after{background:#e0b14a}
+.face[data-presence=disconnected] .round{filter:grayscale(1) brightness(.62)}
+/* Each face lies over the next one, so nobody's presence dot is covered. */
+.faces{display:inline-flex;align-items:center;padding-right:2px;isolation:isolate}
+.faces>span{position:relative;display:inline-flex}
+.faces>*+*{margin-left:-7px}
+.faces>b{padding-left:14px;color:#b9b6ab;font-weight:600}
+.count{white-space:nowrap}
+@media(max-width:760px){.faces>*+*{margin-left:-11px}}

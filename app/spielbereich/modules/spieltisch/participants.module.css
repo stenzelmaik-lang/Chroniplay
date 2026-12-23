@@ -110,8 +110,8 @@
 :global([data-view=tabletop]) .avatar{width:41px;height:41px;border:0;background:#2a3238;color:#ece5d8;font-size:14px;box-shadow:0 0 0 2px #10161a}
 :global([data-view=tabletop]) .avatar[data-speaking]{box-shadow:0 0 0 2.5px #f3b98c,0 0 20px #f3b98c99}
 :global([data-view=tabletop]) .presence{width:12px;height:12px;border-color:#12181c}
-:global([data-view=tabletop]) .playerName{display:block;max-width:130px;overflow:hidden;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
-:global([data-view=tabletop]) .playerName small{display:block;overflow:hidden;color:var(--tt-soft);font-size:12.5px;font-weight:400;text-overflow:ellipsis}
+:global([data-view=tabletop]) .playerName{display:block;max-width:200px;overflow:hidden;font-weight:700;overflow-wrap:break-word}
+:global([data-view=tabletop]) .playerName small{display:block;overflow:hidden;color:var(--tt-soft);font-size:12.5px;font-weight:400;text-overflow:ellipsis;white-space:nowrap}
 :global([data-view=tabletop]) .rosterFold{border:0;border-radius:50%;color:#b9b6ab}
 :global([data-view=tabletop]) .rosterFold:hover{background:#ffffff1f;color:#ece5d8}
 :global([data-view=tabletop]) .rosterHandle{min-height:46px;border:0;background:none;font:400 14px/1.2 var(--cp-font-text)}
@@ -131,9 +131,10 @@
 :global([data-view=tabletop]) .caption{color:#f3b98c!important}
 :global([data-view=tabletop]) .drawer header button{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14}
 :global([data-view=tabletop]) .drawer header button:hover{background:#ffffff29}
-/* Less room: the condition goes first, then names wrap, then only pictures stay (the name is in the label). */
-@media(max-width:1240px){:global([data-view=tabletop]) .playerName small{display:none}:global([data-view=tabletop]) .playerName{max-width:112px;max-height:2.4em;white-space:normal;overflow-wrap:break-word}:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(5)) .playerName{display:none}:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(5)) .member{padding-right:0}}
-@media(max-width:900px){:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(3)) .playerName{display:none}:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(3)) .member{padding-right:0}}
+/* Less room than people need (tabletop/use-table-fit.ts): names wrap without the condition, then only pictures stay (the name is in the label). */
+:global([data-view=tabletop][data-header=names]) .playerName{max-width:132px;max-height:3.6em;font-size:13px}
+:global([data-view=tabletop][data-header=names]) .playerName small,:global([data-view=tabletop][data-header=faces]) .playerName{display:none}
+:global([data-view=tabletop][data-header=faces]) .member{padding-right:0}
 @media(max-width:700px){
  :global([data-view=tabletop]) .crew{min-height:52px;gap:2px;padding:4px}
  :global([data-view=tabletop]) .playerName{display:none}

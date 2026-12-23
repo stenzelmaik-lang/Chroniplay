@@ -7,8 +7,8 @@ import {RegieMilestones} from './regie-milestones';
 import {RegieEvening} from './regie-evening';
 import {RegieCastRole,RegieMoods,RegieNpcDossier,RegieOverviewBox,RegiePassages} from './regie-workshop';
 import {moodCommands} from '@/domain/regie-workshop';
-import {memo,useCallback,useEffect,useRef,useState} from 'react';
-import {Eye,EyeOff,Lock,Image as ImageIcon,FileText,Music,Film,Search,X,RotateCcw,CloudRain,CloudFog,CloudLightning,Snowflake,Flame,Moon,Lightbulb,UserPlus,UserMinus,Send,Undo2,MonitorPlay,Minus,Plus,Square,Radio,BookOpen,Users,LayoutGrid as LayoutGridIcon,ChevronDown,MoonStar,FlameKindling,Sparkles} from 'lucide-react';
+import {memo,useCallback,useEffect,useMemo,useRef,useState,type ReactNode} from 'react';
+import {Eye,EyeOff,Lock,Image as ImageIcon,FileText,Music,Film,Search,X,RotateCcw,CloudRain,CloudFog,CloudLightning,Snowflake,Flame,Moon,Lightbulb,UserPlus,UserMinus,Send,Undo2,MonitorPlay,Minus,Plus,Square,Radio,BookOpen,Users,LayoutGrid as LayoutGridIcon,ChevronDown,MoonStar,FlameKindling,Sparkles,Clapperboard,Dices,MessageSquare,PanelsTopLeft} from 'lucide-react';
 import type {Actor} from '@/domain/types';
 import {Popover,PopoverContent,PopoverTrigger} from '@/components/ui/popover';
 import {pagerTextMax,pagerTitleMax,pagerSenderMax,stageEffects,type StageEffect} from '@/domain/live-stage';
@@ -19,7 +19,7 @@ import {BackdropChoice,sceneBackdrops,tableState} from './regie';
 import {RegieFigures} from './regie-figures';
 import {Block} from './regie-tiles';
 import {RegieStudio} from './regie-studio';
-import {AtmospherePanel,CastCards,DialogueCard,EventsPanel,FoeCards,KnowledgePanel,PlayerCards,PultBridge,PultPlace,PultSearch,PultTimeline,ReadyList,SpontanPanel,WhenCards,insightMomentText,type PultApi} from './regie-pult';
+import {AtmospherePanel,CastCards,DialogueCard,EventsPanel,FoeCards,KnowledgePanel,PlayerCards,PultBridge,PultPlace,PultSearch,PultTimeline,ReadyList,SceneCards,SpontanPanel,WhenCards,insightMomentText,openPlayerTool,type PultApi} from './regie-pult';
 import {dialogueLines,type RegieSearchItem} from '@/domain/regie-studio';
 import {castPresenceLabels,materialHowLabels} from '@/domain/regie-workshop';
 import type {EventState,MomentView} from '@/domain/command-workspace';
@@ -45,19 +45,28 @@ import {ThumbImage} from '../file-thumb';
 import {CheckDesk,ChecksSwitch} from './check-issue-form';
 import {checkRolls} from './live-check-panel';
 import {pendingTargets,isTablePlayer} from '@/domain/live-checks';
+import type {WorldStateId} from '@/domain/location-types';
+import {worldStateNames} from '../location-icons';
+import {RoundFaces} from './tabletop/face';
+import {TablePlan,type Piece} from './tabletop/table-plan';
+import {inPlay,played,seatColor,withKnownTable} from './tabletop/tabletop-view';
+import {useFigurePictures} from './tabletop/use-figure-pictures';
+import {chooseRegieView,useRegieView} from './tabletop/use-regie-view';
+import {useTableObjects} from './tabletop/use-table-objects';
+import {useTablePlaces} from './tabletop/use-table-places';
 
 type Media=RegieContext['media'][number];
 type Crew=Snapshot['crew'];
 type Room={sessionId:string;runId:string};
 const fileUrl=(id:string)=>'/api/files?id='+encodeURIComponent(id);
-const stageUrl=(sessionId:string,catalog=false)=>'/api/live-stage?sessionId='+encodeURIComponent(sessionId)+(catalog?'&catalog=1':'');
+const stageUrl=(sessionId:string,catalog=false,tabletop=false)=>'/api/live-stage?sessionId='+encodeURIComponent(sessionId)+(catalog?'&catalog=1':'')+(tabletop?'&tabletop=1':'');
 
 /** Who receives one release: the whole round or chosen players. Every item keeps its own choice. */
 type CampaignCrew=NonNullable<Snapshot['campaignCrew']>;
 
-function CampaignMenu({members,failed=false}:{members?:CampaignCrew;failed?:boolean}){
+function CampaignMenu({members,failed=false,faces}:{members?:CampaignCrew;failed?:boolean;/** New look: the faces of the round open the same list. */faces?:ReactNode}){
  return <details className={styles.headerMenu}>
-    <summary aria-label={'Kampagnenmitglieder'+(members?' ('+members.length+')':'')} title="Kampagnenmitglieder"><Users size={15}/> Kampagne{members&&' ('+members.length+')'}</summary>
+    <summary aria-label={'Kampagnenmitglieder'+(members?' ('+members.length+')':'')} title="Kampagnenmitglieder">{faces||<><Users size={15}/> Kampagne{members&&' ('+members.length+')'}</>}</summary>
     <div className={styles.menuBody}>
      {!members?<span>{failed?'Teilnehmende konnten nicht geladen werden.':'Teilnehmende werden geladen …'}</span>:members.length===0?<span>Keine aktiven Mitglieder</span>:
       <ul className={styles.crew} aria-label="Kampagnenmitglieder">
@@ -106,6 +115,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  const [pagerTest,setPagerTest]=useState<PagerMessage|null>(null);
  const [moments,setMoments]=useState<MomentView[]>([]),[passageAt,setPassageAt]=useState<Record<string,string>>({});
  const pult=useRef<PultApi|null>(null);
+ const newView=useRegieView()==='neu',planBusy=useRef<()=>boolean>(()=>false);
  const bridge=useCallback((api:PultApi)=>{pult.current=api;},[]);
  const [pagerText,setPagerText]=useState(''),[pagerTitle,setPagerTitle]=useState(''),[pagerSender,setPagerSender]=useState(''),[pagerUrgent,setPagerUrgent]=useState(false),[textSize,setTextSize]=useState(1),[preview,setPreview]=useState<Media|null>(null);
  const latest=useRef<Snapshot|null>(null),flight=useRef(false),saving=useRef(false),accepted=useRef(0),previewDialog=useRef<HTMLDialogElement>(null);
@@ -136,24 +146,25 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   return()=>{current=false;window.removeEventListener('focus',refreshRoster);};
  },[room]);
 
- const accept=useCallback((next:Snapshot)=>{
+ const accept=useCallback((answer:Snapshot)=>{
+  const next=withKnownTable(answer,latest.current);
   if(next.principal.id!==a.id||!next.principal.gm){latest.current=null;setSnapshot(null);window.location.reload();return;}
   if(room&&next.runId!==room.runId){latest.current=null;setSnapshot(null);setRoom(null);return;}
   const merged=next.catalogIncluded?next:{...next,catalog:latest.current?.catalog||[],scenes:latest.current?.scenes||[],moreScenes:latest.current?.moreScenes||[]};
   accepted.current++;latest.current=merged;setSnapshot(merged);setOffline(false);
  },[a.id,room]);
  const refresh=useCallback(async(catalog=false)=>{
-  if(!room||flight.current||saving.current)return;flight.current=true;
+  if(!room||flight.current||saving.current||planBusy.current())return;flight.current=true;
   const at=accepted.current;
   try{
-   const next=await api<Snapshot>(stageUrl(room.sessionId,catalog||!latest.current?.catalogIncluded&&!latest.current?.catalog.length));
+   const next=await api<Snapshot>(stageUrl(room.sessionId,catalog||!latest.current?.catalogIncluded&&!latest.current?.catalog.length,newView));
    if(accepted.current===at){accept(next);setError('');}
   }catch(e){
    if(e instanceof ApiError&&[401,403,404,409].includes(e.status)){latest.current=null;setSnapshot(null);setRoom(null);}
    else if(accepted.current===at)setOffline(true);
   }
   finally{flight.current=false;}
- },[room,accept]);
+ },[room,accept,newView]);
  // Live sync with the table: fast while visible, slower in the background, at once on focus.
  useEffect(()=>{
   if(!room)return;queueMicrotask(()=>void refresh(true));
@@ -205,6 +216,13 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   try{accept(await sendStageCommand({sessionId:room.sessionId,runId:room.runId,peerId,current,recipients,body,retry:true}));setError('');setNotice(done);return true;}
   catch(e){setError((e as Error).message);return false;}finally{saving.current=false;setBusy(false);}
  }
+ // New look: the plan shows the 3D table of everybody and moves things with the same commands as the table itself.
+ const standing=useMemo(()=>newView&&snapshot?.tabletop?played(snapshot)?inPlay(snapshot.tabletop):snapshot.tabletop:undefined,[snapshot,newView]);
+ const places=useTablePlaces({sessionId:room?.sessionId||'',runId:room?.runId||'',viewer:a.id,table:standing,onAnswer:table=>{if(!latest.current)return;accepted.current++;latest.current={...latest.current,tabletop:table};setSnapshot(latest.current);},onError:setError});
+ const things=useTableObjects(newView?snapshot?.objects:undefined,{find:id=>latest.current?.objects.find(o=>o.id===id),busy:()=>saving.current,move:body=>run(body)});
+ useEffect(()=>{planBusy.current=()=>places.pending()||things.pending();});
+ const round=useMemo(()=>(snapshot?.vitals?.round||[]).filter(p=>standing&&Object.hasOwn(standing.figures,p.id)),[snapshot?.vitals?.round,standing]);
+ const figurePicture=useFigurePictures(room?.sessionId||'',round);
  const audienceOf=(key:string):Audience=>key in audiences?audiences[key]:null;
  const setAudience=(key:string)=>(v:Audience)=>setAudiences(old=>({...old,[key]:v}));
  const invalid=(v:Audience)=>v!==null&&!v.length;
@@ -248,7 +266,8 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   void run({action:'pager',id,text,recipients:pagerTarget,origin:'regie',...(pagerTitle.trim()?{title:pagerTitle.trim()}:{}),...(pagerSender.trim()?{sender:pagerSender.trim()}:{}),...(pagerUrgent?{priority:'hoch'}:{})},null,'Pager an '+audienceText(pagerTarget,crew)+' gesendet.').then(ok=>{if(ok||latest.current?.pagers?.some(p=>p.id===id)){pagerDraftId.current='';setPagerText('');setPagerTitle('');setPagerUrgent(false);}});}
  const draft=(f:()=>void)=>{pagerDraftId.current='';f();};
 
- if(!room)return <main className={styles.waiting}><p className={styles.eyebrow}>CHRONIPLAY · REGIE</p><h1>Live-Regie</h1><p role="status">{waiting||'Spielabend wird gesucht …'}</p><p>Starte den Spielabend am Spieltisch. Diese Regie verbindet sich dann von selbst.</p><CampaignMenu members={waitingCrew} failed={rosterFailed}/></main>;
+ const desk=newView?'tabletop':undefined;
+ if(!room)return <main className={styles.waiting} data-desk={desk}><p className={styles.eyebrow}>CHRONIPLAY · REGIE</p><h1>Live-Regie</h1><p role="status">{waiting||'Spielabend wird gesucht …'}</p><p>Starte den Spielabend am Spieltisch. Diese Regie verbindet sich dann von selbst.</p><CampaignMenu members={waitingCrew} failed={rosterFailed}/></main>;
 
  const media=(m:Media,Icon:typeof ImageIcon,kind:'image'|'pdf'|'audio'|'video')=>{const placed=placedFile(m.fileId),key='file:'+m.fileId,target=audienceOf(key);return <article key={m.id} className={styles.item} data-item={m.fileId}>
   {kind==='image'?<button type="button" className={styles.thumb} aria-label={'Vorschau: '+m.title} onClick={()=>setPreview(m)}><ThumbImage id={m.fileId}/></button>:<div className={styles.fileIcon}><Icon/><small>{m.name}</small></div>}
@@ -341,10 +360,36 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
   else if(item.kind==='card'){p.openCard('wenn');p.reveal('[data-when="'+CSS.escape(item.id)+'"]',true);}
   else p.reveal('[data-'+item.kind+'="'+CSS.escape(item.id)+'"]',true);
  }
- return <div className={styles.app} data-regie-window="true">
+ /** What the chosen figure or thing on the plan offers. Everything runs through the same commands as the cards below. */
+ const planActions=(piece:Piece,done:()=>void)=>{
+  const then=(action:(p:PultApi)=>void)=>()=>{done();if(pult.current)action(pult.current);};
+  if(piece.person){const {id,ownerId}=piece.person;return <>
+   <button type="button" onClick={then(p=>p.openTool('checks'))}><Dices size={15}/> Probe</button>
+   <button type="button" onClick={then(p=>openPlayerTool(p.openTool,id,'sheet',true))}><FileText size={15}/> Bogen</button>
+   {ownerId!==a.id&&<button type="button" onClick={then(p=>{draft(()=>setAudience('pager')([ownerId]));p.openTool(spontaneousPagerArea);})}><Radio size={15}/> Pager</button>}
+  </>;}
+  const o=piece.object;if(!o||o.kind==='note')return null;
+  const npc=o.kind==='npc'?context?.npcs.find(n=>n.id===o.sourceId):undefined,shown=o.visibility==='group';
+  return <>
+   {npc&&<button type="button" onClick={then(p=>{p.setSpeaker(npc.id);p.openCard('dialoge');})}><MessageSquare size={15}/> Dialog</button>}
+   {!o.presentation&&<button type="button" disabled={busy} onClick={()=>void run({action:'visibility',id:o.id,visible:!shown,recipients:null},null,shown?o.title+' siehst jetzt nur noch du.':o.title+' sehen jetzt alle.')}>{shown?<><EyeOff size={15}/> Nur für mich</>:<><Eye size={15}/> Allen zeigen</>}</button>}
+   <button type="button" disabled={busy} onClick={()=>void run({action:'remove',id:o.id},null,o.kind==='npc'?o.title+' tritt ab.':o.title+' vom Tisch genommen.')}>{o.kind==='npc'?<><UserMinus size={15}/> Abtreten</>:<><X size={15}/> Vom Tisch</>}</button>
+  </>;
+ };
+ const cast=context&&<>
+  <CastCards npcs={context.npcs} objects={objects} crew={crew} materials={context.materials||[]} busy={busy} onAppear={n=>void place('npc:'+n.id,n.id,'entity',undefined,'npc')} onLeave={(id,title)=>void run({action:'remove',id},null,title+' tritt ab.')}/>
+  <FoeCards figures={context.scene.standardFigures||[]}/>
+ </>;
+ const search=<PultSearch items={searchItems} onPick={pickSearch}/>;
+ const seat=(id:string)=>({color:seatColor(standing&&Object.hasOwn(standing.figures,id)?standing.figures[id].seat:-1),src:figurePicture(id).src});
+ const planned=snapshot?.scenes||[],improvised=(snapshot?.moreScenes||[]).filter(x=>x.id===s?.id||x.id===snapshot?.stageSceneId);
+ return <div className={styles.app} data-regie-window="true" data-desk={desk}>
   <header className={styles.header}>
-   <div className={styles.brand}><span>CHRONIPLAY</span><strong>Live-Regie</strong><small><Lock size={12}/> nur Spielleitung</small></div>
-   <CampaignMenu members={snapshot?.campaignCrew||waitingCrew}/>
+   {newView?<><span className={styles.mark} aria-hidden="true"><Clapperboard size={20}/></span><div className={styles.brand}><strong>Regie</strong><small>{snapshot?.title||'Spielabend'}</small></div></>
+    :<div className={styles.brand}><span>CHRONIPLAY</span><strong>Live-Regie</strong><small><Lock size={12}/> nur Spielleitung</small></div>}
+   <CampaignMenu members={snapshot?.campaignCrew||waitingCrew} faces={newView&&<RoundFaces members={snapshot?.campaignCrew||waitingCrew} crew={snapshot?.crew||[]}/>}/>
+   {newView&&context&&search}
+   <button type="button" className={styles.viewSwitch} title={newView?'Zur bisherigen Regie auf diesem Gerät wechseln':'Zur neuen Regie mit Tischkarte auf diesem Gerät wechseln'} onClick={()=>chooseRegieView(newView?'bisher':'neu')}><PanelsTopLeft size={16} aria-hidden="true"/><span>{newView?'Bisherige Ansicht':'Neue Ansicht'}</span></button>
    <p className={styles.sync} role="status" data-fresh={!!snapshot&&!offline}><Radio size={13}/> {offline?'Verbindung gestört – versuche erneut':snapshot?'Live verbunden':'Verbinde …'}</p>
     <button type="button" className={styles.tableLink} title="Zum Spieltisch" onClick={()=>{if(window.opener&&!window.opener.closed)window.opener.focus();else window.open('/spielbereich?bereich=sitzung','_blank');}}><BookOpen size={15}/> Zum Spieltisch</button>
   </header>
@@ -357,27 +402,28 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
    </>}
    {snapshot&&<TableMaterialLibrary a={a} compact live={{snapshot,busy,command:body=>run(body)}}/>}
   </main>:
-   <main className={styles.studioHost} data-scene={s!.id}><RegieStudio area={area} onArea={chooseArea} contextKey={a.campaignId+':'+a.id+':'+s!.id} pending={openTargets}
+   <main className={styles.studioHost} data-scene={s!.id}><RegieStudio area={area} onArea={chooseArea} contextKey={a.campaignId+':'+a.id+':'+s!.id} pending={openTargets} newView={newView}
     evening={<><RegieEvening sessionId={room!.sessionId} stageSceneId={snapshot?.stageSceneId||""} viewedSceneId={s!.id} onView={chooseScene} busy={busy} activate={activate}/><section className={styles.atTable} aria-label="Spieler am Tisch"><h3>Am Tisch</h3>{(snapshot?.crew||[]).length?<ul>{(snapshot?.crew||[]).map(m=><li key={m.id} data-state={m.presence}><span aria-hidden="true"/>{m.name}<small>{presenceLabels[m.presence]}</small></li>)}</ul>:<p>Noch niemand am Tisch.</p>}</section></>}
     edit={regieEditTarget({sceneId:s!.id,sessionId:room!.sessionId,planned:snapshot?.scenes||[],more:snapshot?.moreScenes||[]})}
     headerStatus={<RegieHeaderStatus snapshot={snapshot} offline={offline} viewed={s!}/>}
     cardBadges={{dialoge:context.npcs.some(n=>objects.some(o=>o.kind==='npc'&&o.sourceId===n.id&&o.visibility==='group'))?<span className={styles.speakingDot} aria-label="Figur am Tisch"/>:undefined}}
-    top={<><PultTimeline scenes={snapshot?.scenes||[]} stageSceneId={snapshot?.stageSceneId||''} viewedId={s!.id} onView={chooseScene}/>
-     {!(snapshot?.scenes||[]).some(x=>x.id===s!.id)&&<span className={styles.extraScene}>{s!.title}</span>}
-     <PultPlace title={mainPlace?.title||context.place?.title} state={mainPlace?.worldState} running={running} busy={busy} onStart={()=>void activate(s!.id)}/>
+    top={<>{newView?<SceneCards scenes={planned} extra={improvised} stageSceneId={snapshot?.stageSceneId||''} viewedId={s!.id} onView={chooseScene}/>:<PultTimeline scenes={snapshot?.scenes||[]} stageSceneId={snapshot?.stageSceneId||''} viewedId={s!.id} onView={chooseScene}/>}
+     {!(newView?[...planned,...improvised]:planned).some(x=>x.id===s!.id)&&<span className={styles.extraScene}>{s!.title}</span>}
+     <PultPlace title={mainPlace?.title||context.place?.title} state={newView?worldStateNames[mainPlace?.worldState as WorldStateId]:mainPlace?.worldState} running={running} busy={busy} onStart={()=>void activate(s!.id)}/>
      <label className={styles.scenePick}><span className={styles.srOnlyLabel}>Szene</span><select aria-label="Szene in der Regie" value={sceneId} onChange={e=>chooseScene(e.target.value)}>
       {!!snapshot?.scenes.length&&<optgroup label="Dieser Spielabend">{snapshot.scenes.map((x,i)=><option key={x.id} value={x.id}>{String(i+1).padStart(2,'0')} · {x.title}{snapshot.stageSceneId===x.id?' · läuft':''}</option>)}</optgroup>}
       {!!snapshot?.moreScenes?.length&&<optgroup label="Weitere Szenen (Improvisation)">{snapshot.moreScenes.map(x=><option key={x.id} value={x.id}>{x.title}</option>)}</optgroup>}
       {!allScenes.some(x=>x.id===sceneId)&&<option value={sceneId}>{s?.title||'Szene'}</option>}
      </select></label>
-     <PultSearch items={searchItems} onPick={pickSearch}/></>}
+     {!newView&&search}</>}
     table={<>
-     <h2 className={styles.zoneTitle}>Am Tisch · Spieler, Beteiligte, Gegner</h2>
+     {newView&&snapshot&&places.table&&<TablePlan sessionId={room!.sessionId} viewer={a.id} snapshot={snapshot} table={places.table} rectOf={things.rectOf} picture={figurePicture} onFigure={places.moveFigure} onThing={things.place} actions={planActions}/>}
+     <h2 className={styles.zoneTitle}>{newView?'Die Runde':'Am Tisch · Spieler, Beteiligte, Gegner'}</h2>
      <div className={styles.people}>
-      <PlayerCards vitals={snapshot?.vitals} crew={crew} busy={busy} run={run} onPager={memberId=>{draft(()=>setAudience('pager')([memberId]));pult.current?.openTool('Pager · spontan');}}/>
-      <CastCards npcs={context.npcs} objects={objects} crew={crew} materials={context.materials||[]} busy={busy} onAppear={n=>void place('npc:'+n.id,n.id,'entity',undefined,'npc')} onLeave={(id,title)=>void run({action:'remove',id},null,title+' tritt ab.')}/>
-      <FoeCards figures={context.scene.standardFigures||[]}/>
+      <PlayerCards vitals={snapshot?.vitals} crew={crew} busy={busy} run={run} onPager={memberId=>{draft(()=>setAudience('pager')([memberId]));pult.current?.openTool('Pager · spontan');}} seat={newView?seat:undefined}/>
+      {!newView&&cast}
      </div>
+     {newView&&(context.npcs.length>0||!!context.scene.standardFigures?.length)&&<><h2 className={styles.zoneTitle}>In dieser Szene</h2><div className={styles.people}>{cast}</div></>}
      <PultBridge onReady={bridge}/>
     </>}
     lower={<>
@@ -385,7 +431,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
      <section aria-label="Ereignisse"><h2 className={styles.zoneTitle}>Ereignisse</h2><EventsPanel events={context.possibilitiesData?.events||[]} moments={sceneMoments} busy={busy} canRecord={canRecord} onState={(e,st)=>void eventState(e,st)}/></section>
     </>}
     ready={<>
-     <h2 className={styles.zoneTitle}>Ausspielen</h2>
+     {!newView&&<h2 className={styles.zoneTitle}>Ausspielen</h2>}
      <ReadyList materials={context.materials||[]} pagers={context.pagers||[]} checks={checksShown?context.notes.filter(n=>n.kind==='check'):[]} whispers={context.whispers||[]} objects={objects} sentPagers={sentPagers} crew={crew} busy={busy} run={run} preparedAudience={preparedAudience} onPlayPager={(p,t)=>void playPrepared(p,t)}/>
      <AtmospherePanel moods={context.moods||[]} backdrop={snapshot?.backdrop?.fileId} effects={effects} music={musicLabel==='Keine Musik'?'':musicLabel} busy={busy} onMood={id=>void activateMood(id)} onEffect={e=>void toggleEffect(e)} onStopMusic={()=>void run({action:'stopMusic'},null,'Musik für alle gestoppt.')}/>
      <SpontanPanel busy={busy} canNote={!!room} onNote={text=>note(text)}/>
@@ -398,7 +444,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
        <PopoverTrigger asChild><button type="button" title={musicLabel} data-playing={hasMusic}>
         <Music aria-hidden="true"/><span>{musicLabel}</span><ChevronDown aria-hidden="true"/>
        </button></PopoverTrigger>
-       <PopoverContent side="bottom" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} aria-label="Musiksteuerung">
+       <PopoverContent side="bottom" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} data-desk={desk} aria-label="Musiksteuerung">
         <h3>Musik am Tisch</h3>
         {fileMusic&&<p>Dateimusik: <strong>{fileMusic.title}</strong></p>}
         {ambience&&<p>{ambience.playing===false?'Ambiente pausiert:':'Ambiente:'} <strong>{ambience.title}</strong></p>}
@@ -415,7 +461,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
       <PopoverTrigger asChild><button type="button" className={styles.liveEffects} data-live={effects.length>0} title={effects.length?effects.map(effect=>effectLabels[effect]).join(', '):effectLabel}>
        <CloudFog aria-hidden="true"/><span>{effectLabel}</span><ChevronDown aria-hidden="true"/>
       </button></PopoverTrigger>
-      <PopoverContent side="bottom" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} aria-label="Tischeffekte">
+      <PopoverContent side="bottom" align="end" sideOffset={8} collisionPadding={10} className={styles.controlPopover} data-desk={desk} aria-label="Tischeffekte">
        <h3>Tischeffekte</h3>
        {effectControls}
       </PopoverContent>
