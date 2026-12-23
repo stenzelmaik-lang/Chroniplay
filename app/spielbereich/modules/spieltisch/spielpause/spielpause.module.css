@@ -68,3 +68,12 @@
 @media(prefers-reduced-motion:reduce){.watchPanel{animation:none}}
 @media(max-width:1100px){.watchPanel{top:128px}}
 @media(max-width:700px){.watchPanel{top:168px;left:8px;width:calc(100% - 16px)}.invite{right:8px;left:8px;width:auto;top:150px}.watchName{flex-basis:100%;text-align:center;max-width:none}}
+
+/* 3D table: the toys stand in the middle of the table, their controls at the lower edge between the tools. */
+:global([data-view=tabletop]) .controls{bottom:14px;padding:15px 20px;border:0;border-radius:28px;background:#12181cf7;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) :is(.controls,.picker) button{border:0;border-radius:18px;background:#ffffff17}
+:global([data-view=tabletop]) :is(.controls,.picker) button:hover{background:#ffffff2b}
+:global([data-view=tabletop]) .controls button[aria-pressed=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .picker{left:116px;top:84px;max-height:calc(100% - 100px);padding:20px;border:0;border-radius:28px;background:#12181cfa;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) .hud{top:84px;border:0;background:#12181cf7;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) :is(.ranking,.watchPanel){top:142px;border:0;border-radius:24px;background:#12181cfa;box-shadow:var(--tt-shadow)}

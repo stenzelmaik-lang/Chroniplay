@@ -21,8 +21,8 @@ const clamp=(value:number,min:number,max:number)=>Math.min(max,Math.max(min,valu
 /** The tray lies left or right of the figures, never on them. */
 export function fitTray(p:TraySpot):TraySpot{return {x:round((p.x<0?-1:1)*clamp(Math.abs(p.x),5.2,8.6),2),z:round(clamp(p.z,-3,2.3),2)};}
 export const fitFigure=(p:FigureSpot):FigureSpot=>({u:round(clamp(p.u,0,1),4),v:round(clamp(p.v,0,1),4)});
-/** Nobody has moved this figure yet: the front row, from the left, closer together the more people play. */
-export function seatSpot(index:number,count:number):FigureSpot{return fitFigure({u:.03+Math.max(0,index)*Math.min(.19,.85/Math.max(1,count-1)),v:.97});}
+/** Nobody has moved this figure yet: the front row, closer together the more people play. It starts beside the corner where players see their own condition. */
+export function seatSpot(index:number,count:number):FigureSpot{return fitFigure({u:.26+Math.max(0,index)*Math.min(.19,.71/Math.max(1,count-1)),v:.97});}
 
 const id=z.string().min(1).max(160),finite=z.number().finite();
 // Unknown fields survive every write (passthrough): a newer version may already have added some.
@@ -62,15 +62,16 @@ export function trayLook(stored:{cloth?:string;metal?:string}|undefined):TrayLoo
  const cloth=stored?.cloth||'',metal=stored?.metal||'';
  return {cloth:(trayCloths as readonly string[]).includes(cloth)||ownClothPattern.test(cloth)?cloth:defaultTrayLook.cloth,metal:(trayMetals as readonly string[]).includes(metal)?metal:defaultTrayLook.metal};
 }
-export type TabletopView={version:number;readable:boolean;figures:Record<string,FigureSpot&{moved:boolean}>;trays:Record<string,TrayLook>;tray:TraySpot;ownTray:boolean};
+export type TabletopView={version:number;readable:boolean;/** How many figures are at the table altogether. */ seats:number;figures:Record<string,FigureSpot&{moved:boolean;seat:number}>;trays:Record<string,TrayLook>;tray:TraySpot;ownTray:boolean};
 /**
  * What one person receives: the places of the figures they see in the round anyway, how the trays of the table look,
- * and where their own tray lies. `seats` lists every figure at the table, so an unmoved figure has the same place for all.
+ * and where their own tray lies. `seats` lists every figure at the table, so an unmoved figure has the same place for all
+ * and everybody sees the same colour at the same person (`seat`).
  */
 export function tabletopView(state:TabletopState|null,viewerId:string,visible:string[],seats:string[],crew:string[]):TabletopView{
  const known=state||emptyTabletop(),own=entry(known.trays,viewerId);
- const spot=(characterId:string)=>{const stored=entry(known.figures,characterId);return stored?{...fitFigure(stored),moved:true}:{...seatSpot(seats.indexOf(characterId),seats.length),moved:false};};
- return {version:known.version,readable:!!state,
+ const spot=(characterId:string)=>{const stored=entry(known.figures,characterId),seat=seats.indexOf(characterId);return {...stored?fitFigure(stored):seatSpot(seat,seats.length),moved:!!stored,seat};};
+ return {version:known.version,readable:!!state,seats:seats.length,
   figures:Object.fromEntries(visible.map(characterId=>[characterId,spot(characterId)])),
   trays:Object.fromEntries(crew.flatMap(memberId=>{const stored=entry(known.trays,memberId);return stored?.cloth||stored?.metal?[[memberId,trayLook(stored)]]:[];})),
   tray:own&&own.x!==undefined&&own.z!==undefined?fitTray({x:own.x,z:own.z}):defaultTraySpot,ownTray:!!(own?.cloth||own?.metal)};

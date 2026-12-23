@@ -99,3 +99,47 @@
 .avatar[data-speaking]{border-color:#f0d08a;box-shadow:0 0 0 2px #f0d08acc,0 0 14px #e8c26f99}
 @media(prefers-reduced-motion:no-preference){.avatar{transition:box-shadow .15s ease-out,border-color .15s ease-out}.avatar[data-speaking]{animation:voicePulse 1.1s ease-in-out infinite}}
 @keyframes voicePulse{50%{box-shadow:0 0 0 3px #f0d08a99,0 0 20px #e8c26faa}}
+
+/* 3D table: the seats at the top as one rounded bar. The ring around a picture has the colour of the figure and gets shorter with every wound. */
+:global([data-view=tabletop]) .crew{flex:none;gap:4px;height:auto;min-height:58px;padding:5px;border-radius:30px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .participant{max-width:none}
+:global([data-view=tabletop]) .member{gap:10px;min-height:48px;padding:0 16px 0 0;border:0;border-radius:24px;font:400 14px/1.2 var(--cp-font-text)}
+:global([data-view=tabletop]) .member:hover{background:#ffffff14}
+:global([data-view=tabletop]) .member[data-selected=true]{background:#ffffff26}
+.seat{flex:none;display:block;padding:3.5px;border-radius:50%;background:conic-gradient(var(--seat) calc(var(--health)*360deg),#e8525a66 0)}
+:global([data-view=tabletop]) .avatar{width:41px;height:41px;border:0;background:#2a3238;color:#ece5d8;font-size:14px;box-shadow:0 0 0 2px #10161a}
+:global([data-view=tabletop]) .avatar[data-speaking]{box-shadow:0 0 0 2.5px #f3b98c,0 0 20px #f3b98c99}
+:global([data-view=tabletop]) .presence{width:12px;height:12px;border-color:#12181c}
+:global([data-view=tabletop]) .playerName{display:block;max-width:130px;overflow:hidden;font-weight:700;text-overflow:ellipsis;white-space:nowrap}
+:global([data-view=tabletop]) .playerName small{display:block;overflow:hidden;color:var(--tt-soft);font-size:12.5px;font-weight:400;text-overflow:ellipsis}
+:global([data-view=tabletop]) .rosterFold{border:0;border-radius:50%;color:#b9b6ab}
+:global([data-view=tabletop]) .rosterFold:hover{background:#ffffff1f;color:#ece5d8}
+:global([data-view=tabletop]) .rosterHandle{min-height:46px;border:0;background:none;font:400 14px/1.2 var(--cp-font-text)}
+:global([data-view=tabletop]) .crew[data-folded=true]{min-height:46px;padding:0 6px}
+:global([data-view=tabletop]) .ownHint{top:calc(100% + 1px);min-height:30px;padding:4px 14px;border:0;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a;font:700 13px/1.4 var(--cp-font-text);box-shadow:0 6px 16px #0009}
+:global([data-view=tabletop]) .ownHint::before{background:#1d110a}
+:global([data-view=tabletop]) .actions{top:82px;gap:4px;padding:6px;border:0;border-radius:28px;background:#12181cfa;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .actions button{width:46px;height:46px;border:0;border-radius:50%}
+:global([data-view=tabletop]) .actions button:hover{background:#ffffff1f;color:#fff}
+:global([data-view=tabletop]) .actions button[aria-pressed=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .ownValues{border-left-color:#ffffff26}
+:global([data-view=tabletop]) .ownValues select{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#ffffff17}
+:global([data-view=tabletop]) .ownValues button{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .drawer{--menu-gold:#f3b98c;top:146px;max-height:calc(100dvh - 160px);border:0;border-radius:28px;background:#12181cfc;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) .drawer>header{padding:20px 20px 14px 28px;border-bottom-color:#ffffff14}
+:global([data-view=tabletop]) .drawer h2{color:#ece5d8;font:400 27px/1.2 var(--cp-font-title)}
+:global([data-view=tabletop]) .caption{color:#f3b98c!important}
+:global([data-view=tabletop]) .drawer header button{width:44px;height:44px;border:0;border-radius:50%;background:#ffffff14}
+:global([data-view=tabletop]) .drawer header button:hover{background:#ffffff29}
+/* Less room: the condition goes first, then names wrap, then only pictures stay (the name is in the label). */
+@media(max-width:1240px){:global([data-view=tabletop]) .playerName small{display:none}:global([data-view=tabletop]) .playerName{max-width:112px;max-height:2.4em;white-space:normal;overflow-wrap:break-word}:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(5)) .playerName{display:none}:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(5)) .member{padding-right:0}}
+@media(max-width:900px){:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(3)) .playerName{display:none}:global([data-view=tabletop]) .crew:has(.participant:nth-of-type(3)) .member{padding-right:0}}
+@media(max-width:700px){
+ :global([data-view=tabletop]) .crew{min-height:52px;gap:2px;padding:4px}
+ :global([data-view=tabletop]) .playerName{display:none}
+ :global([data-view=tabletop]) .member{min-height:44px;padding:0}
+ :global([data-view=tabletop]) .avatar{width:37px;height:37px;font-size:13px}
+ :global([data-view=tabletop]) .rosterFold{display:none}
+ :global([data-view=tabletop]) .actions{top:66px}
+ :global([data-view=tabletop]) .drawer{inset:132px 8px auto;max-height:calc(100dvh - 140px)}
+}

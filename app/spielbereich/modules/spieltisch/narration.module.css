@@ -45,3 +45,20 @@
  .narration .prose,.narration[data-expanded=true] .prose{font-size:calc(16px * var(--narration-scale))}
 }
 @media(max-height:620px){.narration{max-height:calc(100% - 76px)}}
+
+/* 3D table: narration as one rounded card at the lower edge, so the table stays in view. The large reading view is unchanged in purpose. */
+:global([data-view=tabletop]) .narration{border:0;border-radius:28px;background:var(--tt-glass);color:#ece5d8;box-shadow:var(--tt-shadow);-webkit-backdrop-filter:none;backdrop-filter:none}
+:global([data-view=tabletop]) .narration:not([data-expanded=true]){inset:auto var(--tt-right) var(--tt-bottom) var(--tt-left);width:min(820px,var(--tt-strip));max-height:min(46%,430px);margin-inline:auto}
+:global([data-view=tabletop]) .narration[data-expanded=true]{top:84px;bottom:14px;z-index:9;left:max(116px,calc(50% - 560px));right:max(14px,calc(50% - 560px))}
+:global([data-view=tabletop]) .header{padding:12px 14px 0 30px}
+:global([data-view=tabletop]) .header small{color:#f3b98c;font:400 13px/1.3 var(--cp-font-text);letter-spacing:0}
+:global([data-view=tabletop]) .tools button{min-width:42px;min-height:42px;padding:0 13px;border:0;border-radius:21px;background:#ffffff14;color:#d6d3c8;font:400 13px/1.2 var(--cp-font-text)}
+:global([data-view=tabletop]) .tools button:hover{background:#ffffff29;color:#fff}
+:global([data-view=tabletop]) .tools button[aria-pressed=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .tools span{color:var(--tt-soft);font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) .title{margin:2px 30px 0;padding-bottom:0;border:0;color:#f3b98c;font:400 calc(22px * var(--narration-scale))/1.25 var(--cp-font-title)}
+:global([data-view=tabletop]) .body{padding:8px 34px 24px 30px}
+:global([data-view=tabletop]) .narration .prose{max-width:none;color:#ece5d8;font:400 calc(19px * var(--narration-scale))/1.55 var(--cp-font-title)}
+:global([data-view=tabletop]) .narration[data-expanded=true] .prose{max-width:70ch;font-size:calc(21px * var(--narration-scale))}
+/* While dice are in the air the strip belongs to the throw. */
+:global([data-view=tabletop] :has(>[data-camera=tray])) .narration:not([data-expanded=true]){visibility:hidden}

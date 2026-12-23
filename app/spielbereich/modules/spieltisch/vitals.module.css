@@ -164,3 +164,69 @@
  :global([data-chroniplay-stage]):has(:global([data-spielpause]:not([data-blocked=true]):not([data-suspended=true]))) .hudBox>:not(.hudTitle){display:none}
  :global([data-chroniplay-stage]):has(:global([data-spielpause]:not([data-blocked=true]):not([data-suspended=true]))) .hudName{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 }
+
+/* 3D table: the own condition as a rounded card at the bottom left, pressure as small pills beside the menu. */
+:global([data-view=tabletop]) .hudSlot{bottom:14px}
+:global([data-view=tabletop]) .hudSlot[data-side=body]{left:14px}
+:global([data-view=tabletop]) .hudSlot[data-side=body]:not([data-collapsed=true]){width:294px}
+:global([data-view=tabletop]) .hudSlot[data-side=body] .hudBox{gap:9px;padding:14px 17px 16px;border:0;border-radius:28px;background:var(--tt-glass);color:#ece5d8;font:400 13px/1.35 var(--cp-font-text);box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .hudSlot[data-side=body] .hudBox:hover{background:#192127f5}
+:global([data-view=tabletop]) .bodyHud[data-tone=wounded]{box-shadow:var(--tt-shadow),0 0 0 1.5px #c4505baa}
+:global([data-view=tabletop]) .bodyHud[data-tone=critical],:global([data-view=tabletop]) .bodyHud[data-tone=torpor],:global([data-view=tabletop]) .bodyHud[data-tone=dead]{box-shadow:var(--tt-shadow),0 0 0 2px #e0766c,0 0 26px #b4473f66}
+:global([data-view=tabletop]) .hudSlot[data-side=body] .hudTitle{padding-right:34px;font:400 19px/1.2 var(--cp-font-title)}
+:global([data-view=tabletop]) .hudSlot[data-side=body] .hudTitle>svg:last-child{display:none}
+:global([data-view=tabletop]) .hudTitle>.heart{margin-top:3px}
+:global([data-view=tabletop]) .condition b{font:400 14px/1.2 var(--cp-font-text);letter-spacing:0}
+:global([data-view=tabletop]) .healthBar{gap:4px}
+:global([data-view=tabletop]) .healthBar>i{height:20px;border:0;border-radius:7px;background:#ffffff14;color:#fff;font:700 12px/20px var(--cp-font-text);box-shadow:inset 0 0 0 1px #ffffff14}
+:global([data-view=tabletop]) .healthBar>i:last-child{opacity:.8}
+:global([data-view=tabletop]) .healthBar>i[data-type=bashing]{background:linear-gradient(#c98a3e,#9c6326)}
+:global([data-view=tabletop]) .healthBar>i[data-type=lethal]{background:linear-gradient(#c0393c,#8d2226)}
+:global([data-view=tabletop]) .healthBar>i[data-type=aggravated]{background:linear-gradient(#7d3bb0,#532378)}
+:global([data-view=tabletop]) .healthBar[data-size=small]>i{height:12px;border-radius:4px;font-size:9px;line-height:12px}
+:global([data-view=tabletop]) .bloodBar{height:10px;border:0;border-radius:9px;background:#ffffff14}
+:global([data-view=tabletop]) .bodyRow{grid-template-columns:14px 74px minmax(0,1fr) 34px;gap:6px;padding:1px 0;color:var(--tt-soft)}
+:global([data-view=tabletop]) .bodyRow>[role=img],:global([data-view=tabletop]) .bodyRow>.missing{grid-column:3;grid-row:1}
+:global([data-view=tabletop]) .bodyRow small{grid-column:4;font-size:12px;text-align:right}
+:global([data-view=tabletop]) .resourceName{font-size:12px;font-weight:400;color:#d6d3c8}
+:global([data-view=tabletop]) .willDots{gap:3px}
+:global([data-view=tabletop]) .willDots>i{width:9px;height:9px}
+:global([data-view=tabletop]) .roundRow{grid-template-columns:minmax(0,1fr) 58px auto auto;gap:7px;border-left-color:transparent;padding-left:0}
+:global([data-view=tabletop]) .roundRow small{font-size:12px}
+:global([data-view=tabletop]) .willDots>i{border-color:#9cc7f27a}
+:global([data-view=tabletop]) .willDots>i[data-on=true]{background:#9cc7f2;border-color:#9cc7f2}
+:global([data-view=tabletop]) .roundBlock{border-top-color:#ffffff1f}
+:global([data-view=tabletop]) .hudFold{inset:8px 9px auto auto!important;width:36px;height:36px;border:0;border-radius:50%;background:none;color:#b9b6ab}
+:global([data-view=tabletop]) .hudFold:hover{background:#ffffff1f;color:#ece5d8}
+:global([data-view=tabletop]) .hudHandle{min-height:46px;border:0;border-radius:23px;background:var(--tt-glass);font:400 16px/1.2 var(--cp-font-title);box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .hudHandle:hover{background:var(--tt-hover)}
+:global([data-view=tabletop]) .hudSlot[data-side=pressure]{inset:18px auto auto 70px;width:max-content}
+:global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox{display:flex;width:auto;gap:7px;padding:1px;border:0;border-radius:19px;background:none;box-shadow:none}
+:global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox>.hudTitle,:global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudFold{display:none}
+:global([data-view=tabletop]) .pressureRow{position:relative;display:grid;grid-template-columns:auto auto;align-content:center;gap:1px 9px;height:46px;padding:0 16px 3px 13px;overflow:hidden;border-radius:23px;background:var(--tt-glass);box-shadow:0 0 0 1px #ffffff17,0 4px 14px #0007}
+:global([data-view=tabletop]) .hudBox:hover>.pressureRow{background:var(--tt-hover)}
+:global([data-view=tabletop]) .pressureRow[data-level='2'],:global([data-view=tabletop]) .pressureRow[data-level='3']{box-shadow:0 0 0 1.5px #c5484a,0 4px 14px #0007}
+:global([data-view=tabletop]) .pressureName{display:contents}
+:global([data-view=tabletop]) .pressureName>svg{grid-row:1/span 2;align-self:center;width:18px;height:18px;color:#f3b98c}
+:global([data-view=tabletop]) .pressureName>span{overflow:hidden;max-width:130px;color:var(--tt-soft);font:400 11.5px/1.2 var(--cp-font-text);text-overflow:ellipsis;white-space:nowrap}
+:global([data-view=tabletop]) .chip,:global([data-view=tabletop]) .chip[data-level]{justify-self:start;padding:0;border:0;background:none;color:#ece5d8;font:400 14px/1.2 var(--cp-font-text);letter-spacing:0}
+:global([data-view=tabletop]) .chip[data-level='2'],:global([data-view=tabletop]) .chip[data-level='3']{color:#ffb3a8}
+:global([data-view=tabletop]) .pressureRow>.meter{position:absolute;inset:auto 0 0;gap:0}
+:global([data-view=tabletop]) .pressureRow>.meter>i{height:3px;border-radius:0}
+/* Phone: one line of pills under the header; every value stays, only the captions go. */
+@media(max-width:700px){
+ :global([data-view=tabletop]) .hudSlot[data-side=body],:global([data-view=tabletop]) .hudSlot[data-side=body]:not([data-collapsed=true]){inset:66px auto auto 8px;width:max-content;max-width:calc(100vw - 150px)}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] .hudBox{display:flex;align-items:center;gap:10px;min-height:44px;padding:0 15px 0 13px;border-radius:22px}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] .hudTitle{padding:0}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] :is(.hudName,.condition small,.healthBar,.resourceName,.bodyRow>[role=img],.roundBlock),:global([data-view=tabletop]) .hudSlot[data-side=body] .hudFold{display:none}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] .bodyRow{display:flex;gap:4px}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] .bodyRow small{font-size:14px}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] .bodyRow small>span{display:none}
+ :global([data-view=tabletop]) .hudSlot[data-side=pressure],:global([data-view=tabletop]) .hudSlot[data-side=pressure]:not([data-collapsed=true]){inset:66px 8px auto auto;width:max-content}
+ :global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox{gap:0;padding:0 5px;border-radius:22px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
+ :global([data-view=tabletop]) .pressureRow{display:grid;place-items:center;width:32px;height:44px;padding:0;border-radius:0;background:none!important;box-shadow:none!important}
+ :global([data-view=tabletop]) .pressureRow>.meter{inset:auto 5px 6px}
+ :global([data-view=tabletop]) .pressureRow[data-level='2'] .pressureName>svg,:global([data-view=tabletop]) .pressureRow[data-level='3'] .pressureName>svg{color:#ff9d8f}
+ :global([data-view=tabletop]) .pressureName>span,:global([data-view=tabletop]) .chip,:global([data-view=tabletop]) .chip[data-level]{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ :global([data-view=tabletop]) .hudSlot[data-panel=true]{display:none}
+}

@@ -30,3 +30,8 @@
 :global(.user-reduced-motion) .record[data-spinning=true] .disc{animation:none!important}
 @media(max-width:600px){.ambience{right:10px;top:64px}.record{width:40px;height:40px}.disc{width:31px;height:31px}.disc i{inset:10px}.frame{height:96px}}
 .record[data-spinning=true]{border-color:#a9d6b9aa;box-shadow:0 0 0 2px #a9d6b933,0 4px 14px #0007}
+
+/* 3D table: below the round buttons at the top right. */
+:global([data-view=tabletop]) .ambience{right:14px;top:132px}
+:global([data-view=tabletop]) .drawer{padding:13px;border:0;border-radius:22px;background:#12181cfa;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .tap{min-height:44px;padding:0 17px;border:0;border-radius:22px;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}

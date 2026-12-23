@@ -13,3 +13,12 @@
 .voice>p.notice{background:#3b2525;color:#f3d6d2}
 .voice>.notice>button{display:grid;place-items:center;width:24px;height:24px;padding:0;border:0;border-radius:4px;background:transparent;color:inherit;flex:none}
 @media(max-width:900px){.label,.count{display:none}.voice>.join{width:30px;padding:0}}
+
+/* 3D table: one round group, same height as its neighbours. */
+:global([data-view=tabletop]) .voice{height:46px;padding:0 4px;border:0;border-radius:23px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .voice>button{height:38px;min-width:38px;border-radius:19px;font:400 14px/1 var(--cp-font-text)}
+:global([data-view=tabletop]) .voice>button:hover:not(:disabled){background:#ffffff1f;color:#fff}
+:global([data-view=tabletop]) .voice>:is(.mic,.leave){width:38px}
+:global([data-view=tabletop]) .voice>.mic[data-on=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
+:global([data-view=tabletop]) .voice>.join>svg{color:#f3b98c}
+:global([data-view=tabletop]) .voice>.notice{height:auto;padding:11px 16px;border:0;border-radius:20px;background:#12181cfa;box-shadow:var(--tt-shadow)}

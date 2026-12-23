@@ -46,7 +46,7 @@ function healthTone(h:Health):Tone{
  const n=h.track.length;return n===0?'ok':n<=3?'hurt':n<=5?'wounded':'critical';
 }
 const penaltyText=(p:number|null)=>p===null?'handlungsunfähig':p===0?'kein Abzug':`${p} Würfel`;
-function conditionLabel(h:Health){return h.status!=='active'?statusLabel[h.status]:h.track.length?h.level:'Unverletzt';}
+export function conditionLabel(h:Health){return h.status!=='active'?statusLabel[h.status]:h.track.length?h.level:'Unverletzt';}
 
 /** Seven boxes of the V20 health chart as a wide bar: / Wucht, X Tödlich, * Schwer. */
 function HealthBar({h,size='large'}:{h:Health;size?:'large'|'small'}){
@@ -69,7 +69,7 @@ function Meter({value,total=stressMaximum,label,level}:{value:number;total?:numb
  return <span className={styles.meter} data-level={level} role="img" aria-label={label}>{Array.from({length:total},(_,i)=><i key={i} data-on={i<value} data-zone={total===stressMaximum?stressLevel(i+1):Math.min(3,Math.floor((i+1)/total*3))}/>)}</span>;
 }
 function PressureRow({icon,name,value,label,level,total,detail}:{icon:React.ReactNode;name:string;value:number;label:string;level:number;total?:number;detail?:string}){
- return <span className={styles.pressureRow} data-level={level}>
+ return <span className={styles.pressureRow} data-level={level} title={`${name}: ${label}`}>
   <span className={styles.pressureName}>{icon}<span>{name}</span></span><b className={styles.chip} data-level={level}>{label}</b>
   <Meter value={value} total={total} level={level} label={`${name}: ${label}${detail?' · '+detail:''}`}/>
  </span>;
@@ -147,8 +147,8 @@ function BodyHud({vitals,gm,crew,onOpen,hidden,panelOpen}:{vitals:VitalsSnapshot
   <span className={styles.hudTitle}><Heart size={15} className={styles.heart}/><span className={styles.hudName} title={c.title}>{c.title}</span><ChevronRight size={14}/></span>
   <span className={styles.condition} data-tone={tone}><b>{conditionLabel(h)}</b>{h.status==='active'&&<small>{penaltyText(h.penalty)}</small>}</span>
   <HealthBar h={h}/>
-  <span className={styles.bodyRow}><Droplets size={14} aria-hidden="true"/><span className={styles.resourceName}>Blut</span><BloodBar b={b}/><small>{b.current??'–'}/{b.max??'–'}</small></span>
-  <span className={styles.bodyRow}><Flame size={14} aria-hidden="true"/><span className={styles.resourceName}>Willenskraft</span><WillDots w={w}/><small>{w.temporary??'–'}/{w.permanent??'–'}</small></span>
+  <span className={styles.bodyRow}><Droplets size={14} aria-hidden="true"/><span className={styles.resourceName}>Blut</span><BloodBar b={b}/><small>{b.current??'–'}<span>/{b.max??'–'}</span></small></span>
+  <span className={styles.bodyRow}><Flame size={14} aria-hidden="true"/><span className={styles.resourceName}>Willenskraft</span><WillDots w={w}/><small>{w.temporary??'–'}<span>/{w.permanent??'–'}</span></small></span>
   {!!others.length&&<span className={styles.roundBlock} role="group" aria-label="Am Tisch"><RoundRows round={others} crew={crew} hits={hits}/></span>}
  </button></HudSlot>;
 }

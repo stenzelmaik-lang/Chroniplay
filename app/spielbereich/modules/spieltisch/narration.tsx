@@ -39,7 +39,7 @@ export function StageNarration({gm,actorId,runId,eventId,title,narration,busy,on
   timer.current=window.setTimeout(()=>setViewState(current=>{const positions={...current.positions};delete positions[eventId];const next={...current,positions:Object.fromEntries([[eventId,ratio],...Object.entries(positions)].slice(0,keep))};store(next);return next;}),250);
  };
  const step=(direction:number)=>setView({scale:scales[Math.min(scales.length-1,Math.max(0,scales.indexOf(view.scale)+direction))]});
- return <section className={styles.narration} data-expanded={view.expanded} aria-label="Freigegebene Erzählung" style={{'--narration-scale':view.scale} as CSSProperties}>
+ return <section className={styles.narration} data-expanded={view.expanded} data-cover={view.expanded?undefined:'bottom'} aria-label="Freigegebene Erzählung" style={{'--narration-scale':view.scale} as CSSProperties}>
   <header className={styles.header}>
    <small>{gm?'FÜR DIE ZIELGRUPPE SICHTBAR':'FÜR DICH IM SPIEL'}</small>
    <div className={styles.tools} role="group" aria-label="Persönliche Leseansicht">

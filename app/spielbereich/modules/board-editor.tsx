@@ -45,7 +45,7 @@ const Shape=memo(function Shape({element,sessionId,sx,sy,hit,failed}:{element:Bo
  * state plus their own changes still on the way, so strokes neither vanish nor jump back while polling.
  * On the table the sketch lies exactly over the backdrop (the same crop as the image), otherwise over the whole surface.
  */
-export function BoardEditor({a,sessionId,elements,epoch,enabled,locked=false,color,onColor,onAction,onDirty,backdrop,onClose,variant='panel'}:{a:Actor;sessionId:string;elements:BoardElement[];epoch:number;enabled:boolean;locked?:boolean;color:string;onColor:(value:string)=>void;onAction:(action:string,extra:Record<string,unknown>)=>Promise<boolean|string>;onDirty?:(dirty:boolean)=>void;backdrop?:string|null;onClose?:()=>void;variant?:'stage'|'panel'}){
+export function BoardEditor({a,sessionId,elements,epoch,enabled,locked=false,color,onColor,onAction,onDirty,backdrop,area,onClose,variant='panel'}:{/** Where the sketch lies inside this editor when something else shows it, such as the 3D table. */ area?:{left:number;top:number;width:number;height:number}|null;a:Actor;sessionId:string;elements:BoardElement[];epoch:number;enabled:boolean;locked?:boolean;color:string;onColor:(value:string)=>void;onAction:(action:string,extra:Record<string,unknown>)=>Promise<boolean|string>;onDirty?:(dirty:boolean)=>void;backdrop?:string|null;onClose?:()=>void;variant?:'stage'|'panel'}){
  const viewer={id:a.id,gm:a.gm};
  const [tool,setTool]=useState<Tool>('pen'),[lineKind,setLineKind]=useState<'arrow'|'line'>('arrow'),[shapeKind,setShapeKind]=useState<'rectangle'|'ellipse'>('rectangle'),[width,setWidth]=useState<number>(4);
  const [ops,setOps]=useState<BoardOp[]>([]),[draft,setDraft]=useState<BoardElement|null>(null),[selectedId,setSelected]=useState(''),[undo,setUndo]=useState<Change[][]>([]),[redo,setRedo]=useState<Change[][]>([]);
@@ -59,7 +59,7 @@ export function BoardEditor({a,sessionId,elements,epoch,enabled,locked=false,col
  useEffect(()=>{const el=surface.current;if(!el)return;const measure=()=>{const r=el.getBoundingClientRect();setBox({w:r.width,h:r.height});};measure();const o=new ResizeObserver(measure);o.observe(el);return()=>o.disconnect();},[]);
  useEffect(()=>{if(!backdrop)return;let live=true;const probe=new Image();probe.onload=()=>{if(live&&probe.naturalWidth&&probe.naturalHeight)setImage({src:backdrop,aspect:probe.naturalWidth/probe.naturalHeight});};probe.src=backdrop;return()=>{live=false;};},[backdrop]);
  const aspect=backdrop&&image.src===backdrop?image.aspect:0;
- const frame=useMemo(()=>{if(!aspect||!box.w||!box.h)return {left:0,top:0,width:box.w,height:box.h};const height=Math.max(box.w/aspect,box.h),width=height*aspect;return {left:(box.w-width)/2,top:(box.h-height)/2,width,height};},[aspect,box.w,box.h]);
+ const frame=useMemo(()=>{if(area)return area;if(!aspect||!box.w||!box.h)return {left:0,top:0,width:box.w,height:box.h};const height=Math.max(box.w/aspect,box.h),width=height*aspect;return {left:(box.w-width)/2,top:(box.h-height)/2,width,height};},[area,aspect,box.w,box.h]);
  const sx=frame.width/1000||1,sy=frame.height/600||1;
 
  // Own changes leave the queue once a newer server state arrived after saving; a cleared sketch drops what was still on its way.

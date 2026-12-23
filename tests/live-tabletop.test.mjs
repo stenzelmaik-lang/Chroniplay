@@ -46,7 +46,7 @@ test('something unreadable is never taken for an empty table',()=>{
  assert.deepEqual(readTabletop(null),emptyTabletop());
  for(const raw of ['','{','null','[]','"x"','{}','{"format":2,"version":0,"figures":{},"trays":{}}','{"format":1,"version":0,"figures":[],"trays":{}}','{"format":1,"version":-1,"figures":{},"trays":{}}','{"format":1,"version":0,"figures":{"c":{"u":"a","v":0}},"trays":{}}','{"format":1,"version":0,"figures":{}}'])assert.equal(readTabletop(raw),null,raw);
  const view=tabletopView(null,'a',['c1'],['c1'],['a']);
- assert.equal(view.readable,false);assert.deepEqual(view.figures.c1,{...seatSpot(0,1),moved:false},'the table itself stays usable');
+ assert.equal(view.readable,false);assert.deepEqual(view.figures.c1,{...seatSpot(0,1),moved:false,seat:0},'the table itself stays usable');
 });
 
 test('each person receives only the figures of their round, only looks of other trays and only the own tray place',()=>{
@@ -62,7 +62,7 @@ test('each person receives only the figures of their round, only looks of other 
 
 test('stored values outside the table or unknown colours are shown safely and kept as they are',()=>{
  const raw=JSON.stringify({format:1,version:1,figures:{c1:{u:7,v:-3}},trays:{a:{cloth:'regenbogen',metal:'gold',x:0,z:99}}}),s=readTabletop(raw),view=tabletopView(s,'a',['c1'],['c1'],['a']);
- assert.deepEqual(view.figures.c1,{u:1,v:0,moved:true});assert.deepEqual(view.trays.a,defaultTrayLook);assert.deepEqual(view.tray,{x:5.2,z:2.3});
+ assert.deepEqual(view.figures.c1,{u:1,v:0,moved:true,seat:0});assert.deepEqual(view.trays.a,defaultTrayLook);assert.deepEqual(view.tray,{x:5.2,z:2.3});
  assert.equal(JSON.stringify(s),raw,'reading changes nothing');
  for(const x of [-20,-6,-.01,0,.01,6,20])assert.ok(Math.abs(fitTray({x,z:0}).x)>=5.2&&Math.abs(fitTray({x,z:0}).x)<=8.6,'the tray never lies on the figures: '+x);
  assert.deepEqual(trayLook(undefined),defaultTrayLook);assert.deepEqual(trayLook({cloth:'#12ab9f'}),{cloth:'#12ab9f',metal:'kupfer'});
@@ -73,7 +73,7 @@ test('the table is limited, and names of object internals are ordinary names',()
  refused(()=>changeTabletop(s,'gm',place('one-more',.5,.5)),409);
  assert.equal(changeTabletop(s,'gm',place('c0',.1,.1)).figures.c0.u,.1,'known figures still move');
  for(const name of ['constructor','toString','hasOwnProperty']){
-  assert.deepEqual(tabletopView(emptyTabletop(),name,[name],[name],[name]).figures[name],{...seatSpot(0,1),moved:false});
+  assert.deepEqual(tabletopView(emptyTabletop(),name,[name],[name],[name]).figures[name],{...seatSpot(0,1),moved:false,seat:0});
   const t=changeTabletop(emptyTabletop(),name,tray({cloth:'wald'}));assert.deepEqual(t.trays[name],{cloth:'wald'});
  }
 });

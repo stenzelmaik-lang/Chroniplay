@@ -130,3 +130,6 @@
 .mirrorLine{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media(prefers-reduced-motion:reduce){.mirrorFree{animation:none}}
 .pager,.mirror{-webkit-user-select:none;user-select:none}
+
+/* 3D table: nothing else lies in the lower right corner any more. */
+@media(min-width:601px){:global([data-view=tabletop]) .pager,:global([data-view=tabletop]) .mirror{bottom:22px}}
