@@ -69,7 +69,9 @@ function masqueradePart(gm:boolean,state:TableVitals){
  if(gm||view==='exact')return {masquerade:{value:state.masquerade.value,max:state.masquerade.max},masqueradeRisk:lage};
  return view==='risk'?{masqueradeRisk:lage}:{};
 }
-export async function vitalsSnapshot(a:Actor,room:LiveRoom){
+export async function vitalsSnapshot(a:Actor,room:LiveRoom){return (await vitalsWithSeats(a,room)).vitals;}
+/** The same snapshot plus every figure at the table in one fixed order. The order places unmoved figures alike for all; the list itself is never sent. */
+export async function vitalsWithSeats(a:Actor,room:LiveRoom){
  const [state,allCharacters,members,spending]=await Promise.all([readTableVitals(a.campaignId),tableCharacters(a),liveMembers(a),bloodSpentByCharacter(a,room)]);
  const name=(id:string)=>members.find(m=>m.id===id)?.name||'Teilnehmer';
  // SL characters are control characters: by default nobody sees them at the table, the SL included.
@@ -90,7 +92,7 @@ export async function vitalsSnapshot(a:Actor,room:LiveRoom){
   const events=await database().prepare(`SELECT id,entity_id,actor_id,payload,created_at FROM world_events WHERE campaign_id=? AND type='character.vitals' AND entity_id IN (${ids.map(()=>'?').join(',')}) ORDER BY created_at DESC,id DESC LIMIT 20`).bind(a.campaignId,...ids).all<{id:string;entity_id:string;actor_id:string;payload:string;created_at:string}>();
   history=events.results.map(e=>{let reason='';try{reason=String(JSON.parse(e.payload).reason||'');}catch{/* keep empty */}return {id:e.id,at:e.created_at,actor:name(e.actor_id),character:views.find(v=>v.id===e.entity_id)?.title||'',text:reason};});
  }
- return {
+ const vitals={
   profile:state.profile,operations:allowedOperations(state.profile,a.gm,playerDamage),version:state.version,
   round,roundView,damageBy:damageByOf(state),bloodRound:room.bloodRound??null,
   stress:{value:state.stress,label:band.label,effect:band.effect},
@@ -99,6 +101,7 @@ export async function vitalsSnapshot(a:Actor,room:LiveRoom){
   characters:views,
   ...(a.gm?{settings:{masqueradeVisible:state.masquerade.visible,masqueradeView:view,nightlyWillpower:state.nightlyWillpower,shared:state.shared,hideGmCharacters:hideGm},log:state.log,history}:{}),
  };
+ return {vitals,seats:characters.map(c=>c.row.id)};
 }
 
 async function characterOnTable(a:Actor,id:string,state:TableVitals){

@@ -32,7 +32,9 @@ import {stageSchema,emptyStage,stageVisible,pagerVisible,changeStageObjects,stag
 import {reportForStoredV20Roll} from '@/domain/w10';
 import {env} from 'cloudflare:workers';
 import {participantPresence} from '@/domain/live-participants';
-import {vitalsSnapshot} from './live-vitals';
+import {vitalsWithSeats} from './live-vitals';
+import {storedTabletop} from './live-tabletop';
+import {tabletopView} from '@/domain/live-tabletop';
 import {materialStageSource,regieMaterials} from './material-stage';
 import {readFigure} from './live-figures';
 import {deliveriesForViewer,previewForViewer} from './live-deliveries';
@@ -130,9 +132,9 @@ function diceEvent(e:LiveEvent,index:number,runId:string){
   animationSeed:e.animationSeed||[...e.id.replaceAll('-','').matchAll(/.{8}/g)].map(m=>parseInt(m[0],16)),
  };
 }
-export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=false){
+export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=false,includeTabletop=false){
  const {row,room}=await stageRoom(a,sessionId),stage=storedStage(room);
- const [events,members,vitals,deliveries,preview]=await Promise.all([liveEvents(a,sessionId,room),liveMembers(a),vitalsSnapshot(a,room),deliveriesForViewer(a,sessionId),previewForViewer(a,sessionId)]);
+ const [events,members,{vitals,seats},deliveries,preview,tabletop]=await Promise.all([liveEvents(a,sessionId,room),liveMembers(a),vitalsWithSeats(a,room),deliveriesForViewer(a,sessionId),previewForViewer(a,sessionId),includeTabletop?storedTabletop(a,sessionId):null]);
  const rolls=events.filter(e=>e.kind==='roll'&&e.roll&&!e.hidden).sort((x,y)=>(x.sequence||0)-(y.sequence||0)||x.at.localeCompare(y.at)||x.id.localeCompare(y.id));
  const diceEvents=rolls.map((e,i)=>diceEvent(e,i,room.runId!));
  // Consequences, intended figures and the prepared origin are GM-only; liveEvents already strips them for players.
@@ -185,7 +187,9 @@ export async function stageSnapshot(a:Actor,sessionId:string,includeCatalog=fals
   youtube:stage.youtube?(()=>{const p=youtubePlaylist(stage.youtube);return {videoId:stage.youtube.videoId,title:stage.youtube.title,key:stage.youtube.key,tracks:p.tracks,index:p.index,playing:p.playing,volume:p.volume,label:p.label};})():null,
   // Players learn only whether they themselves read and acknowledged; GMs get recipients, all reads and acknowledgements.
   notice:stage.notice||null,
-  pagers:(stage.pagers||[]).filter(p=>pagerVisible(p,a)).map(p=>a.gm?p:{id:p.id,text:p.text,at:p.at,...(p.title?{title:p.title}:{}),...(p.sender?{sender:p.sender}:{}),...(p.priority?{priority:p.priority}:{}),read:!!p.reads?.some(x=>x.id===a.id)||!!p.acks?.some(x=>x.id===a.id),acknowledged:!!p.acks?.some(x=>x.id===a.id)})};
+  pagers:(stage.pagers||[]).filter(p=>pagerVisible(p,a)).map(p=>a.gm?p:{id:p.id,text:p.text,at:p.at,...(p.title?{title:p.title}:{}),...(p.sender?{sender:p.sender}:{}),...(p.priority?{priority:p.priority}:{}),read:!!p.reads?.some(x=>x.id===a.id)||!!p.acks?.some(x=>x.id===a.id),acknowledged:!!p.acks?.some(x=>x.id===a.id)}),
+  // Places of the figures and the own dice tray, only for the tabletop view; without it the answer stays as it was.
+  ...(includeTabletop?{tabletop:tabletopView(tabletop,a.id,vitals.round.map(c=>c.id),seats,roomCrew(room,members).map(m=>m.id))}:{})};
 }
 export async function stageMutation(a:Actor,sessionId:string,runId:string,expectedVersion:number,c:StageCommand){
  const {row,room}=await stageRoom(a,sessionId),state=storedStage(room);
