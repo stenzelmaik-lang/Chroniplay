@@ -1,6 +1,6 @@
 "use client";
 import {useEffect,useLayoutEffect,useRef,useState,type CSSProperties} from 'react';
-import {Eye,EyeOff,Maximize2,Minimize2,Minus,Plus} from 'lucide-react';
+import {ChevronDown,ChevronUp,Eye,EyeOff,Maximize2,Minimize2,Minus,Plus} from 'lucide-react';
 import {RichTextView} from '../rich-text';
 import styles from './narration.module.css';
 
@@ -14,16 +14,16 @@ function readView(key:string):View{
  return fallback;
 }
 
-type Props={gm:boolean;actorId:string;runId:string;eventId:string;title:string;narration:string;busy:boolean;onHide:()=>void;onReading?:(expanded:boolean)=>void};
+type Props={gm:boolean;actorId:string;runId:string;eventId:string;title:string;narration:string;busy:boolean;/** 3D table: the game master may fold the text away as well, so the table comes into view. */ foldable?:boolean;onHide:()=>void;onReading?:(expanded:boolean)=>void};
 /** Released narration on the shared stage. Nothing here is sent to the server except the GM's explicit removal. */
-export function StageNarration({gm,actorId,runId,eventId,title,narration,busy,onHide,onReading}:Props){
+export function StageNarration({gm,actorId,runId,eventId,title,narration,busy,foldable,onHide,onReading}:Props){
  const key='chroniplay:erzaehlung:'+runId+':'+actorId;
  const [view,setViewState]=useState<View>(()=>readView(key));
  const [collapsed,setCollapsed]=useState('');
  const body=useRef<HTMLDivElement>(null),position=useRef(0),shown=useRef(''),timer=useRef(0);
  const store=(next:View)=>{try{window.localStorage.setItem(key,JSON.stringify(next));}catch{/* storage unavailable */}};
  const setView=(patch:Partial<View>)=>setViewState(current=>{const next={...current,...patch};store(next);return next;});
- const open=collapsed!==eventId;
+ const open=collapsed!==eventId||gm&&!foldable,fold=()=>setCollapsed(open?eventId:''),foldLabel=open?'Erzählung nur für mich einklappen':'Erzählung nur für mich aufklappen';
  // A new release starts at its remembered personal position, or at the top. Size and mode
  // changes reflow the text; the reading position follows proportionally.
  useLayoutEffect(()=>{
@@ -47,7 +47,8 @@ export function StageNarration({gm,actorId,runId,eventId,title,narration,busy,on
     <span aria-live="polite" title="Persönliche Schriftgröße">{Math.round(view.scale*100)} %</span>
     <button aria-label="Erzählschrift vergrößern" disabled={view.scale===scales[scales.length-1]} onClick={()=>step(1)}><Plus size={15}/></button>
     <button aria-pressed={view.expanded} aria-label={view.expanded?'Lesemodus verlassen':'Erzählung im Lesemodus vergrößern'} title={view.expanded?'Lesemodus verlassen':'Lesemodus (nur für mich)'} onClick={()=>setView({expanded:!view.expanded})}>{view.expanded?<Minimize2 size={15}/>:<Maximize2 size={15}/>}</button>
-    {gm?<button className={styles.labelled} disabled={busy} onClick={onHide}><EyeOff size={15}/> Für alle entfernen</button>:<button className={styles.labelled} aria-expanded={open} onClick={()=>setCollapsed(open?eventId:'')}><Eye size={15}/>{open?'Erzählung nur für mich einklappen':'Erzählung nur für mich aufklappen'}</button>}
+    {gm?<button className={styles.labelled} disabled={busy} onClick={onHide}><EyeOff size={15}/> Für alle entfernen</button>:<button className={styles.labelled} aria-expanded={open} onClick={fold}><Eye size={15}/>{foldLabel}</button>}
+    {gm&&foldable&&<button aria-expanded={open} aria-label={foldLabel} title={foldLabel} onClick={fold}>{open?<ChevronDown size={17}/>:<ChevronUp size={17}/>}</button>}
    </div>
   </header>
   <h2 className={styles.title}>{title}</h2>

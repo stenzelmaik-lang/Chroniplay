@@ -102,3 +102,11 @@ test('without a graphics card the 3D table starts only where somebody chose it',
  const read=name=>readFileSync(new URL('../app/spielbereich/modules/spieltisch/tabletop/'+name,import.meta.url),'utf8');
  assert.match(read('world.mjs'),/failIfMajorPerformanceCaveat:!software/);assert.match(read('tabletop.tsx'),/software:wantsTable3d\(\)/);
 });
+
+test('at the 3D table the game master folds the narration away for themself; the round keeps it',()=>{
+ const read=name=>readFileSync(new URL('../app/spielbereich/modules/spieltisch/'+name,import.meta.url),'utf8'),card=read('narration.tsx');
+ assert.match(card,/fold=\(\)=>setCollapsed\(/); // a state of this window, no command
+ assert.match(card,/\{gm&&foldable&&<button aria-expanded=\{open\}[^>]*onClick=\{fold\}/);
+ assert.match(card,/open=collapsed!==eventId\|\|gm&&!foldable/); // back in the previous view the whole text is there again
+ assert.match(read('stage.tsx'),/<StageNarration [^>]*foldable=\{newView\}/);
+});

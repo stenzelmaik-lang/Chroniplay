@@ -69,6 +69,7 @@
  :global([data-view=tabletop]) .header small{flex:1 1 0;min-width:0}
  :global([data-view=tabletop]) .tools{display:contents}
  :global([data-view=tabletop]) .tools .labelled{flex:1 1 100%}
+ :global([data-view=tabletop]) .tools .labelled:not(:last-child){flex-basis:calc(100% - 60px)}
  :global([data-view=tabletop]) .title{margin-inline:20px}
  :global([data-view=tabletop]) .body{padding:8px 20px 22px}
 }
