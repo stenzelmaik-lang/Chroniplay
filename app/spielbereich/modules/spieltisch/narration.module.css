@@ -77,3 +77,16 @@
 :global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .narration[data-expanded=true]{visibility:hidden}
 :global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .header{display:none}
 :global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .title{margin-top:16px}
+/* A toy of the Spielpause on a small window: the running text steps back to one slim line, the toy gets the middle. */
+@media(max-width:700px),(max-height:650px){
+ :global([data-view=tabletop]:has([data-spielpause])) .narration:not([data-expanded=true]){max-height:min(24%,180px)}
+ :global([data-view=tabletop]:has([data-spielpause])) .narration:not([data-expanded=true]) .header{display:none}
+ :global([data-view=tabletop]:has([data-spielpause])) .narration:not([data-expanded=true]) .title{margin-top:16px}
+}
+/* A phone held sideways: one line for the tools, a smaller title, so that the text itself begins in sight. */
+@media(min-width:701px) and (max-height:520px){
+ :global([data-view=tabletop]) .narration:not([data-expanded=true]) .header{justify-content:flex-end;padding:8px 10px 0}
+ :global([data-view=tabletop]) .narration:not([data-expanded=true]) .header small{display:none}
+ :global([data-view=tabletop]) .narration:not([data-expanded=true]) .title{margin:2px 24px 0;font-size:calc(17px * var(--narration-scale))}
+ :global([data-view=tabletop]) .narration:not([data-expanded=true]) .body{padding:4px 24px 16px}
+}

@@ -101,6 +101,8 @@
 
 /* 3D table: the tools stand beside the left column, the title below the people. Same look as the other windows there. */
 :global([data-view=tabletop]) .editor[data-variant=stage]{--ink:#ece5d8;--muted:#b9b6ab;--gold:#f3b98c;--line:#ffffff1f;--glass:#12181cf2;--deep:#0c1114;--danger:#8d2f2c;font-family:var(--cp-font-text)}
+/* On the 3D table the sheet is smaller than the window: a fine edge shows where the pen works, the rest steps back. */
+:global([data-view=tabletop]) .editor[data-variant=stage][data-active=true] .board{border-radius:8px;box-shadow:0 0 0 1.5px #ece5d866,0 0 0 200vmax #070a0c70}
 :global([data-view=tabletop]) .editor[data-variant=stage] :is(.head,.dock,.style,.toast){border:0;border-radius:28px;box-shadow:var(--tt-shadow);backdrop-filter:none}
 :global([data-view=tabletop]) .editor[data-variant=stage] .head{top:82px;padding:6px 6px 6px 22px;font-size:14px}
 :global([data-view=tabletop]) .editor[data-variant=stage] .head strong{color:#ece5d8;font:400 20px/1.2 var(--cp-font-title);letter-spacing:0}

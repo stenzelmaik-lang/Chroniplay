@@ -111,13 +111,13 @@ export function BoardEditor({a,sessionId,elements,epoch,enabled,locked=false,col
  function openNote(at:BoardPoint,before?:BoardElement){setNote({before,at,value:before?.text||''});queueMicrotask(()=>noteInput.current?.focus());}
  function saveNote(){if(!note)return;const value=note.value.trim().slice(0,500);if(value&&value!==note.before?.text)queue([{before:note.before,after:{...(note.before||{id:crypto.randomUUID(),memberId:a.id,name:a.name,color,points:[rounded([Math.min(note.at[0],880),Math.min(note.at[1],560)])]}),text:value}}]);setNote(null);}
 
- function down(event:React.PointerEvent<SVGSVGElement>){
-  if(!mayDraw||gesture.current||event.button>0)return;event.preventDefault();event.currentTarget.focus({preventScroll:true});
+ function down(event:React.PointerEvent){
+  const sheet=svg.current;if(!sheet||!mayDraw||gesture.current||event.button>0)return;event.preventDefault();sheet.focus({preventScroll:true});
   if(note){saveNote();return;}
   const p=clamp(point(event.clientX,event.clientY)),hit=hitAt(event.clientX,event.clientY);
   if(tool==='text'){openNote(hit?.text?hit.points[0]:p,hit?.text?hit:undefined);return;}
   if(tool==='select'&&!hit){setSelected('');return;}
-  event.currentTarget.setPointerCapture(event.pointerId);
+  sheet.setPointerCapture(event.pointerId);
   if(tool==='erase'){gesture.current={pointer:event.pointerId,start:p,raw:[],erased:new Set()};erase(event.clientX,event.clientY);return;}
   if(tool==='select'){setSelected(hit!.id);gesture.current={pointer:event.pointerId,start:p,raw:[],before:hit};return;}
   const base={id:crypto.randomUUID(),memberId:a.id,name:a.name,color,width};
@@ -166,7 +166,8 @@ export function BoardEditor({a,sessionId,elements,epoch,enabled,locked=false,col
  const drawing=['pen','line','shape','text'].includes(tool);
 
  return <div className={styles.editor} data-variant={variant} data-active={enabled} onKeyDown={keys}>
-  <div ref={surface} className={styles.surface}>
+  {/* The eraser may start beside the sheet and swipe across it. */}
+  <div ref={surface} className={styles.surface} onPointerDown={event=>{if(tool==='erase'&&event.target===event.currentTarget)down(event);}}>
    <svg ref={svg} className={styles.board} data-tool={tool} style={{left:frame.left,top:frame.top,width:frame.width||'100%',height:frame.height||'100%'}} viewBox="0 0 1000 600" preserveAspectRatio="none" role="application" aria-label="Gemeinsame Skizze: P Stift, A Pfeil, R Form, T Notiz, E Radierer, V Auswahl; Strg+Z macht rückgängig" tabIndex={enabled?0:-1} onPointerDown={down} onPointerMove={move} onPointerUp={up} onPointerCancel={cancel} onDoubleClick={event=>{if(!mayDraw)return;const hit=hitAt(event.clientX,event.clientY);if(hit?.text)openNote(hit.points[0],hit);}}>
     {variant==='panel'&&<rect width="1000" height="600" fill="#0b161c" pointerEvents="none"/>}
     {shown.map(e=><Shape key={e.id} element={e} sessionId={sessionId} sx={sx} sy={sy} hit={mayDraw&&(tool==='select'||tool==='erase'||tool==='text')&&canChangeBoard(e,viewer,locked)} failed={failed.some(o=>o.element.id===e.id)}/>)}

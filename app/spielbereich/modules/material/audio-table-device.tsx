@@ -8,10 +8,10 @@ import s from './audio-table-device.module.css';
 /** A personal, movable prop on the existing playfield. Playback and layout never publish stage commands. */
 export function AudioTableDevice({tracks,personalKey,bounds,corner,onWithdraw,busy}:{tracks:AudioTrack[];personalKey:string;bounds:{w:number;h:number};/** 3D table: smaller, first in the upper right corner, with a place of its own. */ corner?:boolean;onWithdraw?:()=>void;busy?:boolean}){
  const storageKey='chroniplay:audio-device-layout:'+personalKey+(corner?':3d':'');
- const [layout,setLayout]=useState<AudioDeviceLayout>(corner?{x:1,y:(bounds.w>1000?82:bounds.w>700?140:120)/Math.max(400,bounds.h),width:340}:{x:.48,y:.24,width:450}),[moving,setMoving]=useState(false),[compact,setCompact]=useState(true);
+ const [layout,setLayout]=useState<AudioDeviceLayout>(corner?{x:1,y:(bounds.w>1000||bounds.w>800&&bounds.h<=520?82:bounds.w>700?140:120)/Math.max(400,bounds.h),width:340}:{x:.48,y:.24,width:450}),[moving,setMoving]=useState(false),[compact,setCompact]=useState(true);
  const [view,setView]=useViewerState(personalKey);
  const drag=useRef<{pointer:number;x:number;y:number;start:AudioDeviceLayout;last:AudioDeviceLayout}|null>(null);
- const compactWidth=Math.min(corner?340:450,bounds.w*.72),fitted=fitAudioDevice({...layout,width:compact?compactWidth:layout.width},bounds),first=tracks[0];
+ const compactWidth=Math.min(corner?Math.min(340,bounds.h*.62):450,bounds.w*.72),fitted=fitAudioDevice({...layout,width:compact?compactWidth:layout.width},bounds),first=tracks[0];
  // Each table visit starts compact; the saved position and the separate volume preference are retained.
  useEffect(()=>{let active=true;queueMicrotask(()=>{if(!active)return;try{const raw=JSON.parse(localStorage.getItem(storageKey)||'null');if(raw&&[raw.x,raw.y].every(Number.isFinite))setLayout({x:raw.x,y:raw.y,width:450});}catch{/* Private mode may disable storage. */}});return()=>{active=false;};},[storageKey]);
  function save(next:AudioDeviceLayout){setLayout(next);try{localStorage.setItem(storageKey,JSON.stringify(next));}catch{/* Session-only layout remains usable. */}}

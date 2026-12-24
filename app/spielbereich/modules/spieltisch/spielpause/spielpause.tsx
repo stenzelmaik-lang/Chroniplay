@@ -64,8 +64,9 @@ function useWatch(sessionId?:string, runId?:string) {
   return {status,setStatus,error,change,enabled:!!sessionId&&!!runId};
 }
 
-export function Spielpause({open, onMenuClose, personalKey, blocked, pickerHost, sessionId, runId}: {
-  open:boolean; onMenuClose:()=>void; personalKey:string; blocked:boolean; pickerHost?:HTMLElement|null; sessionId?:string; runId?:string;
+/** `tableHost`: at the 3D table the toys stand in the HUD layer as well, so their opened panels lie above the pager and the own condition. */
+export function Spielpause({open, onMenuClose, personalKey, blocked, pickerHost, tableHost, sessionId, runId}: {
+  open:boolean; onMenuClose:()=>void; personalKey:string; blocked:boolean; pickerHost?:HTMLElement|null; tableHost?:HTMLElement|null; sessionId?:string; runId?:string;
 }) {
   const [toy,setToy] = useState<Toy|null>(null),[keyboardFocus,setKeyboardFocus]=useState(false);
   const watch = useWatch(sessionId,runId);
@@ -90,11 +91,12 @@ export function Spielpause({open, onMenuClose, personalKey, blocked, pickerHost,
       <p><strong>{invitation.name}</strong> lädt dich ein, beim Rubikwürfel zuzuschauen.</p>
       <div><button onClick={()=>startWatching(invitation)}>Zuschauen</button><button onClick={()=>setDismissed(d=>[...d,invitation.id])}>Später</button></div>
     </aside>;
+  const table = toy ? <ToyTable key={toy} toy={toy} keyboardFocus={keyboardFocus} personalKey={personalKey} blocked={blocked||open} watch={watch} sessionId={sessionId} runId={runId} onClose={()=>{setToy(null);returnFocus();}}/>
+    : watchHost && sessionId ? <WatchTable key={watchHost.id} host={watchHost} sessionId={sessionId} blocked={blocked||open} onClose={()=>{setWatchHost(null);returnFocus();}}/> : null;
   return <>
     {open && (pickerHost?createPortal(menu,pickerHost):menu)}
     {notice && !blocked && (pickerHost?createPortal(notice,pickerHost):notice)}
-    {toy && <ToyTable key={toy} toy={toy} keyboardFocus={keyboardFocus} personalKey={personalKey} blocked={blocked||open} watch={watch} sessionId={sessionId} runId={runId} onClose={()=>{setToy(null);returnFocus();}}/>}
-    {watchHost && sessionId && <WatchTable key={watchHost.id} host={watchHost} sessionId={sessionId} blocked={blocked||open} onClose={()=>{setWatchHost(null);returnFocus();}}/>}
+    {table && (tableHost?createPortal(table,tableHost):table)}
   </>;
 }
 

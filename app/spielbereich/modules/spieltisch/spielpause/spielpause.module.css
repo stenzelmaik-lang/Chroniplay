@@ -69,12 +69,37 @@
 @media(max-width:1100px){.watchPanel{top:128px}}
 @media(max-width:700px){.watchPanel{top:168px;left:8px;width:calc(100% - 16px)}.invite{right:8px;left:8px;width:auto;top:150px}.watchName{flex-basis:100%;text-align:center;max-width:none}}
 
-/* 3D table: the toys stand in the middle of the table, their controls at the lower edge between the tools. */
-:global([data-view=tabletop]) .controls{bottom:14px;padding:15px 20px;border:0;border-radius:28px;background:#12181cf7;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+/* 3D table: the toys stand in the middle of the table and share the HUD layer. The toy lies under pager and own condition,
+   its panels above them; all of them keep out of the tools (--tt-tools) and use the free strip (stage.module.css). */
+:global([data-view=tabletop]) .table{z-index:auto}
+:global([data-view=tabletop]) .object{z-index:1;top:calc(27% + 60px - min(167px,19.4vh));width:min(380px,90%,44vh)}
+:global([data-view=tabletop]) :is(.controls,.hud,.ranking,.watchPanel,.win,.invite){border:0;background:#12181cfa;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+:global([data-view=tabletop]) :is(.controls,.hud,.confetti){z-index:26}
+:global([data-view=tabletop]) :is(.ranking,.watchPanel,.win,.cancelEntrance){z-index:27}
+:global([data-view=tabletop]) .controls{inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);transform:none;width:min(820px,var(--tt-strip) - var(--tt-side));max-height:calc(100% - var(--tt-bottom) - 84px);margin-inline:auto;padding:15px 20px;overflow:auto;border-radius:28px}
 :global([data-view=tabletop]) :is(.controls,.picker) button{border:0;border-radius:18px;background:#ffffff17}
 :global([data-view=tabletop]) :is(.controls,.picker) button:hover{background:#ffffff2b}
 :global([data-view=tabletop]) .controls button[aria-pressed=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
-:global([data-view=tabletop]) .picker{left:116px;top:84px;max-height:calc(100% - 100px);padding:20px;border:0;border-radius:28px;background:#12181cfa;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
-:global([data-view=tabletop]) .hud{top:84px;border:0;background:#12181cf7;box-shadow:var(--tt-shadow)}
-:global([data-view=tabletop]) :is(.ranking,.watchPanel){top:142px;border:0;border-radius:24px;background:#12181cfa;box-shadow:var(--tt-shadow)}
-@media(max-width:700px){:global([data-view=tabletop]) .picker{left:8px;right:8px;top:154px;width:auto;max-height:calc(100% - 250px)}}
+:global([data-view=tabletop]) .picker{left:calc(var(--tt-tools) + 12px);top:84px;max-height:calc(100% - 100px);padding:20px;border:0;border-radius:28px;background:#12181cfa;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+/* The round stays centred over the toy until the tools need the room on its left. */
+:global([data-view=tabletop]) .hud{--half:min(326px,(100% - var(--tt-tools) - 24px) / 2);left:max(50%,var(--tt-tools) + 12px + var(--half));top:84px;flex-wrap:wrap;justify-content:center;width:max-content;max-width:calc(100% - var(--tt-tools) - 24px)}
+:global([data-view=tabletop]) :is(.ranking,.watchPanel){top:146px;max-height:calc(100% - 160px);overflow-y:auto;border-radius:24px}
+:global([data-view=tabletop]) .watchPanel{left:calc(var(--tt-tools) + 12px)}
+:global([data-view=tabletop]) .win{padding:20px 28px;border-radius:28px}
+:global([data-view=tabletop]) .invite{padding:18px 20px;border-radius:26px}
+:global([data-view=tabletop]) .invite button{min-height:44px;padding:0 18px;border:0;border-radius:22px;background:#ffffff17;font:500 14px/1.2 var(--cp-font-text)}
+:global([data-view=tabletop]) .invite button:first-child{background:var(--tt-copper);color:var(--tt-ink)}
+:global([data-view=tabletop]) .cancelEntrance{top:84px}
+@media(max-width:980px){:global([data-view=tabletop]) .hudState{display:none}:global([data-view=tabletop]) .moves{grid-template-columns:repeat(6,minmax(0,1fr))}}
+/* Little height: the toy stands smaller between round and narration, which becomes a slim line meanwhile (narration.module.css). */
+@media(max-height:650px) and (min-width:701px){:global([data-view=tabletop]) .object{top:calc(38% + 60px - min(137px,23.8vh));width:min(310px,54vh)}}
+/* Phones: own condition and pressure lie under the header, the round follows below them. */
+@media(max-width:700px){
+ :global([data-view=tabletop]) .picker{left:8px;right:8px;top:154px;width:auto;max-height:calc(100% - 250px)}
+ :global([data-view=tabletop]) .table[data-spielpause] .object{top:calc(48% - min(115px,17vh));width:min(260px,90%,38.5vh)}
+ :global([data-view=tabletop]) .controls{padding:12px 14px;width:auto}
+ :global([data-view=tabletop]) .hud{left:50%;top:118px;width:calc(100% - 16px);max-width:none}
+ :global([data-view=tabletop]) :is(.ranking,.watchPanel){top:258px;max-height:calc(100% - 350px)}
+ :global([data-view=tabletop]) .watchPanel{left:8px}
+ :global([data-view=tabletop]) .invite{top:118px}
+}

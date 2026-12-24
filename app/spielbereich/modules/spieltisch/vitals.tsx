@@ -3,6 +3,7 @@ import {useEffect,useRef,useState} from 'react';
 import {Droplets,Flame,Heart,Activity,EyeOff,Eye,Moon,RotateCcw,Minus,Plus,ChevronRight,ChevronDown,ChevronUp,ShieldAlert,User,Users} from 'lucide-react';
 import {useCollapsed,type CollapsibleHud} from './use-collapsed';
 import {storedRoundOpen,storeRoundOpen} from './tabletop/view-choice';
+import {useSmallTable} from './tabletop/use-table-fit';
 import {vitalHealthLevels,damageLabels,damageMarks,controlProfiles,stressBands,stressMaximum,personalStressEffect,masqueradeViews,masqueradeViewLabels,roundViews,roundViewLabels,damageModes,damageModeLabels,type DamageType,type ControlProfile,type MasqueradeView} from '@/domain/character-vitals';
 import type {VitalsSnapshot,TableCharacter,Snapshot} from './types';
 import styles from './vitals.module.css';
@@ -116,12 +117,13 @@ function RoundRows({round,crew,hits}:{round:RoundEntry[];crew:Crew;hits:string[]
  * publishes its reserve on the stage host so narration clears both HUDs, including the SL's pressure card.
  */
 function useReserve(key:'vitals'|'pressure'){
- const ref=useRef<HTMLButtonElement>(null);
- useEffect(()=>{const el=ref.current,host=el?.closest<HTMLElement>('[data-chroniplay-stage]');if(!el||!host)return;
-  const reserve=`--${key}-reserve`,mobile=`${reserve}-mobile`;
-  const set=()=>{const h=el.offsetHeight;host.style.setProperty(reserve,(h+96)+'px');host.style.setProperty(mobile,(h+164)+'px');};
-  set();const o=new ResizeObserver(set);o.observe(el);return()=>{o.disconnect();host.style.removeProperty(reserve);host.style.removeProperty(mobile);};});
- return ref;
+ const [el,setEl]=useState<HTMLButtonElement|null>(null);
+ useEffect(()=>{const host=el?.closest<HTMLElement>('[data-chroniplay-stage]');if(!el||!host)return;
+  // Every change here makes the browser lay out the whole stage again, so only a new height is written.
+  const reserve=`--${key}-reserve`,mobile=`${reserve}-mobile`;let known=-1;
+  const set=()=>{const h=el.offsetHeight;if(h===known)return;known=h;host.style.setProperty(reserve,(h+96)+'px');host.style.setProperty(mobile,(h+164)+'px');};
+  set();const o=new ResizeObserver(set);o.observe(el,{box:'border-box'});return()=>{o.disconnect();host.style.removeProperty(reserve);host.style.removeProperty(mobile);};},[el,key]);
+ return setEl;
 }
 /**
  * Wraps one table HUD part with a fold tab. Folded, only a small handle stays at the same corner to open it again.
@@ -138,22 +140,22 @@ function HudSlot({id,label,icon,name,hidden,panelOpen,reserve,round,children}:{i
  </div>;
 }
 function BodyHud({vitals,gm,crew,onOpen,hidden,panelOpen,foldRound}:{vitals:VitalsSnapshot;gm:boolean;crew:Crew;onOpen:()=>void;hidden:boolean;panelOpen:boolean;foldRound?:boolean}){
- const round=vitals.round||[],hits=useHits(round),reserve=useReserve('vitals'),[roundOpen,setRoundOpen]=useState(storedRoundOpen);
+ const round=vitals.round||[],hits=useHits(round),reserve=useReserve('vitals'),[roundOpen,setRoundOpen]=useState(storedRoundOpen),small=useSmallTable()&&!!foldRound;
  // The SL sees every character in the Regie; at the table only an own character counts (hidden by default).
  if(gm&&!vitals.characters.some(x=>x.own))return null;
  const c=vitals.characters.find(x=>x.own),others=gm?[]:round.filter(r=>!r.own);
  if(!c)return others.length?<HudSlot id="body" label="Zustände der Runde" icon={<Users size={14} aria-hidden="true"/>} name="Am Tisch" hidden={hidden} panelOpen={panelOpen} reserve={reserve}><button ref={reserve} type="button" className={`${styles.hudBox} ${styles.bodyHud}`} data-hidden={hidden} data-panel={panelOpen} onClick={onOpen} aria-label="Zustände der Runde öffnen"><span className={styles.hudTitle}><Users size={14}/><span className={styles.hudName}>Am Tisch</span><ChevronRight size={14}/></span><span className={styles.roundBlock}><RoundRows round={others} crew={crew} hits={hits}/></span></button></HudSlot>:null;
  const b=c.vitals.blood,w=c.vitals.willpower,h=c.vitals.health,tone=healthTone(h);
- // Until somebody decides on this device, a small round is open and a large one is folded.
- const folds=!!foldRound&&others.length>0,open=roundOpen??(others.length<3&&window.innerHeight>=760),struck=others.filter(r=>hits.includes(r.id));
+ // Until somebody decides on this device, a small round is open and a large one is folded. A phone shows them in the drawer.
+ const folds=!!foldRound&&others.length>0,open=!small&&(roundOpen??(others.length<3&&window.innerHeight>=760)),struck=others.filter(r=>hits.includes(r.id));
  return <HudSlot round={folds?open?'open':'closed':undefined} id="body" label="Charakterpanel" icon={<Heart size={14} className={styles.heart} aria-hidden="true"/>} name={c.title} hidden={hidden} panelOpen={panelOpen} reserve={reserve}><button ref={reserve} type="button" className={`${styles.hudBox} ${styles.bodyHud}`} data-hidden={hidden} data-panel={panelOpen} data-tone={tone} onClick={onOpen} aria-label={`Zustand von ${c.title}: ${conditionLabel(h)}. Öffnen`}>
   <span className={styles.hudTitle}><Heart size={15} className={styles.heart}/><span className={styles.hudName} title={c.title}>{c.title}</span><ChevronRight size={14}/></span>
   <span className={styles.condition} data-tone={tone}><b>{conditionLabel(h)}</b>{h.status==='active'&&<small>{penaltyText(h.penalty)}</small>}</span>
   <HealthBar h={h}/>
   <span className={styles.bodyRow}><Droplets size={14} aria-hidden="true"/><span className={styles.resourceName}>Blut</span><BloodBar b={b}/><small>{b.current??'–'}<span>/{b.max??'–'}</span></small></span>
   <span className={styles.bodyRow}><Flame size={14} aria-hidden="true"/><span className={styles.resourceName}>Willenskraft</span><WillDots w={w}/><small>{w.temporary??'–'}<span>/{w.permanent??'–'}</span></small></span>
-  {!!others.length&&<span className={styles.roundBlock} role="group" aria-label="Am Tisch"><RoundRows round={others} crew={crew} hits={hits}/></span>}
- </button>{folds&&<button type="button" className={styles.roundFold} aria-expanded={open} title={open?'Die anderen einklappen':'Zustände der anderen zeigen'} onClick={()=>{storeRoundOpen(!open);setRoundOpen(!open);}}><Users size={15} aria-hidden="true"/>{!open&&struck.length?<b role="status">Schaden: {struck.map(r=>r.title).join(', ')}</b>:<span>Die Runde · {others.length} {others.length===1?'weitere Figur':'weitere Figuren'}</span>}<ChevronDown size={15} aria-hidden="true"/></button>}</HudSlot>;
+  {!!others.length&&!small&&<span className={styles.roundBlock} role="group" aria-label="Am Tisch"><RoundRows round={others} crew={crew} hits={hits}/></span>}
+ </button>{folds&&(!small||!!struck.length)&&<button type="button" className={styles.roundFold} aria-expanded={small?undefined:open} title={open?'Die anderen einklappen':'Zustände der anderen zeigen'} onClick={small?onOpen:()=>{storeRoundOpen(!open);setRoundOpen(!open);}}><Users size={15} aria-hidden="true"/>{!open&&struck.length?<b role="status">Schaden: {struck.map(r=>r.title).join(', ')}</b>:<span>Die Runde · {others.length} {others.length===1?'weitere Figur':'weitere Figuren'}</span>}<ChevronDown size={15} aria-hidden="true"/></button>}</HudSlot>;
 }
 
 /** Part 2 on the table: personal stress, group stress and masquerade risk, kept apart from the body. */
@@ -226,12 +228,14 @@ export function CharacterCard({c,vitals,gm,busy,run,stress=true}:{c:TableCharact
 }
 
 /** Drawer content: full condition sheet for players, overview with quick actions for the SL. */
-export function VitalsPanel({vitals,gm,busy,run,part='pressure'}:{vitals:VitalsSnapshot;gm:boolean;busy:boolean;run:Run;part?:'body'|'pressure'}){
+export function VitalsPanel({vitals,gm,busy,run,part='pressure',crew}:{vitals:VitalsSnapshot;gm:boolean;busy:boolean;run:Run;part?:'body'|'pressure';/** 3D table only: on a phone the others stand here. */crew?:Crew}){
+ const others=(vitals.round||[]).filter(r=>!r.own),hits=useHits(others),small=useSmallTable();
  const table=(t:Record<string,unknown>)=>void run({expectedVersion:vitals.version,table:t});
  const profile=controlProfiles[vitals.profile as ControlProfile];
  const own=vitals.characters.filter(c=>c.own);
  if(part==='body')return <div className={styles.panel}>
   {own.length?own.map(c=><CharacterCard key={c.id} c={c} vitals={vitals} gm={gm} busy={busy} run={run} stress={false}/>):<p className={styles.hint}>{gm?'Dein SL-Charakter ist am Tisch ausgeblendet. Einblenden kannst du ihn unter „Druck“ → „Steuerung & Freigaben“.':'Für dich ist an diesem Tisch kein spielbereiter Charakter hinterlegt.'}</p>}
+  {crew&&small&&!gm&&!!others.length&&<section className={styles.group} aria-label="Am Tisch"><h3><Users size={15}/>Am Tisch</h3><div className={styles.roundList}><RoundRows round={others} crew={crew} hits={hits}/></div></section>}
   {!gm&&<p className={styles.hint}>Steuerung „{profile.label}“: {profile.description}</p>}
  </div>;
  return <div className={styles.panel}>

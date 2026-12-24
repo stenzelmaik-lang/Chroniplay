@@ -314,3 +314,4 @@
  :global([data-desk=tabletop]) .placeChip small{display:none}
 }
 @media(max-width:760px) and (hover:none){:global([data-desk=tabletop]) .search kbd{display:none}}
+@media(max-width:1019px),(pointer:coarse){:global([data-desk=tabletop]) .music .link{min-height:40px}}
