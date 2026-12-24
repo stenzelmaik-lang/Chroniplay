@@ -4,8 +4,8 @@ import {figureKit} from './table-parts.mjs';
 
 const slowDown=t=>1-(1-t)**3,ease=t=>t*t*(3-2*t);
 
-export function createFigures(table){
- const figures=new Map(),kit=figureKit();
+export function createFigures(table,kit=figureKit()){
+ const figures=new Map();
  const spotOf=figure=>toTable(table.area(),figure.u,figure.v),sizeOf=figure=>(figure.size||1)*(table.tall()?1.4:1.95);
  function settle(e){
   const f=e.figure,[x,z]=spotOf(f),goal=x+'|'+z;e.halo.visible=!!f.ring;if(f.ring)e.halo.material=kit.rings[f.ring];
@@ -19,14 +19,15 @@ export function createFigures(table){
   const parts=await kit.build(figure,table.load);if(figures.get(figure.id)!==e||e.key!==keyOf(figure)||table.closed()){table.discard(parts.group);return;}
   const before=e.group?{group:e.group}:null;Object.assign(e,parts);e.missing=!!figure.src&&!table.known(figure.src);
   for(const part of [parts.foot,parts.board])Object.assign(part.userData,{kind:'figure',id:figure.id,root:parts.group});
-  const [x,z]=spotOf(e.figure);e.goal=x+'|'+z;e.scale=sizeOf(e.figure);parts.group.scale.setScalar(e.scale);parts.group.visible=false;table.add(parts.group,[parts.board,parts.foot]);
-  if(before){ // the same figure with a new picture turns around on its base
-   const old=before.group,scale=e.scale;parts.group.position.copy(old.position);table.forget(old);await table.animate(.2,t=>old.scale.set(scale*Math.max(.02,1-ease(t)),scale,scale));table.discard(old);if(table.closed()||e.group!==parts.group)return;parts.group.visible=true;
+  const [x,z]=spotOf(e.figure);if(!before)e.goal=x+'|'+z;e.scale=sizeOf(e.figure);parts.group.scale.setScalar(e.scale);parts.group.visible=false;table.add(parts.group,[parts.board,parts.foot]);
+  if(before){ // the same figure with a new picture turns around on its base; if the old one was still on its way, the new one goes on
+   const old=before.group,scale=e.scale;parts.group.position.set(old.position.x,0,old.position.z);table.forget(old);await table.animate(.2,t=>old.scale.set(scale*Math.max(.02,1-ease(t)),scale,scale));table.discard(old);if(table.closed()||e.group!==parts.group)return;parts.group.visible=true;
    await table.animate(.32,t=>{if(e.group===parts.group)parts.group.scale.set(e.scale*Math.max(.02,slowDown(t)),e.scale,e.scale);parts.body.position.y=Math.sin(t*Math.PI)*.22;});if(!table.closed()){parts.body.position.y=0;table.sound.hit(.2,false);if(e.group===parts.group)settle(e);}return;
   }
   parts.group.position.set(x,0,z);if(delay&&!table.still())await new Promise(resolve=>setTimeout(resolve,delay));if(table.closed()||e.group!==parts.group)return;
   const [nowX,nowZ]=spotOf(e.figure);e.goal=nowX+'|'+nowZ;parts.group.position.set(nowX,0,nowZ);parts.group.visible=true;settle(e);
-  await table.animate(.42,t=>{if(!table.held(parts.group))parts.group.position.y=4*(1-t)**2*(1-t*.3);});if(!table.closed()&&e.group===parts.group)table.sound.hit(.32,false);
+  // The picture often arrives while the silhouette is still falling: the figure that takes its place falls on.
+  await table.animate(.42,t=>{for(const g of new Set([parts.group,e.group]))if(!table.held(g))g.position.y=4*(1-t)**2*(1-t*.3);});if(!table.closed()&&figures.get(figure.id)===e)table.sound.hit(.32,false);
  }
  const keyOf=f=>[f.src||f.name,f.portrait,f.color].join('|');
  return {

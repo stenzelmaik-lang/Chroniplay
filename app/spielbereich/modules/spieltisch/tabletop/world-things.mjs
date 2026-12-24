@@ -4,7 +4,7 @@ import {buildThing} from './table-parts.mjs';
 
 const slowDown=t=>1-(1-t)**3,ease=t=>t*t*(3-2*t);
 
-export function createThings(table){
+export function createThings(table,make=buildThing){
  const things=new Map();let order=0;
  const spotOf=thing=>toTable(table.area(),thing.u,thing.v),flat=e=>table.tall()?.92*e.thing.scale:e.thing.scale;
  const outside=()=>{const {x,z,width,depth}=table.area();return [x+width*.6,z+depth+3];};
@@ -20,15 +20,25 @@ export function createThings(table){
   });
   table.raiseTray(under);
  }
+ /** To its place, from wherever it lies. What is still falling lands there by itself. */
+ function travel(e){
+  const [x,z]=spotOf(e.thing),goal=x+'|'+z;if(table.held(e.object)||e.goal===goal)return;
+  e.goal=goal;const from=e.object.position.clone();if(e.falling||Math.hypot(from.x-x,from.z-z)<.02)return;
+  table.animate(.3,t=>{if(e.goal!==goal||table.held(e.object))return;const q=ease(t);e.object.position.set(from.x+(x-from.x)*q,Math.sin(t*Math.PI)*.3+e.y,from.z+(z-from.z)*q);});
+ }
  function look(e){const {object,thing}=e;object.material.opacity=thing.private?.6:1;object.material.transparent=e.clear||thing.private;const k=flat(e);object.scale.x=object.scale.z=k;}
  function vanish(object){const y=object.position.y,{x,z}=object.scale;table.forget(object);table.animate(.28,t=>{object.position.y=y+t*2.2;object.scale.x=x*(1-t*.6);object.scale.z=z*(1-t*.6);}).then(()=>{table.discard(object);table.wake();});}
  async function build(e,thing){
-  const object=await buildThing(thing,table.load);if(things.get(thing.id)!==e||table.closed()){table.discard(object);return;}
+  const object=await make(thing,table.load);if(things.get(thing.id)!==e||table.closed()){table.discard(object);return;}
   const before=e.object;e.object=object;e.clear=object.material.transparent;e.missing=!!thing.src&&!table.known(thing.src);object.renderOrder=before?before.renderOrder:.01*++order;object.castShadow=object.receiveShadow=true;object.rotation.y=-e.thing.rotation;
-  object.userData={kind:'thing',id:thing.id,root:object};look(e);table.add(object);const [x,z]=spotOf(e.thing),turn=object.rotation.y;e.goal=x+'|'+z;
-  if(before){object.position.copy(before.position);table.discard(before);stack();table.wake();return;}
-  stack();const from=outside();object.position.set(x,e.y,z);
-  await table.animate(.55,t=>{if(table.held(object))return;const q=slowDown(t);object.position.set(x+(1-q)*(from[0]-x)*.18,e.y+3.4*(1-q)**2,z+(1-q)*2.4);object.rotation.y=turn+(1-q)*.7;});
+  object.userData={kind:'thing',id:thing.id,root:object};look(e);table.add(object);
+  if(before){object.position.copy(before.position);table.discard(before);stack();travel(e);table.wake();return;}
+  const [x,z]=spotOf(e.thing),from=outside();e.goal=x+'|'+z;e.falling=true;stack();object.position.set(x,e.y,z);
+  // It lands where it belongs by then, even if it got another place or another picture on the way. A hand takes it out of the air.
+  await table.animate(.55,t=>{
+   const o=e.object;if(table.held(o))e.falling=false;if(!e.falling)return;const [x,z]=spotOf(e.thing),q=slowDown(t);
+   o.position.set(x+(1-q)*(from[0]-x)*.18,e.y+3.4*(1-q)**2,z+(1-q)*2.4);o.rotation.y=-e.thing.rotation+(1-q)*.7;
+  });e.falling=false;
   if(!table.closed())table.sound.hit(.16,false);
  }
  return {
@@ -37,13 +47,11 @@ export function createThings(table){
    const wanted=new Set(list.map(t=>t.id));for(const [id,e] of things)if(!wanted.has(id)){things.delete(id);if(e.object)vanish(e.object);}
    for(const thing of list){
     const key=[thing.kind,thing.src,thing.title,thing.text,thing.color].join('|'),known=things.get(thing.id);
-    if(!known){const e={key,thing,object:null,y:.014,goal:'',clear:false,missing:false};things.set(thing.id,e);build(e,thing);continue;}
+    if(!known){const e={key,thing,object:null,y:.014,goal:'',clear:false,missing:false,falling:false};things.set(thing.id,e);build(e,thing);continue;}
     const turned=known.thing.rotation!==thing.rotation;known.thing=thing;
     if(known.key!==key||known.missing&&!table.known(thing.src)){known.key=key;known.missing=false;build(known,thing);continue;} // the picture changed or may be tried again
     if(!known.object)continue;
-    look(known);if(turned)known.object.rotation.y=-thing.rotation;const [x,z]=spotOf(thing),goal=x+'|'+z;if(table.held(known.object)||known.goal===goal)continue;
-    known.goal=goal;const from=known.object.position.clone();if(Math.hypot(from.x-x,from.z-z)<.02)continue;
-    table.animate(.3,t=>{if(known.goal!==goal||table.held(known.object))return;const q=ease(t);known.object.position.set(from.x+(x-from.x)*q,Math.sin(t*Math.PI)*.3+known.y,from.z+(z-from.z)*q);});
+    look(known);if(turned)known.object.rotation.y=-thing.rotation;travel(known);
    }
    stack();
   },
