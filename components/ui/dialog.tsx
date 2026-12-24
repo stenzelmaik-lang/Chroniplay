@@ -21,12 +21,14 @@ function DialogTrigger({
 
 const StagePortalContext = React.createContext<HTMLElement | null>(null)
 export const DialogPortalTarget = StagePortalContext.Provider
+/** The element dialogs open in: the stage of the table while it is open, otherwise undefined (the page itself). */
+export const useDialogPortalTarget = () => React.useContext(StagePortalContext) ?? undefined
 
 function DialogPortal({
   ...props
 }: React.ComponentProps<typeof DialogPrimitive.Portal>) {
-  const target = React.useContext(StagePortalContext)
-  return <DialogPrimitive.Portal data-slot="dialog-portal" container={target ?? undefined} {...props} />
+  const target = useDialogPortalTarget()
+  return <DialogPrimitive.Portal data-slot="dialog-portal" container={target} {...props} />
 }
 
 function DialogClose({

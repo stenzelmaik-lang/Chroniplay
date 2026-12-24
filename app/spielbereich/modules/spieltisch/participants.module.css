@@ -126,6 +126,9 @@
 :global([data-view=tabletop]) .ownValues select{min-height:44px;padding:0 14px;border:0;border-radius:22px;background:#ffffff17}
 :global([data-view=tabletop]) .ownValues button{width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
 :global([data-view=tabletop]) .drawer{--menu-gold:#f3b98c;top:146px;max-height:calc(100dvh - 160px);border:0;border-radius:28px;background:#12181cfc;box-shadow:var(--tt-shadow);font-family:var(--cp-font-text)}
+/* The inventory needs more width than the other pages of this window; it arranges itself by it (inventory.module.css). */
+:global([data-view=tabletop]) .content:has(:global([data-stage-inventory])){container-type:inline-size}
+@media(min-width:1100px){:global([data-view=tabletop]) .drawer:has(:global([data-stage-inventory])){width:min(1080px,calc(100vw - 400px))}}
 :global([data-view=tabletop]) .drawer>header{padding:20px 20px 14px 28px;border-bottom-color:#ffffff14}
 :global([data-view=tabletop]) .drawer h2{color:#ece5d8;font:400 27px/1.2 var(--cp-font-title)}
 :global([data-view=tabletop]) .caption{color:#f3b98c!important}
