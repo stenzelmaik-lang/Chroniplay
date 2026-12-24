@@ -6,7 +6,8 @@
 - **Basis:** `07a571c` (Stand der Live-Fassung 2.9.3), nicht `main` (2.9.0)
 - **Geprüfter Stand:** `fa2ec4d`. Nicht jede Prüfung lief genau an diesem Commit, der Abschnitt „Prüfungen“ nennt den jeweiligen Stand. Alles seit `554adcb` betrifft nur die Anzeige der neuen Ansicht, Unit-Tests und Kommentare.
 - **Abgleich mit D.I.T.O.:** Plan `1dfb407957dc-r1` wurde am 23.12. gemeldet, eine Antwort liegt nicht vor. Der Eigentümer hat den Beginn ohne Antwort freigegeben. Das ist keine fachliche Freigabe.
-- **Nicht getan:** kein Push, kein Merge, kein Deployment, keine Migration, keine Produktionsdaten.
+- **Live:** seit 24.12.2026, 09:53 Uhr als 2.9.4 (Commit `944189b`), vom Eigentümer freigegeben. Nachweis: `docs/releases/2026-12-24-v2.9.4-spieltisch-3d-und-regie.md`.
+- **Nicht getan:** kein Push, kein Merge, keine Migration, keine Änderung an Produktionsdaten.
 
 ## Was sich ändert
 
@@ -205,7 +206,7 @@ Beim Prüfen gefunden und in der bisherigen Ansicht bewusst so gelassen, außer 
 
 ## Offene Punkte für den Eigentümer
 
-1. **Live-Gang:** nur mit ausdrücklicher Freigabe. Nach `docs/VERSIONIERUNG.md` wäre es 2.9.4; ob M hochgezählt wird, entscheidet der Eigentümer.
+1. **Sichtprüfung live:** Tisch und Regie mit dem echten Konto öffnen. Das konnte ohne Zugang nicht geprüft werden.
 2. **Push und PR** dieses Branches.
 3. **Vorschau `spieltisch.chroniplay.cc`:** eigener, statischer Prototyp ohne Anmeldung. Er wird nicht mehr gebraucht. Weiterleiten oder abschalten ist offen. Die fünf Musikstücke dort sind öffentlich abrufbar, ihre Rechte sind nicht belegt. In diesem Branch ist keine Musik enthalten.
 4. **Tischbild `tisch.webp`:** Unten rechts liegt ein Notizbuch mit einem roten Zeichen, das an das Symbol von Vampire erinnert. Das Bild ist über die Vorschau schon öffentlich.
@@ -214,9 +215,9 @@ Beim Prüfen gefunden und in der bisherigen Ansicht bewusst so gelassen, außer 
 
 ## Live-Gang und Rückfall
 
-- Vorher prüfen, dass live noch 2.9.3 aus `07a571c` läuft. Dieser Branch enthält nichts aus den offenen PRs 169 bis 173; PR 173 ändert ebenfalls `stage.tsx`, `regie-window.tsx` und Würfeldateien.
-- Keine Migration, keine neue Bindung, keine neue Variable. Der Bau für den Live-Gang ist lokal geprobt (`WORKERS_CI=1 WORKERS_CI_BRANCH=main`): Die erzeugte `wrangler.json` ist mit der aus `07a571c` identisch. `wrangler versions upload --dry-run` lief ohne Fehler, das Server-Paket hat dabei 23,3 MiB, gepackt 8,2 MiB. Hochgeladen wurde nichts.
-- Beim `versions upload` die angezeigte Startzeit ablesen (Grenze 1 s). Lokal lässt sie sich nicht messen.
+- Live seit 24.12.2026 als 2.9.4, Ablauf und Rückfall-Befehl stehen im Release-Nachweis. Dieser Branch enthält nichts aus den offenen PRs 169 bis 173; PR 173 ändert ebenfalls `stage.tsx`, `regie-window.tsx` und Würfeldateien.
+- Keine Migration, keine neue Bindung, keine neue Variable. Der Bau für den Live-Gang (`WORKERS_CI=1 WORKERS_CI_BRANCH=main`) wurde vorher lokal geprobt: Die erzeugte `wrangler.json` ist mit der aus `07a571c` identisch. Das Server-Paket hat 23,3 MiB, gepackt 8,2 MiB.
+- Startzeit laut Cloudflare beim Hochladen: 12 ms (Grenze 1 s).
 - Zurück geht es, indem die vorige Worker-Version wieder auf 100 % gestellt wird. Am Datenbestand ist dafür nichts zu tun.
 
 ## Hinweise zum Weiterarbeiten

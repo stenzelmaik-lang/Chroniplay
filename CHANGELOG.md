@@ -2,6 +2,14 @@
 
 Was sich auf chroniplay.cc geändert hat, die neueste Version zuerst. Versionsschema `A.M.N` (siehe `docs/VERSIONIERUNG.md`). Technische Nachweise stehen in `docs/releases/`.
 
+## [2.9.4] – 24.12.2026: 3D-Spieltisch und neue Regie
+Nachweis: `docs/releases/2026-12-24-v2.9.4-spieltisch-3d-und-regie.md` · Worker `bb1613d5` · keine Migration
+- **Spieltisch in 3D** an der bisherigen Stelle (Spielbereich → Sitzung): Figuren der eigenen Charaktere, Material und Zettel liegen auf dem Tisch und lassen sich verschieben, jeder wirft in die eigene Würfelschale.
+- **Regie** im neuen Aussehen mit Tischkarte, alle Werkzeuge und Tastenkürzel bleiben.
+- Auf jedem Gerät geht es zurück zur bisherigen Ansicht.
+- Behoben: unsichtbare Fenster aus Inventar und Notizbuch am Tisch, gesperrte Zettel nach dem Löschen, fehlende spontane Szenen in der Szenenleiste.
+- Die Versionen 2.9.0 bis 2.9.3 sind hier noch nicht nachgetragen.
+
 ## [2.8.14] – 06.12.2026: Gegnerkatalog mit Bildern
 Nachweis: `docs/releases/2026-12-06-v2.8.14-gegnerkatalog.md` · Worker `2ab1e4bb` · keine Migration
 - **65 Gegner-Basisfiguren** in 10 Gruppen, Gefahr 1–5, Werte nach V20 geprüft, Vorschau in Vorbereitung und Regie (#164).
