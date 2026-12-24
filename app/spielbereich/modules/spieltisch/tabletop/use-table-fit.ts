@@ -2,6 +2,8 @@ import {useEffect,useLayoutEffect,useRef} from 'react';
 
 /** Menu button with its gap; both side paddings of the header and the gaps between its three parts, see stage.module.css. */
 const menu=56,edges=2*14+2*12;
+/** The same on a phone, where faces and tools stand closer together. */
+const smallMenu=46,smallEdges=2*8+2*8;
 /** What gives way when one line is too short: the pills take a line of their own, then names wrap without the condition below, then only faces stay. */
 const steps=['pills','names','faces'];
 
@@ -9,19 +11,26 @@ const steps=['pills','names','faces'];
  * Header and tools of the 3D table fit themselves to the room there is. How wide the header gets depends on names,
  * states and on how many people sit there (`data-header`); how much height the tools have depends on the window and on
  * the own condition below them (`data-rail="wide"`: two columns instead of a cut-off list). Both are written to the
- * element that gets this ref. Phones have their own order.
+ * element that gets this ref. Phones always show faces only. When a full round does not fit between menu and voice, the
+ * button that folds the faces away gives its place first (`data-crowd`), then the faces move together (`--tt-stack`).
  */
 export function useTableFit(active:boolean){
  const table=useRef<HTMLDivElement>(null),known=useRef('');
  // Names, states, tools and the window can have changed with every render; the same content is not measured again.
  useLayoutEffect(()=>{
   const app=table.current,bar=app?.querySelector<HTMLElement>('[data-cover=top]');if(!app||!bar)return;
-  if(!active){delete app.dataset.header;app.style.removeProperty('--tt-pills');known.current='';return;}
+  const reset=()=>{delete app.dataset.header;delete app.dataset.crowd;app.style.removeProperty('--tt-pills');app.style.removeProperty('--tt-stack');};
+  if(!active){reset();known.current='';return;}
   const pills=app.querySelector<HTMLElement>('[data-side=pressure]'),seats=bar.querySelector<HTMLElement>('nav[aria-label=Spielerleiste],[data-folded=true]'),tools=bar.lastElementChild as HTMLElement;
   const content=[window.innerWidth,document.fonts.status,pills?.textContent,seats?.dataset.folded,seats?.textContent,tools.textContent,tools.childElementCount].join('|');
   if(content===known.current)return;
-  known.current=content;delete app.dataset.header;app.style.removeProperty('--tt-pills');
-  if(window.innerWidth<=700)return;
+  known.current=content;reset();
+  if(window.innerWidth<=700){
+   const faces=[...seats?.querySelectorAll<HTMLElement>(':scope>div')||[]],fold=seats?.querySelector<HTMLElement>(':scope>button:not([data-own-hint])');if(faces.length<2)return;
+   const last=()=>(fold?.offsetWidth?fold:faces[faces.length-1]).getBoundingClientRect().right,over=()=>last()-faces[0].getBoundingClientRect().left+8-(bar.clientWidth-smallEdges-smallMenu-tools.scrollWidth);
+   if(over()<=0)return;app.dataset.crowd='';const rest=over();if(rest>0)app.style.setProperty('--tt-stack',-Math.min(26,Math.ceil(rest/(faces.length-1)))+'px');
+   return;
+  }
   const free=()=>bar.clientWidth-edges-Math.max(seats?.scrollWidth||0,seats?.offsetWidth||0)-tools.scrollWidth,wanted=Math.max(menu-10,pills?.offsetWidth?menu+pills.offsetWidth:0);
   if(wanted<=free()){app.style.setProperty('--tt-pills',wanted+'px');return;}
   for(const step of steps){app.dataset.header=step;if(free()>=menu-10)return;}

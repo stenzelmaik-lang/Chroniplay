@@ -216,7 +216,7 @@
 :global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox{display:inline-flex;vertical-align:middle;width:auto;gap:7px;padding:1px;border:0;border-radius:19px;background:none;box-shadow:none}
 :global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox>.hudTitle{display:none}
 /* Folds the pills away, in line behind the last one. */
-:global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudFold{position:relative;inset:auto!important;display:inline-grid;vertical-align:middle;width:34px;height:46px;border-radius:17px}
+:global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudFold{position:relative;inset:auto!important;display:inline-grid;vertical-align:middle;width:40px;height:46px;border-radius:20px}
 :global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudFold::before{content:none}
 :global([data-view=tabletop]) .pressureRow{position:relative;display:grid;grid-template-columns:auto auto;align-content:center;gap:1px 9px;height:46px;padding:0 16px 3px 13px;overflow:hidden;border-radius:23px;background:var(--tt-glass);box-shadow:0 0 0 1px #ffffff17,0 4px 14px #0007}
 :global([data-view=tabletop]) .hudBox:hover>.pressureRow{background:var(--tt-hover)}
@@ -234,16 +234,16 @@
 /* Phone: one line of pills under the header; every value stays, only the captions go. */
 @media(max-width:700px){
  :global([data-view=tabletop]) .hudSlot[data-side=body],:global([data-view=tabletop]) .hudSlot[data-side=body]:not([data-collapsed=true]){inset:66px auto auto 8px;width:max-content;max-width:calc(100vw - 162px)}
- :global([data-view=tabletop]) .hudSlot[data-side=body] .hudBox{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 36px 0 13px;border-radius:22px}
+ :global([data-view=tabletop]) .hudSlot[data-side=body] .hudBox{display:flex;align-items:center;gap:9px;min-height:44px;padding:0 40px 0 13px;border-radius:22px}
  :global([data-view=tabletop]) .hudSlot[data-side=body] .hudTitle{padding:0}
  :global([data-view=tabletop]) .hudSlot[data-side=body] :is(.hudName,.condition small,.healthBar,.resourceName,.bodyRow>[role=img],.roundBlock){display:none}
- :global([data-view=tabletop]) .hudSlot[data-side] .hudFold{position:absolute;inset:0 0 0 auto!important;width:36px;height:44px;border-radius:0 22px 22px 0}
+ :global([data-view=tabletop]) .hudSlot[data-side] .hudFold{position:absolute;inset:0 0 0 auto!important;width:40px;height:44px;border-radius:0 22px 22px 0}
  :global([data-view=tabletop]) .hudHandle{min-height:44px;padding:0 13px;border-radius:22px}
  :global([data-view=tabletop]) .hudSlot[data-side=body] .bodyRow{display:flex;gap:4px}
  :global([data-view=tabletop]) .hudSlot[data-side=body] .bodyRow small{font-size:14px}
  :global([data-view=tabletop]) .hudSlot[data-side=body] .bodyRow small>span{display:none}
  :global([data-view=tabletop]) .hudSlot[data-side=pressure],:global([data-view=tabletop]) .hudSlot[data-side=pressure]:not([data-collapsed=true]){inset:66px 8px auto auto;width:max-content}
- :global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox{gap:0;padding:0 34px 0 5px;border-radius:22px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
+ :global([data-view=tabletop]) .hudSlot[data-side=pressure] .hudBox{gap:0;padding:0 38px 0 5px;border-radius:22px;background:var(--tt-glass);box-shadow:var(--tt-shadow)}
  :global([data-view=tabletop]) .pressureRow{display:grid;place-items:center;width:32px;height:44px;padding:0;border-radius:0;background:none!important;box-shadow:none!important}
  :global([data-view=tabletop]) .pressureRow>.meter{inset:auto 5px 6px}
  :global([data-view=tabletop]) .pressureRow[data-level='2'] .pressureName>svg,:global([data-view=tabletop]) .pressureRow[data-level='3'] .pressureName>svg{color:#ff9d8f}

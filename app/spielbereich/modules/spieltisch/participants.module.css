@@ -140,7 +140,9 @@
  :global([data-view=tabletop]) .playerName{display:none}
  :global([data-view=tabletop]) .member{min-height:44px;padding:0}
  :global([data-view=tabletop]) .avatar{width:37px;height:37px;font-size:13px}
- :global([data-view=tabletop]) .rosterFold{display:none}
+ :global([data-view=tabletop]) .rosterFold{width:40px}
+ :global([data-view=tabletop][data-crowd]) .rosterFold{display:none}
+ :global([data-view=tabletop]) .participant+.participant{margin-left:var(--tt-stack,0)}
  :global([data-view=tabletop]) .actions{top:66px}
  :global([data-view=tabletop]) .ownHint:not(.ownHintInline){top:calc(100% + 53px)}
  :global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .ownHint:not(.ownHintInline){top:calc(100% + 65px)}
