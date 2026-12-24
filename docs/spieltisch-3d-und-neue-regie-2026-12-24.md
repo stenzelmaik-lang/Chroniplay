@@ -4,7 +4,7 @@
 - **Ausgeführt von:** Claude Code
 - **Branch:** `claude/spieltisch-verbinden` (nur lokal)
 - **Basis:** `07a571c` (Stand der Live-Fassung 2.9.3), nicht `main` (2.9.0)
-- **Geprüfter Stand:** `554adcb`. Der folgende Commit `03b750b` ändert nur zwei Kommentare, der Build ist bis auf zufällige Kennungen und Klassennamen gleich.
+- **Geprüfter Stand:** `fa2ec4d`. Nicht jede Prüfung lief genau an diesem Commit, der Abschnitt „Prüfungen“ nennt den jeweiligen Stand. Alles seit `554adcb` betrifft nur die Anzeige der neuen Ansicht, Unit-Tests und Kommentare.
 - **Abgleich mit D.I.T.O.:** Plan `1dfb407957dc-r1` wurde am 23.12. gemeldet, eine Antwort liegt nicht vor. Der Eigentümer hat den Beginn ohne Antwort freigegeben. Das ist keine fachliche Freigabe.
 - **Nicht getan:** kein Push, kein Merge, kein Deployment, keine Migration, keine Produktionsdaten.
 
@@ -62,6 +62,7 @@ Drei der 108 Anfragen (`leave` nach dem Ende des Abends) antworten mit 404, gena
 
 - neu: `domain/live-tabletop.ts`, `server/live-tabletop.ts`, `app/api/live-tabletop/route.ts`, Ordner `app/spielbereich/modules/spieltisch/tabletop/`, `public/spieltisch/tisch.webp` (Tisch ohne Szenenbild, 300 KB, aus dem Bildbestand des Eigentümers)
 - geändert: `stage.tsx`, `regie-window.tsx`, `regie-studio.tsx`, `regie-pult.tsx`, `live-check-panel.tsx`, `participants.tsx`, `vitals.tsx`, `table-map.tsx` und weitere Bausteine am Tisch, dazu `components/ui/dialog.tsx` und `alert-dialog.tsx` (Rückfragen öffnen in der Ebene des Tisches, sonst wie bisher auf der Seite). Das neue Aussehen steht jeweils am Ende der eigenen CSS-Datei und gilt nur unter `[data-view=tabletop]` (Tisch) und `[data-desk=tabletop]` (Regie).
+- Tests neu: `live-tabletop`, `tabletop-cutout`, `tabletop-dice`, `tabletop-regie`, `tabletop-view`, `tabletop-world` (Unit, eingetragen im Skript `test`), `live-tabletop-integration` und zwei Zeilen in der Rollenmatrix.
 - Keine neue Abhängigkeit. `three` und `rapier3d-compat` waren schon da.
 
 ## Funktionsliste
@@ -109,13 +110,19 @@ Zusage aus dem Plan: Jede heutige Funktion von Tisch und Regie wird in der neuen
 
 ## Prüfungen
 
-Umgebung: ein Windows-PC, lokaler Server mit eigenen, erfundenen Beständen. Stand `554adcb`, wo nichts anderes steht. Datenvergleich, Abnahmefall und die meisten eigenen Durchläufe stammen von `8ba5031` oder kurz davor. Seit `8ba5031` hat sich keine Datei unter `server/`, `app/api/` oder `domain/` geändert.
+Umgebung: ein Windows-PC, lokaler Server mit eigenen, erfundenen Beständen.
+
+- An `fa2ec4d`: Typprüfung, Lint, Unit-Tests, Build und acht Browser-Tests der neuen Ansicht, die Tisch, Namen und Regie berühren.
+- An `02d8c3c`: alle 19 Browser-Tests der neuen Ansicht. Danach kam nur die Regel für Namensschilder auf sehr kleinem Tisch.
+- An `03b750b`: Integration.
+- An `554adcb`: Browser-Tests der bisherigen Ansicht.
+- An `8ba5031` oder kurz davor: Datenvergleich, Abnahmefall und die meisten eigenen Durchläufe. Seither hat sich keine Datei unter `server/`, `app/api/` oder `domain/` geändert.
 
 | Prüfung | Ausgangsstand `07a571c` | Neuer Stand |
 |---|---|---|
 | Typprüfung | 0 Fehler | 0 Fehler |
 | Lint, ganzes Repo | 0 Fehler, 2 Warnungen (`kontor-views.tsx`, `item-card.tsx`) | 0 Fehler, dieselben 2 Warnungen |
-| Unit-Tests | 1.128 von 1.128 | 1.187 von 1.187 |
+| Unit-Tests | 1.128 von 1.128 | 1.193 von 1.193 |
 | Build | ok | ok |
 | Integration (`test:integration:run`) | 3.342 Prüfungen, dazu 46 Rollenprüfungen | 3.415 Prüfungen, dazu 46 Rollenprüfungen, kein Fehlschlag; 71 davon neu für den Tisch, 2 neue Zeilen in der Rollenmatrix |
 | Zusammenhängender Abnahmefall (Raum, Begegnung und private Notiz über Freigabe, Neuladen, Abmelden und neuen Abend) | – | 22 von 22 Schritten |
@@ -145,7 +152,13 @@ Die 11 ohne Aussage: `character-management`, `live-befund`, `live-deliveries`, `
 - Firefox: Tisch, Fenster, Figur mit Pfeiltasten, Wurf, Zeichnen, Ansicht wechseln, Regie mit allen sechs Werkzeugen, ohne Fehlermeldung.
 - Ohne WebGL: bisherige Ansicht mit Hinweis, Würfeln geht. Wenig Bewegung: Ergebnis steht ohne Animation.
 - Ohne Grafikkarte (Edge zeichnet mit dem Prozessor): bisherige Ansicht mit Hinweis; nach eigener Wahl 3D-Tisch, auch nach dem Neuladen.
-- Frisch ausgelegte Dinge ohne eigenen Platz: Mitte jedes Dings frei anklickbar bei neun Größen von 1920×1080 bis Handy quer. Ausnahmen am Handy, solange die Erzählung aufgeklappt ist: Hochkant liegt der Pager über zwei Bildern, quer bei der Spielleitung die Druckanzeige über einer Figur.
+- Frisch ausgelegte Dinge ohne eigenen Platz (`02d8c3c`): fünf Figuren, fünf Dinge, zwei NPCs und zwei Zettel, die volle Runde nur im Browser nachgestellt, je Ding neun Messpunkte. Bei neun Größen von 1920×1080 bis Handy quer und eingeklappter Erzählung sind von jedem Ding mindestens drei Punkte antippbar, die Mitte bei 117 von 126.
+- Dasselbe mit aufgeklappter Erzählung: Am PC und auf dem Tablet bleibt alles erreichbar. Am Handy hochkant sind Papiere und Zettel teils verdeckt. Quer bleibt neben dem Text nur ein schmaler Streifen, dort ist vom Tisch praktisch nichts zu treffen. Nach „Erzählung nur für mich einklappen“ ist alles wieder frei.
+- Persönliches Papier, das vor der ersten Szene ausgeteilt wird (`02d8c3c`): 24 von 24 Malen ließ es sich antippen, die Hälfte davon mit vierfach gebremstem Prozessor. Vorher standen wartende Figuren darauf, da waren es 18 von 24.
+- Fertig gedeckter Tisch (`dafa062`, dieselben neun Größen, Spielende und Spielleitung): alles frei.
+- Namensschilder (`fa2ec4d`): zwei, fünf und acht Figuren in sieben Größen, Erzählung auf- und eingeklappt, Spielende und Spielleitung. Kein Paar überdeckt sich um mehr als ein Fünftel. Wo kein Name dazwischenpasst, bleibt der eigene stehen.
+- Köpfe der Figuren gegen Kopfzeile und Druckanzeige (`dafa062`): zehn Fenstergrößen von 768×1024 bis 2560×1300 und sechs Handygrößen hochkant und quer, Erzählung auf- und eingeklappt, Spielende und Spielleitung. In 63 von 64 Messungen sind alle Köpfe frei. Ausnahme: Handy quer mit 740×360, Spielleitung, Erzählung aufgeklappt; dort liegt der oberste Rand eines Kopfs (4 %) unter der Kopfzeile.
+- Figurenbilder, die 0 bis 2,6 s zu spät ankommen (16 Stufen, `dafa062`): Alle Figuren stehen danach am selben Platz auf dem Tisch. Vorher blieb eine Figur in der Luft hängen, wenn ihr Bild im Fallen ankam.
 - Zwei Spielende und die Spielleitung gleichzeitig, Regie im zweiten Fenster und mit gesperrtem Fenster.
 - Regie mit fünf Personen von 360 bis 2560 Pixeln Breite: keine umgebrochenen Wertezeilen, kein waagerechter Überlauf. Alle Werkzeuge und das Inventar bei 1366, 1440 und 1920 Pixeln ebenso.
 - Fenster des Inventars (Bearbeiten, Handel, Körperplatz) und Löschfrage des Notizbuchs am Tisch, in beiden Ansichten bei 1440 und 390 Pixeln: sichtbar und bedienbar. Körperplatz, Handel und Löschfrage schließen mit Escape. Speichern in beiden Ansichten bei 1440. Katalog und „Eigenen Gegenstand geben“ der Spielleitung nur in der neuen Ansicht bei 1440.
@@ -212,6 +225,7 @@ Beim Prüfen gefunden und in der bisherigen Ansicht bewusst so gelassen, außer 
 - **Lesen nach Schreiben vermeiden:** `clientWidth`, `offsetHeight` oder `innerWidth` nach einer Stiländerung rechnen die ganze Seite neu. Eigene CSS-Variablen auf der Bühne nur schreiben, wenn sich der Wert ändert.
 - **CSS:** Neue Regeln ans Ende der jeweiligen Datei und nur unter `[data-view=tabletop]` oder `[data-desk=tabletop]`. `[data-chroniplay-stage]` ist eine Hülle außerhalb davon. Alles unter `[data-game-ui]` (Inventar, Handel) behält sein eigenes Aussehen.
 - **Quelltext-Tests** (`board-editor`, `ge-01c-check-lifecycle`, `ge-02-release`, `live-voice`, `spielpause`, `file-thumb`) prüfen feste Zeichenfolgen in `stage.tsx`, `participants.tsx` und der Regie.
+- **Plätze ohne eigene Lage** rechnet `tabletop-view.ts` aus, gespeichert wird davon nichts. Figuren, die niemand verschoben hat, warten am vorderen Rand, bis eine Szene läuft oder auf dem eigenen Tisch etwas liegt. Sieht vor der ersten Szene nur eine Person ein Papier, stehen die Figuren deshalb nur auf ihrem Gerät schon in der Mitte. Was oben liegt, folgt der Reihenfolge des Auflegens (`world-things.mjs`).
 - **Browser-Tests gegen den Tisch:** Die Kamera folgt der Maus ein wenig. Erst die Maus bewegen, kurz warten, Lage neu lesen, dann klicken.
 - **Vorhandene Browser-Tests** erwarten die bisherige Ansicht. Vor dem Öffnen der Seite `chroniplay:tisch-ansicht` und `chroniplay:regie-ansicht` im `localStorage` auf `bisher` setzen, zum Beispiel mit `addInitScript`. Der Rundgang der CI (`storyboard-browser-smoke`) berührt Tisch und Regie nicht.
 - `scripts/run-browser-tests.mjs` behält seine Testbestände. Ein zweiter Lauf auf demselben Bestand kann scheitern, obwohl nichts kaputt ist.
