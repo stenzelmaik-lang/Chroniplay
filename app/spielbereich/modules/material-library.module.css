@@ -161,6 +161,7 @@
 /* The compact library at the 3D table and in the new look of the Regie. */
 :global(:is([data-view=tabletop],[data-desk=tabletop])) .library{color:#ece5d8;font:15px/1.5 var(--cp-font-text)}
 :global(:is([data-view=tabletop],[data-desk=tabletop])) .compactHeader h2{color:#ece5d8;font:400 19px/1.25 var(--cp-font-title)}
+:global(:is([data-view=tabletop],[data-desk=tabletop])) .compactHeader button{flex:none}
 :global(:is([data-view=tabletop],[data-desk=tabletop])) .count{background:#ffffff17;color:#b9b6ab}
 :global(:is([data-view=tabletop],[data-desk=tabletop])) .library :is(button,.upload){min-height:38px;padding:0 15px;border:0;border-radius:19px;background:#ffffff17;color:#ece5d8;font-size:14px}
 :global(:is([data-view=tabletop],[data-desk=tabletop])) .library :is(button,.upload):hover:not(:disabled){background:#ffffff2b}
