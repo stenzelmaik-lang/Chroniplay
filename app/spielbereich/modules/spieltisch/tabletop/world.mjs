@@ -73,7 +73,8 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
  const rest={x:6.35,y:.02,z:-.6};
  const light=createLight(renderer,scene),surface=createSurface(scene,light.lamp,{animate,load:pictures.load}),sketch=createSketch(scene),tray=buildTray(),figures=createFigures(table),things=createThings(table),dice=createDice(table,tray,figures.disc);
  tray.scale.setScalar(trayMeasures.scale);tray.position.set(rest.x,rest.y,rest.z);scene.add(tray);
- tray.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;o.userData={kind:'tray',id:'tray',root:tray};pickable.push(o);});
+ // Drawn after the sketch, whose film floats above the floor of the tray: a line that runs below the tray is covered by it.
+ tray.traverse(o=>{if(!o.isMesh)return;o.renderOrder=1.6;Object.assign(o.material,{transparent:true,forceSinglePass:true});if(o.isInstancedMesh)return;o.userData={kind:'tray',id:'tray',root:tray};pickable.push(o);});
  let trayGoal='',clothGoal='',sketchShown='';
  const pointer=createPointer(table,{canvas,surface:touch||canvas,camera,tray,dice,figures,things,look,on,resync:()=>{trayGoal='';if(look.current)set(look.current);}});
 

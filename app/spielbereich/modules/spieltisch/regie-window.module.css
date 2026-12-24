@@ -378,7 +378,6 @@
 
 /* Row of the evening: choice of any scene, and what lies on the table. */
 :global([data-desk=tabletop]) .scenePick select{max-width:190px;min-height:34px;padding:0 10px 0 13px;border:0;border-radius:17px;background:#232c32;color:var(--desk-text);font-size:13.5px}
-:global([data-desk=tabletop]) .extraScene{padding:6px 13px;border-radius:15px;background:var(--desk-live);color:var(--desk-bright);font:400 14px/1.3 var(--cp-font-title)}
 :global([data-desk=tabletop]) .liveChip{max-width:330px;min-height:32px;padding:3px 4px 3px 12px;border:0;border-radius:16px;background:#ffffff14;color:#c9c5ba;font-size:13.5px}
 :global([data-desk=tabletop]) .liveChip>span{white-space:normal;overflow:visible;overflow-wrap:anywhere;line-height:1.25}
 :global([data-desk=tabletop]) .liveChip>span small{color:var(--desk-soft);font-size:12.5px}

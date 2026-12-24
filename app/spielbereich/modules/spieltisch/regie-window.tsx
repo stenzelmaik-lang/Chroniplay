@@ -118,7 +118,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  const newView=useRegieView()==='neu',planBusy=useRef<()=>boolean>(()=>false);
  const bridge=useCallback((api:PultApi)=>{pult.current=api;},[]);
  const [pagerText,setPagerText]=useState(''),[pagerTitle,setPagerTitle]=useState(''),[pagerSender,setPagerSender]=useState(''),[pagerUrgent,setPagerUrgent]=useState(false),[textSize,setTextSize]=useState(1),[preview,setPreview]=useState<Media|null>(null);
- const latest=useRef<Snapshot|null>(null),flight=useRef(false),saving=useRef(false),accepted=useRef(0),previewDialog=useRef<HTMLDialogElement>(null);
+ const latest=useRef<Snapshot|null>(null),flight=useRef(false),saving=useRef(false),accepted=useRef(0),asked=useRef(''),previewDialog=useRef<HTMLDialogElement>(null);
  // One id per spontaneous pager draft: a repeated click or a retry after a lost answer never sends it twice.
  const pagerDraftId=useRef('');
  const [peerId]=useState(()=>crypto.randomUUID());
@@ -155,10 +155,11 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  },[a.id,room]);
  const refresh=useCallback(async(catalog=false)=>{
   if(!room||flight.current||saving.current||planBusy.current())return;flight.current=true;
-  const at=accepted.current;
+  // A scene made a moment ago runs before the scene list knows it. The list comes along once then, not only on the next focus.
+  const at=accepted.current,known=latest.current,running=known?.stageSceneId||'',unlisted=!!running&&asked.current!==running&&![...known!.scenes,...known!.moreScenes||[]].some(x=>x.id===running);
   try{
-   const next=await api<Snapshot>(stageUrl(room.sessionId,catalog||!latest.current?.catalogIncluded&&!latest.current?.catalog.length,newView));
-   if(accepted.current===at){accept(next);setError('');}
+   const next=await api<Snapshot>(stageUrl(room.sessionId,catalog||unlisted||!known?.catalogIncluded&&!known?.catalog.length,newView));
+   if(accepted.current===at){if(unlisted)asked.current=running;accept(next);setError('');}
   }catch(e){
    if(e instanceof ApiError&&[401,403,404,409].includes(e.status)){latest.current=null;setSnapshot(null);setRoom(null);}
    else if(accepted.current===at)setOffline(true);
@@ -382,7 +383,8 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  </>;
  const search=<PultSearch items={searchItems} onPick={pickSearch}/>;
  const seat=(id:string)=>({color:seatColor(standing&&Object.hasOwn(standing.figures,id)?standing.figures[id].seat:-1),src:figurePicture(id).src});
- const planned=snapshot?.scenes||[],improvised=(snapshot?.moreScenes||[]).filter(x=>x.id===s?.id||x.id===snapshot?.stageSceneId);
+ const planned=snapshot?.scenes||[],improvised:{id:string;title:string;image?:string}[]=(snapshot?.moreScenes||[]).filter(x=>x.id===s?.id||x.id===snapshot?.stageSceneId);
+ if(s&&!allScenes.some(x=>x.id===s.id))improvised.push({id:s.id,title:s.title});
  const plan=newView&&snapshot&&room&&places.table&&<TablePlan sessionId={room.sessionId} viewer={a.id} snapshot={snapshot} table={places.table} rectOf={things.rectOf} picture={figurePicture} onFigure={places.moveFigure} onThing={things.place} actions={planActions}/>;
  /** Conditions and sheets of the round while no scene is open. */
  const conditions=snapshot?.vitals&&room&&<>
@@ -421,7 +423,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
     headerStatus={<RegieHeaderStatus snapshot={snapshot} offline={offline} viewed={s!}/>}
     cardBadges={{dialoge:context.npcs.some(n=>objects.some(o=>o.kind==='npc'&&o.sourceId===n.id&&o.visibility==='group'))?<span className={styles.speakingDot} aria-label="Figur am Tisch"/>:undefined}}
     top={<>{newView?<SceneCards scenes={planned} extra={improvised} stageSceneId={snapshot?.stageSceneId||''} viewedId={s!.id} onView={chooseScene}/>:<PultTimeline scenes={snapshot?.scenes||[]} stageSceneId={snapshot?.stageSceneId||''} viewedId={s!.id} onView={chooseScene}/>}
-     {!(newView?[...planned,...improvised]:planned).some(x=>x.id===s!.id)&&<span className={styles.extraScene}>{s!.title}</span>}
+     {!newView&&!planned.some(x=>x.id===s!.id)&&<span className={styles.extraScene}>{s!.title}</span>}
      <PultPlace title={mainPlace?.title||context.place?.title} state={newView?worldStateNames[mainPlace?.worldState as WorldStateId]:mainPlace?.worldState} running={running} busy={busy} onStart={()=>void activate(s!.id)}/>
      <label className={styles.scenePick}><span className={styles.srOnlyLabel}>Szene</span><select aria-label="Szene in der Regie" value={sceneId} onChange={e=>chooseScene(e.target.value)}>
       {!!snapshot?.scenes.length&&<optgroup label="Dieser Spielabend">{snapshot.scenes.map((x,i)=><option key={x.id} value={x.id}>{String(i+1).padStart(2,'0')} · {x.title}{snapshot.stageSceneId===x.id?' · läuft':''}</option>)}</optgroup>}
