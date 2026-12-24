@@ -173,7 +173,8 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
     const covered=side==='left'?r.right-all.left:side==='right'?all.right-r.left:side==='top'?r.bottom-all.top:all.bottom-r.top,most=side==='left'||side==='right'?all.width*.55:all.height*.62;
     if(covered>0&&covered<=most)margin[side]=Math.max(margin[side],Math.round(covered));
    }
-   roof.current=margin.top+(root.dataset.header?58:0);world.margins(margin); // the pressure pills may have a line of their own below the header
+   const pills=root.querySelector<HTMLElement>('[data-side=pressure]')?.getBoundingClientRect(),row=pills?.height?Math.max(0,Math.round(pills.bottom-all.top)-margin.top):0; // they may have a line of their own below the header
+   roof.current=margin.top+(root.dataset.header?58:0);world.margins({...margin,row});
    root.style.setProperty('--tt-floor',floor+'px');root.toggleAttribute('data-raised',floor>0);
   };
   measured.current=measure;const sizes=covers.current??={watch:new ResizeObserver(()=>measured.current()),known:new WeakSet()};

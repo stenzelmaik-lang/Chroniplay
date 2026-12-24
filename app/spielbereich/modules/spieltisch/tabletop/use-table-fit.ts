@@ -46,7 +46,8 @@ export function useTableFit(active:boolean){
  // Faces and the voice button come and go on their own, without a render of the table.
  useEffect(()=>{
   const bar=table.current?.querySelector('[data-cover=top]');if(!active||!bar)return;
-  const watch=new MutationObserver(fitHeader),again=()=>{known.current='';fitHeader();};watch.observe(bar,{childList:true,subtree:true,characterData:true});
+  const app=table.current,look=()=>{const before=app?.dataset.header;fitHeader();if(app?.dataset.header!==before)app?.dispatchEvent(new Event('transitionend'));}; // the camera looks again at what is covered
+  const watch=new MutationObserver(look),again=()=>{known.current='';look();};watch.observe(bar,{childList:true,subtree:true,characterData:true});
   document.fonts.addEventListener('loadingdone',again);window.addEventListener('resize',again);
   return()=>{watch.disconnect();document.fonts.removeEventListener('loadingdone',again);window.removeEventListener('resize',again);};
  },[active,fitHeader]);

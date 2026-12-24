@@ -61,7 +61,7 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   renderer.compileAsync(scene,camera).then(done,done);
  }
  const arrive=()=>{unseen=true;wake();};
- const look={view:'table',focus:null,current:null,mouse:{x:0,y:0},shift:{x:0,z:0,zoom:1},margin:{left:0,right:0,top:0,bottom:0},jump(){first=true;wake(false);}};
+ const look={view:'table',focus:null,current:null,mouse:{x:0,y:0},shift:{x:0,z:0,zoom:1},margin:{left:0,right:0,top:0,bottom:0,row:0},jump(){first=true;wake(false);}};
  const table={
   animate,wake,arrive,sound,still,pickable,load:pictures.load,known:pictures.known,closed:()=>closed,tall:()=>tall===true,area:()=>freeArea(tall===true,side),held:object=>!!pointer?.held(object),
   add(object,parts=[object]){scene.add(object);pickable.push(...parts);arrive();},
@@ -114,8 +114,8 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   let down=(margin.bottom-margin.top)/2;
   if(look.view==='table'&&shift.zoom===1&&!shift.x&&!shift.z){ // heads should not hide behind the upper bar, but the picture only moves as far as there is room below
    const line=(height,z)=>{const Y=height-at.y,Z=z-at.z;return h/2-down-(Y*Math.cos(a)-Z*Math.sin(a))/(distance-Y*Math.sin(a)-Z*Math.cos(a))/fov*h/2;};let top=1e9,bottom=-1e9;
-   for(const f of figures.shown()){const {z}=f.group.position;top=Math.min(top,line(f.height*f.scale,z));bottom=Math.max(bottom,line(0,z+.52*f.scale)+34);}
-   const missing=margin.top+24-top;if(missing>0&&bottom>-1e9)down-=Math.min(missing,Math.max(missing/3,h-margin.bottom-bottom));
+   for(const f of figures.shown()){const {z}=f.group.position,lean=f.board.rotation.x;top=Math.min(top,line((.07+f.height*Math.cos(lean))*f.scale,z+f.height*Math.sin(lean)*f.scale));bottom=Math.max(bottom,line(0,z+.52*f.scale)+34);}
+   const missing=margin.top+margin.row+12-top;if(missing>0&&bottom>-1e9)down-=Math.min(missing,Math.max(missing/3,h-margin.bottom-bottom));
   }
   const calm=look.view==='table'?1:0;return {at,position:at.clone().add(vec(look.mouse.x*.3*calm,Math.sin(a)*distance,Math.cos(a)*distance+look.mouse.y*.2*calm)),x:(margin.right-margin.left)/2,y:down};
  }
@@ -150,8 +150,8 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
 
  return {
   set,canvas,
-  /** Space the interface covers at each edge. */
-  margins(next){const m=look.margin;if(m.left===next.left&&m.right===next.right&&m.top===next.top&&m.bottom===next.bottom)return;Object.assign(m,next);wake(false);},
+  /** Space the interface covers at each edge. `row` is a line below the header that covers only a part of the width: heads keep clear of it, the rest may lie beside it. */
+  margins(next){const m=look.margin;if(m.left===next.left&&m.right===next.right&&m.top===next.top&&m.bottom===next.bottom&&m.row===next.row)return;Object.assign(m,next);wake(false);},
   /** Back to the normal seat. */
   recenter(){Object.assign(look.shift,{x:0,z:0,zoom:1});wake(false);},
   get zoomed(){return look.shift.zoom>1.02;},

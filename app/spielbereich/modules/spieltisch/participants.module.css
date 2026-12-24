@@ -153,6 +153,8 @@
  :global([data-view=tabletop]:has(aside[data-cover])) .ownHint{display:none}
  :global([data-view=tabletop]) .drawer{inset:132px 8px auto;max-height:calc(100dvh - 140px)}
 }
+/* A phone held sideways: with faces only, the pressure pills fit beside them and the table gets their line. */
+@media(min-width:701px) and (max-height:520px){:global([data-view=tabletop]) .playerName{display:none}:global([data-view=tabletop]) .member{padding-right:0}}
 :global([data-view=tabletop]) .tip>span[role=tooltip]{padding:8px 14px;border:0;border-radius:17px;background:#2c3942;color:#ece5d8;font:400 13px/1.35 var(--cp-font-text);box-shadow:0 8px 22px #0009}
 /* The small hint belongs to a pointer over the button or to the keyboard; after a tap it only covered the window below. */
 :global([data-view=tabletop]) .tip:not(:hover):not(:has(:focus-visible))>span[role=tooltip]{opacity:0;visibility:hidden}
