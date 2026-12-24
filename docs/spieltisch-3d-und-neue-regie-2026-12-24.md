@@ -215,7 +215,7 @@ Beim Prüfen gefunden und in der bisherigen Ansicht bewusst so gelassen, außer 
 ## Live-Gang und Rückfall
 
 - Vorher prüfen, dass live noch 2.9.3 aus `07a571c` läuft. Dieser Branch enthält nichts aus den offenen PRs 169 bis 173; PR 173 ändert ebenfalls `stage.tsx`, `regie-window.tsx` und Würfeldateien.
-- Keine Migration, keine neue Bindung, keine neue Variable.
+- Keine Migration, keine neue Bindung, keine neue Variable. Der Bau für den Live-Gang ist lokal geprobt (`WORKERS_CI=1 WORKERS_CI_BRANCH=main`): Die erzeugte `wrangler.json` ist mit der aus `07a571c` identisch. `wrangler versions upload --dry-run` lief ohne Fehler, das Server-Paket hat dabei 23,3 MiB, gepackt 8,2 MiB. Hochgeladen wurde nichts.
 - Beim `versions upload` die angezeigte Startzeit ablesen (Grenze 1 s). Lokal lässt sie sich nicht messen.
 - Zurück geht es, indem die vorige Worker-Version wieder auf 100 % gestellt wird. Am Datenbestand ist dafür nichts zu tun.
 
