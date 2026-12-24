@@ -5,7 +5,12 @@ import {buildThing} from './table-parts.mjs';
 const slowDown=t=>1-(1-t)**3,ease=t=>t*t*(3-2*t);
 
 export function createThings(table,make=buildThing){
- const things=new Map();let order=0;
+ const things=new Map();let last=0;
+ /**
+  * What came later lies on top, on every device, however long its picture takes. Notes start above the papers, which
+  * would hide them. What somebody puts down lies above everything. All of it stays below film and tray.
+  */
+ const layer=floor=>floor+.0001*++last;
  const spotOf=thing=>toTable(table.area(),thing.u,thing.v),flat=e=>table.tall()?.92*e.thing.scale:e.thing.scale;
  const outside=()=>{const {x,z,width,depth}=table.area();return [x+width*.6,z+depth+3];};
  /** What lies below is pressed flat. The dice tray stands on top of everything, or a paper would show through its floor. */
@@ -30,7 +35,7 @@ export function createThings(table,make=buildThing){
  function vanish(object){const y=object.position.y,{x,z}=object.scale;table.forget(object);table.animate(.28,t=>{object.position.y=y+t*2.2;object.scale.x=x*(1-t*.6);object.scale.z=z*(1-t*.6);}).then(()=>{table.discard(object);table.wake();});}
  async function build(e,thing){
   const object=await make(thing,table.load);if(things.get(thing.id)!==e||table.closed()){table.discard(object);return;}
-  const before=e.object;e.object=object;e.clear=object.material.transparent;e.missing=!!thing.src&&!table.known(thing.src);object.renderOrder=before?before.renderOrder:.01*++order;object.castShadow=object.receiveShadow=true;object.rotation.y=-e.thing.rotation;
+  const before=e.object;e.object=object;e.clear=object.material.transparent;e.missing=!!thing.src&&!table.known(thing.src);object.renderOrder=e.order;object.castShadow=object.receiveShadow=true;object.rotation.y=-e.thing.rotation;
   object.userData={kind:'thing',id:thing.id,root:object};look(e);table.add(object);
   if(before){object.position.copy(before.position);table.discard(before);stack();travel(e);table.wake();return;}
   const [x,z]=spotOf(e.thing),from=outside();e.goal=x+'|'+z;e.falling=true;stack();object.position.set(x,e.y,z);
@@ -47,7 +52,7 @@ export function createThings(table,make=buildThing){
    const wanted=new Set(list.map(t=>t.id));for(const [id,e] of things)if(!wanted.has(id)){things.delete(id);if(e.object)vanish(e.object);}
    for(const thing of list){
     const key=[thing.kind,thing.src,thing.title,thing.text,thing.color].join('|'),known=things.get(thing.id);
-    if(!known){const e={key,thing,object:null,y:.014,goal:'',clear:false,missing:false,falling:false};things.set(thing.id,e);build(e,thing);continue;}
+    if(!known){const e={key,thing,object:null,order:layer(thing.kind==='note'?.4:0),y:.014,goal:'',clear:false,missing:false,falling:false};things.set(thing.id,e);build(e,thing);continue;}
     const turned=known.thing.rotation!==thing.rotation;known.thing=thing;
     if(known.key!==key||known.missing&&!table.known(thing.src)){known.key=key;known.missing=false;build(known,thing);continue;} // the picture changed or may be tried again
     if(!known.object)continue;
@@ -61,7 +66,7 @@ export function createThings(table,make=buildThing){
   replace(){for(const e of things.values()){if(!e.object)continue;const [x,z]=spotOf(e.thing);e.goal=x+'|'+z;look(e);e.object.position.set(x,e.y,z);}stack();},
   /** Whoever puts something down last puts it on top. Gives the place as shares. */
   drop(id){
-   const e=things.get(id);if(!e?.object)return null;e.object.renderOrder=.01*++order;const {x,z}=e.object.position;e.goal='';const y=e.object.position.y;stack();
+   const e=things.get(id);if(!e?.object)return null;e.object.renderOrder=e.order=layer(.8);const {x,z}=e.object.position;e.goal='';const y=e.object.position.y;stack();
    table.animate(.16,t=>{if(!table.held(e.object))e.object.position.y=y+(e.y-y)*t*t;}).then(()=>{if(!table.closed()){table.sound.hit(.35,false);table.sound.shake(10);}});
    return toShare(table.area(),x,z);
   },

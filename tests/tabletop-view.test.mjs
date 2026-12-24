@@ -108,10 +108,17 @@ test('colours follow the seat, so everybody sees the same colour at the same per
 
 const seated=(count,moved=[])=>({version:3,readable:true,seats:count,figures:Object.fromEntries(Array.from({length:count},(_,seat)=>['c'+seat,moved.includes(seat)?{u:.11,v:.22,moved:true,seat}:{u:.3+seat*.05,v:.97,moved:false,seat}])),trays:{},tray:{x:6.35,z:-.6},ownTray:false});
 
-test('figures wait at the front edge until something the whole round sees is on the table',()=>{
- const secret=lay([{visible:false},{recipients:['b']}]).objects,open=lay([{}]).objects;
- assert.equal(played({objects:[]}),false);assert.equal(played({stageSceneId:null,backdrop:null,objects:secret}),false,'what only some see must not move figures: others would see them elsewhere');
- assert.equal(played({objects:open}),true);assert.equal(played({stageSceneId:'scene',objects:[]}),true);assert.equal(played({backdrop:{id:'x'},objects:[]}),true);
+test('figures wait at the front edge only while this viewer sees nothing on the table',()=>{
+ assert.equal(played({objects:[]}),false);assert.equal(played({stageSceneId:null,backdrop:null,objects:[]}),false);
+ for(const one of [{},{visible:false},{recipients:['b']},{kind:'npc'},{kind:'note'}])assert.equal(played({stageSceneId:null,backdrop:null,objects:lay([one]).objects}),true,'a waiting figure would stand right on it: '+JSON.stringify(one));
+ assert.equal(played({stageSceneId:'scene',objects:[]}),true);assert.equal(played({backdrop:{id:'x'},objects:[]}),true);
+});
+
+test('no figure stands on the first eight things or the first four notes, however many figures there are',()=>{
+ const things=[...objectSpots(lay(Array.from({length:8},()=>({media:'image'}))).objects).values()],notes=[...objectSpots(lay(Array.from({length:4},()=>({kind:'note'}))).objects).values()];
+ for(let count=1;count<=8;count++)for(const {u,v} of Object.values(inPlay(seated(count)).figures)){
+  for(const p of things)assert.ok(p.v-v>.15||Math.abs(p.u-u)>.15,count+' '+JSON.stringify([u,v,p]));for(const p of notes)assert.ok(p.v-v>.12||Math.abs(p.u-u)>.12,count+' '+JSON.stringify([u,v,p]));
+ }
 });
 
 test('in play, unmoved figures stand in the middle, the same on every device; moved ones stay exactly where they were put',()=>{

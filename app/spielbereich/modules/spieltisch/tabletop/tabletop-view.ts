@@ -36,21 +36,25 @@ export function unarranged(o:StageObject):boolean{
 }
 /*
  * On the flat stage new objects lie almost on top of each other. Here everything nobody has arranged yet gets a seat
- * of its own: first the front four, then the others. Which seat an object prefers follows from its id alone.
+ * of its own. First come the front four; which of them an object prefers follows from its id alone. Then come the others
+ * in turn. Things keep to the front, where they may overlap a little: further back a full round of figures stands on them.
  */
 type Seats=readonly (readonly [number,number])[];
 const seats:Record<'people'|'things'|'notes',Seats>={
  people:[[.5,.27],[.3,.25],[.7,.25],[.9,.29],[.1,.27],[.4,.04],[.6,.04],[.8,.05],[.2,.05],[1,.08]],
- things:[[.5,.97],[.7,.95],[.31,.97],[.9,.95],[.03,.5],[.98,.58],[.6,.8],[.4,.81]],
+ things:[[.5,.97],[.7,.95],[.31,.97],[.9,.95],[.6,.8],[.4,.81],[.8,.8],[.2,.82]],
  notes:[[.9,.73],[.7,.75],[.5,.74],[.3,.75],[.1,.74],[.99,.4],[.6,.98],[.8,.99]],
 };
 /** Seats of the player figures once something is on the table: a half circle in the middle, game characters behind it, papers in front. */
 const circle=[[.4,.58],[.6,.58],[.2,.53],[.8,.53],[.02,.46]] as const;
 const kindOf=(o:StageObject)=>o.kind==='note'?'notes':o.kind==='npc'?'people':'things';
 const everybodySees=(o:StageObject)=>o.visibility==='group'&&(o.kind==='note'||!o.recipients);
-/** A scene runs or something the whole round sees is on the table. Until then the figures wait at the front edge (seatSpot in domain/live-tabletop.ts). */
-export const played=(s:{stageSceneId?:string|null;backdrop?:unknown;objects:readonly StageObject[]})=>!!(s.stageSceneId||s.backdrop)||s.objects.some(everybodySees);
-/** The same table once it is in play: figures nobody has moved step into the middle. Every device calculates the same places; nothing is stored. */
+/**
+ * A scene runs, or this viewer sees something on the table. Until then the figures wait at the front edge (seatSpot in
+ * domain/live-tabletop.ts). They leave it for every paper, also for one only some see: they would stand right on it.
+ */
+export const played=(s:{stageSceneId?:string|null;backdrop?:unknown;objects:readonly StageObject[]})=>!!(s.stageSceneId||s.backdrop)||s.objects.length>0;
+/** The same table once it is in play: figures nobody has moved step into the middle. Every device calculates the same middle; nothing is stored. */
 export function inPlay(table:TabletopView):TabletopView{
  const middle=(seat:number)=>{const [u,v]=table.seats>circle.length?[.03+seat*.94/(table.seats-1),.52+(seat%2)*.08]:circle[seat]||circle[0];return {u,v};};
  return {...table,figures:Object.fromEntries(Object.entries(table.figures).map(([id,figure])=>[id,figure.moved?figure:{...figure,...middle(Math.max(0,figure.seat))}]))};
@@ -66,7 +70,7 @@ export function objectSpots(objects:readonly StageObject[]):Map<string,Spot>{
  const spots=new Map<string,Spot>(),taken={people:new Set<number>(),things:new Set<number>(),notes:new Set<number>()};
  for(const o of [...objects.filter(everybodySees),...objects.filter(o=>!everybodySees(o))]){
   const kind=kindOf(o),list=seats[kind],used=taken[kind],n=idNumber(o.id);
-  const order=[0,1,2,3].map(i=>(n+i)%4).concat(Array.from({length:list.length-4},(_,i)=>4+(n+i)%(list.length-4))),free=order.find(i=>!used.has(i));if(free!==undefined)used.add(free);
+  const free=list.map((_,i)=>i<4?(n+i)%4:i).find(i=>!used.has(i));if(free!==undefined)used.add(free);
   if(!unarranged(o)){spots.set(o.id,storedSpot(o.rect));continue;}
   if(free!==undefined){const [u,v]=list[free];spots.set(o.id,{u,v});continue;}
   const [u,v]=list[n%list.length];spots.set(o.id,{u:clamp(u+(n%7-3)*.012,0,1),v:clamp(v+(n%5-2)*.014,0,1)}); // more things than seats

@@ -50,3 +50,10 @@ test('a paper lands where it belongs by then, with whatever picture it has by th
   const object=things.object('p');at(object,next.u,next.v,.014,'after '+moment+' ms '+JSON.stringify(change));assert.ok(Math.abs(object.rotation.y+next.rotation)<1e-9,'turned as arranged');
  }
 });
+test('what lies on top follows the list, however late a picture arrives; notes start above the papers, what was put down last lies above everything',async()=>{
+ const {table,pass}=tableForTests(),arrive=new Map(),things=createThings(table,thing=>new Promise(resolve=>arrive.set(thing.id,()=>resolve(sheet())))),list=[{...paper,id:'note',kind:'note'},{...paper,id:'one'},{...paper,id:'two'}];
+ const pile=()=>list.map(t=>t.id).sort((a,b)=>things.object(a).position.y-things.object(b).position.y);
+ things.set(list);for(const id of ['two','note','one'])arrive.get(id)();await pass(1600);assert.deepEqual(pile(),['one','two','note']);
+ things.drop('one');await pass(400);assert.deepEqual(pile(),['two','note','one']);
+ things.set(list.map(t=>t.id==='two'?{...t,src:'neu'}:t));arrive.get('two')();await pass(400);assert.deepEqual(pile(),['two','note','one'],'another picture does not lift it');
+});
