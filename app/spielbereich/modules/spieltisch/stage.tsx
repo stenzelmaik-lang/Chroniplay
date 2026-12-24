@@ -157,7 +157,7 @@ function SessionStage({a,sessionId,runId,onExit,onEnd}:StageProps){
  };
  const freeRoll=async(pool:number,target:number)=>{let rolled:number[]=[];await takeDice({count:pool,target,run:async()=>{const event=await dice.rollEvent(pool,target);rolled=[...event.roll.dice];return event.id;}});return rolled;};
  const chooseView=(view:TableView)=>{storeTableView(view);setTableView(view);setFlat(false);setSelected('');setEditing('');};
- const flatInstead=()=>{setFlat(true);const id=crypto.randomUUID();setNotice({id,plain:true,text:'Der 3D-Tisch läuft auf diesem Gerät gerade nicht. Du siehst die bisherige Ansicht, der Spielstand ist derselbe.'});window.setTimeout(()=>setNotice(c=>c?.id===id?null:c),12000);};
+ const flatInstead=()=>{setFlat(true);const id=crypto.randomUUID();setNotice({id,plain:true,text:'Der 3D-Tisch ist für dieses Gerät zu aufwendig. Du siehst die bisherige Ansicht, der Spielstand ist derselbe. Mit „3D-Tisch“ in der Leiste kannst du ihn trotzdem versuchen.'});window.setTimeout(()=>setNotice(c=>c?.id===id?null:c),12000);};
  /** Opens a thing for this viewer only, the same way as a click on the flat stage. */
  const openThing=(o:Exclude<StageObject,{kind:'note'}>)=>{if(o.presentation)setPersonalId(o.id);else if(o.media==='audio'||o.material&&!(o.material.type==='video'&&!o.material.states.length))setMaterialId(o.id);else void read(o);};
  /**

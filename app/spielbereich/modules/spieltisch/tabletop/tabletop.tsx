@@ -17,7 +17,7 @@ import {figureSize,seatColor,storedSpot,thingOf,trayOf,trayTones,rectAt,type Fig
 import {ThrowCard} from './throw-card';
 import {useFigurePictures} from './use-figure-pictures';
 import {useTableDice,type Throwing,type World} from './use-table-dice';
-import {stillTable,type TrayWish} from './view-choice';
+import {stillTable,wantsTable3d,type TrayWish} from './view-choice';
 import css from './tabletop.module.css';
 
 /** The table without a scene picture. */
@@ -92,7 +92,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   let live=true,made:World|null=null;const on=(name:keyof Handlers)=>(...values:unknown[])=>(handlers.current?.[name] as ((...v:unknown[])=>unknown)|undefined)?.(...values);
   void import('./world.mjs').then(m=>{
    if(!live||!host.current||!touch.current)return;
-   made=m.createWorld(host.current,{frame:on('frame'),throw:on('throw'),tap:on('tap'),empty:on('empty'),hover:on('hover'),canMove:(kind,id)=>!!on('canMove')(kind,id),moved:on('moved'),trayMoved:on('trayMoved'),drag:on('drag'),surface:on('surface'),lost:on('lost')},{still:stillTable,surface:touch.current});
+   made=m.createWorld(host.current,{frame:on('frame'),throw:on('throw'),tap:on('tap'),empty:on('empty'),hover:on('hover'),canMove:(kind,id)=>!!on('canMove')(kind,id),moved:on('moved'),trayMoved:on('trayMoved'),drag:on('drag'),surface:on('surface'),lost:on('lost')},{still:stillTable,surface:touch.current,software:wantsTable3d()});
    setWorld(made);
   }).catch(()=>{if(live)onUnavailable();});
   return()=>{live=false;setWorld(null);setLaid(false);made?.dispose();};

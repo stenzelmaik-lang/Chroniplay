@@ -6,6 +6,8 @@ const read=(key:string)=>{try{return window.localStorage.getItem(key);}catch{ret
 const write=(key:string,value:string)=>{try{window.localStorage.setItem(key,value);}catch{/* A view preference is optional. */}};
 export const storedTableView=():TableView=>read(viewKey)==='bisher'?'bisher':'neu';
 export const storeTableView=(view:TableView)=>write(viewKey,view);
+/** Somebody chose the 3D table on this very device. Then it also runs without a graphics card, although slowly. */
+export const wantsTable3d=()=>read(viewKey)==='neu';
 /** The Regie window has a choice of its own: whoever prefers the previous desk keeps the 3D table, and the other way round. */
 export const regieViewKey=regieKey;
 export const storedRegieView=():TableView=>read(regieKey)==='bisher'?'bisher':'neu';

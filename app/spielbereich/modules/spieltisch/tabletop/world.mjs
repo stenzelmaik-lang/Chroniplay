@@ -32,10 +32,11 @@ function createPictures(){
 /**
  * @param {HTMLElement} host
  * @param {{frame?:()=>void,throw?:(motion:object)=>void,tap?:(target:{kind:string,id:string})=>void,empty?:()=>void,hover?:(target:object|null)=>void,canMove?:(kind:string,id:string)=>boolean,moved?:(kind:string,id:string,u:number,v:number)=>void,trayMoved?:(spot:{x:number,z:number})=>void,drag?:(active:boolean)=>void,surface?:(aspect:number)=>void,lost?:()=>void}} on
- * @param {{still?:()=>boolean,sound?:ReturnType<typeof createDiceSound>,surface?:HTMLElement}} options `surface` takes the pointer; it may also hold names (`data-plate`, `data-id`)
+ * @param {{still?:()=>boolean,sound?:ReturnType<typeof createDiceSound>,surface?:HTMLElement,software?:boolean}} options `surface` takes the pointer; it may also hold names (`data-plate`, `data-id`).
+ *   Without `software` the table refuses to start where the processor would have to draw it: the whole page would stutter there.
  */
-export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,sound=createDiceSound(),surface:touch}={}){
- const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement,scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(29,1,.5,160),pictures=createPictures();
+export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,sound=createDiceSound(),surface:touch,software=false}={}){
+ const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance',failIfMajorPerformanceCaveat:!software}),canvas=renderer.domElement,scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(29,1,.5,160),pictures=createPictures();
  canvas.setAttribute('aria-hidden','true');canvas.style.display='block';host.append(canvas);renderer.debug.checkShaderErrors=false; // asking for errors makes the page wait for the graphics card
  let closed=false,frame=0,last=0,dirty=true,shadows=true,first=true,tall=null,side=1;const moving=[],timers=new Set(),pickable=[];
  // Size of the picture, noted when it changes. Asking the page for it at every point would make the browser lay out everything again and again.
@@ -118,10 +119,10 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   }
   const calm=look.view==='table'?1:0;return {at,position:at.clone().add(vec(look.mouse.x*.3*calm,Math.sin(a)*distance,Math.cos(a)*distance+look.mouse.y*.2*calm)),x:(margin.right-margin.left)/2,y:down};
  }
- /* When it stutters, sharpness sinks in steps to 75 %. When it runs smoothly again, it comes back. Measured against the screen's own beat. */
- let sharpness=1,beat=99,gaps=[],smooth=0,patience=6;
+ /* When it stutters, sharpness sinks in steps to 75 %. When it runs smoothly again, it comes back. Measured against the screen's own beat, 30 pictures a second at worst. */
+ let sharpness=1,beat=34,gaps=[],smooth=0,patience=6;
  function regulate(gap){
-  if(gap<=0||gap>150){gaps=[];return;}gaps.push(gap);if(gaps.length<24)return;const middle=gaps.sort((a,b)=>a-b)[12];gaps=[];beat=Math.min(beat,middle);
+  if(gap<=0||gap>500){gaps=[];return;}gaps.push(gap);if(gaps.length<24)return;const middle=gaps.sort((a,b)=>a-b)[12];gaps=[];beat=Math.min(beat,middle);
   if(middle>Math.max(23,beat*1.45)){smooth=0;if(sharpness>.75){sharpness=Math.max(.75,sharpness-.125);patience*=2;fit();}}else if(sharpness<1&&++smooth>=patience){smooth=0;sharpness=Math.min(1,sharpness+.125);fit();}
  }
  function render(){if(shadows){renderer.shadowMap.needsUpdate=true;shadows=false;}renderer.render(scene,camera);drawn=true;dirty=false;on.frame?.();}

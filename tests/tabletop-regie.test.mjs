@@ -1,4 +1,4 @@
-import test from 'node:test';
+import test from 'node:test';import {readFileSync} from 'node:fs';
 import assert from 'node:assert/strict';
 import {summarizeSceneRow} from '../domain/scene-list.ts';
 import {emptyScene,sceneDocumentSchema} from '../domain/story-scene.ts';
@@ -87,11 +87,18 @@ test('view choices stay on the device and survive a browser without storage',asy
   browser({getItem:key=>store.has(key)?store.get(key):null,setItem:(key,value)=>void store.set(key,String(value))});
   const view=await import('../app/spielbereich/modules/spieltisch/tabletop/view-choice.ts');
   assert.deepEqual([view.storedTableView(),view.storedRegieView(),view.storedPlanOpen(),view.storedRoundOpen(),view.storedDiceSound()],['neu','neu',true,null,true]);
-  view.storeTableView('bisher');assert.deepEqual([view.storedTableView(),view.storedRegieView()],['bisher','neu'],'table and Regie are chosen apart');
-  view.storeRegieView('bisher');view.storeTableView('neu');assert.deepEqual([view.storedTableView(),view.storedRegieView()],['neu','bisher']);
+  assert.equal(view.wantsTable3d(),false,'nobody has chosen yet: a device without a graphics card keeps the flat stage');
+  view.storeTableView('bisher');assert.deepEqual([view.storedTableView(),view.storedRegieView(),view.wantsTable3d()],['bisher','neu',false],'table and Regie are chosen apart');
+  view.storeRegieView('bisher');view.storeTableView('neu');assert.deepEqual([view.storedTableView(),view.storedRegieView(),view.wantsTable3d()],['neu','bisher',true]);
   view.storePlanOpen(false);view.storeRoundOpen(false);assert.deepEqual([view.storedPlanOpen(),view.storedRoundOpen()],[false,false]);view.storeRoundOpen(true);assert.equal(view.storedRoundOpen(),true);
   store.set('chroniplay:tisch-ansicht','irgendwas');store.set('chroniplay:wuerfelschale','{kaputt');assert.equal(view.storedTableView(),'neu');assert.deepEqual(view.storedTray(),{});
   browser({getItem(){throw new Error('blocked');},setItem(){throw new Error('blocked');}});
   view.storeTableView('bisher');view.storeTray({cloth:'gruen'});assert.deepEqual([view.storedTableView(),view.storedRoundOpen(),view.storedTray()],['neu',null,{}]);
  }finally{if(had)Object.defineProperty(globalThis,'window',had);else delete globalThis.window;}
+});
+
+test('without a graphics card the 3D table starts only where somebody chose it',()=>{
+ // The processor would have to draw the table: measured, the whole page stands still most of the time. The flat stage stays instead.
+ const read=name=>readFileSync(new URL('../app/spielbereich/modules/spieltisch/tabletop/'+name,import.meta.url),'utf8');
+ assert.match(read('world.mjs'),/failIfMajorPerformanceCaveat:!software/);assert.match(read('tabletop.tsx'),/software:wantsTable3d\(\)/);
 });
