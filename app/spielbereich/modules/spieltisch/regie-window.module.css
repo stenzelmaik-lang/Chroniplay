@@ -396,6 +396,8 @@
 /* Middle. */
 :global([data-desk=tabletop]) .zoneTitle{margin:16px 0 9px;color:var(--desk-bright);font:600 14.5px/1.3 var(--cp-font-text);letter-spacing:0;text-transform:none}
 :global([data-desk=tabletop]) .people{grid-template-columns:repeat(auto-fill,minmax(min(262px,100%),1fr));gap:10px;margin-bottom:18px}
+/* On a wide desk the cards stand in the grid of the middle column, beside the plan (regie-studio.module.css). */
+@media(min-width:1360px){:global([data-desk=tabletop]) .people{display:contents}}
 :global([data-desk=tabletop]) .speakingDot{background:var(--desk-copper);box-shadow:0 0 8px var(--desk-copper)}
 
 /* Reading, releasing, recipients. */

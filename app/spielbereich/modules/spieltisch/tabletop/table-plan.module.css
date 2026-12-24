@@ -37,6 +37,8 @@
 .piece[data-below] .name,.piece[data-below] .title{top:calc(var(--face,36px)*.5 + 5px - var(--lift,0px));bottom:auto}
 .title{z-index:2;max-width:150px;background:#0d1215f2;box-shadow:0 0 0 1px #ffffff26,0 6px 14px #000a;opacity:0;transition:opacity .14s}
 .piece:hover .title,.piece:focus-visible .title,.piece[aria-pressed=true] .title{opacity:1}
+.piece[data-edge=left] .title{left:-18px;transform:none}
+.piece[data-edge=right] .title{right:-18px;left:auto;transform:none}
 .map[data-dragging] .title{opacity:0}
 .mark{position:absolute;left:9px;top:-20px;display:grid;place-items:center;width:17px;height:17px;border-radius:50%;background:#6b2c2c;color:#ffe2d6;pointer-events:none}
 .map .enlarge{position:absolute;right:8px;bottom:8px;z-index:300;display:grid;place-items:center;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:#12181ce6;color:#ece5d8;box-shadow:0 4px 12px #0009;cursor:pointer}

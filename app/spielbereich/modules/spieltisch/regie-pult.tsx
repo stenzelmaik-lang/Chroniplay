@@ -124,8 +124,9 @@ export function PlayerCards({vitals,crew,busy,run,onPager,seat}:{vitals?:Vitals;
  const char=(id:string,command:Record<string,unknown>,done:string)=>run({action:'vitals',characterId:id,command},null,done);
  const openPlayer=(id:string,part:'sheet'|'inventory')=>openPlayerTool(openTool,id,part,!!seat);
  return <>{vitals.characters.map(c=>{const b=c.vitals.blood,w=c.vitals.willpower,h=c.vitals.health,presence=crew.find(m=>m.id===c.ownerId)?.presence||'offline',at=seat?.(c.id);
+  const contact=([['Pager an ',Radio,()=>onPager(c.ownerId)],['Vision oder Brief an ',Sparkles,()=>openTool('whispers')]] as const).map(([label,Icon,open])=><button type="button" key={label} onClick={open} aria-label={label+c.ownerName} title={at?label+c.ownerName:undefined}><Icon size={14}/></button>);
   return <article key={c.id} className={styles.person} data-person="player" data-player-card={c.id} data-status={h.status} style={at?{'--seat':at.color} as CSSProperties:undefined}>
-   <header>{at?<Face name={c.title} src={at.src} presence={presence}/>:<span className={styles.dot} data-state={presence} aria-hidden="true"/>}<div><h3>{c.title}</h3><small>{c.ownerName}</small></div></header>
+   <header>{at?<Face name={c.title} src={at.src} presence={presence}/>:<span className={styles.dot} data-state={presence} aria-hidden="true"/>}<div><h3>{c.title}</h3><small>{c.ownerName}</small></div>{at&&<div className={styles.actions}>{contact}</div>}</header>
    <Track label="Blut" kind="blood" value={b.current} max={b.max} busy={busy} minusLabel={c.title+': 1 Blut ausgeben'} plusLabel={c.title+': 1 Blut dazu'} minusOff={!b.current||c.bloodRemaining===0} plusOff={b.current===null||b.max===null||b.current===b.max}
     onMinus={()=>void char(c.id,{op:'blood.spend',amount:1},c.title+': −1 Blut.')} onPlus={()=>void char(c.id,{op:'blood.gain',amount:1},c.title+': +1 Blut.')}/>
    <Track label="Willenskraft" kind="will" value={w.temporary} max={w.permanent} busy={busy} minusLabel={c.title+': Willenskraft einsetzen'} plusLabel={c.title+': Willenskraft zurück'} minusOff={w.permanent===null||!w.temporary} plusOff={w.permanent===null||w.temporary===null||w.temporary>=w.permanent}
@@ -141,8 +142,7 @@ export function PlayerCards({vitals,crew,busy,run,onPager,seat}:{vitals?:Vitals;
     <button type="button" onClick={()=>openTool('checks')} data-player-check={c.id}><Dices size={14}/> Probe</button>
     <button type="button" onClick={()=>openPlayer(c.id,'sheet')}><FileText size={14}/> Bogen</button>
     <button type="button" onClick={()=>openPlayer(c.id,'inventory')}><Backpack size={14}/> Inventar</button>
-    <button type="button" onClick={()=>onPager(c.ownerId)} aria-label={'Pager an '+c.ownerName}><Radio size={14}/></button>
-    <button type="button" onClick={()=>openTool('whispers')} aria-label={'Vision oder Brief an '+c.ownerName}><Sparkles size={14}/></button>
+    {!at&&contact}
    </div>
   </article>;})}</>;
 }
