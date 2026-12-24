@@ -112,7 +112,7 @@ test('at the 3D table the game master folds the narration away for themself; the
 });
 
 test('dialogs of other modules open in the layer of the table and lie above it',()=>{
- // Behind the table nobody saw them, and until Escape was pressed nothing at the table could be touched.
+ // Behind the table nobody saw them, yet the ones of the inventory still took every click.
  const read=name=>readFileSync(new URL('../'+name,import.meta.url),'utf8');
  for(const name of ['dialog','alert-dialog'])assert.match(read(`components/ui/${name}.tsx`),/const target = useDialogPortalTarget\(\)[^}]*container=\{target\}/);
  assert.match(read('app/spielbereich/modules/spieltisch/stage.module.css'),/:global\(\[data-chroniplay-stage\]\)>\.app\{z-index:0\}/);
