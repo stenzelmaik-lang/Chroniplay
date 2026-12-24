@@ -121,7 +121,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   if(!move&&!size&&!turn)return;event.preventDefault();
   onPlace(o,rectAt(rect,{u:spot.u+(move?.[0]||0),v:spot.v+(move?.[1]||0)},{...size?{w:rect.w+size,h:rect.h+size}:{},...turn?{r:(rect.r||0)+turn}:{}}),true);
  };
- /** Names and frames follow their figure or thing on the screen. A name wraps before it reaches the name beside it and never hides behind the header. */
+ /** Names and frames follow their figure or thing on the screen. A name wraps before it reaches the name beside it and never hides behind the header. Where figures stand too close for any name, most names go. */
  const follow=()=>{
   const list=names.current;if(!list||!world)return;const standing:{el:HTMLElement;x:number;y:number}[]=[];
   for(const el of list.children){
@@ -132,7 +132,7 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   }
   for(const one of standing){
    const near=standing.reduce((room,other)=>other===one||Math.abs(other.y-one.y)>42?room:Math.min(room,Math.abs(other.x-one.x)-8),200);
-   one.el.style.setProperty('--room',Math.max(62,Math.round(near))+'px');
+   one.el.style.setProperty('--room',Math.max(62,Math.round(near))+'px');one.el.toggleAttribute('data-tight',near<34);
   }
  };
  /** While drawing, the editor lies exactly over the sketch, also after the window or the interface around it has changed. */

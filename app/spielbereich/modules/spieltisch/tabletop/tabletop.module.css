@@ -14,6 +14,8 @@
 .name{top:100%;flex-wrap:wrap;justify-content:center;gap:2px 6px;max-width:var(--room,200px);padding:5px 12px;transform:translate(-50%,1px);line-height:1.2;text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;background:#0d1215d9;box-shadow:0 0 0 1px #ffffff1f,0 4px 12px #0007;pointer-events:auto;touch-action:none;cursor:pointer}
 .plate[data-object] .name{top:auto;bottom:calc(100% + 5px);transform:translate(-50%,0)}
 .plate[data-object][data-below] .name{top:100%;bottom:auto;transform:translate(-50%,1px)}
+.plate[data-tight] .name:not([data-own],[data-asked]){opacity:0;pointer-events:none}
+.plate[data-tight]:is([data-hover],[data-selected],:focus-visible) .name{opacity:1}
 .name[data-own]{box-shadow:0 0 0 1px #d9925faa,0 4px 12px #0007}
 .name[data-asked]{background:#5a3a22f2;box-shadow:0 0 0 1px #f3b98c,0 4px 14px #0008}
 .plate[data-selected] .name{box-shadow:0 0 0 2px #f3b98c,0 4px 14px #0008}
