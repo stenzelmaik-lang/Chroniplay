@@ -1,13 +1,13 @@
 # 3D-Spieltisch und neue Regie in der bestehenden Sitzung (Übergabe 24.12.2026)
 
-- **Auftrag (Eigentümer, 23.12.2026):** „du muss das bestehen system mit dem neue system verbinden“. Der Prototyp von Tisch und Regie wird mit den vorhandenen Daten verknüpft und eingebaut, das Bestehende wird verbessert und nicht ersetzt. „Achte darauf, dass du keinen Datenverlust machst.“
+- **Auftrag (Eigentümer, 23.12.2026):** Das bestehende System mit dem neuen verbinden. Der Prototyp von Tisch und Regie wird mit den vorhandenen Daten verknüpft und eingebaut, das Bestehende wird verbessert und nicht ersetzt. „Achte darauf, dass du keinen Datenverlust machst.“
 - **Ausgeführt von:** Claude Code
-- **Branch:** `claude/spieltisch-verbinden` (nur lokal)
+- **Branch:** `claude/spieltisch-verbinden` (seit 24.12.2026 auf GitHub, ohne Pull Request)
 - **Basis:** `07a571c` (Stand der Live-Fassung 2.9.3), nicht `main` (2.9.0)
 - **Geprüfter Stand:** `fa2ec4d`. Nicht jede Prüfung lief genau an diesem Commit, der Abschnitt „Prüfungen“ nennt den jeweiligen Stand. Alles seit `554adcb` betrifft nur die Anzeige der neuen Ansicht, Unit-Tests und Kommentare.
 - **Abgleich mit D.I.T.O.:** Plan `1dfb407957dc-r1` wurde am 23.12. gemeldet, eine Antwort liegt nicht vor. Der Eigentümer hat den Beginn ohne Antwort freigegeben. Das ist keine fachliche Freigabe.
 - **Live:** seit 24.12.2026, 09:53 Uhr als 2.9.4 (Commit `944189b`), vom Eigentümer freigegeben. Nachweis: `docs/releases/2026-12-24-v2.9.4-spieltisch-3d-und-regie.md`.
-- **Nicht getan:** kein Push, kein Merge, keine Migration, keine Änderung an Produktionsdaten.
+- **Nicht getan:** kein Pull Request, kein Merge, keine Migration, keine Änderung an Produktionsdaten.
 
 ## Was sich ändert
 
@@ -207,7 +207,7 @@ Beim Prüfen gefunden und in der bisherigen Ansicht bewusst so gelassen, außer 
 ## Offene Punkte für den Eigentümer
 
 1. **Sichtprüfung live:** Tisch und Regie mit dem echten Konto öffnen. Das konnte ohne Zugang nicht geprüft werden.
-2. **Push und PR** dieses Branches.
+2. **Pull Request und Zusammenführen mit `main`:** `main` steht noch auf 2.9.0, live ist dieser Branch.
 3. **Vorschau `spieltisch.chroniplay.cc`:** eigener, statischer Prototyp ohne Anmeldung. Er wird nicht mehr gebraucht. Weiterleiten oder abschalten ist offen. Die fünf Musikstücke dort sind öffentlich abrufbar, ihre Rechte sind nicht belegt. In diesem Branch ist keine Musik enthalten.
 4. **Tischbild `tisch.webp`:** Unten rechts liegt ein Notizbuch mit einem roten Zeichen, das an das Symbol von Vampire erinnert. Das Bild ist über die Vorschau schon öffentlich.
 5. **Browser-Tests für die neue Ansicht:** Die 10 angepassten Fassungen können ins Repo, wenn die neue Ansicht bleibt.
