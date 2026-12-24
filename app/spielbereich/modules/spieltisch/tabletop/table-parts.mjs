@@ -4,9 +4,12 @@ import {clamp} from './ground.mjs';
 import {outline} from './outline.mjs';
 import {silhouette} from './silhouette.mjs';
 
-/** @param {number} width @param {number} height @param {(g:CanvasRenderingContext2D,width:number,height:number)=>void} paint */
-export function painted(width,height,paint){
- const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;paint(canvas.getContext('2d'),width,height);
+/**
+ * @param {number} width @param {number} height @param {(g:CanvasRenderingContext2D,width:number,height:number)=>void} paint
+ * @param {boolean} measured its outline is read afterwards: then it stays in main memory, and nobody waits for the graphics card
+ */
+export function painted(width,height,paint,measured=false){
+ const canvas=document.createElement('canvas');canvas.width=width;canvas.height=height;paint(canvas.getContext('2d',{willReadFrequently:measured}),width,height);
  const texture=new THREE.CanvasTexture(canvas);texture.colorSpace=THREE.SRGBColorSpace;texture.anisotropy=8;return texture;
 }
 /** Removes an object and frees everything that belongs to it alone. Shared parts carry `userData.shared`. */
@@ -128,7 +131,7 @@ function freeShape(picture){
 const framed=picture=>painted(Math.round(640*clamp(picture.width/picture.height,.5,.6)),640,(g,w,h)=>{
  const r=46;g.beginPath();g.roundRect(4,4,w-8,h-4,[r,r,14,14]);g.fillStyle='#ece4d2';g.fill();
  g.beginPath();g.roundRect(18,18,w-36,h-32,[r-12,r-12,8,8]);g.clip();cover(g,picture,18,18,w-36,h-32,.2);
-});
+},true);
 const cream='#ece4d2';
 /** Parts all figures share. Create once per table, dispose with it. */
 export function figureKit(){
@@ -154,7 +157,7 @@ export function figureKit(){
    const shape=freeShape(picture);let texture,geometry,height=1.95;
    if(shape){ // cut out: a bright rim all around, as on punched cardboard
     const h=640,rim=20,scale=(h-rim*2)/(shape.y1-shape.y0),w=Math.ceil((shape.x1-shape.x0)*scale)+rim*2,cut=document.createElement('canvas');cut.width=w;cut.height=h;
-    cut.getContext('2d').drawImage(shape.canvas,shape.x0,shape.y0,shape.x1-shape.x0,shape.y1-shape.y0,rim,rim,w-rim*2,h-rim*2);height=Math.min(figure.portrait?1.5:2.08,1.8*h/w); // busts are lower, animals not wider than two bases
+    cut.getContext('2d',{willReadFrequently:true}).drawImage(shape.canvas,shape.x0,shape.y0,shape.x1-shape.x0,shape.y1-shape.y0,rim,rim,w-rim*2,h-rim*2);height=Math.min(figure.portrait?1.5:2.08,1.8*h/w); // busts are lower, animals not wider than two bases
     const line=outline(cut,13);if(line.length>2){texture=painted(w,h,g=>{g.fillStyle=cream;g.fillRect(0,0,w,h);g.drawImage(cut,0,0);});geometry=standee(line,w,h,height);}
    }
    if(!geometry){height=1.95;texture=framed(picture);geometry=standee(outline(texture.image),texture.image.width,640,height);}

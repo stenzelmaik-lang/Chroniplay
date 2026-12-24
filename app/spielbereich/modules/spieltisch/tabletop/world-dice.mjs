@@ -8,7 +8,7 @@ const slowDown=t=>1-(1-t)**3;
 const whole=({seed,pos=[hand.x,hand.z],vel=[0,-4.6]})=>({seed,pos,vel});
 const glow=color=>new THREE.MeshBasicMaterial({map:painted(128,128,g=>{const r=g.createRadialGradient(64,64,16,64,64,64);r.addColorStop(0,color+'ff');r.addColorStop(.45,color+'88');r.addColorStop(1,color+'00');g.fillStyle=r;g.fillRect(0,0,128,128);}),transparent:true,depthWrite:false,blending:THREE.AdditiveBlending,opacity:0,toneMapped:false});
 
-/** @param {{animate:Function,wake:Function,sound:{hit:Function,shake:Function}}} table @param {THREE.Group} tray @param {THREE.BufferGeometry} disc */
+/** @param {{animate:Function,wake:Function,arrive:Function,sound:{hit:Function,shake:Function}}} table @param {THREE.Group} tray @param {THREE.BufferGeometry} disc */
 export function createDice(table,tray,disc){
  const group=new THREE.Group(),models=new Map(),gold=glow('#ffc65c'),red=glow('#ff4038');tray.add(group);
  const white=new THREE.Color(1,1,1),faded=new THREE.Color(.36,.36,.38),half=new THREE.Color(.62,.56,.5),matrix=new THREE.Matrix4(),turn=new THREE.Quaternion(),place=new THREE.Vector3(),size=new THREE.Vector3();
@@ -16,14 +16,15 @@ export function createDice(table,tray,disc){
  let state='empty',id=null,kinds=[],piles=[],labels=[],radius=.4,end=null,prepared=null,seed=1,heap=[],spot=[hand.x,hand.z],stop=null;
  const roll=new THREE.Quaternion(),tilt=new THREE.Quaternion();let running=null;
  function clear(){stop?.abort();stop=null;running=null;for(const o of [...group.children]){o.removeFromParent();if(o.isInstancedMesh)o.dispose();}piles=[];state='empty';id=null;end=null;prepared=null;}
+ function model(kind){if(!models.has(kind))models.set(kind,diceModel(kind));return models.get(kind);}
  /** One pile of equal dice is a single draw call. */
  function lay(nextId,nextKinds){
   clear();id=nextId;kinds=nextKinds;radius=dieRadius(kinds.length);stop=new AbortController();const byKind=new Map();kinds.forEach((kind,i)=>byKind.set(kind,[...byKind.get(kind)||[],i]));
   piles=[...byKind].map(([kind,list])=>{
-   if(!models.has(kind))models.set(kind,diceModel(kind));const {geometry,material}=models.get(kind),mesh=new THREE.InstancedMesh(geometry,material,list.length);
+   const {geometry,material}=model(kind),mesh=new THREE.InstancedMesh(geometry,material,list.length);
    list.forEach((_,i)=>mesh.setColorAt(i,white));mesh.castShadow=mesh.receiveShadow=true;mesh.frustumCulled=false;group.add(mesh);return {mesh,list};
   });
-  labels=kinds.map(()=>new THREE.Quaternion());
+  labels=kinds.map(()=>new THREE.Quaternion());table.arrive();
  }
  /** @param {(index:number,position:THREE.Vector3,rotation:THREE.Quaternion)=>void} write */
  function pose(write){size.setScalar(radius);for(const {mesh,list} of piles){list.forEach((i,k)=>{write(i,place,turn);mesh.setMatrixAt(k,matrix.compose(place,turn.multiply(labels[i]),size));});mesh.instanceMatrix.needsUpdate=true;}}
@@ -33,7 +34,7 @@ export function createDice(table,tray,disc){
   if(!marks)return undefined;const colors=marks.map(m=>m==='gone'?half:m==='no'?faded:white),plain=marks.every(m=>m==='no');
   for(const [material,kind] of [[gold,'yes'],[red,'one']]){
    const list=marks.flatMap((m,i)=>m===kind?[i]:[]);if(!list.length)continue;
-   const mesh=new THREE.InstancedMesh(disc,material,list.length);list.forEach((i,k)=>mesh.setMatrixAt(k,matrix.makeScale(radius*4,1,radius*4).setPosition(end[i*7],.03,end[i*7+2])));mesh.renderOrder=2;mesh.frustumCulled=false;group.add(mesh);
+   const mesh=new THREE.InstancedMesh(disc,material,list.length);list.forEach((i,k)=>mesh.setMatrixAt(k,matrix.makeScale(radius*4,1,radius*4).setPosition(end[i*7],.03,end[i*7+2])));mesh.renderOrder=2;mesh.frustumCulled=false;group.add(mesh);table.arrive();
   }
   const color=new THREE.Color(),mine=piles; // if the next throw begins within this half second, these dice are no longer ours
   const step=t=>{if(piles!==mine)return;gold.opacity=t*.62;red.opacity=t*.85;if(!plain)for(const {mesh,list} of mine){list.forEach((i,k)=>mesh.setColorAt(k,color.lerpColors(white,colors[i],t)));mesh.instanceColor.needsUpdate=true;}};
@@ -45,6 +46,8 @@ export function createDice(table,tray,disc){
   get state(){return state;},get id(){return id;},get radius(){return radius;},get end(){return end;},get count(){return kinds.length;},get spot(){return spot;},
   /** What a throw without a flick looks like: button, keyboard and screen reader use it. */
   get motion(){return {seed,pos:[...spot],vel:[0,-4.6]};},
+  /** A die nobody sees: its look can be prepared before the first throw. */
+  sample(){const {geometry,material}=model('w10'),mesh=new THREE.InstancedMesh(geometry,material,1);mesh.setColorAt(0,white);return mesh;},
   /** Puts the dice into the hand. @param {string} nextId @param {string[]} nextKinds @param {number} nextSeed */
   take(nextId,nextKinds,nextSeed){
    if(id===nextId&&state!=='empty')return;lay(nextId,nextKinds);state='hand';seed=nextSeed;heap=handful(kinds.length,seed);spot=[hand.x,hand.z];roll.identity();tilt.identity();

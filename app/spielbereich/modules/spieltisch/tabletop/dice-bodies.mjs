@@ -82,15 +82,17 @@ export function diceModel(name){
  const sheetCanvas=()=>{const c=document.createElement('canvas');c.width=columns*px;c.height=rows*px;return c;},colorCanvas=sheetCanvas(),depthCanvas=sheetCanvas(),color=colorCanvas.getContext('2d'),depth=depthCanvas.getContext('2d');
  depth.fillStyle='#fff';depth.fillRect(0,0,depthCanvas.width,depthCanvas.height);
  const reach=Math.max(...faces.flatMap(f=>f.rim.map(q=>corners[q].distanceTo(f.center))))*1.1,cells=[];
+ // The marbling is soft: worked out at half size and drawn larger it looks the same and takes a quarter of the time.
+ const half=px/2,marble=document.createElement('canvas');marble.width=marble.height=half;const veins=marble.getContext('2d',{willReadFrequently:true}),data=veins.createImageData(half,half);color.imageSmoothingQuality='high';
  faces.forEach((f,i)=>{
-  const ox=i%columns*px,oy=Math.floor(i/columns)*px,data=color.createImageData(px,px);cells[i]=[ox,oy];
-  for(let y=0;y<px;y++)for(let x=0;x<px;x++){
-   const a=(x/px*2-1)*reach,b=(1-y/px*2)*reach,X=f.center.x+f.right.x*a+f.up.x*b,Y=f.center.y+f.right.y*a+f.up.y*b,Z=f.center.z+f.right.z*a+f.up.z*b;
+  const ox=i%columns*px,oy=Math.floor(i/columns)*px;cells[i]=[ox,oy];
+  for(let y=0;y<half;y++)for(let x=0;x<half;x++){
+   const a=((x+.5)/half*2-1)*reach,b=(1-(y+.5)/half*2)*reach,X=f.center.x+f.right.x*a+f.up.x*b,Y=f.center.y+f.right.y*a+f.up.y*b,Z=f.center.z+f.right.z*a+f.up.z*b;
    const q=Math.sin(X*2.6+1.7*Math.sin(Y*3.1+Z*1.3)),w=Math.sin(Y*3.4+2.1*q+1.4*Math.sin(Z*4.2+X*2)),e=Math.sin(Z*5.1+2.6*w+q);
    let m=.5+.32*w+.2*e+.05*Math.sin(X*31+Y*23+9*e);m=Math.max(0,Math.min(1,m));m=m*m*(3-2*m);
-   const o=(y*px+x)*4;for(let c=0;c<3;c++)data.data[o+c]=kind.dark[c]+(kind.light[c]-kind.dark[c])*m;data.data[o+3]=255;
+   const o=(y*half+x)*4;for(let c=0;c<3;c++)data.data[o+c]=kind.dark[c]+(kind.light[c]-kind.dark[c])*m;data.data[o+3]=255;
   }
-  color.putImageData(data,ox,oy);
+  veins.putImageData(data,0,0);color.drawImage(marble,ox,oy,px,px);
   const write=(text,at,up)=>{
    const p=at.clone().sub(f.center),x=ox+(p.dot(f.right)/reach+1)*px/2,y=oy+(1-p.dot(f.up)/reach)*px/2,turn=Math.atan2(up.dot(f.right),up.dot(f.up)),size=kind.font/reach*px;
    for(const [g,ink] of [[color,kind.ink],[depth,'#333']]){

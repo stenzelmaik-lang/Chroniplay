@@ -9,6 +9,7 @@ import {campaignProfilePresentation} from '@/domain/player-profile';
 import {publicCharacterCard} from '@/domain/live-participants';
 import type {LegacyRecordRow} from '@/domain/legacy';
 import {sharedImages} from '@/domain/player-gallery';
+import {thumbKey} from '@/domain/file-thumb';
 export {sharedImages};
 
 export async function participantContext(a:Actor,sessionId:string,memberId:string){
@@ -95,14 +96,16 @@ async function participantGallery(a:Actor,sessionId:string,memberId:string,row:L
  return {portrait:portrait?url(portrait.fileId):null,gallery:usable.filter(item=>!item.portrait).map(item=>({caption:item.caption,url:url(item.fileId)}))};
 }
 
-export async function participantFigureImage(a:Actor,sessionId:string,memberId:string,characterId:string,fileId:string){
+/** A picture the owner shares with the round. With thumb=true the stored preview; while there is none the original, marked with X-CVK-Thumb: missing. */
+export async function participantFigureImage(a:Actor,sessionId:string,memberId:string,characterId:string,fileId:string,thumb=false){
  await participantContext(a,sessionId,memberId);
  const row=(await participantCharacters(a,memberId,true)).find(character=>character.id===characterId);
  if(!row||!sharedImages(JSON.parse(row.body)).some(item=>item.fileId===fileId))throw new HttpError(404,'Figurenbild nicht verfügbar.');
  const [file]=await galleryFiles(a,row.owner_id,[fileId]);
- const image=file&&env.BUCKET?await env.BUCKET.get(file.key):null;
+ const preview=thumb&&file&&env.BUCKET?await env.BUCKET.get(thumbKey(file.key)):null;
+ const image=preview||(file&&env.BUCKET?await env.BUCKET.get(file.key):null);
  if(!image)throw new HttpError(404,'Figurenbild nicht verfügbar.');
- return new Response(image.body,{headers:{'Content-Type':file.mime,'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});
+ return new Response(image.body,{headers:{'Content-Type':preview?'image/webp':file.mime,...(thumb&&!preview?{'X-CVK-Thumb':'missing'}:{}),'Cache-Control':'private, no-store','X-Content-Type-Options':'nosniff','Content-Security-Policy':"default-src 'none'; sandbox"}});
 }
 
 export async function participantAvatar(a:Actor,sessionId:string,memberId:string){

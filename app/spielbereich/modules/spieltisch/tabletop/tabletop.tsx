@@ -1,5 +1,5 @@
 "use client";
-import {useEffect,useImperativeHandle,useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode,type Ref} from 'react';
+import {useCallback,useEffect,useImperativeHandle,useLayoutEffect,useMemo,useRef,useState,type KeyboardEvent,type ReactNode,type Ref} from 'react';
 import {EyeOff,Maximize,X} from 'lucide-react';
 import type {Actor} from '@/domain/types';
 import {isTablePlayer,pendingChecks} from '@/domain/live-checks';
@@ -48,13 +48,13 @@ type Handlers=NonNullable<Parameters<typeof createWorld>[1]>;
  * of player figures and trays have their own command (see domain/live-tabletop.ts). Names lie over the picture as page text.
  */
 export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop,drawing,dice,tray,sound,selected,editing,busy,canArrange,onSelect,onEdit,onOpen,onPerson,onDice,onPlace,onFigure,onTray,onNote,onRemove,onSketchFrame,onRollClosed,onUnavailable}:Props){
- const touch=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),names=useRef<HTMLDivElement>(null),/** Height the header covers at the top. */roof=useRef(0),handlers=useRef<Handlers>({});
- const [world,setWorld]=useState<World|null>(null),[attempt,setAttempt]=useState(0),[dragging,setDragging]=useState(false),[hover,setHover]=useState(''),[zoomed,setZoomed]=useState(false),[focus,setFocus]=useState(''),[opened,setOpened]=useState(''),[aspect,setAspect]=useState(0),[dry,setDry]=useState(false);
+ const touch=useRef<HTMLDivElement>(null),host=useRef<HTMLDivElement>(null),names=useRef<HTMLDivElement>(null),/** Height the header covers at the top. */roof=useRef(0),/** Where the editor lies while drawing. */covered=useRef(''),handlers=useRef<Handlers>({});
+ const [world,setWorld]=useState<World|null>(null),/** The first picture is there. */[laid,setLaid]=useState(false),[attempt,setAttempt]=useState(0),[dragging,setDragging]=useState(false),[hover,setHover]=useState(''),[zoomed,setZoomed]=useState(false),[focus,setFocus]=useState(''),[opened,setOpened]=useState(''),[aspect,setAspect]=useState(0),[dry,setDry]=useState(false);
  const throwing=useTableDice({world,dice,viewer:a.id,still:stillTable}),still=stillTable();
 
  /* Who and what is on the table */
  const people=useMemo(()=>(snapshot?.vitals?.round||[]).filter(p=>table&&Object.hasOwn(table.figures,p.id)),[snapshot?.vitals?.round,table]);
- const picture=useFigurePictures(sessionId,people);
+ const picture=useFigurePictures(sessionId,people,a.id);
  const checks=snapshot?.checks||[],rolls=snapshot?checkRolls(snapshot):[],players=new Set(snapshot?.crew.filter(isTablePlayer).map(m=>m.id));
  const asked=(p:Person)=>!!snapshot?.checksEnabled&&(a.gm?players.has(p.ownerId):p.own)&&pendingChecks(p.ownerId,checks,rolls).length>0;
  const asset=(id:string,extra='')=>'/api/live-stage/asset?sessionId='+encodeURIComponent(sessionId)+'&objectId='+encodeURIComponent(id)+extra;
@@ -95,9 +95,9 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
    made=m.createWorld(host.current,{frame:on('frame'),throw:on('throw'),tap:on('tap'),empty:on('empty'),hover:on('hover'),canMove:(kind,id)=>!!on('canMove')(kind,id),moved:on('moved'),trayMoved:on('trayMoved'),drag:on('drag'),surface:on('surface'),lost:on('lost')},{still:stillTable,surface:touch.current});
    setWorld(made);
   }).catch(()=>{if(live)onUnavailable();});
-  return()=>{live=false;setWorld(null);made?.dispose();};
+  return()=>{live=false;setWorld(null);setLaid(false);made?.dispose();};
  },[attempt]); // eslint-disable-line react-hooks/exhaustive-deps -- One world per attempt; everything else reaches it through `set` and `handlers`.
- useEffect(()=>{if(world)return;const timer=setTimeout(()=>setDry(true),700);return()=>{clearTimeout(timer);setDry(false);};},[world]);
+ useEffect(()=>{if(laid)return;const timer=setTimeout(()=>setDry(true),700);return()=>{clearTimeout(timer);setDry(false);};},[laid]);
 
  /* What hands do */
  const person=(id:string)=>people.find(p=>p.id===id),object=(id:string)=>objects.find(o=>o.id===id);
@@ -135,9 +135,14 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
    one.el.style.setProperty('--room',Math.max(62,Math.round(near))+'px');
   }
  };
+ /** While drawing, the editor lies exactly over the sketch, also after the window or the interface around it has changed. */
+ const cover=()=>{
+  const box=host.current?.getBoundingClientRect();if(!world||!box)return;const {left,top,width,height}=world.sketchFrame(),next={left:box.left+left,top:box.top+top,width,height},key=Object.values(next).map(n=>Math.round(n*2)).join('|');
+  if(key===covered.current)return;covered.current=key;onSketchFrame(next);
+ };
  useLayoutEffect(()=>{
   handlers.current={
-   frame:()=>{follow();if(world&&world.zoomed!==zoomed)setZoomed(world.zoomed);},
+   frame:()=>{if(!laid)setLaid(true);follow();if(drawing)cover();if(world&&world.zoomed!==zoomed)setZoomed(world.zoomed);},
    throw:motion=>throwing.throwNow(motion as Parameters<typeof throwing.throwNow>[0]),tap,
    empty:()=>{setFocus('');setOpened('');onSelect('');},hover:target=>setHover((target as Target|null)?.id||''),canMove:(kind,id)=>kind==='tray'?!throwing.active:mayMove(id),
    moved:(_kind,id,u,v)=>{if(person(id)){onFigure(id,{u,v});return;}const o=object(id);if(o)onPlace(o,rectAt(rectOf(o),{u,v}));},trayMoved:onTray,
@@ -148,8 +153,15 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
  });
 
  /* The camera keeps clear of what the interface covers, and so do the small devices in the lower right corner */
- const measured=useRef<()=>void>(()=>{}),covers=useRef<{watch:ResizeObserver;known:WeakSet<Element>}|null>(null);
- useEffect(()=>()=>{covers.current?.watch.disconnect();covers.current=null;},[]);
+ const measured=useRef<()=>void>(()=>{}),covers=useRef<{watch:ResizeObserver;known:WeakSet<Element>}|null>(null),due=useRef(0),fitted=useRef<World|null>(null);
+ /** Once per frame is enough, however often something changes in between: every look makes the browser lay out the page. */
+ const remeasure=useCallback(()=>{due.current||=requestAnimationFrame(()=>{due.current=0;measured.current();});},[]);
+ useEffect(()=>()=>{covers.current?.watch.disconnect();covers.current=null;cancelAnimationFrame(due.current);due.current=0;},[]);
+ useEffect(()=>{
+  const root=touch.current?.closest<HTMLElement>('[data-view="tabletop"]');if(!world||!root)return;
+  window.addEventListener('resize',remeasure);root.addEventListener('transitionend',remeasure);root.addEventListener('animationend',remeasure);
+  return()=>{window.removeEventListener('resize',remeasure);root.removeEventListener('transitionend',remeasure);root.removeEventListener('animationend',remeasure);};
+ },[world,remeasure]);
  useLayoutEffect(()=>{
   const surface=touch.current,root=surface?.closest<HTMLElement>('[data-view="tabletop"]');if(!world||!surface||!root)return;
   const measure=()=>{
@@ -166,14 +178,13 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
   };
   measured.current=measure;const sizes=covers.current??={watch:new ResizeObserver(()=>measured.current()),known:new WeakSet()};
   for(const el of root.querySelectorAll('[data-cover]'))if(!sizes.known.has(el)){sizes.known.add(el);sizes.watch.observe(el);}
-  measure();window.addEventListener('resize',measure);root.addEventListener('transitionend',measure);root.addEventListener('animationend',measure);
-  return()=>{window.removeEventListener('resize',measure);root.removeEventListener('transitionend',measure);root.removeEventListener('animationend',measure);};
+  if(fitted.current===world)remeasure();else{fitted.current=world;measure();} // a new table begins with the right view
  });
 
- /* While drawing, the camera looks straight down and the editor lies exactly over the sketch */
+ /* While drawing, the camera looks straight down at once instead of travelling there */
  useEffect(()=>{
-  if(!drawing||!world){queueMicrotask(()=>onSketchFrame(null));return;}
-  const place=()=>{world.jump();const {left,top,width,height}=world.sketchFrame(),box=host.current?.getBoundingClientRect();if(box)onSketchFrame({left:box.left+left,top:box.top+top,width,height});};
+  covered.current='';if(!drawing||!world){queueMicrotask(()=>onSketchFrame(null));return;}
+  const place=()=>{world.jump();cover();};
   const first=requestAnimationFrame(place);window.addEventListener('resize',place);return()=>{cancelAnimationFrame(first);window.removeEventListener('resize',place);};
  },[drawing,world,aspect,scene.fitted]); // eslint-disable-line react-hooks/exhaustive-deps -- `onSketchFrame` only stores the box.
 
@@ -187,14 +198,14 @@ export function Tabletop({ref,a,sessionId,snapshot,table,objects,rectOf,backdrop
  const onlyMe=<em><EyeOff size={11} aria-hidden="true"/> nur SL</em>;
 
  return <>
-  <div ref={touch} className={css.table} data-camera={scene.view} data-ready={!!world} onPointerDownCapture={()=>world?.sound.wake()} onKeyDownCapture={()=>world?.sound.wake()}>
+  <div ref={touch} className={css.table} data-camera={scene.view} data-ready={laid} onPointerDownCapture={()=>world?.sound.wake()} onKeyDownCapture={()=>world?.sound.wake()}>
    <div ref={host} className={css.world}/>
    <div ref={names} className={css.names} role="group" aria-label="Figuren und Dinge auf dem Tisch" inert={drawing}>
     {people.map(p=>plate(p.id,'figure',p.title+(p.own?' (deine Figur)':''),<span className={css.name} data-own={p.own||undefined} data-asked={asked(p)||undefined}>{p.title}</span>,{'data-character':p.id}))}
     {npcs.map(o=>plate(o.id,'figure',o.title,a.gm&&<span className={css.name}>{o.title}{o.visibility==='sl'&&onlyMe}</span>,{'data-object':o.id}))}
     {things.map(o=>plate(o.id,'thing',o.kind==='note'?'Notizzettel von '+o.ownerName:o.title,<><span className={css.title}>{o.kind==='note'?o.ownerName:o.title}</span>{o.visibility==='sl'&&<span className={css.mark}>{onlyMe}</span>}</>,{'data-object':o.id}))}
    </div>
-   {!world&&dry&&<p className={css.setting} role="status">Der Tisch wird gedeckt …</p>}
+   {!laid&&dry&&<p className={css.setting} role="status">Der Tisch wird gedeckt …</p>}
   </div>
   {zoomed&&!drawing&&!throwing.active&&<button type="button" className={css.whole} onClick={()=>world?.recenter()}><Maximize size={16} aria-hidden="true"/> Ganzer Tisch</button>}
   {open&&(open.kind==='note'||open.kind==='document'&&!!open.item)&&<div className={css.reading} onPointerDown={event=>{if(event.target===event.currentTarget&&!editing)shut();}}>

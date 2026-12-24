@@ -222,7 +222,7 @@ export function RegieWindow({a,sessionHint}:{a:Actor;sessionHint:string}){
  const things=useTableObjects(newView?snapshot?.objects:undefined,{find:id=>latest.current?.objects.find(o=>o.id===id),busy:()=>saving.current,move:body=>run(body)});
  useEffect(()=>{planBusy.current=()=>places.pending()||things.pending();});
  const round=useMemo(()=>(snapshot?.vitals?.round||[]).filter(p=>standing&&Object.hasOwn(standing.figures,p.id)),[snapshot?.vitals?.round,standing]);
- const figurePicture=useFigurePictures(room?.sessionId||'',round);
+ const figurePicture=useFigurePictures(room?.sessionId||'',round,a.id);
  const audienceOf=(key:string):Audience=>key in audiences?audiences[key]:null;
  const setAudience=(key:string)=>(v:Audience)=>setAudiences(old=>({...old,[key]:v}));
  const invalid=(v:Audience)=>v!==null&&!v.length;

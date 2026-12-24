@@ -53,6 +53,20 @@ export async function liveTabletopIntegration({req,check,base,ids,localSql,sqlQu
  check(card(cards[0])?.image===''&&card(cards[1])?.image===picture,'TABLETOP the scene picture comes only with the new part, the earlier answer keeps its empty field');
  check(JSON.stringify([...cards[0].scenes,...cards[0].moreScenes||[]].map(s=>({...s,image:''})))===JSON.stringify([...cards[1].scenes,...cards[1].moreScenes||[]].map(s=>({...s,image:''}))),'TABLETOP apart from the pictures the list of scenes is the same');
  for(const who of ['a','b']){const d=(await table(who,'&catalog=1')).d;check(!(d.scenes||[]).length&&!JSON.stringify(d).includes(picture)&&!JSON.stringify(d).includes('SYNTHETIC tabletop scene'),'TABLETOP '+who+' gets neither scenes nor their pictures');}
+ // The small picture for a figure: the same permission as the original, stored only by the owner, and the original stays what it is.
+ const png=Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+jS1cAAAAASUVORK5CYII=','base64'),upload=new FormData();upload.set('file',new Blob([png],{type:'image/png'}),'tabletop-figure.png');upload.set('visibility','private');
+ const file=(await req('/api/files','a','POST',upload)).d.id,present=async published=>req('/api/character-companion','a','PATCH',{action:'presentation',id:mine,version:(await req('/api/character-companion?id='+mine,'a')).d.version,presentation:{published,tagline:'',introduction:'',gallery:[{fileId:file,caption:'SYNTHETIC figure'}]}});
+ const image=(who,extra='')=>fetch(base+'/api/live-participants?'+new URLSearchParams({view:'figure-image',sessionId,memberId:'sprint1-a',characterId:mine,fileId:file})+extra,{headers:who?ids[who]:{}}),small='&size=thumb',webp=new Uint8Array([82,73,70,70,8,0,0,0,87,69,66,80,86,80,56,32]);
+ const preview=who=>fetch(base+'/api/files?thumb='+file,{method:'POST',headers:{...ids[who],Origin:base,'Content-Type':'image/webp'},body:webp});
+ check((await image('b',small)).status===404&&(await image('',small)).status===401,'TABLETOP a picture nobody shared stays closed, also as a small one');
+ check((await present(true)).s===200,'TABLETOP the owner shares a figure picture through the existing route');
+ const without1=await image('b',small);check(without1.status===200&&without1.headers.get('x-cvk-thumb')==='missing'&&Buffer.from(await without1.arrayBuffer()).equals(png),'TABLETOP without a small picture the original comes and says so');
+ check((await preview('b')).status===404&&(await preview('gm')).status===404&&(await image('b',small)).headers.get('x-cvk-thumb')==='missing','TABLETOP only the owner can store the small picture of a private file');
+ check((await preview('a')).status===200,'TABLETOP the owner stores the small picture through the existing route');
+ const little=await image('b',small),full=await image('b');
+ check(little.headers.get('content-type')==='image/webp'&&little.headers.get('cache-control')==='private, no-store'&&Buffer.from(await little.arrayBuffer()).equals(Buffer.from(webp)),'TABLETOP afterwards the round gets the small picture');
+ check(full.headers.get('content-type')==='image/png'&&full.headers.get('x-cvk-thumb')===null&&Buffer.from(await full.arrayBuffer()).equals(png),'TABLETOP the original stays untouched and is delivered as before');
+ check((await present(false)).s===200&&(await image('b',small)).status===404&&(await image('b')).status===404,'TABLETOP without the release neither the small nor the large picture is reachable');
  // Restricted round: what a player does not see is not sent and cannot be addressed.
  const share=async roundView=>{const v=(await plain('gm')).d.vitals.version;return req('/api/live-vitals','gm','POST',{sessionId,runId,expectedVersion:v,table:{op:'settings',roundView}});};
  check((await share('shared')).s===200,'TABLETOP existing round setting limited');

@@ -1,8 +1,9 @@
 /* A figure on the 3D table is cut out of a picture that already exists. All pictures here are painted by the test. */
 import test from 'node:test';
 import assert from 'node:assert/strict';
+import {readdirSync,readFileSync} from 'node:fs';
 import {cutFigure,minCut,shrink} from '../app/spielbereich/modules/spieltisch/tabletop/cutout.mjs';
-import {usable} from '../app/spielbereich/modules/spieltisch/tabletop/figure-pictures.mjs';
+import {createFigurePictures,usable} from '../app/spielbereich/modules/spieltisch/tabletop/figure-pictures.mjs';
 import {contour} from '../app/spielbereich/modules/spieltisch/tabletop/outline.mjs';
 
 /** Repeatable chance: r() from 0 to 1, whole(n) from 1 to n. */
@@ -83,4 +84,48 @@ test('the cardboard follows the figure and nothing else',()=>{
  const line=contour(field,size,size),xs=line.map(p=>p[0]),ys=line.map(p=>p[1]);
  assert.ok(line.length>10&&line.length<140,line.length+' points');assert.ok(Math.min(...xs)>9,'the crumb in the corner is left out');
  for(const [value,wanted] of [[Math.min(...xs),12],[Math.max(...xs),48],[Math.min(...ys),6],[Math.max(...ys),54]])assert.ok(Math.abs(value-wanted)<2,value+' instead of '+wanted);
+});
+
+/* Which pictures of a gallery are fetched at all. `gallery` names what each picture shows; 'none' cannot be loaded. */
+async function visit(gallery,memory=new Map(),helper){
+ const before=globalThis.fetch,asked=[],seen=[],here=[],sources=Object.keys(gallery);let go=()=>{};
+ globalThis.fetch=async src=>{asked.push(src);return {ok:gallery[src]!=='none',status:404,headers:new Headers(),blob:async()=>({src})};};
+ const pictures=createFigurePictures(()=>go(),{memory,onFile:src=>seen.push(src),helper,cut:async({src})=>here.push(src)&&gallery[src]==='card'?{score:.2,pose:'half'}:{blob:new Blob([src]),score:.9,pose:gallery[src]}});
+ try{for(let round=0;round<30;round++){const next=new Promise(resolve=>{go=resolve;}),best=pictures.best(sources);if(!best.busy)return {asked,seen,here,memory,best,cut:!!best.cut};await next;}throw Error('never finished');}
+ finally{pictures.dispose();globalThis.fetch=before;}
+}
+test('a figure loads one picture after the other and stops at the first whole person',async()=>{
+ const gallery={'/1':'portrait','/2':'full','/3':'half','/4':'full','/5':'card'},first=await visit(gallery);
+ assert.deepEqual(first.asked,['/1','/2']);assert.deepEqual(first.seen,['/1','/2']);assert.ok(first.cut);
+ const again=await visit(gallery,first.memory);assert.deepEqual(again.asked,['/2'],'the next visit fetches only the picture that stands on the table');assert.ok(again.cut);
+});
+test('without a whole person the best remaining picture is used',async()=>{
+ const gallery={'/1':'none','/2':'card','/3':'portrait','/4':'half'},first=await visit(gallery);
+ assert.deepEqual(first.asked,['/1','/2','/3','/4']);assert.ok(first.cut);assert.deepEqual([...first.memory],[['/2','card'],['/3','portrait'],['/4','half']]);
+ assert.deepEqual((await visit(gallery,first.memory)).asked,['/1','/4'],'a picture that could not be loaded is tried again, the others are known');
+ const card=await visit({'/1':'none','/2':'card'});assert.deepEqual(card.best,{cut:'',framed:'/2'});
+ assert.deepEqual((await visit({'/1':'none'})).best,{cut:'',framed:''},'nobody without a picture stays empty-handed: the table then shows a silhouette');
+});
+test('a wrong note about a picture corrects itself',async()=>{
+ const {asked,cut,memory}=await visit({'/1':'portrait','/2':'full'},new Map([['/1','full']]));
+ assert.deepEqual(asked,['/1','/2']);assert.ok(cut);assert.equal(memory.get('/1'),'portrait');
+});
+/* The background worker as the table sees it: `answer` decides what comes back for a picture. */
+const helperWith=(answer,log=[])=>()=>{const worker={postMessage:job=>{log.push(job.file.src);queueMicrotask(()=>answer(worker,job));},terminate:()=>log.push('gone')};return worker;};
+test('the background worker cuts, the window of the table does not',async()=>{
+ const log=[],{asked,here,cut}=await visit({'/1':'portrait','/2':'full'},new Map(),helperWith((worker,{id,file})=>worker.onmessage({data:{id,blob:new Blob(['x']),score:.9,pose:file.src==='/2'?'full':'portrait'}}),log));
+ assert.deepEqual(asked,['/1','/2']);assert.deepEqual(here,[]);assert.ok(cut);assert.deepEqual(log,['/1','/2','gone'],'it leaves with the table');
+});
+test('where the worker cannot start or dies, this window cuts',async()=>{
+ const refused=await visit({'/1':'full'},new Map(),()=>{throw Error('SecurityError');});assert.deepEqual(refused.here,['/1']);assert.ok(refused.cut);
+ const died=await visit({'/1':'portrait','/2':'full'},new Map(),helperWith(worker=>worker.onerror({preventDefault(){}})));assert.deepEqual(died.here,['/1','/2']);assert.ok(died.cut);
+});
+test('a picture the worker cannot read fails alone',async()=>{
+ const {asked,here,cut}=await visit({'/1':'portrait','/2':'full'},new Map(),helperWith((worker,{id,file})=>worker.onmessage({data:file.src==='/1'?{id,error:'broken'}:{id,blob:new Blob(['x']),score:.9,pose:'full'}})));
+ assert.deepEqual(asked,['/1','/2']);assert.deepEqual(here,[]);assert.ok(cut);
+});
+test('the worker gets its address from the bundler',()=>{
+ // `new URL('./worker.mjs',import.meta.url)` becomes a file:// address in the built site; the browser refuses it and the page itself has to compute.
+ const folder=new URL('../app/spielbereich/modules/spieltisch/tabletop/',import.meta.url),sources=readdirSync(folder).filter(name=>/\.(mjs|tsx?)$/.test(name)).map(name=>readFileSync(new URL(name,folder),'utf8'));
+ assert.ok(sources.some(text=>text.includes("from './cutout-worker.mjs?worker&url'")));for(const text of sources)assert.doesNotMatch(text,/new Worker\(new URL\(/);
 });

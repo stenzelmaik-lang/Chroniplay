@@ -36,8 +36,10 @@ function createPictures(){
  */
 export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,sound=createDiceSound(),surface:touch}={}){
  const renderer=new THREE.WebGLRenderer({antialias:true,powerPreference:'high-performance'}),canvas=renderer.domElement,scene=new THREE.Scene(),camera=new THREE.PerspectiveCamera(29,1,.5,160),pictures=createPictures();
- canvas.setAttribute('aria-hidden','true');canvas.style.display='block';host.append(canvas);
+ canvas.setAttribute('aria-hidden','true');canvas.style.display='block';host.append(canvas);renderer.debug.checkShaderErrors=false; // asking for errors makes the page wait for the graphics card
  let closed=false,frame=0,last=0,dirty=true,shadows=true,first=true,tall=null,side=1;const moving=[],timers=new Set(),pickable=[];
+ // Size of the picture, noted when it changes. Asking the page for it at every point would make the browser lay out everything again and again.
+ const size={w:0,h:0},measure=()=>{size.w=host.clientWidth;size.h=host.clientHeight;return !!size.w&&!!size.h;};
  const start=()=>{if(!frame&&!closed){last=performance.now();frame=requestAnimationFrame(draw);}};
  const wake=(withShadows=true)=>{dirty=true;if(withShadows)shadows=true;start();};
  /** Runs by the clock, not by frames: it ends on time on slow devices and in background tabs. `finish` jumps to the end. */
@@ -50,10 +52,18 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   });
   return Object.assign(done,{finish:()=>end()});
  }
+ /* New materials are prepared in the background before they are drawn. On a first visit that takes seconds, and the page stays usable meanwhile.
+    That needs a browser that can tell whether a material is ready without waiting for it; elsewhere (Firefox) the first picture is drawn right away. */
+ const patient=renderer.extensions.has('KHR_parallel_shader_compile');let unseen=true,preparing=false,drawn=false;
+ function prepare(){
+  unseen=false;preparing=true;const done=()=>{if(!preparing)return;preparing=false;clearTimeout(limit);timers.delete(limit);wake();},limit=setTimeout(done,5000);timers.add(limit);
+  renderer.compileAsync(scene,camera).then(done,done);
+ }
+ const arrive=()=>{unseen=true;wake();};
  const look={view:'table',focus:null,current:null,mouse:{x:0,y:0},shift:{x:0,z:0,zoom:1},margin:{left:0,right:0,top:0,bottom:0},jump(){first=true;wake(false);}};
  const table={
-  animate,wake,sound,still,pickable,load:pictures.load,known:pictures.known,closed:()=>closed,tall:()=>tall===true,area:()=>freeArea(tall===true,side),held:object=>!!pointer?.held(object),
-  add(object,parts=[object]){scene.add(object);pickable.push(...parts);wake();},
+  animate,wake,arrive,sound,still,pickable,load:pictures.load,known:pictures.known,closed:()=>closed,tall:()=>tall===true,area:()=>freeArea(tall===true,side),held:object=>!!pointer?.held(object),
+  add(object,parts=[object]){scene.add(object);pickable.push(...parts);arrive();},
   forget(object){object.traverse(o=>{const i=pickable.indexOf(o);if(i>=0)pickable.splice(i,1);});},
   discard(object){table.forget(object);discard(object);},
  };
@@ -74,7 +84,7 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   const pairs=[[m.velvet.color,cloth.base],[m.velvet.sheenColor,cloth.sheen],[m.leather.color,cloth.leather],[m.thread.color,cloth.thread],[m.metal.color,cloth.metal]].map(([c,to])=>[c,c.clone(),new THREE.Color(to)]);
   animate(fresh?0:.55,t=>{if(clothGoal===goal)for(const [c,a,b] of pairs)c.lerpColors(a,b,t);});
  }
- function showSketch(){const s=look.current?.sketch,key=s?[s.revision,s.fitted?surface.aspect:0].join('|'):'';sketch.hide(look.view==='above');if(key===sketchShown)return;sketchShown=key;sketch.show(s?.canvas||null,s?.fitted?surface.aspect:null);wake(false);}
+ function showSketch(){const s=look.current?.sketch,key=s?[s.revision,s.fitted?surface.aspect:0].join('|'):'';sketch.hide(look.view==='above');if(key===sketchShown)return;sketchShown=key;sketch.show(s?.canvas||null,s?.fitted?surface.aspect:null);unseen=true;wake(false);}
  const sketchNow=()=>sketchArea(look.current?.sketch?.fitted===false||!look.current?.fitted?null:surface.aspect);
 
  /** Brings the whole table in line with the given state. */
@@ -87,7 +97,7 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
  /* Camera: sitting at the table */
  const target=vec(0,0,0),offset={x:0,y:0},fov=Math.tan(camera.fov*Math.PI/360);
  function cameraGoal(){
-  const w=host.clientWidth,h=host.clientHeight,phone=isTall(w,h),{margin,shift}=look,freeWidth=Math.max(120,w-margin.left-margin.right),freeHeight=Math.max(120,h-margin.top-margin.bottom);
+  const {w,h}=size,phone=isTall(w,h),{margin,shift}=look,freeWidth=Math.max(120,w-margin.left-margin.right),freeHeight=Math.max(120,h-margin.top-margin.bottom);
   let at=vec(side<0?-.4:.2,0,-.62),wide=21.4,deep=11.7,angle=57;
   if(phone||freeWidth/freeHeight<.8){at=vec(phone?0:-2.9*side,0,-1.1);wide=phone?11.3:13;deep=13;} // on phones and beside an open drawer the figures move to the middle
   if(look.view==='tray'){at=vec(tray.position.x,.5,tray.position.z+.3);wide=6.6;deep=6.4;angle=62;}
@@ -109,24 +119,28 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   if(gap<=0||gap>150){gaps=[];return;}gaps.push(gap);if(gaps.length<24)return;const middle=gaps.sort((a,b)=>a-b)[12];gaps=[];beat=Math.min(beat,middle);
   if(middle>Math.max(23,beat*1.45)){smooth=0;if(sharpness>.75){sharpness=Math.max(.75,sharpness-.125);patience*=2;fit();}}else if(sharpness<1&&++smooth>=patience){smooth=0;sharpness=Math.min(1,sharpness+.125);fit();}
  }
- function render(){if(shadows){renderer.shadowMap.needsUpdate=true;shadows=false;}renderer.render(scene,camera);dirty=false;on.frame?.();}
+ function render(){if(shadows){renderer.shadowMap.needsUpdate=true;shadows=false;}renderer.render(scene,camera);drawn=true;dirty=false;on.frame?.();}
  function draw(now){
   frame=0;if(closed)return;regulate(now-last);const dt=clamp((now-last)/1000,0,.05);last=now;let more=false;
   for(let i=moving.length-1;i>=0;i--){more=shadows=true;if(moving[i]())moving.splice(i,1);}
-  const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;
+  const {w,h}=size;if(!w||!h)return;
   const goal=cameraGoal(),q=first||still()?1:1-Math.exp(-dt*5.2);first=false;target.lerp(goal.at,q);camera.position.lerp(goal.position,q);offset.x+=(goal.x-offset.x)*q;offset.y+=(goal.y-offset.y)*q;
   if(camera.position.distanceTo(goal.position)>.004||target.distanceTo(goal.at)>.004||Math.abs(offset.x-goal.x)+Math.abs(offset.y-goal.y)>.4)more=dirty=true;
-  camera.lookAt(target);camera.setViewOffset(w,h,offset.x,offset.y,w,h);if(dirty||more){figures.straighten(camera,target);render();}if((more||dirty||moving.length)&&!frame)frame=requestAnimationFrame(draw);
+  camera.lookAt(target);camera.setViewOffset(w,h,offset.x,offset.y,w,h);if(dirty||more){figures.straighten(camera,target);if(unseen&&!preparing&&patient)prepare();if(!preparing)render();}if((more||dirty||moving.length)&&!frame)frame=requestAnimationFrame(draw);
  }
- function fit(){const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio,w<700?1.75:1.6)*sharpness);renderer.setSize(w,h);camera.aspect=w/h;first=true;wake(false);}
- const watcher=new ResizeObserver(()=>{const w=host.clientWidth,h=host.clientHeight;if(!w||!h)return;fit();const now=isTall(w,h),changed=tall!==null&&tall!==now;tall=now;if(changed){figures.replace();things.replace();wake();}});
- tall=host.clientWidth&&host.clientHeight?isTall(host.clientWidth,host.clientHeight):null;fit();watcher.observe(host);
+ function fit(){const {w,h}=size;if(!w||!h)return;renderer.setPixelRatio(Math.min(devicePixelRatio,w<700?1.75:1.6)*sharpness);renderer.setSize(w,h);camera.aspect=w/h;first=true;wake(false);}
+ const watcher=new ResizeObserver(()=>{if(!measure())return;fit();const now=isTall(size.w,size.h),changed=tall!==null&&tall!==now;tall=now;if(changed){figures.replace();things.replace();wake();}});
+ tall=measure()?isTall(size.w,size.h):null;fit();watcher.observe(host);
  const lost=e=>{e.preventDefault();if(!closed)on.lost?.();},shown=()=>{if(!document.hidden){gaps=[];first=true;wake();}};canvas.addEventListener('webglcontextlost',lost);document.addEventListener('visibilitychange',shown);
  /** Point on the table → pixels inside the host. */
- const toScreen=p=>{p.project(camera);return {x:(p.x+1)/2*host.clientWidth,y:(1-p.y)/2*host.clientHeight};};
+ const toScreen=p=>{p.project(camera);return {x:(p.x+1)/2*size.w,y:(1-p.y)/2*size.h};};
  const box=points=>{const xs=points.map(p=>p.x),ys=points.map(p=>p.y),x=Math.min(...xs),y=Math.min(...ys);return {x,y,width:Math.max(...xs)-x,height:Math.max(...ys)-y};};
- // Calculate once while nothing happens, otherwise the first throw stutters.
- const warm=()=>{if(!closed)computeThrow(Array(5).fill('w10'),{seed:3}).catch(()=>undefined);},timer=setTimeout(()=>{timers.delete(timer);initPhysics().then(()=>{if(!closed)(window.requestIdleCallback||setTimeout)(warm);}).catch(()=>undefined);},1200);timers.add(timer);
+ // Calculate once while nothing happens, otherwise the first throw stutters. The engine for it is large: on a slow or limited line it only comes with the first throw.
+ const line=navigator.connection,thrifty=!!line&&(line.saveData===true||/[23]g$/.test(line.effectiveType||'')),idle=work=>(window.requestIdleCallback||setTimeout)(()=>{if(!closed)work();});
+ const timer=setTimeout(()=>{
+  timers.delete(timer);idle(()=>{const die=dice.sample();if(patient)renderer.compileAsync(die,camera,scene).catch(()=>undefined).then(()=>die.dispose());else{renderer.compile(die,camera,scene);die.dispose();}});
+  if(!thrifty)initPhysics().then(()=>idle(()=>{computeThrow(Array(5).fill('w10'),{seed:3}).catch(()=>undefined);})).catch(()=>undefined);
+ },1200);timers.add(timer);
 
  return {
   set,canvas,
@@ -136,13 +150,13 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   recenter(){Object.assign(look.shift,{x:0,z:0,zoom:1});wake(false);},
   get zoomed(){return look.shift.zoom>1.02;},
   /** Moves the camera to its goal at once, so places on the screen can be measured right away. */
-  jump(){if(closed)return;first=dirty=true;cancelAnimationFrame(frame);frame=0;last=performance.now();draw(performance.now());},
+  jump(){if(closed)return;const {w,h}=size;if(measure()&&(size.w!==w||size.h!==h))fit();first=dirty=true;cancelAnimationFrame(frame);frame=0;last=performance.now();draw(performance.now());},
   dragging:()=>pointer.busy(),
   /** Dice */
   prepare:motion=>dice.prepare(motion),roll:t=>dice.roll(t),finishRoll:()=>dice.finish(),get motion(){return dice.motion;},
-  /** The board leans back a little, so its top lies further away than its foot. */
-  figureBox(id){const e=figures.get(id);if(!e)return null;const p=e.group.position,half=.52*e.scale,lean=e.board.rotation.x;return box([toScreen(vec(p.x-half,p.y,p.z+half)),toScreen(vec(p.x+half,p.y,p.z+half)),toScreen(vec(p.x,p.y+(.07+e.height*Math.cos(lean))*e.scale,p.z+e.height*Math.sin(lean)*e.scale))]);},
-  thingBox(id){const corners=things.corners(id);return corners?box(corners.map(c=>toScreen(vec(...c)))):null;},
+  /** The board leans back a little, so its top lies further away than its foot. Before the first picture nothing has a place. */
+  figureBox(id){const e=drawn&&figures.get(id);if(!e)return null;const p=e.group.position,half=.52*e.scale,lean=e.board.rotation.x;return box([toScreen(vec(p.x-half,p.y,p.z+half)),toScreen(vec(p.x+half,p.y,p.z+half)),toScreen(vec(p.x,p.y+(.07+e.height*Math.cos(lean))*e.scale,p.z+e.height*Math.sin(lean)*e.scale))]);},
+  thingBox(id){const corners=drawn&&things.corners(id);return corners?box(corners.map(c=>toScreen(vec(...c)))):null;},
   /** Where the shared sketch lies on the screen while looking straight down. */
   sketchFrame(){const {x,z,width,depth}=sketchNow(),a=toScreen(vec(x-width/2,0,z-depth/2)),b=toScreen(vec(x+width/2,0,z+depth/2));return {left:a.x,top:a.y,width:b.x-a.x,height:b.y-a.y};},
   sketchSize(){const {width,depth}=sketchNow();return {width,height:depth};},

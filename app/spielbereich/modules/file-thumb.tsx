@@ -14,8 +14,13 @@ export const thumbUrl=(id:string)=>'/api/files?id='+encodeURIComponent(id)+'&siz
 
 
 /** Scales a loaded original down once and stores it as preview (the server accepts it only from people who may manage the file). */
-export async function backfill(img:HTMLImageElement,id:string){
- const w=img.naturalWidth,h=img.naturalHeight;
+export const backfill=(img:HTMLImageElement,id:string)=>store(img,img.naturalWidth,img.naturalHeight,id);
+/** The same for an original that was fetched instead of shown (figures on the 3D table). */
+export async function backfillFile(file:Blob,id:string){
+ if(tried.has(id))return;
+ try{const picture=await createImageBitmap(file);await store(picture,picture.width,picture.height,id);picture.close();}catch{/* The original keeps working. */}
+}
+async function store(img:CanvasImageSource,w:number,h:number,id:string){
  if(tried.has(id)||!w||!h||Math.max(w,h)<=THUMB*1.5)return;
  tried.add(id);
  try{
@@ -25,7 +30,7 @@ export async function backfill(img:HTMLImageElement,id:string){
   ctx.drawImage(img,0,0,canvas.width,canvas.height);
   const blob=await new Promise<Blob|null>(resolve=>canvas.toBlob(resolve,'image/webp',.82));
   if(!blob||blob.type!=='image/webp')return; // Browsers without WebP encoding simply keep the original.
-  await fetch('/api/files?thumb='+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'image/webp'},body:blob});
+  await (await fetch('/api/files?thumb='+encodeURIComponent(id),{method:'POST',headers:{'Content-Type':'image/webp'},body:blob})).arrayBuffer();
  }catch{/* A preview is a convenience; the original keeps working. */}
 }
 

@@ -7,7 +7,7 @@ export async function GET(req:Request){try{
  if(view==='figure-image'){
   const characterId=q.get('characterId'),fileId=q.get('fileId');
   if(!characterId||!fileId||characterId.length>160||fileId.length>160)throw new HttpError(400,'Figur und Bild wählen.');
-  return await participantFigureImage(a,session,member,characterId,fileId);
+  return await participantFigureImage(a,session,member,characterId,fileId,q.get('size')==='thumb');
  }
  return view==='avatar'?await participantAvatar(a,session,member):json(await participantView(a,session,member,view,q.get('characterId')||undefined));
 }catch(e){return failure(e,req);}}

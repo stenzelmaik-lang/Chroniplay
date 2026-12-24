@@ -5,7 +5,7 @@ export const initials=name=>name.trim().split(/\s+/).map(part=>[...part][0]||'')
 /** @param {string} name @param {string} color */
 export function silhouette(name,color){
  const canvas=document.createElement('canvas');canvas.width=300;canvas.height=640;
- const g=canvas.getContext('2d'),kind=[...name].reduce((sum,letter)=>sum*31+letter.charCodeAt(0)>>>0,7)%heads.length,shape=new Path2D(body);shape.addPath(new Path2D(heads[kind]));
+ const g=canvas.getContext('2d',{willReadFrequently:true}),kind=[...name].reduce((sum,letter)=>sum*31+letter.charCodeAt(0)>>>0,7)%heads.length,shape=new Path2D(body);shape.addPath(new Path2D(heads[kind]));
  const line=(path,width,style)=>{g.lineWidth=width;g.strokeStyle=style;g.stroke(new Path2D(path));};
  const shade=g.createLinearGradient(0,0,90,640);shade.addColorStop(0,color);shade.addColorStop(.5,'#1d252b');shade.addColorStop(1,'#0b0f12');
  g.fillStyle='#12181c';g.fill(shape);g.globalCompositeOperation='source-atop';g.globalAlpha=.85;g.fillStyle=shade;g.fillRect(0,0,300,640);g.globalAlpha=1;
