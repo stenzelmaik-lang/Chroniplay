@@ -41,6 +41,12 @@ test('names on the plan: alone the whole name, in a crowd short names that take 
   const npc=nameplates([...row(['Mira Falkenberg','Noor el-Amin','Raban'],8,52),{id:'npc',title:'Herr Schäfer',left:19,top:20}],width).get('npc');
   assert.equal(npc.name,width<340?'Schäfer':'Herr Schäfer','alone in the row, short only where two lines have no room, at '+width);assert.equal(npc.below,false,'above at '+width);assert.ok(npc.lift<=12&&(width>400||npc.lift>0),'may cover a little of the figure at '+width);
  }
+ // At the front edge nothing fits below: the second name stands over the first one, and both keep their room.
+ for(const width of [280,340,420]){
+  const front=[...nameplates(row(['Mira Falkenberg','Noor el-Amin','Raban'],10,88),width).values()];
+  assert.deepEqual(front.map(p=>p.below),[false,false,false],'nothing beyond the front edge at '+width);
+  assert.ok(front[0].lift===0&&front[1].lift<-12&&front[2].lift===0,'the one in the middle is higher at '+width);assert.ok(front.every(p=>p.room>=18));
+ }
  assert.equal(nameplates([],420).size,0);
 });
 

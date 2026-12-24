@@ -8,15 +8,17 @@ export function createThings(table){
  const things=new Map();let order=0;
  const spotOf=thing=>toTable(table.area(),thing.u,thing.v),flat=e=>table.tall()?.92*e.thing.scale:e.thing.scale;
  const outside=()=>{const {x,z,width,depth}=table.area();return [x+width*.6,z+depth+3];};
- /** What lies below is pressed flat. */
+ /** What lies below is pressed flat. The dice tray stands on top of everything, or a paper would show through its floor. */
  function stack(){
   const list=[...things.values()].filter(e=>e.object).sort((a,b)=>a.object.renderOrder-b.object.renderOrder);
   const boxes=list.map(e=>{const {width,height}=e.object.geometry.parameters,c=Math.abs(Math.cos(e.thing.rotation)),s=Math.abs(Math.sin(e.thing.rotation)),[x,z]=spotOf(e.thing),k=flat(e);return {x,z,width:(width*c+height*s)/2*k-.06,depth:(height*c+width*s)/2*k-.06,level:0};});
+  const tray=table.trayArea();let under=0;
   list.forEach((e,i)=>{
-   const a=boxes[i];let covered=false;
-   boxes.forEach((b,j)=>{if(i===j||Math.abs(a.x-b.x)>=a.width+b.width||Math.abs(a.z-b.z)>=a.depth+b.depth)return;if(j<i)a.level=Math.max(a.level,b.level+1);else covered=true;});
-   e.y=.014+a.level*.018;e.object.scale.y=covered?.06:1;if(!table.held(e.object)&&e.object.position.y<.3)e.object.position.y=e.y;
+   const a=boxes[i],apart=b=>Math.abs(a.x-b.x)>=a.width+b.width||Math.abs(a.z-b.z)>=a.depth+b.depth;let covered=false;
+   boxes.forEach((b,j)=>{if(i===j||apart(b))return;if(j<i)a.level=Math.max(a.level,b.level+1);else covered=true;});
+   e.y=.014+a.level*.018;if(!apart(tray)){covered=true;under=Math.max(under,e.y+.018);}e.object.scale.y=covered?.06:1;if(!table.held(e.object)&&e.object.position.y<.3)e.object.position.y=e.y;
   });
+  table.raiseTray(under);
  }
  function look(e){const {object,thing}=e;object.material.opacity=thing.private?.6:1;object.material.transparent=e.clear||thing.private;const k=flat(e);object.scale.x=object.scale.z=k;}
  function vanish(object){const y=object.position.y,{x,z}=object.scale;table.forget(object);table.animate(.28,t=>{object.position.y=y+t*2.2;object.scale.x=x*(1-t*.6);object.scale.z=z*(1-t*.6);}).then(()=>{table.discard(object);table.wake();});}
@@ -45,6 +47,8 @@ export function createThings(table){
    }
    stack();
   },
+  /** The dice tray has a new place. */
+  settle:stack,
   /** After the arrangement of the screen changed: everything to its place at once. */
   replace(){for(const e of things.values()){if(!e.object)continue;const [x,z]=spotOf(e.thing);e.goal=x+'|'+z;look(e);e.object.position.set(x,e.y,z);}stack();},
   /** Whoever puts something down last puts it on top. Gives the place as shares. */

@@ -118,7 +118,7 @@
 :global([data-view=tabletop]) .crew[data-folded=true]{min-height:46px;padding:0 6px}
 :global([data-view=tabletop]) .ownHint{top:calc(100% + 1px);min-height:30px;padding:4px 14px;border:0;background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a;font:700 13px/1.4 var(--cp-font-text);box-shadow:0 6px 16px #0009}
 :global([data-view=tabletop]) .ownHint::before{background:#1d110a}
-:global([data-view=tabletop]) .actions{top:82px;gap:4px;padding:6px;border:0;border-radius:28px;background:#12181cfa;box-shadow:var(--tt-shadow)}
+:global([data-view=tabletop]) .actions{top:82px;width:max-content;max-width:calc(100vw - 16px);gap:4px;padding:6px;border:0;border-radius:28px;background:#12181cfa;box-shadow:var(--tt-shadow)}
 :global([data-view=tabletop]) .actions button{width:46px;height:46px;border:0;border-radius:50%}
 :global([data-view=tabletop]) .actions button:hover{background:#ffffff1f;color:#fff}
 :global([data-view=tabletop]) .actions button[aria-pressed=true]{background:linear-gradient(170deg,#eeb68e,#c47b4a);color:#1d110a}
@@ -143,13 +143,17 @@
  :global([data-view=tabletop]) .rosterFold{width:40px}
  :global([data-view=tabletop][data-crowd]) .rosterFold{display:none}
  :global([data-view=tabletop]) .participant+.participant{margin-left:var(--tt-stack,0)}
- :global([data-view=tabletop]) .actions{top:66px}
+ :global([data-view=tabletop]) .actions{top:66px;gap:3px;padding:5px}
+ :global([data-view=tabletop]) .actions button{width:44px;height:44px}
  :global([data-view=tabletop]) .ownHint:not(.ownHintInline){top:calc(100% + 53px)}
  :global([data-view=tabletop]:has([data-layer=annotation][data-active=true])) .ownHint:not(.ownHintInline){top:calc(100% + 65px)}
  :global([data-view=tabletop]:has(aside[data-cover])) .ownHint{display:none}
  :global([data-view=tabletop]) .drawer{inset:132px 8px auto;max-height:calc(100dvh - 140px)}
 }
 :global([data-view=tabletop]) .tip>span[role=tooltip]{padding:8px 14px;border:0;border-radius:17px;background:#2c3942;color:#ece5d8;font:400 13px/1.35 var(--cp-font-text);box-shadow:0 8px 22px #0009}
+/* The small hint belongs to a pointer over the button or to the keyboard; after a tap it only covered the window below. */
+:global([data-view=tabletop]) .tip:not(:hover):not(:has(:focus-visible))>span[role=tooltip]{opacity:0;visibility:hidden}
+@media(hover:none){:global([data-view=tabletop]) .tip>span[role=tooltip]{display:none}}
 :global([data-view=tabletop]) .content{padding:22px 28px 30px;font:400 15px/1.6 var(--cp-font-text)}
 :global([data-view=tabletop]) .content h3{color:#ece5d8;font:400 26px/1.25 var(--cp-font-title)}
 :global([data-view=tabletop]) .content h4{color:#f0dcc0;font:400 20px/1.35 var(--cp-font-title)}

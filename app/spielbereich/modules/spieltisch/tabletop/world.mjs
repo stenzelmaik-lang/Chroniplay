@@ -66,17 +66,21 @@ export function createWorld(host,on={},{still=()=>matchMedia('(prefers-reduced-m
   add(object,parts=[object]){scene.add(object);pickable.push(...parts);arrive();},
   forget(object){object.traverse(o=>{const i=pickable.indexOf(o);if(i>=0)pickable.splice(i,1);});},
   discard(object){table.forget(object);discard(object);},
+  /** Half the footprint of the dice tray at its place, and how high the papers under it lift it. */
+  trayArea:()=>({x:rest.x,z:rest.z,width:2.05,depth:1.85}),
+  raiseTray(under){const before=rest.y;rest.y=.02+under;if(!table.held(tray)&&Math.abs(tray.position.y-before)<.004)tray.position.y=rest.y;},
  };
+ const rest={x:6.35,y:.02,z:-.6};
  const light=createLight(renderer,scene),surface=createSurface(scene,light.lamp,{animate,load:pictures.load}),sketch=createSketch(scene),tray=buildTray(),figures=createFigures(table),things=createThings(table),dice=createDice(table,tray,figures.disc);
- tray.scale.setScalar(trayMeasures.scale);tray.position.set(6.35,.02,-.6);scene.add(tray);
+ tray.scale.setScalar(trayMeasures.scale);tray.position.set(rest.x,rest.y,rest.z);scene.add(tray);
  tray.traverse(o=>{if(!o.isMesh||o.isInstancedMesh)return;o.userData={kind:'tray',id:'tray',root:tray};pickable.push(o);});
  let trayGoal='',clothGoal='',sketchShown='';
  const pointer=createPointer(table,{canvas,surface:touch||canvas,camera,tray,dice,figures,things,look,on,resync:()=>{trayGoal='';if(look.current)set(look.current);}});
 
  /** The tray glides to its new place. */
  function moveTray({x,z}){
-  const goal=x+'|'+z;if(goal===trayGoal||table.held(tray))return;const from=tray.position.clone(),fresh=!trayGoal,distance=Math.hypot(from.x-x,from.z-z);trayGoal=goal;if(fresh||distance<.02){tray.position.set(x,.02,z);wake();return;}
-  animate(distance>9?.95:.45,t=>{if(trayGoal!==goal||table.held(tray))return;const q=slowDown(t);tray.position.set(from.x+(x-from.x)*q,.02+Math.max(0,from.y-.02)*(1-q),from.z+(z-from.z)*q);}).then(()=>{if(trayGoal===goal&&!closed)sound.hit(.2,false);});
+  const goal=x+'|'+z;if(goal===trayGoal||table.held(tray))return;const from=tray.position.clone(),fresh=!trayGoal,distance=Math.hypot(from.x-x,from.z-z);trayGoal=goal;rest.x=x;rest.z=z;things.settle();if(fresh||distance<.02){tray.position.set(x,rest.y,z);wake();return;}
+  animate(distance>9?.95:.45,t=>{if(trayGoal!==goal||table.held(tray))return;const q=slowDown(t);tray.position.set(from.x+(x-from.x)*q,rest.y+Math.max(0,from.y-rest.y)*(1-q),from.z+(z-from.z)*q);}).then(()=>{if(trayGoal===goal&&!closed)sound.hit(.2,false);});
  }
  /** Everybody has an own tray. The velvet changes its colour when somebody else throws. */
  function dress(cloth){

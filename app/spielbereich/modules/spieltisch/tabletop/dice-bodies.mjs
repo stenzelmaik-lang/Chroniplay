@@ -180,7 +180,7 @@ export function buildTray(){
 
 /** Physics: one run in advance, afterwards only playback. Same seed, same motion, in every window. */
 let engine,loading;
-export const initPhysics=()=>loading??=import('@dimforge/rapier3d-compat').then(async m=>{engine=m.default;await engine.init();});
+export const initPhysics=()=>loading??=import('@dimforge/rapier3d-compat').then(async m=>{engine=m.default;await engine.init();}).catch(error=>{loading=undefined;throw error;}); // a dropped line must not spoil the next throw
 export const dieRadius=count=>count<=5?.46:count<=8?.41:count<=12?.35:count<=16?.31:.28;
 export const randomFrom=seed=>{let a=seed>>>0;return()=>{a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};};
 /** One number out of the shared animation seed of a roll, so every window moves the dice alike. */

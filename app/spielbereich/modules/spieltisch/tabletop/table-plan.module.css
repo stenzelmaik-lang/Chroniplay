@@ -34,7 +34,7 @@
 .name,.title{position:absolute;left:0;bottom:calc(var(--face,36px)*.5 + 5px - var(--lift,0px));width:max-content;padding:2px 7px;border-radius:9px;transform:translateX(-50%);background:#0d1215d9;color:#ece5d8;font:600 var(--word,11px)/1.18 var(--cp-font-text);text-align:center;white-space:normal;overflow-wrap:break-word;hyphens:auto;pointer-events:none}
 .name{max-width:clamp(52px,calc(var(--near)*1cqw - 3px),130px)}
 .piece:is([data-kind=thing],[data-kind=note]) .title{bottom:calc(var(--face,36px)*.35 + 6px)}
-.piece[data-below] .name,.piece[data-below] .title{top:calc(var(--face,36px)*.5 + 5px);bottom:auto}
+.piece[data-below] .name,.piece[data-below] .title{top:calc(var(--face,36px)*.5 + 5px - var(--lift,0px));bottom:auto}
 .title{z-index:2;max-width:150px;background:#0d1215f2;box-shadow:0 0 0 1px #ffffff26,0 6px 14px #000a;opacity:0;transition:opacity .14s}
 .piece:hover .title,.piece:focus-visible .title,.piece[aria-pressed=true] .title{opacity:1}
 .map[data-dragging] .title{opacity:0}

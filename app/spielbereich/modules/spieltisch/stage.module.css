@@ -300,7 +300,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
    3D table (data-view="tabletop"): the same tools and drawers, now floating over the whole table. Round and quiet, copper
    marks what is active. Everything from here on applies to this view only; the flat view above stays as it is.
    --tt-left / --tt-right / --tt-bottom: the free strip at the bottom where narration, checks and throws appear. */
-.app[data-view=tabletop]{--rail-w:0px;--accent:#f3b98c;--line:#ffffff1f;--tt-glass:#12181cf2;--tt-raised:#1f292f;--tt-hover:#2c3942;--tt-soft:#b9b6ab;--tt-copper:linear-gradient(170deg,#eeb68e,#c47b4a);--tt-ink:#1d110a;--tt-shadow:0 16px 38px #000a,0 2px 7px #0008,inset 0 1px #ffffff12,0 0 0 1px #ffffff17;--tt-left:116px;--tt-tools:104px;--tt-right:14px;--tt-bottom:14px;--tt-strip:calc(100% - var(--tt-left) - var(--tt-right));--tt-beside:0px;--tt-corner:0px;--tt-open:0px;--tt-side:clamp(0px,var(--tt-strip) - 560px,max(var(--tt-corner),var(--tt-open)));--tt-rest:max(var(--tt-bottom),calc(var(--tt-floor,0px) + 10px));background:#07090b;color:#ece5d8;font-family:var(--cp-font-text)}
+.app[data-view=tabletop]{min-height:0;--rail-w:0px;--accent:#f3b98c;--line:#ffffff1f;--tt-glass:#12181cfb;--tt-raised:#1f292f;--tt-hover:#2c3942;--tt-soft:#b9b6ab;--tt-copper:linear-gradient(170deg,#eeb68e,#c47b4a);--tt-ink:#1d110a;--tt-shadow:0 16px 38px #000a,0 2px 7px #0008,inset 0 1px #ffffff12,0 0 0 1px #ffffff17;--tt-left:116px;--tt-tools:104px;--tt-right:14px;--tt-bottom:14px;--tt-strip:calc(100% - var(--tt-left) - var(--tt-right));--tt-beside:0px;--tt-corner:0px;--tt-open:0px;--tt-side:clamp(0px,var(--tt-strip) - 560px,max(var(--tt-corner),var(--tt-open)));--tt-rest:max(var(--tt-bottom),calc(var(--tt-floor,0px) + 10px));background:#07090b;color:#ece5d8;font-family:var(--cp-font-text)}
 .app[data-view=tabletop]:has([data-side=body]){--tt-left:322px}
 @media(min-width:701px) and (max-height:520px){.app[data-view=tabletop]:has([data-side=body]){--tt-left:232px}}
 /* Pager, music and record rest in the lower right corner. --tt-corner: width they take, which wide cards leave free (--tt-side);
@@ -408,6 +408,7 @@ button.stickyGrip:active{cursor:grabbing}.stickyGrip>span{display:flex;align-ite
 .app[data-view=tabletop] .toast.error{background:#4a2624fa}
 
 /* What the table says: welcome, short notices, a new check, the chosen thing */
+.app[data-view=tabletop]:has([data-cover=bottom]:is([data-hand],[data-roll-id])) .welcome{visibility:hidden}
 .app[data-view=tabletop] .welcome{inset:auto calc(var(--tt-right) + var(--tt-side)) var(--tt-bottom) var(--tt-left);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:4px 26px;justify-items:start;align-content:center;width:min(820px,var(--tt-strip) - var(--tt-side));max-height:44%;margin-inline:auto;padding:22px 26px 23px 30px;transform:none;border:0;border-radius:28px;background:var(--tt-glass);box-shadow:var(--tt-shadow);text-align:left;pointer-events:auto;animation-name:welcomeUp}
 @keyframes welcomeUp{from{opacity:0;translate:0 20px}to{opacity:1;translate:0 0}}
 .app[data-view=tabletop] .welcome small{color:#f3b98c;font:400 13px/1.4 var(--cp-font-text);letter-spacing:.02em;text-transform:none}
