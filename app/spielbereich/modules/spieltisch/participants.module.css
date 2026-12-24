@@ -155,6 +155,7 @@
 :global([data-view=tabletop]) .tip:not(:hover):not(:has(:focus-visible))>span[role=tooltip]{opacity:0;visibility:hidden}
 @media(hover:none){:global([data-view=tabletop]) .tip>span[role=tooltip]{display:none}}
 :global([data-view=tabletop]) .content{padding:22px 28px 30px;font:400 15px/1.6 var(--cp-font-text)}
+:global([data-view=tabletop]) .content :global(.rating-section){padding:16px 20px;border-color:#ffffff1f;border-radius:20px}
 :global([data-view=tabletop]) .content h3{color:#ece5d8;font:400 26px/1.25 var(--cp-font-title)}
 :global([data-view=tabletop]) .content h4{color:#f0dcc0;font:400 20px/1.35 var(--cp-font-title)}
 :global([data-view=tabletop]) .caption{font-size:13px!important;letter-spacing:0;text-transform:none}
